@@ -1,0 +1,107 @@
+package eu.pb4.farmersdelightpatch.impl.compat;
+
+import eu.pb4.polymer.core.api.utils.PolymerUtils;
+import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerCommonPacketListenerImpl;
+import net.minecraft.server.network.ServerPlayerConnection;
+
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+
+/**
+ * Tracks the detailed response to Polymer's main server resource pack.
+ *
+ * Polymer's public hasMainPack API intentionally exposes a boolean. That boolean
+ * becomes true for ACCEPTED and DOWNLOADED as well as SUCCESSFULLY_LOADED, so it
+ * cannot alone be used to decide whether custom assets are available to a player.
+ */
+public final class ClientVisualProfileProvider {
+    private static final ConcurrentMap<UUID, ResourcePackState> RESOURCE_PACK_STATES = new ConcurrentHashMap<>();
+
+    private ClientVisualProfileProvider() {
+    }
+
+    /**
+     * Installs lifecycle cleanup for per-player profile state.
+     * Call once from the mod initializer.
+     */
+    public static void register() {
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                RESOURCE_PACK_STATES.remove(handler.player.getUUID()));
+    }
+
+    /**
+     * Records a resource-pack response. This is called by ResourcePackStatusMixin
+     * after Polymer has processed the same packet.
+     */
+    public static void onResourcePackResponse(ServerCommonPacketListenerImpl listener,
+                                              ServerboundResourcePackPacket packet) {
+        if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())) {
+            return;
+        }
+
+        if (!(listener instanceof ServerPlayerConnection playerConnection)) {
+            return;
+        }
+
+        ServerPlayer player = playerConnection.getPlayer();
+        UUID playerId = player.getUUID();
+
+        ResourcePackState previous = RESOURCE_PACK_STATES.getOrDefault(playerId, ResourcePackState.NOT_REQUESTED);
+        ResourcePackState next = switch (packet.action()) {
+            case ACCEPTED -> ResourcePackState.ACCEPTED;
+            case DOWNLOADED -> ResourcePackState.DOWNLOADED;
+            case SUCCESSFULLY_LOADED -> ResourcePackState.LOADED;
+            case DECLINED -> ResourcePackState.DECLINED;
+            case FAILED_DOWNLOAD, INVALID_URL, FAILED_RELOAD, DISCARDED -> ResourcePackState.FAILED;
+        };
+
+        if (next == ResourcePackState.NOT_REQUESTED) {
+            RESOURCE_PACK_STATES.remove(playerId);
+        } else {
+            RESOURCE_PACK_STATES.put(playerId, next);
+        }
+
+        // Polymer's own boolean status changes on ACCEPTED, not necessarily on
+        // SUCCESSFULLY_LOADED. Refresh the player when the effective visual mode
+        // changes so chunks are resent using the newly selected representation.
+        if (toVisualProfile(previous) != toVisualProfile(next)
+                && next == ResourcePackState.LOADED) {
+            PolymerUtils.reloadLevel(player);
+        }
+    }
+
+    public static ResourcePackState getResourcePackState(ServerPlayer player) {
+        return RESOURCE_PACK_STATES.getOrDefault(player.getUUID(), ResourcePackState.NOT_REQUESTED);
+    }
+
+    /**
+     * Resolves only the pack-dependent profiles for now. Native mod passthrough
+     * will be added after client-side registry parity is verified.
+     */
+    public static VisualProfile getVisualProfile(ServerPlayer player) {
+        return toVisualProfile(getResourcePackState(player));
+    }
+
+    private static VisualProfile toVisualProfile(ResourcePackState state) {
+        return state == ResourcePackState.LOADED ? VisualProfile.POLYMER_PACK : VisualProfile.VANILLA;
+    }
+
+    public enum ResourcePackState {
+        NOT_REQUESTED,
+        ACCEPTED,
+        DOWNLOADED,
+        LOADED,
+        DECLINED,
+        FAILED
+    }
+
+    public enum VisualProfile {
+        VANILLA,
+        POLYMER_PACK
+    }
+}
