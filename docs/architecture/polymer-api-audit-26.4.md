@@ -133,12 +133,13 @@ Relevant patch source:
 The patch now registers a Polymer common, versioned payload:
 
 - Identifier: `farmers-delight-polymer-patch:client_capabilities`
-- Protocol version: `1`
-- Fields: exact Farmer's Delight version and exact patch version.
+- Protocol version: `2`
+- Fields: exact Farmer's Delight version, exact patch version, and a SHA-256 fingerprint of built-in registry identifiers in raw iteration order.
 - The client sends only when Polymer's negotiated supported version for this channel equals `1`.
-- The server compares both strings with its own loaded mod versions and stores a per-player `ClientCapabilityReport`.
+- The server compares both strings with its own loaded mod versions, recalculates the registry-layout fingerprint, and stores a per-player `ClientCapabilityReport`.
+- The server emits an INFO diagnostic showing version equality and registry-layout equality for the joining player.
 - The report is removed on disconnect.
 
 This is an explicit report from the companion client component; it is not an attempt to infer mod presence from a generic client connection. It does not send a full mod list.
 
-**Important:** a matching report is currently diagnostic only. It does not enable `NATIVE_MOD`, does not alter the active visual profile, and does not bypass Registry Sync Manipulator. Native passthrough remains disabled pending a client/server registry parity test with matching FD, patch, Polymer, and Minecraft versions.
+**Important:** even when both mod versions and the registry-layout fingerprint match, the report is diagnostic only. It does not enable `NATIVE_MOD`, does not alter the active visual profile, and does not bypass Registry Sync Manipulator. Native passthrough remains disabled pending a client/server packet-level parity test with matching FD, patch, Polymer, and Minecraft versions.
