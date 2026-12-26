@@ -20,7 +20,7 @@ public final class ClientCompatInitializer implements ClientModInitializer {
             int supportedVersion = PolymerClientNetworking.getSupportedVersion(
                     ClientCapabilitiesPayload.TYPE.id()
             );
-            if (supportedVersion < ClientCapabilitiesPayload.PROTOCOL_VERSION) {
+            if (supportedVersion != ClientCapabilitiesPayload.PROTOCOL_VERSION) {
                 return;
             }
 
