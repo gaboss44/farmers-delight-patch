@@ -101,8 +101,8 @@ public final class ClientVisualProfileProvider {
                 versionsMatch
         ));
 
-        FarmersDelightPolymerPatch.LOGGER.debug(
-                "Received client capability report from {}: Farmer's Delight {}, patch {}, version match: {}",
+        FarmersDelightPolymerPatch.LOGGER.info(
+                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {} (native passthrough remains disabled)",
                 player.getGameProfile().name(),
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
