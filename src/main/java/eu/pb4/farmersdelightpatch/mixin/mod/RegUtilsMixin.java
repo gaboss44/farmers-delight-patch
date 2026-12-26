@@ -4,6 +4,8 @@ import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.block.model.SignModel;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.farmersdelightpatch.impl.block.*;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaSoundFallbacks;
 import eu.pb4.farmersdelightpatch.impl.item.PolyBaseItem;
 import eu.pb4.farmersdelightpatch.impl.item.PolySkilletItem;
 import eu.pb4.farmersdelightpatch.impl.model.CuttingBoardModel;
@@ -18,7 +20,6 @@ import eu.pb4.polymer.core.api.item.PolymerCreativeModeTabUtils;
 import eu.pb4.polymer.core.api.other.PolymerComponent;
 import eu.pb4.polymer.core.api.other.PolymerConsumeEffect;
 import eu.pb4.polymer.core.api.other.PolymerParticleType;
-import eu.pb4.polymer.core.api.other.PolymerSoundEvent;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
 import eu.pb4.polymer.virtualentity.api.BlockWithElementHolder;
 import net.minecraft.core.BlockPos;
@@ -143,7 +144,11 @@ public class RegUtilsMixin {
 
     @Inject(method = "regSound", at = @At("RETURN"))
     private static void onSoundEventRegistered(String name, Supplier<SoundEvent> supplier, CallbackInfoReturnable<Supplier<SoundEvent>> cir) {
-        PolymerSoundEvent.registerOverlay(cir.getReturnValue().get());
+        var sound = cir.getReturnValue().get();
+        PolymerSyncedObject.setSyncedObject(BuiltInRegistries.SOUND_EVENT, sound,
+                (original, context) -> ClientVisualProfileProvider.usesPolymerPack(context)
+                        ? original
+                        : VanillaSoundFallbacks.get(name));
     }
 
     @Inject(method = "regComponent(Ljava/lang/String;Ljava/util/function/Supplier;)Ljava/util/function/Supplier;", at = @At("RETURN"))
