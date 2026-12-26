@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,6 +30,16 @@ public record PolyBaseItem(Item item) implements PolymerItem {
         }
 
         return getVanillaFallback(itemStack);
+    }
+
+    /**
+     * A vanilla fallback must not retain a Farmer's Delight item-model
+     * identifier. Otherwise the fallback item ID is vanilla but the client
+     * still attempts to resolve an unavailable modded model.
+     */
+    @Override
+    public Identifier getPolymerItemModel(ItemStack stack, PacketContext context, HolderLookup.Provider lookup) {
+        return usesPolymerPack(context) ? PolymerItem.super.getPolymerItemModel(stack, context, lookup) : null;
     }
 
     @Override
