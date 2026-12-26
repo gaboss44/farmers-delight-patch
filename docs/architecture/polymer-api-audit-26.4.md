@@ -126,3 +126,19 @@ Relevant patch source:
 - Players with different profiles can stand next to the same Farmer's Delight content without receiving representations intended for another profile.
 - Server-side Farmer's Delight logic, inventories, recipes, block interactions, and persistence remain authoritative and unchanged.
 - Native passthrough is disabled unless the client registry layout has been proven compatible.
+
+
+## Capability report now implemented
+
+The patch now registers a Polymer common, versioned payload:
+
+- Identifier: `farmers-delight-polymer-patch:client_capabilities`
+- Protocol version: `1`
+- Fields: exact Farmer's Delight version and exact patch version.
+- The client sends only when Polymer's negotiated supported version for this channel equals `1`.
+- The server compares both strings with its own loaded mod versions and stores a per-player `ClientCapabilityReport`.
+- The report is removed on disconnect.
+
+This is an explicit report from the companion client component; it is not an attempt to infer mod presence from a generic client connection. It does not send a full mod list.
+
+**Important:** a matching report is currently diagnostic only. It does not enable `NATIVE_MOD`, does not alter the active visual profile, and does not bypass Registry Sync Manipulator. Native passthrough remains disabled pending a client/server registry parity test with matching FD, patch, Polymer, and Minecraft versions.
