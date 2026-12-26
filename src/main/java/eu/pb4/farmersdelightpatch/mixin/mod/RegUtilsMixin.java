@@ -84,7 +84,8 @@ public class RegUtilsMixin {
         } else if (block instanceof SkilletBlock) {
             polymerBlock = WaterloggableFactoryBlock.BOTTOM_TRAPDOOR.withModel(SkilletModel::new);
         } else if (block instanceof StoveBlock) {
-            polymerBlock = BaseFactoryBlock.BARRIER.withModel(StoveModel::new).withTick(true);
+            polymerBlock = BaseFactoryBlock.BARRIER.withVanillaState(Blocks.CAMPFIRE.defaultBlockState())
+                    .withModel(StoveModel::new).withTick(true);
         } else if (block instanceof RopeBlock) {
             polymerBlock = BaseFactoryBlock.VINE;
         }else if (block instanceof FenceGateBlock) {
