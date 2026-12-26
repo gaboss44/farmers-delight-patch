@@ -5,6 +5,7 @@
   "mixins": [
     "EntityMixin",
     "ServerPlayerEntityMixin",
+    "ResourcePackStatusMixin",
     "mod.CanvasSignBlockMixin",
     "mod.CommonModBusEventsMixin",
     "mod.ConfigurationMixin",
