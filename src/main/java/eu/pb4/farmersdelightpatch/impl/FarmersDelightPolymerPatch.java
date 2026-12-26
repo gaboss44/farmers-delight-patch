@@ -4,6 +4,8 @@ import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
+import eu.pb4.polymer.networking.api.PolymerNetworking;
+import eu.pb4.polymer.networking.api.server.PolymerServerNetworking;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.resourcepack.extras.api.ResourcePackExtras;
 import eu.pb4.polymer.resourcepack.extras.api.format.item.ItemAsset;
@@ -26,6 +28,16 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
     @Override
     public void onInitialize() {
         ClientVisualProfileProvider.register();
+
+        PolymerNetworking.registerCommonVersioned(
+                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
+                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.PROTOCOL_VERSION,
+                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.CODEC
+        );
+        PolymerServerNetworking.registerPlayHandler(
+                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.class,
+                (server, handler, payload) -> ClientVisualProfileProvider.onClientCapabilities(handler.player, payload)
+        );
 
         PolymerResourcePackUtils.addModAssets("farmersdelight");
         PolymerResourcePackUtils.addModAssets(MOD_ID);
