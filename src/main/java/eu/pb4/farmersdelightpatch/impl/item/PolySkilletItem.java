@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomModelData;
 
 public record PolySkilletItem() implements PolymerItem {
@@ -30,9 +31,6 @@ public record PolySkilletItem() implements PolymerItem {
     public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack, PacketContext context,
                                            HolderLookup.Provider lookup) {
         if (!usesPolymerPack(context)) {
-            if (!out.has(DataComponents.CUSTOM_NAME)) {
-                out.set(DataComponents.ITEM_NAME, Component.literal("Skillet"));
-            }
             return;
         }
 
@@ -44,6 +42,16 @@ public record PolySkilletItem() implements PolymerItem {
             out.set(DataComponents.CUSTOM_MODEL_DATA,
                     new CustomModelData(List.of(), BooleanList.of(true), List.of(), List.of()));
         }
+    }
+
+    @Override
+    public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context,
+                                         HolderLookup.Provider lookup) {
+        ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
+        if (!usesPolymerPack(context) && !out.has(DataComponents.CUSTOM_NAME)) {
+            out.set(DataComponents.ITEM_NAME, Component.literal("Skillet"));
+        }
+        return out;
     }
 
     @Override
