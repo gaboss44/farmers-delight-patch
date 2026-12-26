@@ -4,6 +4,7 @@ import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
@@ -12,39 +13,61 @@ import org.jetbrains.annotations.Nullable;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 import java.util.function.BiFunction;
-import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.level.block.BarrierBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-public record WaterloggableFactoryBlock(BlockState clientState, BlockState waterloggedClientState, boolean tick, BiFunction<BlockState, BlockPos, BlockModel> modelFunction) implements FactoryBlock, PolymerTexturedBlock, BSMMParticleBlock {
-    public static final WaterloggableFactoryBlock BARRIER = new WaterloggableFactoryBlock(Blocks.BARRIER.defaultBlockState(),
-            Blocks.BARRIER.defaultBlockState().setValue(BarrierBlock.WATERLOGGED, true), false,
-            BlockStateModel::midRange);
-    public static final WaterloggableFactoryBlock TOP_TRAPDOOR = new WaterloggableFactoryBlock(PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_TOP),
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_TOP_WATERLOGGED), false,
-            BlockStateModel::midRange);
+public record WaterloggableFactoryBlock(BlockState clientState, BlockState waterloggedClientState,
+                                        BlockState vanillaState, BlockState waterloggedVanillaState,
+                                        boolean tick,
+                                        BiFunction<BlockState, BlockPos, BlockModel> modelFunction)
+        implements FactoryBlock, PolymerTexturedBlock, BSMMParticleBlock {
+    private static final BlockState VANILLA_TRAPDOOR = Blocks.OAK_TRAPDOOR.defaultBlockState();
+    private static final BlockState VANILLA_WATERLOGGED_TRAPDOOR =
+            VANILLA_TRAPDOOR.setValue(TrapDoorBlock.WATERLOGGED, true);
 
-    public static final WaterloggableFactoryBlock BOTTOM_TRAPDOOR = new WaterloggableFactoryBlock(PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM),
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM_WATERLOGGED), false,
-            BlockStateModel::midRange);
+    public static final WaterloggableFactoryBlock BARRIER = new WaterloggableFactoryBlock(
+            Blocks.BARRIER.defaultBlockState(),
+            Blocks.BARRIER.defaultBlockState().setValue(Blocks.BARRIER.defaultBlockState().getBlock() instanceof net.minecraft.world.level.block.BarrierBlock
+                    ? net.minecraft.world.level.block.BarrierBlock.WATERLOGGED
+                    : TrapDoorBlock.WATERLOGGED, true),
+            Blocks.COBBLESTONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(),
+            false, BlockStateModel::midRange);
+
+    public static final WaterloggableFactoryBlock TOP_TRAPDOOR = new WaterloggableFactoryBlock(
+            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_TOP),
+            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_TOP_WATERLOGGED),
+            VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR,
+            false, BlockStateModel::midRange);
+
+    public static final WaterloggableFactoryBlock BOTTOM_TRAPDOOR = new WaterloggableFactoryBlock(
+            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM),
+            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM_WATERLOGGED),
+            VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR,
+            false, BlockStateModel::midRange);
 
     public static final WaterloggableFactoryBlock PLANT = new WaterloggableFactoryBlock(
             PolymerBlockResourceUtils.requestEmpty(BlockModelType.PLANT),
             PolymerBlockResourceUtils.requestEmpty(BlockModelType.KELP),
+            Blocks.FERN.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(),
             false, BlockStateModel::midRange);
 
-    public static final WaterloggableFactoryBlock CAMPFIRE = new WaterloggableFactoryBlock(PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE),
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE_WATERLOGGED), false,
-            BlockStateModel::midRange);
-
+    public static final WaterloggableFactoryBlock CAMPFIRE = new WaterloggableFactoryBlock(
+            PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE),
+            PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE_WATERLOGGED),
+            Blocks.CAMPFIRE.defaultBlockState(), Blocks.CAMPFIRE.defaultBlockState(),
+            false, BlockStateModel::midRange);
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        return state.getFluidState().is(FluidTags.WATER) ? waterloggedClientState : clientState;
+        boolean waterlogged = state.getFluidState().is(FluidTags.WATER);
+        if (ClientVisualProfileProvider.usesPolymerPack(context)) {
+            return waterlogged ? waterloggedClientState : clientState;
+        }
+        return waterlogged ? waterloggedVanillaState : vanillaState;
     }
 
     @Override
@@ -58,11 +81,17 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
     }
 
     public WaterloggableFactoryBlock withModel(BiFunction<BlockState, BlockPos, BlockModel> modelFunction) {
-        return new WaterloggableFactoryBlock(this.clientState, this.waterloggedClientState, this.tick, modelFunction);
+        return new WaterloggableFactoryBlock(this.clientState, this.waterloggedClientState,
+                this.vanillaState, this.waterloggedVanillaState, this.tick, modelFunction);
     }
 
     public WaterloggableFactoryBlock withTick(boolean tick) {
-        return new WaterloggableFactoryBlock(this.clientState, this.waterloggedClientState, tick, modelFunction);
+        return new WaterloggableFactoryBlock(this.clientState, this.waterloggedClientState,
+                this.vanillaState, this.waterloggedVanillaState, tick, this.modelFunction);
+    }
+
+    public WaterloggableFactoryBlock withVanillaStates(BlockState vanillaState, BlockState waterloggedVanillaState) {
+        return new WaterloggableFactoryBlock(this.clientState, this.waterloggedClientState,
+                vanillaState, waterloggedVanillaState, this.tick, this.modelFunction);
     }
 }
-
