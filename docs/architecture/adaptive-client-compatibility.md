@@ -4,7 +4,7 @@
 
 Allow a Fabric server running Farmer's Delight: Refabricated and this Polymer patch to serve players with different client capabilities in the same world:
 
-1. **Native client** — has Farmer's Delight (and any client-side dependencies needed to render it).
+1. **Native client candidate** — has the same Farmer's Delight and patch versions and reports them through the optional companion handshake. This is only a capability report; native passthrough remains disabled until registry parity is proven.
 2. **Polymer-pack client** — does not have Farmer's Delight, but accepts and successfully loads the server resource pack.
 3. **Vanilla fallback client** — has neither Farmer's Delight nor the pack; receives vanilla-compatible item, block, entity, and UI representations wherever possible.
 
@@ -26,11 +26,11 @@ A per-player profile is resolved from explicit capability information and resour
 
 | Profile | Evidence | Representation |
 | --- | --- | --- |
-| NATIVE_MOD | Companion handshake positively reports a compatible Farmer's Delight client and protocol | Native Farmer's Delight representation, if registry synchronization permits it |
+| NATIVE_CANDIDATE | Versioned companion payload reports the same Farmer's Delight and patch versions | Recorded for diagnostics only; visual mode remains VANILLA or POLYMER_PACK until registry parity is proven |
 | POLYMER_PACK | Polymer pack status confirms successful load and the required assets are present | Existing Polymer overlays and generated assets |
 | VANILLA | No positive native capability and no confirmed usable pack | Vanilla-safe fallbacks |
 
-Resolution priority: compatible native client, then confirmed Polymer pack, otherwise vanilla. A timeout, disconnect, malformed payload, unsupported protocol, declined pack, failed pack, or ambiguous state resolves to vanilla.
+The first implementation does not activate native passthrough. A matching capability report is retained as a native-client candidate only. The active visual resolution is confirmed Polymer pack, otherwise vanilla. A timeout, disconnect, malformed payload, unsupported protocol, declined pack, failed pack, or ambiguous state resolves to vanilla.
 
 The exact meaning and lifecycle of Polymer's resource-pack status must be verified against the pinned Polymer version before implementation. In particular, ACCEPTED or DOWNLOADED is not equivalent to a successfully applied pack.
 
@@ -60,7 +60,8 @@ Before implementing NATIVE_MOD, inspect the exact Polymer 0.19.1+26.4.1 registry
 
 ### 1. Capability protocol and profile lifecycle
 - Add a versioned optional client capability payload.
-- Validate protocol version and reported mod compatibility.
+- Validate the exact negotiated protocol version and reported mod versions.
+- Track the reported versions per player as a native-client candidate; do not enable native rendering yet.
 - Track pending/confirmed/unsupported states per player.
 - Reset to safe fallback on timeout, disconnect, malformed payload, or pack failure.
 - Add diagnostics that explain why a profile was selected without exposing sensitive client data.
