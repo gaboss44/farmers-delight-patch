@@ -18,6 +18,9 @@
 		"main": [
           "eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch"
 		],
+		"client": [
+			"eu.pb4.farmersdelightpatch.impl.compat.ClientCompatInitializer"
+		],
 		"mixinsquared-adjuster": [
 			"eu.pb4.farmersdelightpatch.mixin.FarmersDelightPatchMixinAnnotationAdjuster"
 		]
