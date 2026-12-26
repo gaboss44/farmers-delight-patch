@@ -69,8 +69,7 @@ public final class ClientVisualProfileProvider {
         // Polymer's own boolean status changes on ACCEPTED, not necessarily on
         // SUCCESSFULLY_LOADED. Refresh the player when the effective visual mode
         // changes so chunks are resent using the newly selected representation.
-        if (toVisualProfile(previous) != toVisualProfile(next)
-                && next == ResourcePackState.LOADED) {
+        if (toVisualProfile(previous) != toVisualProfile(next)) {
             PolymerUtils.reloadLevel(player);
         }
     }
