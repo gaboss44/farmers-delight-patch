@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
@@ -16,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Util;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -37,6 +39,9 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
+        if (!ClientVisualProfileProvider.usesPolymerPack(context)) {
+            return Blocks.OAK_FENCE_GATE.defaultBlockState().withPropertiesOf(state);
+        }
         return (state.getValue(FenceGateBlock.OPEN) ? open : closed).get(state.getValue(FenceGateBlock.FACING));
     }
 
