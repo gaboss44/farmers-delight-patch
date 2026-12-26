@@ -48,6 +48,6 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
     }
 
     public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath("farmers-delight-polymer-patch", path);
+        return Identifier.fromNamespaceAndPath("farmers-delight-patch", path);
     }
 }
