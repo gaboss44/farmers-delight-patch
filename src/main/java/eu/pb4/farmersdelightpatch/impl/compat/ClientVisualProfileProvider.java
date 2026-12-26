@@ -119,6 +119,18 @@ public final class ClientVisualProfileProvider {
         return CLIENT_CAPABILITIES.get(player.getUUID());
     }
 
+    /**
+     * Returns whether the client is a candidate for a later native-client
+     * integration test. This is not an active visual profile and must not be
+     * used to bypass Polymer registry or packet conversion on its own.
+     */
+    public static boolean hasMatchingNativeClientCandidate(ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
+        return report != null
+                && report.versionsMatchServer()
+                && report.registryLayoutMatchesServer();
+    }
+
     private static String getLocalModVersion(String modId) {
         return FabricLoader.getInstance().getModContainer(modId)
                 .map(container -> container.getMetadata().getVersion().getFriendlyString())
