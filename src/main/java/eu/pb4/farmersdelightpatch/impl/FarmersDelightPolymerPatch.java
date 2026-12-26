@@ -1,5 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl;
 
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
@@ -15,15 +16,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.spongepowered.asm.mixin.MixinEnvironment;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public class FarmersDelightPolymerPatch implements ModInitializer {
     public static final String MOD_ID = "farmers-delight-polymer-patch";
     public static final Logger LOGGER = LoggerFactory.getLogger("farmers-delight-polymer-patch");
+
     @Override
     public void onInitialize() {
+        ClientVisualProfileProvider.register();
+
         PolymerResourcePackUtils.addModAssets("farmersdelight");
         PolymerResourcePackUtils.addModAssets(MOD_ID);
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmersdelight", "block"));
@@ -45,6 +48,6 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
     }
 
     public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath("farmers-delight-patch", path);
+        return Identifier.fromNamespaceAndPath("farmers-delight-polymer-patch", path);
     }
 }
