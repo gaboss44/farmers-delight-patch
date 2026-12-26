@@ -1,0 +1,112 @@
+# Adaptive client profile test matrix
+
+This document describes the manual integration tests for the first adaptive fallback implementation.
+
+## Test server
+
+Use a dedicated Fabric 26.4.1 server with:
+
+- Fabric Loader 0.20.1
+- Fabric API 0.170.0+26.4.1
+- Farmer's Delight: Refabricated 26.4-3.6.32
+- Polymer modules 0.19.1+26.4.1
+- This patch, built from `feat/adaptive-client-profiles`
+
+Use a fresh test world or a copy. Do not use a production world for first packet/interaction tests.
+
+## Client profiles
+
+| Client | Mods | Server pack | Expected profile |
+| --- | --- | --- | --- |
+| A | Vanilla 26.4.1 | Declined / absent | `VANILLA` |
+| B | Vanilla 26.4.1 | Accepted, downloading, or not yet successfully loaded | `VANILLA` |
+| C | Vanilla 26.4.1 | Successfully loaded | `POLYMER_PACK` |
+| D | Fabric + compatible Farmer's Delight | Not in first milestone | Native passthrough intentionally disabled |
+
+A pack user must not enter `POLYMER_PACK` based only on `ACCEPTED` or `DOWNLOADED`.
+
+## Required checks
+
+### 1. Profile transitions
+
+- Join with a client that declines the pack. The profile stays `VANILLA`.
+- Join with a client that accepts the pack. The profile remains `VANILLA` while download/reload is pending.
+- After `SUCCESSFULLY_LOADED`, the profile changes to `POLYMER_PACK` and the player view is refreshed.
+- After a successful load, trigger a resource-pack reload failure or discard. The profile returns to `VANILLA` and the player view is refreshed again.
+- Disconnect while either profile is active, then reconnect. Old state must not leak to the new connection.
+
+### 2. Mixed clients in one world
+
+Connect one vanilla client without the pack and one vanilla client with the successfully loaded pack. Stand both players near the same Farmer's Delight content.
+
+Verify that:
+- The pack client sees the existing Polymer presentation.
+- The packless client sees vanilla block states instead of barrier/invisible placeholders.
+- Farmer's Delight FactoryTools display entities are not spawned for the packless client.
+- The two players can observe different representations of the same server-side block simultaneously.
+
+### 3. Items
+
+Inspect Farmer's Delight items in:
+- Player inventory and hotbar
+- Main hand and offhand
+- Dropped item entities
+- Cooking pot and cutting-board slots
+- Skillet usage
+
+For packless clients, verify that:
+- Every displayed item uses a vanilla item ID.
+- Food uses the vanilla food fallback; thrown tomatoes use a snowball fallback; block items use their configured vanilla equivalents.
+- Names are readable literal names rather than unresolved `item.farmersdelight.*` translation keys.
+- Server-side item identity, count, recipes, use behavior, and persistence remain unchanged.
+
+### 4. Blocks and virtual models
+
+Inspect at least:
+- Cutting board
+- Skillet
+- Stove
+- Cooking pot
+- Fence-like Farmer's Delight blocks
+- Rope fence gates
+- Rice / wild rice
+- Canvas signs
+- Feast and pie blocks
+- Safety net
+
+For packless clients, verify there are no invisible barrier substitutions and no floating virtual display elements. Check placement, breaking, collision, interaction, waterlogged states, chunk unload/reload, and player movement.
+
+### 5. Sounds
+
+Test stove, skillet, cutting board, cooking pot, cabinet, fence gate, food, and rotten tomato sounds. Packless clients should receive the mapped vanilla sound events; pack clients should retain Farmer's Delight sound events.
+
+### 6. Cooking pot interface
+
+For packless clients:
+- The generic 9x3 inventory opens without custom font/background assets.
+- Progress uses a vanilla clock item.
+- Heat state uses vanilla campfire/furnace items.
+- Ingredient/result items use their vanilla Polymer representations.
+- Tooltips contain readable names and container text.
+- Closing the UI returns/cleans up the original Farmer's Delight menu correctly.
+
+For pack clients, the existing custom SGUI layout should remain unchanged.
+
+## Native-client milestone is separate
+
+The first implementation deliberately does not identify or enable a native Farmer's Delight client profile. Do not add a client to a native allowlist until registry parity is tested with:
+- Same Minecraft patch version
+- Same Farmer's Delight Refabricated version
+- Same patch build
+- Same Polymer version
+- A matching client-side registry layout
+
+## Build
+
+From the project root:
+
+```powershell
+.\gradlew.bat clean build
+```
+
+The integration test results should be recorded separately from a successful Gradle compilation. Compilation alone does not prove correct client rendering or gameplay behavior.
