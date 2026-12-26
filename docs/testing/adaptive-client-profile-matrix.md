@@ -94,7 +94,7 @@ For pack clients, the existing custom SGUI layout should remain unchanged.
 
 ## Native-client milestone is separate
 
-The client companion now reports its Farmer's Delight and patch versions through Polymer's negotiated versioned channel. The server stores whether those versions match, but this report does not enable native passthrough. On join, the server logs an INFO line with both reported versions and the version-match result. Confirm that the active visual mode remains `VANILLA` or `POLYMER_PACK` even when the report matches.
+The client companion now reports its Farmer's Delight and patch versions through Polymer's negotiated versioned channel. The server stores whether those versions match, but this report does not enable native passthrough. On join, the server logs an INFO line with both reported versions, version equality, and built-in registry-layout fingerprint equality. Confirm that the active visual mode remains `VANILLA` or `POLYMER_PACK` even when both checks match.
 
 Do not add a client to a native allowlist until registry parity is tested with:
 - Same Minecraft patch version
