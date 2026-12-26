@@ -21,7 +21,7 @@ Use a fresh test world or a copy. Do not use a production world for first packet
 | A | Vanilla 26.4.1 | Declined / absent | `VANILLA` |
 | B | Vanilla 26.4.1 | Accepted, downloading, or not yet successfully loaded | `VANILLA` |
 | C | Vanilla 26.4.1 | Successfully loaded | `POLYMER_PACK` |
-| D | Fabric + compatible Farmer's Delight | Not in first milestone | Native passthrough intentionally disabled |
+| D | Fabric + same Farmer's Delight and patch versions | Optional pack | Capability report is stored as a native candidate; visual mode still follows pack state |
 
 A pack user must not enter `POLYMER_PACK` based only on `ACCEPTED` or `DOWNLOADED`.
 
@@ -94,7 +94,9 @@ For pack clients, the existing custom SGUI layout should remain unchanged.
 
 ## Native-client milestone is separate
 
-The first implementation deliberately does not identify or enable a native Farmer's Delight client profile. Do not add a client to a native allowlist until registry parity is tested with:
+The client companion now reports its Farmer's Delight and patch versions through Polymer's negotiated versioned channel. The server stores whether those versions match, but this report does not enable native passthrough. Verify the report in server diagnostics and confirm that the active visual mode remains `VANILLA` or `POLYMER_PACK`.
+
+Do not add a client to a native allowlist until registry parity is tested with:
 - Same Minecraft patch version
 - Same Farmer's Delight Refabricated version
 - Same patch build
