@@ -112,3 +112,11 @@ From the project root:
 ```
 
 The integration test results should be recorded separately from a successful Gradle compilation. Compilation alone does not prove correct client rendering or gameplay behavior.
+
+### Vanilla item-model fallback assertion
+
+For every Farmer's Delight item sent to a client in the `VANILLA` profile, verify both:
+- the transmitted item identifier is a vanilla item;
+- the transmitted `minecraft:item_model` component is absent or references a vanilla model.
+
+A vanilla fallback item ID with a leftover `farmersdelight:...` item-model component is a failure: the client can still render a missing-model placeholder. The patch now overrides `PolymerItem#getPolymerItemModel` to return `null` in the vanilla profile while retaining the original model selection for confirmed Polymer-pack clients.
