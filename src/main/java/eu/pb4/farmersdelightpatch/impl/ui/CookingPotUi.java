@@ -4,6 +4,7 @@ import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.GuiTextures;
 import eu.pb4.sgui.api.elements.GuiElement;
+import eu.pb4.sgui.api.elements.SimpleGuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
 import eu.pb4.sgui.api.gui.SimpleGui;
 import net.minecraft.ChatFormatting;
@@ -51,7 +52,7 @@ public class CookingPotUi extends SimpleGui {
 
         this.setSlot(2 * 9, this.polymerPack
                 ? PolydexCompat.getButton(ModRecipeTypes.COOKING.get())
-                : GuiElement.EMPTY);
+                : SimpleGuiElement.EMPTY);
 
         this.open();
     }
