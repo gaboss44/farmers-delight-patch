@@ -30,9 +30,11 @@ public final class ClientCompatInitializer implements ClientModInitializer {
                 return;
             }
 
+            String registryFingerprint = RegistryLayoutFingerprint.calculate();
             handler.send(new ServerboundCustomPayloadPacket(new ClientCapabilitiesPayload(
                     farmersDelightVersion,
-                    patchVersion
+                    patchVersion,
+                    registryFingerprint
             )));
         });
     }
