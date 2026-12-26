@@ -1,5 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.compat;
 
+import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.utils.PolymerUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -7,6 +8,7 @@ import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerPlayerConnection;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -84,6 +86,19 @@ public final class ClientVisualProfileProvider {
      */
     public static VisualProfile getVisualProfile(ServerPlayer player) {
         return toVisualProfile(getResourcePackState(player));
+    }
+
+    /**
+     * Resolves the profile for a Polymer packet callback. Missing packet/player
+     * context always resolves to the vanilla-safe representation.
+     */
+    public static VisualProfile getVisualProfile(PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player == null ? VisualProfile.VANILLA : getVisualProfile(player);
+    }
+
+    public static boolean usesPolymerPack(PacketContext context) {
+        return getVisualProfile(context) == VisualProfile.POLYMER_PACK;
     }
 
     private static VisualProfile toVisualProfile(ResourcePackState state) {
