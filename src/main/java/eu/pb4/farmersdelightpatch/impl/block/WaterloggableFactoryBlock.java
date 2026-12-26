@@ -16,6 +16,7 @@ import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.BarrierBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,9 +32,7 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
 
     public static final WaterloggableFactoryBlock BARRIER = new WaterloggableFactoryBlock(
             Blocks.BARRIER.defaultBlockState(),
-            Blocks.BARRIER.defaultBlockState().setValue(Blocks.BARRIER.defaultBlockState().getBlock() instanceof net.minecraft.world.level.block.BarrierBlock
-                    ? net.minecraft.world.level.block.BarrierBlock.WATERLOGGED
-                    : TrapDoorBlock.WATERLOGGED, true),
+            Blocks.BARRIER.defaultBlockState().setValue(BarrierBlock.WATERLOGGED, true),
             Blocks.COBBLESTONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(),
             false, BlockStateModel::midRange);
 
