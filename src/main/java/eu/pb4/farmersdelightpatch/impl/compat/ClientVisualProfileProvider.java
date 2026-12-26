@@ -1,5 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.compat;
 
+import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.utils.PolymerUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
@@ -9,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerPlayerConnection;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
+import net.fabricmc.loader.api.FabricLoader;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -23,6 +25,7 @@ import java.util.concurrent.ConcurrentMap;
  */
 public final class ClientVisualProfileProvider {
     private static final ConcurrentMap<UUID, ResourcePackState> RESOURCE_PACK_STATES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<UUID, ClientCapabilityReport> CLIENT_CAPABILITIES = new ConcurrentHashMap<>();
 
     private ClientVisualProfileProvider() {
     }
@@ -32,8 +35,11 @@ public final class ClientVisualProfileProvider {
      * Call once from the mod initializer.
      */
     public static void register() {
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-                RESOURCE_PACK_STATES.remove(handler.player.getUUID()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            UUID playerId = handler.player.getUUID();
+            RESOURCE_PACK_STATES.remove(playerId);
+            CLIENT_CAPABILITIES.remove(playerId);
+        });
     }
 
     /**
@@ -76,6 +82,44 @@ public final class ClientVisualProfileProvider {
         }
     }
 
+    /**
+     * Stores the optional client's claimed mod versions. A matching report is
+     * only a native-client candidate; it does not enable native registry sync.
+     */
+    public static void onClientCapabilities(ServerPlayer player, ClientCapabilitiesPayload payload) {
+        String serverFarmersDelightVersion = getLocalModVersion("farmersdelight");
+        String serverPatchVersion = getLocalModVersion(FarmersDelightPolymerPatch.MOD_ID);
+
+        boolean versionsMatch = !serverFarmersDelightVersion.equals("unknown")
+                && !serverPatchVersion.equals("unknown")
+                && serverFarmersDelightVersion.equals(payload.farmersDelightVersion())
+                && serverPatchVersion.equals(payload.patchVersion());
+
+        CLIENT_CAPABILITIES.put(player.getUUID(), new ClientCapabilityReport(
+                payload.farmersDelightVersion(),
+                payload.patchVersion(),
+                versionsMatch
+        ));
+
+        FarmersDelightPolymerPatch.LOGGER.debug(
+                "Received client capability report from {}: Farmer's Delight {}, patch {}, version match: {}",
+                player.getGameProfile().name(),
+                payload.farmersDelightVersion(),
+                payload.patchVersion(),
+                versionsMatch
+        );
+    }
+
+    public static ClientCapabilityReport getClientCapabilityReport(ServerPlayer player) {
+        return CLIENT_CAPABILITIES.get(player.getUUID());
+    }
+
+    private static String getLocalModVersion(String modId) {
+        return FabricLoader.getInstance().getModContainer(modId)
+                .map(container -> container.getMetadata().getVersion().getFriendlyString())
+                .orElse("unknown");
+    }
+
     public static ResourcePackState getResourcePackState(ServerPlayer player) {
         return RESOURCE_PACK_STATES.getOrDefault(player.getUUID(), ResourcePackState.NOT_REQUESTED);
     }
@@ -103,6 +147,13 @@ public final class ClientVisualProfileProvider {
 
     private static VisualProfile toVisualProfile(ResourcePackState state) {
         return state == ResourcePackState.LOADED ? VisualProfile.POLYMER_PACK : VisualProfile.VANILLA;
+    }
+
+    public record ClientCapabilityReport(
+            String farmersDelightVersion,
+            String patchVersion,
+            boolean versionsMatchServer
+    ) {
     }
 
     public enum ResourcePackState {
