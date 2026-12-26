@@ -94,19 +94,24 @@ public final class ClientVisualProfileProvider {
                 && !serverPatchVersion.equals("unknown")
                 && serverFarmersDelightVersion.equals(payload.farmersDelightVersion())
                 && serverPatchVersion.equals(payload.patchVersion());
+        String serverRegistryFingerprint = RegistryLayoutFingerprint.calculate();
+        boolean registryLayoutMatches = serverRegistryFingerprint.equals(payload.registryFingerprint());
 
         CLIENT_CAPABILITIES.put(player.getUUID(), new ClientCapabilityReport(
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
-                versionsMatch
+                payload.registryFingerprint(),
+                versionsMatch,
+                registryLayoutMatches
         ));
 
         FarmersDelightPolymerPatch.LOGGER.info(
-                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {} (native passthrough remains disabled)",
+                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, registry layout matches: {} (native passthrough remains disabled)",
                 player.getGameProfile().name(),
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
-                versionsMatch
+                versionsMatch,
+                registryLayoutMatches
         );
     }
 
@@ -152,7 +157,9 @@ public final class ClientVisualProfileProvider {
     public record ClientCapabilityReport(
             String farmersDelightVersion,
             String patchVersion,
-            boolean versionsMatchServer
+            String registryFingerprint,
+            boolean versionsMatchServer,
+            boolean registryLayoutMatchesServer
     ) {
     }
 
