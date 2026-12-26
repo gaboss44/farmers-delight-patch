@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
@@ -15,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -65,6 +67,9 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
 
     @Override
     public BlockState getPolymerBlockState(BlockState blockState, PacketContext packetContext) {
+        if (!ClientVisualProfileProvider.usesPolymerPack(packetContext)) {
+            return Blocks.OAK_FENCE.defaultBlockState().withPropertiesOf(blockState);
+        }
         return map.get(blockState);
     }
 
