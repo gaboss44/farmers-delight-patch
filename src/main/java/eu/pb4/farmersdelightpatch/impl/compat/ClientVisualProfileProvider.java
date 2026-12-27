@@ -83,8 +83,9 @@ public final class ClientVisualProfileProvider {
     }
 
     /**
-     * Stores the optional client's claimed mod versions. A matching report is
-     * only a native-client candidate; it does not enable native registry sync.
+     * Stores the optional client's claimed mod versions. Exact version matches
+     * enable mod-local asset rendering through vanilla-safe item/block proxies;
+     * raw registry passthrough remains disabled.
      */
     public static void onClientCapabilities(ServerPlayer player, ClientCapabilitiesPayload payload) {
         if (payload.protocolVersion() != ClientCapabilitiesPayload.PROTOCOL_VERSION) {
@@ -107,6 +108,7 @@ public final class ClientVisualProfileProvider {
         String serverRegistryFingerprint = RegistryLayoutFingerprint.calculate();
         boolean registryLayoutMatches = serverRegistryFingerprint.equals(payload.registryFingerprint());
 
+        VisualProfile previousProfile = getVisualProfile(player);
         CLIENT_CAPABILITIES.put(player.getUUID(), new ClientCapabilityReport(
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
@@ -115,14 +117,22 @@ public final class ClientVisualProfileProvider {
                 registryLayoutMatches
         ));
 
+        VisualProfile selectedProfile = getVisualProfile(player);
         FarmersDelightPolymerPatch.LOGGER.info(
-                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, registry layout matches: {} (native passthrough remains disabled)",
+                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, registry layout matches: {}, visual profile: {} (modded registry passthrough disabled)",
                 player.getGameProfile().name(),
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
                 versionsMatch,
-                registryLayoutMatches
+                registryLayoutMatches,
+                selectedProfile
         );
+
+        if (previousProfile != selectedProfile) {
+            // Resend existing chunks using virtual mod assets now that the
+            // optional companion has identified a compatible client.
+            PolymerUtils.reloadLevel(player);
+        }
     }
 
     public static ClientCapabilityReport getClientCapabilityReport(ServerPlayer player) {
@@ -130,15 +140,18 @@ public final class ClientVisualProfileProvider {
     }
 
     /**
-     * Returns whether the client is a candidate for a later native-client
-     * integration test. This is not an active visual profile and must not be
-     * used to bypass Polymer registry or packet conversion on its own.
+     * Returns whether the player has the exact Farmer's Delight and companion
+     * versions required by this patch.
+     *
+     * This enables the native-assets visual profile, not raw registry
+     * passthrough. Items and placed-block models are still transmitted using
+     * vanilla registry entries, so the Registry Sync Manipulator's server-only
+     * ordering does not need to match the client. The registry fingerprint is
+     * retained as a diagnostic for any future raw-registry integration.
      */
     public static boolean hasMatchingNativeClientCandidate(ServerPlayer player) {
         ClientCapabilityReport report = getClientCapabilityReport(player);
-        return report != null
-                && report.versionsMatchServer()
-                && report.registryLayoutMatchesServer();
+        return report != null && report.versionsMatchServer();
     }
 
     private static String getLocalModVersion(String modId) {
