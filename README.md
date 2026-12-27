@@ -11,7 +11,7 @@ The project now builds two independent Fabric mods:
 | `farmers-delight-polymer-patch` | Dedicated server | Required |
 | `farmers-delight-patch-client` | Modded client | Not required |
 
-The client companion uses Fabric's standard custom-payload API to announce its Farmer's Delight version and registry fingerprint. It does not import Polymer classes or bundle Polymer libraries. A vanilla client does not need to install it.
+The client companion uses Fabric's standard custom-payload API to announce its Farmer's Delight version and independent block, item, and data-component registry fingerprints. It does not import Polymer classes or bundle Polymer libraries. A vanilla client does not need to install it.
 
 The server module owns the Polymer conversion logic, resource-pack generation, visual profiles, configuration and commands. Its mixins are restricted to the server environment.
 
@@ -38,4 +38,4 @@ The client build includes a dependency verification task that fails if Polymer b
 - Modded client: install the client companion, Farmer's Delight: Refabricated and Fabric API. Polymer is not needed.
 - Vanilla client: no patch mod is required.
 
-The client companion is optional; capability matching is diagnostic and does not enable native registry passthrough.
+The client companion is optional. When the mod versions match, the server enables original Farmer's Delight block states only when the block registry IDs match, and original item stacks only when both item and data-component registry IDs match. Any incompatible category keeps the vanilla-safe local-assets proxy path; raw registry IDs are never sent on an unverified layout.
