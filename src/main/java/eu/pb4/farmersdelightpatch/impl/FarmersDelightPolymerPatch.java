@@ -51,6 +51,7 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
 
         PolymerResourcePackUtils.addModAssets("farmersdelight");
         PolymerResourcePackUtils.addModAssets(MOD_ID);
+        FactoryToolsMiningStageResourcePackCompat.register();
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmersdelight", "block"));
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmers-delight-patch", "sgui"), (id, b) -> {
             return new ItemAsset(new BasicItemModel(id), new ItemAsset.Properties(true, true));

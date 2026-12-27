@@ -82,6 +82,15 @@ Inspect at least:
 
 For packless clients, verify there are no invisible barrier substitutions and no floating virtual display elements. Check placement, breaking, collision, interaction, waterlogged states, chunk unload/reload, and player movement.
 
+#### Virtual mining-stage overlays
+
+With a vanilla client that has successfully loaded the Polymer pack, hold the attack button on Farmer's Delight blocks that use FactoryTools virtual models (including stove, cutting board, skillet, rice and fence-like overlays). Verify that:
+- The crack overlay appears immediately and advances through all ten stages without a missing-texture checkerboard.
+- The overlay follows the block being mined when switching targets.
+- Releasing attack, aborting, breaking the block, or leaving range removes the virtual overlay.
+- A second vanilla client with the pack sees only its own mining overlay, not the miner's personal progress.
+- A client without the pack does not receive the FactoryTools custom stage model.
+
 #### Block-breaking particles
 
 With a vanilla client that has no Farmer's Delight or companion mods and declines the Polymer pack, break each representative Farmer's Delight block, including fence/pane and waterlogged variants. The breaking particles must use the same vanilla-safe block representation as the visible block; no missing-texture or missing-item-model particles should appear. Repeat with a successfully loaded Polymer pack and a compatible companion client to verify their profile-specific block appearance is retained.

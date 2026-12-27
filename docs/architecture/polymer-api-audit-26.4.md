@@ -113,6 +113,22 @@ The previous patch opted every Farmer's Delight overlay into FactoryTools' `Cust
 
 The current adapter marker, `PolymerSafeBreakParticles`, extends only Polymer's `PolymerBlock` API and supplies `getPolymerBreakEventBlockState`. This lets vanilla keep its regular `PARTICLES_AND_SOUND_DESTROY_BLOCK` level event, whose source-aware delivery is already split between local prediction for the actor and server delivery to other viewers. Polymer's `ClientboundLevelEventPacketMixin` transforms the embedded block state per recipient. For `POLYMER_PACK`, the adapter may select a reserved vanilla host whose generated model points to the original Farmer's Delight block model, preserving its particle texture; other profiles use their normal Polymer block replacement. No custom server-wide particle or break-sound packet is emitted by this patch.
 
+### FactoryTools virtual mining-stage texture atlas
+
+FactoryTools renders its ten mining crack stages as an `ItemDisplayElement` whose item model is bridged from `factorytools:block/special/destroy_stage_<stage>`. Those generated models originally reference `minecraft:block/destroy_stage_<stage>`.
+
+Minecraft's modern resource-pack format separates the `blocks` and `items` atlases, and every texture used by a single item model must resolve from one atlas. Because the mining-stage overlay is rendered as an item display, referencing a block-atlas sprite can make the stage model fail to bake even though the final block-break event has a valid profile-adapted state.
+
+The patch now prepares all ten mining stages during Polymer's `RESOURCE_PACK_AFTER_INITIAL_CREATION_EVENT`:
+- Copies each vanilla `textures/block/destroy_stage_<stage>.png` to the patch's `textures/item` folder.
+- Adds each copied texture explicitly to `assets/minecraft/atlases/items.json` using a `minecraft:single` source.
+- Replaces FactoryTools' generated stage model with a vanilla `minecraft:block/cube_all` model whose only texture comes from the item atlas.
+- Forces FactoryTools' `VirtualDestroyStage` static initialization before pack creation so its item-model bridge is registered before Polymer runs its pre-finish bridge task.
+
+This is deliberately separate from `PolymerBlock#getPolymerBreakEventBlockState`: that hook adapts the final destruction-event particle state, while the FactoryTools overlay is a different virtual item display driven by `BREAKING_PROGRESS_UPDATE`.
+
+The pack build logs whether all ten source textures were found and all stage models were prepared. A successful build still needs a live `POLYMER_PACK` client test to confirm the overlays render correctly through all ten stages.
+
 ### Placement sound prediction
 
 Polymer's `isIgnoringBlockInteractionPlaySoundExceptedEntity` hook deliberately opts the actor back into the server's block-interaction sound. The old `PolyBaseItem` implementation returned true for every Farmer's Delight `BlockItem`, including profiles where the client receives a real placeable `BlockItem` and predicts the placement sound. It now checks the item Polymer actually gives that client: placeable block-item representations use the normal vanilla exclusion, while inert carriers such as `minecraft:trial_key` retain the server sound because the client cannot predict a placement sound from them. Fence-gate sounds use the same rule based on the block state actually sent to that player.
