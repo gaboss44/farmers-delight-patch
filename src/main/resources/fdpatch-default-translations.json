@@ -16,7 +16,13 @@
         "ru_ru": "Томат",
         "zh_cn": "番茄",
         "it_it": "Pomodoro",
-        "ko_kr": "토마토"
+        "ko_kr": "토마토",
+        "be_by": "Памідор",
+        "bg_bg": "Домат",
+        "ca_es": "Tomàquet",
+        "cs_cz": "Rajče",
+        "da_dk": "Tomat",
+        "en_pt": "Tomato"
       },
       "send_to": [
         "vanilla",
@@ -39,7 +45,13 @@
         "ru_ru": "Капуста",
         "zh_cn": "卷心菜",
         "it_it": "Cavolo",
-        "ko_kr": "양배추"
+        "ko_kr": "양배추",
+        "be_by": "Капуста",
+        "bg_bg": "Зеле",
+        "ca_es": "Col",
+        "cs_cz": "Zelí",
+        "da_dk": "Kål",
+        "en_pt": "Head o' Leafer"
       },
       "send_to": [
         "vanilla",
@@ -62,7 +74,13 @@
         "ru_ru": "Лук",
         "zh_cn": "洋葱",
         "it_it": "Cipolle",
-        "ko_kr": "양파"
+        "ko_kr": "양파",
+        "be_by": "Цыбуля",
+        "bg_bg": "Лук",
+        "ca_es": "Ceba",
+        "cs_cz": "Cibule",
+        "da_dk": "Løg",
+        "en_pt": "Stink Bulb"
       },
       "send_to": [
         "vanilla",
@@ -85,7 +103,13 @@
         "ru_ru": "Рис",
         "zh_cn": "稻米",
         "it_it": "Riso",
-        "ko_kr": "쌀"
+        "ko_kr": "쌀",
+        "be_by": "Рыс",
+        "bg_bg": "Ориз",
+        "ca_es": "Arròs",
+        "cs_cz": "Rýže",
+        "da_dk": "Ris",
+        "en_pt": "Rice"
       },
       "send_to": [
         "vanilla",
@@ -108,7 +132,13 @@
         "ru_ru": "Семена капусты",
         "zh_cn": "卷心菜种子",
         "it_it": "Semi di cavolo",
-        "ko_kr": "양배추 씨앗"
+        "ko_kr": "양배추 씨앗",
+        "be_by": "Насенне капусты",
+        "bg_bg": "Зелеви семена",
+        "ca_es": "Llavors de col",
+        "cs_cz": "Zelné semínko",
+        "da_dk": "Kålfrø",
+        "en_pt": "Seeds o' Leafers"
       },
       "send_to": [
         "vanilla",
@@ -131,7 +161,13 @@
         "ru_ru": "Семена томатов",
         "zh_cn": "番茄种子",
         "it_it": "Semi di pomodoro",
-        "ko_kr": "토마토 씨앗"
+        "ko_kr": "토마토 씨앗",
+        "be_by": "Насенне памідораў",
+        "bg_bg": "Доматени семена",
+        "ca_es": "Llavors de tomàquet",
+        "cs_cz": "Semínko rajčete",
+        "da_dk": "Tomat frø",
+        "en_pt": "Seeds o' Tomatoes"
       },
       "send_to": [
         "vanilla",
@@ -154,7 +190,13 @@
         "ru_ru": "Рисовая паникула",
         "zh_cn": "稻米穗",
         "it_it": "Pannocchia di riso",
-        "ko_kr": "벼"
+        "ko_kr": "벼",
+        "be_by": "Колас рысу",
+        "bg_bg": "Оризова метлица",
+        "ca_es": "Panícula d'arròs",
+        "cs_cz": "Rýžový klas",
+        "da_dk": "Rissæk",
+        "en_pt": "Ear o' Rice"
       },
       "send_to": [
         "vanilla",
@@ -177,7 +219,13 @@
         "ru_ru": "Гнилой томат",
         "zh_cn": "烂番茄",
         "it_it": "Pomodoro marcio",
-        "ko_kr": "썩은 토마토"
+        "ko_kr": "썩은 토마토",
+        "be_by": "Гнілы памідор",
+        "bg_bg": "Развален домат",
+        "ca_es": "Tomàquet podrit",
+        "cs_cz": "Zkažené rajče",
+        "da_dk": "Rådne Tomater",
+        "en_pt": "Rottin' Tomato"
       },
       "send_to": [
         "vanilla",
@@ -200,7 +248,13 @@
         "ru_ru": "Солома",
         "zh_cn": "草秆",
         "it_it": "Paglia",
-        "ko_kr": "지푸라기"
+        "ko_kr": "지푸라기",
+        "be_by": "Салома",
+        "bg_bg": "Слама",
+        "ca_es": "Palla",
+        "cs_cz": "Sláma",
+        "da_dk": "Strå",
+        "en_pt": "Fiber"
       },
       "send_to": [
         "vanilla",
@@ -223,7 +277,13 @@
         "ru_ru": "Холст",
         "zh_cn": "粗布",
         "it_it": "Tela",
-        "ko_kr": "질긴 천"
+        "ko_kr": "질긴 천",
+        "be_by": "Палатно",
+        "bg_bg": "Платно",
+        "ca_es": "Tela",
+        "cs_cz": "Plátno",
+        "da_dk": "Lærred",
+        "en_pt": "Sail Cloth"
       },
       "send_to": [
         "vanilla",
@@ -246,7 +306,13 @@
         "ru_ru": "Кора дерева",
         "zh_cn": "树皮",
         "it_it": "Corteccia d'albero",
-        "ko_kr": "나무 껍질"
+        "ko_kr": "나무 껍질",
+        "be_by": "Кара дрэва",
+        "bg_bg": "Кора от дърво",
+        "ca_es": "Escorça",
+        "cs_cz": "Stromová kůra",
+        "da_dk": "Træbark",
+        "en_pt": "Bark o' Timber"
       },
       "send_to": [
         "vanilla",
@@ -269,7 +335,13 @@
         "ru_ru": "Томатный соус",
         "zh_cn": "番茄酱",
         "it_it": "Salsa di pomodoro",
-        "ko_kr": "토마토 소스"
+        "ko_kr": "토마토 소스",
+        "be_by": "Таматны соус",
+        "bg_bg": "Доматен сос",
+        "ca_es": "Salsa de tomàquet",
+        "cs_cz": "Rajčatová omáčka",
+        "da_dk": "Tomatsovs",
+        "en_pt": "Squash'd Tomatoes"
       },
       "send_to": [
         "vanilla",
@@ -292,7 +364,13 @@
         "ru_ru": "Яичница",
         "zh_cn": "煎蛋",
         "it_it": "Uovo fritto",
-        "ko_kr": "계란 프라이"
+        "ko_kr": "계란 프라이",
+        "be_by": "Яечня",
+        "bg_bg": "Пържено яйце",
+        "ca_es": "Ou fregit",
+        "cs_cz": "Smažené vejce",
+        "da_dk": "Stegt æg",
+        "en_pt": "Charred Egg"
       },
       "send_to": [
         "vanilla",
@@ -315,7 +393,13 @@
         "ru_ru": "Бутылочка молока",
         "zh_cn": "奶瓶",
         "it_it": "Ampolla di latte",
-        "ko_kr": "우유 병"
+        "ko_kr": "우유 병",
+        "be_by": "Шклянка малака",
+        "bg_bg": "Бутилка мляко",
+        "ca_es": "Ampolla de llet",
+        "cs_cz": "Láhev s mlékem",
+        "da_dk": "Mælkeflaske",
+        "en_pt": "Bottle o' Bovine Juice"
       },
       "send_to": [
         "vanilla",
@@ -338,7 +422,14 @@
         "ru_ru": "Горячее какао",
         "zh_cn": "热可可",
         "it_it": "Cioccolata calda",
-        "ko_kr": "핫 코코아"
+        "ko_kr": "핫 코코아",
+        "be_by": "Гарачая какава",
+        "bg_bg": "Топло какао",
+        "ca_es": "Xocolata calenta",
+        "cs_cz": "Horké kakao",
+        "da_dk": "Varm kakao",
+        "en_nz": "Hot Chocolate",
+        "en_pt": "Cup o' Cacao Brew"
       },
       "send_to": [
         "vanilla",
@@ -361,7 +452,13 @@
         "ru_ru": "Яблочный сидр",
         "zh_cn": "苹果酒",
         "it_it": "Sidro di Mele",
-        "ko_kr": "사과주"
+        "ko_kr": "사과주",
+        "be_by": "Сідр",
+        "bg_bg": "Ябълков сайдер",
+        "ca_es": "Cidra de poma",
+        "cs_cz": "Jablečný mošt",
+        "da_dk": "Æblecider",
+        "en_pt": "Cup o' Apple Brew"
       },
       "send_to": [
         "vanilla",
@@ -384,7 +481,13 @@
         "ru_ru": "Арбузный сок",
         "zh_cn": "西瓜汁",
         "it_it": "Succo di Melone",
-        "ko_kr": "수박 주스"
+        "ko_kr": "수박 주스",
+        "be_by": "Кавуновы сок",
+        "bg_bg": "Сок от диня",
+        "ca_es": "Suc de síndria",
+        "cs_cz": "Melounová šťáva",
+        "da_dk": "Melonsaft",
+        "en_pt": "Cup o' Melon Squeeze"
       },
       "send_to": [
         "vanilla",
@@ -407,7 +510,13 @@
         "ru_ru": "Пшеничное тесто",
         "zh_cn": "面团",
         "it_it": "Impasto",
-        "ko_kr": "밀가루 반죽"
+        "ko_kr": "밀가루 반죽",
+        "be_by": "Пшанічнае цеста",
+        "bg_bg": "Пшенично тесто",
+        "ca_es": "Massa de blat",
+        "cs_cz": "Pšeničné těsto",
+        "da_dk": "Hvededej",
+        "en_pt": "Raw Hard Tack"
       },
       "send_to": [
         "vanilla",
@@ -430,7 +539,13 @@
         "ru_ru": "Сырая паста",
         "zh_cn": "生意面",
         "it_it": "Pasta cruda",
-        "ko_kr": "파스타 면"
+        "ko_kr": "파스타 면",
+        "be_by": "Макароны",
+        "bg_bg": "Сурова паста",
+        "ca_es": "Pasta crua",
+        "cs_cz": "Syrové těstoviny",
+        "da_dk": "Rå pasta",
+        "en_pt": "Raw Noodley Tack"
       },
       "send_to": [
         "vanilla",
@@ -453,7 +568,13 @@
         "ru_ru": "Ломтик тыквы",
         "zh_cn": "南瓜片",
         "it_it": "Fetta di zucca",
-        "ko_kr": "호박 조각"
+        "ko_kr": "호박 조각",
+        "be_by": "Кавалак гарбуза",
+        "bg_bg": "Тиквен резен",
+        "ca_es": "Tall de carbassa",
+        "cs_cz": "Plátek dýně",
+        "da_dk": "Græskar skive",
+        "en_pt": "Slash'd Gourd"
       },
       "send_to": [
         "vanilla",
@@ -476,7 +597,13 @@
         "ru_ru": "Лист капусты",
         "zh_cn": "卷心菜叶",
         "it_it": "Foglia di cavolo",
-        "ko_kr": "양배추 잎"
+        "ko_kr": "양배추 잎",
+        "be_by": "Капусны ліст",
+        "bg_bg": "Зелев лист",
+        "ca_es": "Fulla de col",
+        "cs_cz": "Zelný list",
+        "da_dk": "Kålblad",
+        "en_pt": "Leaf o' Leafer"
       },
       "send_to": [
         "vanilla",
@@ -499,7 +626,13 @@
         "ru_ru": "Говяжий фарш",
         "zh_cn": "牛肉馅",
         "it_it": "Manzo macinato",
-        "ko_kr": "다진 소고기"
+        "ko_kr": "다진 소고기",
+        "be_by": "Ялавічны фарш",
+        "bg_bg": "Телешка кайма",
+        "ca_es": "Carn picada",
+        "cs_cz": "Mleté hovězí maso",
+        "da_dk": "Hakket oksekød",
+        "en_pt": "Fine Beef Mince"
       },
       "send_to": [
         "vanilla",
@@ -522,7 +655,13 @@
         "ru_ru": "Говяжья котлета",
         "zh_cn": "牛肉饼",
         "it_it": "Hamburger",
-        "ko_kr": "소고기 패티"
+        "ko_kr": "소고기 패티",
+        "be_by": "Ялавічная катлета",
+        "bg_bg": "Телешко кюфте",
+        "ca_es": "Hamburguesa",
+        "cs_cz": "Hovězí karbanátek",
+        "da_dk": "Oksekød Patty",
+        "en_pt": "Roasted Meatwad"
       },
       "send_to": [
         "vanilla",
@@ -545,7 +684,13 @@
         "ru_ru": "Сырое куриное филе",
         "zh_cn": "生鸡肉丁",
         "it_it": "Tagliata di pollo cruda",
-        "ko_kr": "익히지 않은 닭고기 살점"
+        "ko_kr": "익히지 않은 닭고기 살점",
+        "be_by": "Сырое курынае філе",
+        "bg_bg": "Сурови пилешки парчета",
+        "ca_es": "Talls de pollastre cru",
+        "cs_cz": "Syrové kousky kuřecího masa",
+        "da_dk": "Rå kyllingeudskæringer",
+        "en_pt": "Raw Slash'd Fowl"
       },
       "send_to": [
         "vanilla",
@@ -568,7 +713,13 @@
         "ru_ru": "Жареное куриное филе",
         "zh_cn": "熟鸡肉丁",
         "it_it": "Tagliata di pollo cotta",
-        "ko_kr": "익힌 닭고기 살점"
+        "ko_kr": "익힌 닭고기 살점",
+        "be_by": "Смажанае курынае філе",
+        "bg_bg": "Печени пилешки парчета",
+        "ca_es": "Talls de pollastre cuit",
+        "cs_cz": "Tepelně upravené kousky kuřecího masa",
+        "da_dk": "Kogte kyllingeudskæringer",
+        "en_pt": "Cooked Slash'd Fowl"
       },
       "send_to": [
         "vanilla",
@@ -591,7 +742,13 @@
         "ru_ru": "Сырой бекон",
         "zh_cn": "生培根",
         "it_it": "Bacon crudo",
-        "ko_kr": "베이컨"
+        "ko_kr": "베이컨",
+        "be_by": "Сыры бекон",
+        "bg_bg": "Суров бекон",
+        "ca_es": "Cansalada crua",
+        "cs_cz": "Syrová slanina",
+        "da_dk": "Rå bacon",
+        "en_pt": "Raw Hog's Belly"
       },
       "send_to": [
         "vanilla",
@@ -614,7 +771,13 @@
         "ru_ru": "Жареный бекон",
         "zh_cn": "熟培根",
         "it_it": "Bacon cotto",
-        "ko_kr": "구운 베이컨"
+        "ko_kr": "구운 베이컨",
+        "be_by": "Смажаны бекон",
+        "bg_bg": "Печен бекон",
+        "ca_es": "Cansalada cuita",
+        "cs_cz": "Tepelně upravená slanina",
+        "da_dk": "Kogt bacon",
+        "en_pt": "Cooked Hog's Belly"
       },
       "send_to": [
         "vanilla",
@@ -637,7 +800,13 @@
         "ru_ru": "Ломтик сырой трески",
         "zh_cn": "生鳕鱼片",
         "it_it": "Fetta di merluzzo crudo",
-        "ko_kr": "익히지 않은 대구 살점"
+        "ko_kr": "익히지 않은 대구 살점",
+        "be_by": "Кавалак сырой траскі",
+        "bg_bg": "Сурово филе треска",
+        "ca_es": "Tall de bacallà cru",
+        "cs_cz": "Syrový plátek tresky",
+        "da_dk": "Rå torskeskive",
+        "en_pt": "Raw Slash'd Cod"
       },
       "send_to": [
         "vanilla",
@@ -660,7 +829,13 @@
         "ru_ru": "Ломтик жареной трески",
         "zh_cn": "熟鳕鱼片",
         "it_it": "Fetta di merluzzo cotto",
-        "ko_kr": "익힌 대구 살점"
+        "ko_kr": "익힌 대구 살점",
+        "be_by": "Кавалак смажанай траскі",
+        "bg_bg": "Печено филе треска",
+        "ca_es": "Tall de bacallà cuit",
+        "cs_cz": "Tepelně upravený plátek tresky",
+        "da_dk": "Kogt torskeskive",
+        "en_pt": "Smoked Slash'd Cod"
       },
       "send_to": [
         "vanilla",
@@ -683,7 +858,13 @@
         "ru_ru": "Ломтик сырого лосося",
         "zh_cn": "生鲑鱼片",
         "it_it": "Fetta di salmone crudo",
-        "ko_kr": "익히지 않은 연어 살점"
+        "ko_kr": "익히지 않은 연어 살점",
+        "be_by": "Кавалак сырога ласося",
+        "bg_bg": "Сурово филе сьомга",
+        "ca_es": "Tall de salmó cru",
+        "cs_cz": "Syrový plátek lososa",
+        "da_dk": "Rå lakse skive",
+        "en_pt": "Raw Slash'd Salmon"
       },
       "send_to": [
         "vanilla",
@@ -706,7 +887,13 @@
         "ru_ru": "Ломтик жареного лосося",
         "zh_cn": "熟鲑鱼片",
         "it_it": "Fetta di salmone cotto",
-        "ko_kr": "익힌 연어 살점"
+        "ko_kr": "익힌 연어 살점",
+        "be_by": "Кавалак смажанага ласося",
+        "bg_bg": "Печено филе сьомга",
+        "ca_es": "Tall de salmó cuit",
+        "cs_cz": "Tepelně upravený plátek lososa",
+        "da_dk": "Kogt lakseskive",
+        "en_pt": "Smoked Slash'd Salmon"
       },
       "send_to": [
         "vanilla",
@@ -729,7 +916,13 @@
         "ru_ru": "Сырые бараньи отбивные",
         "zh_cn": "生羊排",
         "it_it": "Braciole di carne ovina crude",
-        "ko_kr": "익히지 않은 양고기 살점"
+        "ko_kr": "익히지 않은 양고기 살점",
+        "be_by": "Сырая адбіўная з бараніны",
+        "bg_bg": "Сурови агнешки котлети",
+        "ca_es": "Costelles de xai crues",
+        "cs_cz": "Syrové skopové kotlety",
+        "da_dk": "Rå fårekoteletter",
+        "en_pt": "Raw Lamb Chops"
       },
       "send_to": [
         "vanilla",
@@ -752,7 +945,13 @@
         "ru_ru": "Жареные бараньи отбивные",
         "zh_cn": "熟羊排",
         "it_it": "Braciole di carne ovina cotte",
-        "ko_kr": "익힌 양고기 살점"
+        "ko_kr": "익힌 양고기 살점",
+        "be_by": "Смажаная адбіўная з бараніны",
+        "bg_bg": "Печени агнешки котлети",
+        "ca_es": "Costelles de xai cuites",
+        "cs_cz": "Tepelně upravené skopové kotlety",
+        "da_dk": "Kogte fårekoteletter",
+        "en_pt": "Cooked Lamb Chops"
       },
       "send_to": [
         "vanilla",
@@ -775,7 +974,13 @@
         "ru_ru": "Ветчина",
         "zh_cn": "火腿",
         "it_it": "Prosciutto",
-        "ko_kr": "햄"
+        "ko_kr": "햄",
+        "be_by": "Вяндліна",
+        "bg_bg": "Шунка",
+        "ca_es": "Pernil",
+        "cs_cz": "Šunka",
+        "da_dk": "Skinke",
+        "en_pt": "Hog's Leg"
       },
       "send_to": [
         "vanilla",
@@ -798,7 +1003,13 @@
         "ru_ru": "Копчёная ветчина",
         "zh_cn": "烟熏火腿",
         "it_it": "Prosciutto affumicato",
-        "ko_kr": "훈제 햄"
+        "ko_kr": "훈제 햄",
+        "be_by": "Вэнджаная вяндліна",
+        "bg_bg": "Пушена шунка",
+        "ca_es": "Pernil dolç",
+        "cs_cz": "Uzená šunka",
+        "da_dk": "Røget skinke",
+        "en_pt": "Charred Hog's Leg"
       },
       "send_to": [
         "vanilla",
@@ -821,7 +1032,13 @@
         "ru_ru": "Заготовка для пирога",
         "zh_cn": "馅饼酥皮",
         "it_it": "Crosta di torta",
-        "ko_kr": "파이 껍질"
+        "ko_kr": "파이 껍질",
+        "be_by": "Скарынка для пірага",
+        "bg_bg": "Кора за пай",
+        "ca_es": "Crosta de pastís",
+        "cs_cz": "Těsto na koláč",
+        "da_dk": "Tærteskorpe",
+        "en_pt": "Tart Crust"
       },
       "send_to": [
         "vanilla",
@@ -844,7 +1061,13 @@
         "ru_ru": "Кусочек торта",
         "zh_cn": "蛋糕切片",
         "it_it": "Fetta di torta",
-        "ko_kr": "케이크 조각"
+        "ko_kr": "케이크 조각",
+        "be_by": "Кавалак торта",
+        "bg_bg": "Парче торта",
+        "ca_es": "Tros de pastís",
+        "cs_cz": "Kousek dortu",
+        "da_dk": "Skive kage",
+        "en_pt": "Slice o' Duff"
       },
       "send_to": [
         "vanilla",
@@ -867,7 +1090,13 @@
         "ru_ru": "Кусочек яблочного пирога",
         "zh_cn": "苹果派切片",
         "it_it": "Fetta di torta di mele",
-        "ko_kr": "사과 파이 조각"
+        "ko_kr": "사과 파이 조각",
+        "be_by": "Кавалак яблычнага пірага",
+        "bg_bg": "Парче ябълков пай",
+        "ca_es": "Tros de pastís de poma",
+        "cs_cz": "Kousek jablečného koláče",
+        "da_dk": "Skive æbletærte",
+        "en_pt": "Cut Tart o' Apple Mash"
       },
       "send_to": [
         "vanilla",
@@ -890,7 +1119,13 @@
         "ru_ru": "Кусочек чизкейка со сладкими ягодами",
         "zh_cn": "甜浆果芝士派切片",
         "it_it": "Fetta di cheesecake di bacche dolci",
-        "ko_kr": "달콤한 열매 치즈케이크 조각"
+        "ko_kr": "달콤한 열매 치즈케이크 조각",
+        "be_by": "Кавалак ягаднага чызкейка",
+        "bg_bg": "Парче чийзкейк с горски плодове",
+        "ca_es": "Tros de pastís de formatge amb fruites del bosc",
+        "cs_cz": "Kousek tvarohového dortu s lesními plody",
+        "da_dk": "Skive af sød bærostkage",
+        "en_pt": "Cut Cheesy Tart o' Land Capers"
       },
       "send_to": [
         "vanilla",
@@ -913,7 +1148,13 @@
         "ru_ru": "Кусочек шоколадного пирога",
         "zh_cn": "巧克力派切片",
         "it_it": "Fetta di torta di cioccolato",
-        "ko_kr": "초콜릿 파이 조각"
+        "ko_kr": "초콜릿 파이 조각",
+        "be_by": "Кавалак шакаладнага пірага",
+        "bg_bg": "Парче шоколадов пай",
+        "ca_es": "Tros de pastís de formatge",
+        "cs_cz": "Kousek čokoládového koláče",
+        "da_dk": "Skive af chokoladetærte",
+        "en_pt": "Cut Tart o' Cacao"
       },
       "send_to": [
         "vanilla",
@@ -932,7 +1173,10 @@
         "pt_br": "Fatia de Torta de Abóbora",
         "ru_ru": "Кусочек тыквенного пирога",
         "zh_cn": "南瓜派切片",
-        "ko_kr": "호박 파이 조각"
+        "ko_kr": "호박 파이 조각",
+        "bg_bg": "Парче тиквен пай",
+        "cs_cz": "Kousek dýňového koláče",
+        "en_pt": "Cut Tart o' Gourd"
       },
       "send_to": [
         "vanilla",
@@ -955,7 +1199,13 @@
         "ru_ru": "Фруктовый салат",
         "zh_cn": "水果沙拉",
         "it_it": "Insalata di frutta",
-        "ko_kr": "과일 샐러드"
+        "ko_kr": "과일 샐러드",
+        "be_by": "Садавінавы салат",
+        "bg_bg": "Плодова салата",
+        "ca_es": "Amanida de fruites",
+        "cs_cz": "Ovocný salát",
+        "da_dk": "Frugtsalat",
+        "en_pt": "Bowl o' Fruit"
       },
       "send_to": [
         "vanilla",
@@ -978,7 +1228,13 @@
         "ru_ru": "Печенье со сладкими ягодами",
         "zh_cn": "甜浆果曲奇",
         "it_it": "Biscotto di bacche dolci",
-        "ko_kr": "달콤한 열매 쿠키"
+        "ko_kr": "달콤한 열매 쿠키",
+        "be_by": "Ягаднае печыва",
+        "bg_bg": "Бисквита с горски плодове",
+        "ca_es": "Galeta de fruites del bosc",
+        "cs_cz": "Sušenka se sladkými bobulemi",
+        "da_dk": "Sød bærsmåkage",
+        "en_pt": "Land Caper Biscuit"
       },
       "send_to": [
         "vanilla",
@@ -1001,7 +1257,13 @@
         "ru_ru": "Медовое печенье",
         "zh_cn": "蜂蜜曲奇",
         "it_it": "Biscotto di miele",
-        "ko_kr": "꿀 쿠키"
+        "ko_kr": "꿀 쿠키",
+        "be_by": "Мядовае печыва",
+        "bg_bg": "Медена бисквита",
+        "ca_es": "Galeta de mel",
+        "cs_cz": "Medová sušenka",
+        "da_dk": "Honningkage",
+        "en_pt": "Bee Nectar Biscuit"
       },
       "send_to": [
         "vanilla",
@@ -1024,7 +1286,13 @@
         "ru_ru": "Арбузное эскимо",
         "zh_cn": "西瓜冰棍",
         "it_it": "Ghiacciolo di anguria",
-        "ko_kr": "수박바"
+        "ko_kr": "수박바",
+        "be_by": "Кавуновы шарбет",
+        "bg_bg": "Сладолед от диня",
+        "ca_es": "Chupachup de síndria",
+        "cs_cz": "Melounový nanuk",
+        "da_dk": "Melon ispinde",
+        "en_pt": "Frozen Melon in a Peg"
       },
       "send_to": [
         "vanilla",
@@ -1047,7 +1315,12 @@
         "ru_ru": "Крем из светящихся ягод",
         "zh_cn": "发光浆果蛋奶沙司",
         "it_it": "Crema di bacche luminose",
-        "ko_kr": "발광 열매 커스터드"
+        "ko_kr": "발광 열매 커스터드",
+        "be_by": "Пудынг з зіхатлівых ягад",
+        "bg_bg": "Крем от светещи плодове",
+        "cs_cz": "Krém ze svítících bobulí",
+        "da_dk": "Glødende bærcreme",
+        "en_pt": "Creamy Glowin' Capers"
       },
       "send_to": [
         "vanilla",
@@ -1070,7 +1343,13 @@
         "ru_ru": "Дождевой червь",
         "zh_cn": "蚯蚓",
         "it_it": "Lombrico",
-        "ko_kr": "지렁이"
+        "ko_kr": "지렁이",
+        "be_by": "Дажджавы чарвяк",
+        "bg_bg": "Червей",
+        "ca_es": "Cuc",
+        "cs_cz": "Žížala",
+        "da_dk": "Regnorm",
+        "en_pt": "Landgrubber"
       },
       "send_to": [
         "vanilla",
@@ -1093,7 +1372,13 @@
         "ru_ru": "Кремневый нож",
         "zh_cn": "燧石刀",
         "it_it": "Coltello di selce",
-        "ko_kr": "부싯돌 식칼"
+        "ko_kr": "부싯돌 식칼",
+        "be_by": "Крэмневы нож",
+        "bg_bg": "Кремъчен нож",
+        "ca_es": "Ganivet de sílex",
+        "cs_cz": "Křemenný nůž",
+        "da_dk": "Flint kniv",
+        "en_pt": "Dagger o' Pointy Rock"
       },
       "send_to": [
         "vanilla",
@@ -1131,7 +1416,13 @@
         "ru_ru": "Железный нож",
         "zh_cn": "铁刀",
         "it_it": "Coltello di ferro",
-        "ko_kr": "철 식칼"
+        "ko_kr": "철 식칼",
+        "be_by": "Жалезны нож",
+        "bg_bg": "Железен нож",
+        "ca_es": "Ganivet de ferro",
+        "cs_cz": "Železný nůž",
+        "da_dk": "Jern kniv",
+        "en_pt": "Dagger o' Steel"
       },
       "send_to": [
         "vanilla",
@@ -1154,7 +1445,13 @@
         "ru_ru": "Золотой нож",
         "zh_cn": "金刀",
         "it_it": "Coltello d'oro",
-        "ko_kr": "금 식칼"
+        "ko_kr": "금 식칼",
+        "be_by": "Залаты нож",
+        "bg_bg": "Златен нож",
+        "ca_es": "Ganivet d'or",
+        "cs_cz": "Zlatý nůž",
+        "da_dk": "Gylden Kniv",
+        "en_pt": "Dagger o' Gold"
       },
       "send_to": [
         "vanilla",
@@ -1177,7 +1474,13 @@
         "ru_ru": "Алмазный нож",
         "zh_cn": "钻石刀",
         "it_it": "Coltello di diamante",
-        "ko_kr": "다이아몬드 식칼"
+        "ko_kr": "다이아몬드 식칼",
+        "be_by": "Дыяментавы нож",
+        "bg_bg": "Диамантен нож",
+        "ca_es": "Ganivet de diamant",
+        "cs_cz": "Diamantový nůž",
+        "da_dk": "Diamant kniv",
+        "en_pt": "Dagger o' Diamond"
       },
       "send_to": [
         "vanilla",
@@ -1200,7 +1503,13 @@
         "ru_ru": "Незеритовый нож",
         "zh_cn": "下界合金刀",
         "it_it": "Coltello di netherite",
-        "ko_kr": "네더라이트 식칼"
+        "ko_kr": "네더라이트 식칼",
+        "be_by": "Нэдарытавы нож",
+        "bg_bg": "Недърайт нож",
+        "ca_es": "Ganivet de netherita",
+        "cs_cz": "Netheritový nůž",
+        "da_dk": "Netherite kniv",
+        "en_pt": "Blackbeard's Dagger"
       },
       "send_to": [
         "vanilla",
@@ -1223,7 +1532,13 @@
         "ru_ru": "Барбекю на палочке",
         "zh_cn": "烧烤串",
         "it_it": "Spiedino",
-        "ko_kr": "바비큐 꼬치"
+        "ko_kr": "바비큐 꼬치",
+        "be_by": "Барбекю на палачцы",
+        "bg_bg": "Барбекю на шиш",
+        "ca_es": "Broqueta de carn",
+        "cs_cz": "Grilované maso na špejli",
+        "da_dk": "Grill på pind",
+        "en_pt": "Roasted Goods in a Peg"
       },
       "send_to": [
         "vanilla",
@@ -1246,7 +1561,13 @@
         "ru_ru": "Сэндвич с яйцом",
         "zh_cn": "夹蛋三明治",
         "it_it": "Sandwich con uovo",
-        "ko_kr": "달걀 샌드위치"
+        "ko_kr": "달걀 샌드위치",
+        "be_by": "Бутэрброд з яйкам",
+        "bg_bg": "Сандвич с яйце",
+        "ca_es": "Entrepà d'ou",
+        "cs_cz": "Vaječný sendvič",
+        "da_dk": "Æggesandwich",
+        "en_pt": "Charred Eggs in a Bun"
       },
       "send_to": [
         "vanilla",
@@ -1269,7 +1590,13 @@
         "ru_ru": "Сэндвич с курицей",
         "zh_cn": "鸡肉三明治",
         "it_it": "Sandwich con pollo",
-        "ko_kr": "닭고기 샌드위치"
+        "ko_kr": "닭고기 샌드위치",
+        "be_by": "Бутэрброд з курацінай",
+        "bg_bg": "Сандвич с пиле",
+        "ca_es": "Entrepà de pollastre",
+        "cs_cz": "Kuřecí sendvič",
+        "da_dk": "Kyllinge sandwich",
+        "en_pt": "Fowl Meat in a Bun"
       },
       "send_to": [
         "vanilla",
@@ -1292,7 +1619,13 @@
         "ru_ru": "Гамбургер",
         "zh_cn": "汉堡包",
         "it_it": "Panino con hamburger",
-        "ko_kr": "햄버거"
+        "ko_kr": "햄버거",
+        "be_by": "Гамбургер",
+        "bg_bg": "Хамбургер",
+        "ca_es": "Hamburguesa",
+        "cs_cz": "Hamburger",
+        "da_dk": "Hamburger",
+        "en_pt": "Sloppy Joe"
       },
       "send_to": [
         "vanilla",
@@ -1315,7 +1648,13 @@
         "ru_ru": "Сэндвич с беконом",
         "zh_cn": "培根三明治",
         "it_it": "Sandwich con bacon",
-        "ko_kr": "베이컨 샌드위치"
+        "ko_kr": "베이컨 샌드위치",
+        "be_by": "Бутэрброд з беконам",
+        "bg_bg": "Сандвич с бекон",
+        "ca_es": "Sandvitx de cansalada",
+        "cs_cz": "Sendvič se slaninou",
+        "da_dk": "Bacon Sandwich",
+        "en_pt": "Hog's Belly in a Bun"
       },
       "send_to": [
         "vanilla",
@@ -1338,7 +1677,13 @@
         "ru_ru": "Рулет с бараниной",
         "zh_cn": "羊肉卷饼",
         "it_it": "Piadina arrotolata con carne ovina",
-        "ko_kr": "케밥"
+        "ko_kr": "케밥",
+        "be_by": "Шаўрма з баранінай",
+        "bg_bg": "Дюнер с агнешко",
+        "ca_es": "Wrap de xai",
+        "cs_cz": "Tortilla s jehněčím",
+        "da_dk": "Fåreindpakning",
+        "en_pt": "Tender Lamb in a Blanket"
       },
       "send_to": [
         "vanilla",
@@ -1361,7 +1706,13 @@
         "ru_ru": "Пельмени",
         "zh_cn": "饺子",
         "it_it": "Ravioli cinesi",
-        "ko_kr": "만두"
+        "ko_kr": "만두",
+        "be_by": "Пельмені",
+        "bg_bg": "Пелмени",
+        "ca_es": "Mandonguilles",
+        "cs_cz": "Knedlíčky",
+        "da_dk": "Dumplinger",
+        "en_pt": "Hot Buns"
       },
       "send_to": [
         "vanilla",
@@ -1384,7 +1735,13 @@
         "ru_ru": "Фаршированный картофель",
         "zh_cn": "填馅马铃薯",
         "it_it": "Patata ripiena",
-        "ko_kr": "속 채운 감자"
+        "ko_kr": "속 채운 감자",
+        "be_by": "Фаршараваная бульба",
+        "bg_bg": "Пълнен картоф",
+        "ca_es": "Patata farcida",
+        "cs_cz": "Plněná brambora",
+        "da_dk": "Fyldt kartoffel",
+        "en_pt": "Stuff'd Taters"
       },
       "send_to": [
         "vanilla",
@@ -1407,7 +1764,13 @@
         "ru_ru": "Голубцы",
         "zh_cn": "卷心菜卷",
         "it_it": "Involtini di cavolo",
-        "ko_kr": "양배추 쌈"
+        "ko_kr": "양배추 쌈",
+        "be_by": "Галубцы",
+        "bg_bg": "Зелеви сарми",
+        "ca_es": "Rotllos de col",
+        "cs_cz": "Plněné zelné listy",
+        "da_dk": "Kålruller",
+        "en_pt": "Leaf'd Up Leftovers"
       },
       "send_to": [
         "vanilla",
@@ -1430,7 +1793,13 @@
         "ru_ru": "Ролл с лососем",
         "zh_cn": "鲑鱼寿司",
         "it_it": "Rotolo di salmone",
-        "ko_kr": "연어 초밥"
+        "ko_kr": "연어 초밥",
+        "be_by": "Сушы з ласосем",
+        "bg_bg": "Ролца със сьомга",
+        "ca_es": "Rotllo de salmó",
+        "cs_cz": "Lososová rolka",
+        "da_dk": "Lakserulle",
+        "en_pt": "Roll'd Salmon Cut"
       },
       "send_to": [
         "vanilla",
@@ -1453,7 +1822,13 @@
         "ru_ru": "Ролл с треской",
         "zh_cn": "鳕鱼寿司",
         "it_it": "Rotolo di merluzzo",
-        "ko_kr": "대구 초밥"
+        "ko_kr": "대구 초밥",
+        "be_by": "Сушы з траскою",
+        "bg_bg": "Ролца с треска",
+        "ca_es": "Rotllo de bacallà",
+        "cs_cz": "Rolka z tresky",
+        "da_dk": "Torskerulle",
+        "en_pt": "Roll'd Cod Cut"
       },
       "send_to": [
         "vanilla",
@@ -1476,7 +1851,13 @@
         "ru_ru": "Ролл с ламинарией",
         "zh_cn": "海带寿司卷",
         "it_it": "Rotolo di alghe",
-        "ko_kr": "김밥"
+        "ko_kr": "김밥",
+        "be_by": "Макі-ролл",
+        "bg_bg": "Ролца с водорасли",
+        "ca_es": "Rotllo d'algues",
+        "cs_cz": "Rolka z mořské řasy",
+        "da_dk": "Tangrulle",
+        "en_pt": "Kelpy Blanket"
       },
       "send_to": [
         "vanilla",
@@ -1499,7 +1880,13 @@
         "ru_ru": "Ломтик ролла с ламинарией",
         "zh_cn": "海带寿司",
         "it_it": "Fetta di rotolo di alghe",
-        "ko_kr": "김밥 조각"
+        "ko_kr": "김밥 조각",
+        "be_by": "Кавалак макі-ролла",
+        "bg_bg": "Парче ролца с водорасли",
+        "ca_es": "Tall de rotllo d'algues",
+        "cs_cz": "Plátek rolky z mořské řasy",
+        "da_dk": "Tangrulleskive",
+        "en_pt": "Wee Kelpy Blanket"
       },
       "send_to": [
         "vanilla",
@@ -1522,7 +1909,13 @@
         "ru_ru": "Варёный рис",
         "zh_cn": "米饭",
         "it_it": "Riso cotto",
-        "ko_kr": "밥"
+        "ko_kr": "밥",
+        "be_by": "Прыгатаваны рыс",
+        "bg_bg": "Сварен ориз",
+        "ca_es": "Arròs cuit",
+        "cs_cz": "Vařená rýže",
+        "da_dk": "Kogte ris",
+        "en_pt": "Bowl o' Boiled Rice"
       },
       "send_to": [
         "vanilla",
@@ -1545,7 +1938,13 @@
         "ru_ru": "Смешанный салат",
         "zh_cn": "混合沙拉",
         "it_it": "Insalata mista",
-        "ko_kr": "샐러드"
+        "ko_kr": "샐러드",
+        "be_by": "Змяшаны салат",
+        "bg_bg": "Смесена салата",
+        "ca_es": "Amanida mixta",
+        "cs_cz": "Míchaný salát",
+        "da_dk": "Blandet salat",
+        "en_pt": "Bowl o' Leafy Veggies"
       },
       "send_to": [
         "vanilla",
@@ -1568,7 +1967,13 @@
         "ru_ru": "Незерский салат",
         "zh_cn": "下界沙拉",
         "it_it": "Insalata del Nether",
-        "ko_kr": "네더 샐러드"
+        "ko_kr": "네더 샐러드",
+        "be_by": "Нэдарскі салат",
+        "bg_bg": "Недър салата",
+        "ca_es": "Amanida del Nether",
+        "cs_cz": "Netherový salát",
+        "da_dk": "Undersalat",
+        "en_pt": "Bowl o' Unearthly Shrooms"
       },
       "send_to": [
         "vanilla",
@@ -1591,7 +1996,13 @@
         "ru_ru": "Тушёная говядина",
         "zh_cn": "牛肉炖",
         "it_it": "Stufato di manzo",
-        "ko_kr": "소고기 스튜"
+        "ko_kr": "소고기 스튜",
+        "be_by": "Тушаная ялавічына",
+        "bg_bg": "Телешко варено",
+        "ca_es": "Estofat de carn",
+        "cs_cz": "Hovězí guláš",
+        "da_dk": "Oksekødsstuvning",
+        "en_pt": "Stew o' Beef"
       },
       "send_to": [
         "vanilla",
@@ -1614,7 +2025,13 @@
         "ru_ru": "Куриный суп",
         "zh_cn": "鸡肉汤",
         "it_it": "Stufato di pollo",
-        "ko_kr": "닭고기 수프"
+        "ko_kr": "닭고기 수프",
+        "be_by": "Суп з курацінай",
+        "bg_bg": "Пилешка супа",
+        "ca_es": "Sopa de gallina",
+        "cs_cz": "Kuřecí polévka",
+        "da_dk": "Hønsekødssuppe",
+        "en_pt": "Fowl's Broth"
       },
       "send_to": [
         "vanilla",
@@ -1637,7 +2054,13 @@
         "ru_ru": "Овощной суп",
         "zh_cn": "蔬菜汤",
         "it_it": "Zuppa di verdure",
-        "ko_kr": "야채 수프"
+        "ko_kr": "야채 수프",
+        "be_by": "Суп з гароднінай",
+        "bg_bg": "Зеленчукова супа",
+        "ca_es": "Sopa de verdures",
+        "cs_cz": "Zeleninová polévka",
+        "da_dk": "Grøntsagssuppe",
+        "en_pt": "Soup o' Veggies"
       },
       "send_to": [
         "vanilla",
@@ -1660,7 +2083,13 @@
         "ru_ru": "Тушёная рыба",
         "zh_cn": "鱼肉炖",
         "it_it": "Stufato di pesce",
-        "ko_kr": "생선 스튜"
+        "ko_kr": "생선 스튜",
+        "be_by": "Тушаная рыба",
+        "bg_bg": "Рибена чорба",
+        "ca_es": "Estofat de peix",
+        "cs_cz": "Rybí guláš",
+        "da_dk": "Fiskegryderet",
+        "en_pt": "Fisherman's Grub"
       },
       "send_to": [
         "vanilla",
@@ -1683,7 +2112,13 @@
         "ru_ru": "Жареный рис",
         "zh_cn": "炒饭",
         "it_it": "Riso fritto",
-        "ko_kr": "볶음밥"
+        "ko_kr": "볶음밥",
+        "be_by": "Смажаны рыс",
+        "bg_bg": "Пържен ориз",
+        "ca_es": "Arròs fregit",
+        "cs_cz": "Smažená rýže",
+        "da_dk": "Stegte ris",
+        "en_pt": "Rice n' Veggie Chops"
       },
       "send_to": [
         "vanilla",
@@ -1706,7 +2141,13 @@
         "ru_ru": "Тыквенный суп",
         "zh_cn": "南瓜汤",
         "it_it": "Zuppa di zucca",
-        "ko_kr": "호박 수프"
+        "ko_kr": "호박 수프",
+        "be_by": "Гарбузовы суп",
+        "bg_bg": "Тиквена супа",
+        "ca_es": "Sopa de carbassa",
+        "cs_cz": "Dýňová polévka",
+        "da_dk": "Græskarsuppe",
+        "en_pt": "Cream o' Gourd"
       },
       "send_to": [
         "vanilla",
@@ -1729,7 +2170,13 @@
         "ru_ru": "Запечённая тушёная треска",
         "zh_cn": "烘焙鳕鱼炖",
         "it_it": "Stufato di merluzzo cotto",
-        "ko_kr": "구운 대구 스튜"
+        "ko_kr": "구운 대구 스튜",
+        "be_by": "Тушаная траска",
+        "bg_bg": "Печено рибено варено",
+        "ca_es": "Estofat de bacallà al forn",
+        "cs_cz": "Guláš z pečené tresky",
+        "da_dk": "Bagt torskegryderet",
+        "en_pt": "Fisherman's Feast"
       },
       "send_to": [
         "vanilla",
@@ -1752,7 +2199,13 @@
         "ru_ru": "Лапшичный суп",
         "zh_cn": "面条汤",
         "it_it": "Zuppa di noodles",
-        "ko_kr": "우동"
+        "ko_kr": "우동",
+        "be_by": "Рамэн",
+        "bg_bg": "Супа с нудли",
+        "ca_es": "Sopa de fideus",
+        "cs_cz": "Polévka s nudlemi",
+        "da_dk": "Nuddel suppe",
+        "en_pt": "Kelpy Soup wit' Noodles"
       },
       "send_to": [
         "vanilla",
@@ -1771,7 +2224,10 @@
         "pt_br": "Sopa de Cebola",
         "ru_ru": "Луковый суп",
         "zh_cn": "洋葱汤",
-        "ko_kr": "양파 수프"
+        "ko_kr": "양파 수프",
+        "bg_bg": "Лучена супа",
+        "cs_cz": "Cibulová polévka",
+        "en_pt": "Boiled Stink Bulbs"
       },
       "send_to": [
         "vanilla",
@@ -1794,7 +2250,13 @@
         "ru_ru": "Костный бульон",
         "zh_cn": "大骨汤",
         "it_it": "Brodo d'ossa",
-        "ko_kr": "사골국"
+        "ko_kr": "사골국",
+        "be_by": "Касцяны булён",
+        "bg_bg": "Бульон от кости",
+        "ca_es": "Brou d'os",
+        "cs_cz": "Kostní vývar",
+        "da_dk": "Bone Bouillon",
+        "en_pt": "Brine o' Bone"
       },
       "send_to": [
         "vanilla",
@@ -1817,7 +2279,13 @@
         "ru_ru": "Яичница с беконом",
         "zh_cn": "培根蛋",
         "it_it": "Bacon e Uova",
-        "ko_kr": "베이컨과 계란 프라이"
+        "ko_kr": "베이컨과 계란 프라이",
+        "be_by": "Яечня з беконам",
+        "bg_bg": "Бекон и яйца",
+        "ca_es": "Ous amb cansalada",
+        "cs_cz": "Vajíčka se slaninou",
+        "da_dk": "Bacon og æg",
+        "en_pt": "Hog n' Egg"
       },
       "send_to": [
         "vanilla",
@@ -1840,7 +2308,13 @@
         "ru_ru": "Паста с фрикадельками",
         "zh_cn": "肉丸意面",
         "it_it": "Spaghetti con polpette",
-        "ko_kr": "미트볼 파스타"
+        "ko_kr": "미트볼 파스타",
+        "be_by": "Макароны з фрыкадэлькамі",
+        "bg_bg": "Паста с кюфтенца",
+        "ca_es": "Pasta amb mandonguilles",
+        "cs_cz": "Těstoviny s masovými kuličkami",
+        "da_dk": "Pasta med frikadeller",
+        "en_pt": "Meatwads n' Noodles"
       },
       "send_to": [
         "vanilla",
@@ -1863,7 +2337,13 @@
         "ru_ru": "Паста с рубленой бараниной",
         "zh_cn": "羊排意面",
         "it_it": "Spaghetti con braciola di carne ovina",
-        "ko_kr": "양고기 파스타"
+        "ko_kr": "양고기 파스타",
+        "be_by": "Макароны з адбіўной з бараніны",
+        "bg_bg": "Паста с агнешки котлет",
+        "ca_es": "Pasta amb costelles de xai",
+        "cs_cz": "Těstoviny s jehněčí kotletou",
+        "da_dk": "Pasta med fårekotelet",
+        "en_pt": "Mutton n' Noodles"
       },
       "send_to": [
         "vanilla",
@@ -1886,7 +2366,13 @@
         "ru_ru": "Обжареная рубленая баранина",
         "zh_cn": "烤羊排",
         "it_it": "Braciola di carne ovina arrostita",
-        "ko_kr": "구운 양고기 요리"
+        "ko_kr": "구운 양고기 요리",
+        "be_by": "Запечаныя адбіўныя з бараніны",
+        "bg_bg": "Печени агнешки котлети",
+        "ca_es": "Costelles de xai a la brasa",
+        "cs_cz": "Pečené jehněčí kotlety",
+        "da_dk": "Ristede fårekoteletter",
+        "en_pt": "Lamb wit' Bloody Potatoes"
       },
       "send_to": [
         "vanilla",
@@ -1909,7 +2395,13 @@
         "ru_ru": "Стейк с картофелем",
         "zh_cn": "牛排配马铃薯",
         "it_it": "Bistecca e patate",
-        "ko_kr": "스테이크와 감자"
+        "ko_kr": "스테이크와 감자",
+        "be_by": "Біфштэкс з бульбай",
+        "bg_bg": "Стек и картофи",
+        "ca_es": "Bistec i patates",
+        "cs_cz": "Steak s bramborami",
+        "da_dk": "Bøf og kartofler",
+        "en_pt": "Steak wit' Taters"
       },
       "send_to": [
         "vanilla",
@@ -1932,7 +2424,13 @@
         "ru_ru": "Овощная лапша",
         "zh_cn": "蔬菜面",
         "it_it": "Noodles con verdure",
-        "ko_kr": "잡채"
+        "ko_kr": "잡채",
+        "be_by": "Лапша з гароднінай",
+        "bg_bg": "Зеленчукови нудли",
+        "ca_es": "Fideus de verdures",
+        "cs_cz": "Nudle se zeleninou",
+        "da_dk": "Grøntsagsnudler",
+        "en_pt": "Veggies n' Noodles"
       },
       "send_to": [
         "vanilla",
@@ -1955,7 +2453,13 @@
         "ru_ru": "Рататуй",
         "zh_cn": "蔬菜杂烩",
         "it_it": "Ratatouille",
-        "ko_kr": "라따뚜이"
+        "ko_kr": "라따뚜이",
+        "be_by": "Рататуй",
+        "bg_bg": "Рататуй",
+        "ca_es": "Ratatouille",
+        "cs_cz": "Ratatouille",
+        "da_dk": "Ratatouille",
+        "en_pt": "Chopp'd Veggie Platter"
       },
       "send_to": [
         "vanilla",
@@ -1978,7 +2482,13 @@
         "ru_ru": "Паста с чернилами спрута",
         "zh_cn": "鱿鱼墨面",
         "it_it": "Spaghetti al nero di seppia",
-        "ko_kr": "오징어 먹물 파스타"
+        "ko_kr": "오징어 먹물 파스타",
+        "be_by": "Макароны з чарніламі спрута",
+        "bg_bg": "Паста с мастило от калмари",
+        "ca_es": "Pasta amb tinta de calamar",
+        "cs_cz": "Těstoviny s inkoustem z olihně",
+        "da_dk": "Pasta med blæksprutteblæk",
+        "en_pt": "Kraken's Briny Noodles"
       },
       "send_to": [
         "vanilla",
@@ -2001,7 +2511,13 @@
         "ru_ru": "Лосось на гриле",
         "zh_cn": "香烤鲑鱼",
         "it_it": "Salmone grigliato",
-        "ko_kr": "구운 연어요리"
+        "ko_kr": "구운 연어요리",
+        "be_by": "Печаны ласось",
+        "bg_bg": "Грилована сьомга",
+        "ca_es": "Salmó a la graella",
+        "cs_cz": "Grilovaný losos",
+        "da_dk": "Grillet laks",
+        "en_pt": "Captain's Salmon Platter"
       },
       "send_to": [
         "vanilla",
@@ -2024,7 +2540,13 @@
         "ru_ru": "Рис с грибами",
         "zh_cn": "蘑菇饭",
         "it_it": "Riso ai funghi",
-        "ko_kr": "버섯 볶음밥"
+        "ko_kr": "버섯 볶음밥",
+        "be_by": "Рыс з грыбамі",
+        "bg_bg": "Ориз с гъби",
+        "ca_es": "Arròs amb bolets",
+        "cs_cz": "Rýže s houbami",
+        "da_dk": "Svampe Ris",
+        "en_pt": "Shroom n' Rice"
       },
       "send_to": [
         "vanilla",
@@ -2047,7 +2569,13 @@
         "ru_ru": "Тарелка обжареной курицы",
         "zh_cn": "盘装烤鸡",
         "it_it": "Piatto di pollo arrosto",
-        "ko_kr": "그릇에 담긴 로스트 치킨"
+        "ko_kr": "그릇에 담긴 로스트 치킨",
+        "be_by": "Талерка запечанай курыцы",
+        "bg_bg": "Плато с печено пиле",
+        "ca_es": "Plat de pollastre rostit",
+        "cs_cz": "Talíř pečeného kuřete",
+        "da_dk": "Tallerken med stegt kylling",
+        "en_pt": "Stuff'd Fowl Roast Platter"
       },
       "send_to": [
         "vanilla",
@@ -2070,7 +2598,13 @@
         "ru_ru": "Тарелка фаршированной тыквы",
         "zh_cn": "碗装填馅南瓜",
         "it_it": "Ciotola di zucca ripiena",
-        "ko_kr": "그릇에 담긴 속 채운 호박"
+        "ko_kr": "그릇에 담긴 속 채운 호박",
+        "be_by": "Міска фаршыраванага гарбуза",
+        "bg_bg": "Купа с пълнена тиква",
+        "ca_es": "Bol de carbassa farcida",
+        "cs_cz": "Mísa plněné dýně",
+        "da_dk": "Skål med fyldt græskar",
+        "en_pt": "Stuff'd Gourd Platter"
       },
       "send_to": [
         "vanilla",
@@ -2093,7 +2627,13 @@
         "ru_ru": "Тарелка ветчины в медовой глазури",
         "zh_cn": "盘装蜜汁火腿",
         "it_it": "Piatto di prosciutto glassato al miele",
-        "ko_kr": "그릇에 담긴 꿀 바른 햄"
+        "ko_kr": "그릇에 담긴 꿀 바른 햄",
+        "be_by": "Талерка вяндліны ў мядовай глазуры",
+        "bg_bg": "Плато с шунка с медена глазура",
+        "ca_es": "Plat de pernil glassejat amb mel",
+        "cs_cz": "Talíř šunky v medové polevě",
+        "da_dk": "Tallerken honningglaseret skinke",
+        "en_pt": "Hog's Leg Roast Platter"
       },
       "send_to": [
         "vanilla",
@@ -2116,7 +2656,13 @@
         "ru_ru": "Тарелка пастушьего пирога",
         "zh_cn": "盘装牧羊人派",
         "it_it": "Piatto di pasticcio di patate",
-        "ko_kr": "그릇에 담긴 셰퍼드 파이"
+        "ko_kr": "그릇에 담긴 셰퍼드 파이",
+        "be_by": "Талерка пастухоўскага пірага",
+        "bg_bg": "Плато с пастирски пай",
+        "ca_es": "Plat de pastís de carn",
+        "cs_cz": "Talíř pastýřského koláče",
+        "da_dk": "Tallerken med Hyrdekage",
+        "en_pt": "Sheep Herder's Specialty Platter"
       },
       "send_to": [
         "vanilla",
@@ -2135,7 +2681,10 @@
         "pt_br": "Porção de Salada Brilhante",
         "ru_ru": "Миска блестящего салата",
         "zh_cn": "碗装闪亮沙拉",
-        "ko_kr": "그릇에 담긴 빛나는 샐러드"
+        "ko_kr": "그릇에 담긴 빛나는 샐러드",
+        "bg_bg": "Купа със сияйна салата",
+        "cs_cz": "Mísa zářivého salátu",
+        "en_pt": "Shinin' Platter o' Veggies"
       },
       "send_to": [
         "vanilla",
@@ -2158,7 +2707,13 @@
         "ru_ru": "Собачий корм",
         "zh_cn": "狗粮",
         "it_it": "Cibo per cani",
-        "ko_kr": "개밥"
+        "ko_kr": "개밥",
+        "be_by": "Корм для сабак",
+        "bg_bg": "Храна за кучета",
+        "ca_es": "Menjar per gossos",
+        "cs_cz": "Psí krmivo",
+        "da_dk": "Hunde mad",
+        "en_pt": "Hound's Chow"
       },
       "send_to": [
         "vanilla",
@@ -2181,7 +2736,13 @@
         "ru_ru": "Лошадиный корм",
         "zh_cn": "马食",
         "it_it": "Mangime per cavalli",
-        "ko_kr": "말먹이"
+        "ko_kr": "말먹이",
+        "be_by": "Корм для коней",
+        "bg_bg": "Храна за коне",
+        "ca_es": "Menjar per caballs",
+        "cs_cz": "Koňské krmivo",
+        "da_dk": "Hestefoder",
+        "en_pt": "Land Beast's Hay"
       },
       "send_to": [
         "vanilla",
@@ -2206,7 +2767,13 @@
         "ru_ru": "Кухонная плита",
         "zh_cn": "炉灶",
         "it_it": "Fornello",
-        "ko_kr": "난로"
+        "ko_kr": "난로",
+        "be_by": "Пліта",
+        "bg_bg": "Фурна",
+        "ca_es": "Graella",
+        "cs_cz": "Sporák",
+        "da_dk": "Komfur",
+        "en_pt": "Grille"
       },
       "send_to": [
         "vanilla",
@@ -2229,7 +2796,13 @@
         "ru_ru": "Кухонный котёл",
         "zh_cn": "厨锅",
         "it_it": "Pentola",
-        "ko_kr": "조리용 냄비"
+        "ko_kr": "조리용 냄비",
+        "be_by": "Рондаль",
+        "bg_bg": "Тенджера",
+        "ca_es": "Olla",
+        "cs_cz": "Hrnec na vaření",
+        "da_dk": "Gryde",
+        "en_pt": "Pot o' Grub"
       },
       "send_to": [
         "vanilla",
@@ -2252,7 +2825,13 @@
         "ru_ru": "Разделочная доска",
         "zh_cn": "砧板",
         "it_it": "Tagliere",
-        "ko_kr": "도마"
+        "ko_kr": "도마",
+        "be_by": "Днушка",
+        "bg_bg": "Дъска за рязане",
+        "ca_es": "Taula per tallar",
+        "cs_cz": "Krájecí prkénko",
+        "da_dk": "Skærebræt",
+        "en_pt": "Choppin' Block"
       },
       "send_to": [
         "vanilla",
@@ -2275,7 +2854,13 @@
         "ru_ru": "Сковорода",
         "zh_cn": "煎锅",
         "it_it": "Padella",
-        "ko_kr": "프라이팬"
+        "ko_kr": "프라이팬",
+        "be_by": "Патэльня",
+        "bg_bg": "Тиган",
+        "ca_es": "Paella",
+        "cs_cz": "Pánev",
+        "da_dk": "Stegegryde",
+        "en_pt": "Skillet"
       },
       "send_to": [
         "vanilla",
@@ -2296,7 +2881,13 @@
         "ru_ru": "Корзина",
         "zh_cn": "木篮",
         "it_it": "Cesto",
-        "ko_kr": "바구니"
+        "ko_kr": "바구니",
+        "be_by": "Кош",
+        "bg_bg": "Кош",
+        "ca_es": "Cistella",
+        "cs_cz": "Košík",
+        "da_dk": "Kurv",
+        "en_pt": "Basket"
       },
       "send_to": [
         "vanilla",
@@ -2315,7 +2906,10 @@
         "pt_br": "Cesto de Bambu",
         "ru_ru": "Бамбуковая корзина",
         "zh_cn": "竹篮",
-        "ko_kr": "대나무 바구니"
+        "ko_kr": "대나무 바구니",
+        "bg_bg": "Бамбуков кош",
+        "cs_cz": "Bambusový košík",
+        "en_pt": "Basket o' Bamboo"
       },
       "send_to": [
         "vanilla",
@@ -2338,7 +2932,13 @@
         "ru_ru": "Дубовая кладовая",
         "zh_cn": "橡木橱柜",
         "it_it": "Dispensa di quercia",
-        "ko_kr": "참나무 식료품 선반"
+        "ko_kr": "참나무 식료품 선반",
+        "be_by": "Дубовая шафка",
+        "bg_bg": "Дъбов шкаф",
+        "ca_es": "Armari de pomer",
+        "cs_cz": "Dubová skříň",
+        "da_dk": "Eget Kabinet",
+        "en_pt": "Cabinet o' oak"
       },
       "send_to": [
         "vanilla",
@@ -2361,7 +2961,13 @@
         "ru_ru": "Берёзовая кладовая",
         "zh_cn": "白桦木橱柜",
         "it_it": "Dispensa di betulla",
-        "ko_kr": "자작나무 식료품 선반"
+        "ko_kr": "자작나무 식료품 선반",
+        "be_by": "Бярозавая шафка",
+        "bg_bg": "Брезов шкаф",
+        "ca_es": "Armari de bedoll",
+        "cs_cz": "Březová skříň",
+        "da_dk": "Birke Kabinet",
+        "en_pt": "Cabinet o' birch"
       },
       "send_to": [
         "vanilla",
@@ -2384,7 +2990,13 @@
         "ru_ru": "Еловая кладовая",
         "zh_cn": "云杉木橱柜",
         "it_it": "Dispensa di abete",
-        "ko_kr": "가문비나무 식료품 선반"
+        "ko_kr": "가문비나무 식료품 선반",
+        "be_by": "Яловая шафка",
+        "bg_bg": "Смърчов шкаф",
+        "ca_es": "Armari de pi",
+        "cs_cz": "Smrkový kabinet",
+        "da_dk": "Kabinet af gran",
+        "en_pt": "Cabinet o' spruce"
       },
       "send_to": [
         "vanilla",
@@ -2407,7 +3019,13 @@
         "ru_ru": "Кладовая из тропического дерева",
         "zh_cn": "丛林木橱柜",
         "it_it": "Dispensa della giungla",
-        "ko_kr": "정글나무 식료품 선반"
+        "ko_kr": "정글나무 식료품 선반",
+        "be_by": "Шафка з трапічнай драўніны",
+        "bg_bg": "Джунглов шкаф",
+        "ca_es": "Armari de jungla",
+        "cs_cz": "Skříň džungle",
+        "da_dk": "Jungleskab",
+        "en_pt": "Cabinet o' jungle"
       },
       "send_to": [
         "vanilla",
@@ -2430,7 +3048,13 @@
         "ru_ru": "Акациевая кладовая",
         "zh_cn": "金合欢木橱柜",
         "it_it": "Dispensa di acacia",
-        "ko_kr": "아카시아나무 식료품 선반"
+        "ko_kr": "아카시아나무 식료품 선반",
+        "be_by": "Шафка з акацыі",
+        "bg_bg": "Акациев шкаф",
+        "ca_es": "Armari de acàcia",
+        "cs_cz": "Akátová skříň",
+        "da_dk": "Acacia Kabinet",
+        "en_pt": "Cabinet o' acacia"
       },
       "send_to": [
         "vanilla",
@@ -2453,7 +3077,13 @@
         "ru_ru": "Кладовая из тёмного дуба",
         "zh_cn": "深色橡木橱柜",
         "it_it": "Dispensa di quercia scura",
-        "ko_kr": "짙은 참나무 식료품 선반"
+        "ko_kr": "짙은 참나무 식료품 선반",
+        "be_by": "Шафка з цёмнага дубу",
+        "bg_bg": "Шкаф от черен дъб",
+        "ca_es": "Armari de pomer fosc",
+        "cs_cz": "Skříň z tmavého dubu",
+        "da_dk": "Mørk Kabinet",
+        "en_pt": "Cabinet o' dusky oak"
       },
       "send_to": [
         "vanilla",
@@ -2476,7 +3106,12 @@
         "ru_ru": "Мангровая кладовая",
         "zh_cn": "红树木橱柜",
         "it_it": "Dispensa di mangrovie",
-        "ko_kr": "맹그로브나무 식료품 선반"
+        "ko_kr": "맹그로브나무 식료품 선반",
+        "be_by": "Шафка з мангравай драўніны",
+        "bg_bg": "Мангров шкаф",
+        "cs_cz": "Mangrovový kabinet",
+        "da_dk": "Mangrove Kabinet",
+        "en_pt": "Cabinet o' mangrove"
       },
       "send_to": [
         "vanilla",
@@ -2499,7 +3134,12 @@
         "ru_ru": "Вишнёвая кладовая",
         "zh_cn": "樱花木橱柜",
         "it_it": "Dispensa di ciliegio",
-        "ko_kr": "벚나무 식료품 선반"
+        "ko_kr": "벚나무 식료품 선반",
+        "be_by": "Шафка з вішнёвай драўніны",
+        "bg_bg": "Черешов шкаф",
+        "cs_cz": "Třešňová skříň",
+        "da_dk": "Kirsebær Kabinet",
+        "en_pt": "Cabinet o' cherry"
       },
       "send_to": [
         "vanilla",
@@ -2553,7 +3193,12 @@
         "ru_ru": "Бамбуковая кладовая",
         "zh_cn": "竹橱柜",
         "it_it": "Dispensa di bambù",
-        "ko_kr": "대나무 식료품 선반"
+        "ko_kr": "대나무 식료품 선반",
+        "be_by": "Бамбукавая шафка",
+        "bg_bg": "Бамбуков шкаф",
+        "cs_cz": "Bambusová skříň",
+        "da_dk": "Bambus Kabinet",
+        "en_pt": "Cabinet o' bambarr"
       },
       "send_to": [
         "vanilla",
@@ -2576,7 +3221,13 @@
         "ru_ru": "Багровая кладовая",
         "zh_cn": "绯红木橱柜",
         "it_it": "Dispensa cremisi",
-        "ko_kr": "진홍빛 식료품 선반"
+        "ko_kr": "진홍빛 식료품 선반",
+        "be_by": "Барвовая шафка",
+        "bg_bg": "Пурпурен шкаф",
+        "ca_es": "Armari carmesina",
+        "cs_cz": "Crimson Cabinet",
+        "da_dk": "Crimson Kabinet",
+        "en_pt": "Cabinet o' Ichor"
       },
       "send_to": [
         "vanilla",
@@ -2599,7 +3250,13 @@
         "ru_ru": "Искажённая кладовая",
         "zh_cn": "诡异木橱柜",
         "it_it": "Dispensa distorta",
-        "ko_kr": "뒤틀린 식료품 선반"
+        "ko_kr": "뒤틀린 식료품 선반",
+        "be_by": "Скажоная шафка",
+        "bg_bg": "Шантав шкаф",
+        "ca_es": "Armari guerxa",
+        "cs_cz": "Pokřivená skříň",
+        "da_dk": "Skævt Kabinet",
+        "en_pt": "Cabinet o' Sorrow"
       },
       "send_to": [
         "vanilla",
@@ -2622,7 +3279,13 @@
         "ru_ru": "Верёвка",
         "zh_cn": "绳子",
         "it_it": "Corda",
-        "ko_kr": "밧줄"
+        "ko_kr": "밧줄",
+        "be_by": "Вяроўка",
+        "bg_bg": "Въже",
+        "ca_es": "Corda",
+        "cs_cz": "Lano",
+        "da_dk": "Reb",
+        "en_pt": "Sail Rope"
       },
       "send_to": [
         "vanilla",
@@ -2641,7 +3304,10 @@
         "pt_br": "Cerca de Corda",
         "ru_ru": "Верёвочный забор",
         "zh_cn": "绳栅栏",
-        "ko_kr": "밧줄 울타리"
+        "ko_kr": "밧줄 울타리",
+        "bg_bg": "Въжена ограда",
+        "cs_cz": "Provazový plot",
+        "en_pt": "Riggin' Mast"
       },
       "send_to": [
         "vanilla",
@@ -2660,7 +3326,10 @@
         "pt_br": "Portão de Corda",
         "ru_ru": "Верёвочная калитка",
         "zh_cn": "绳栅栏门",
-        "ko_kr": "밧줄 울타리 문"
+        "ko_kr": "밧줄 울타리 문",
+        "bg_bg": "Порта на въжена ограда",
+        "cs_cz": "Brána lanového plotu",
+        "en_pt": "Riggin' Hitch"
       },
       "send_to": [
         "vanilla",
@@ -2683,7 +3352,13 @@
         "ru_ru": "Страховочная сеть",
         "zh_cn": "安全网",
         "it_it": "Rete di sicurezza",
-        "ko_kr": "안전 망"
+        "ko_kr": "안전 망",
+        "be_by": "Сетка бяспекі",
+        "bg_bg": "Предпазна мрежа",
+        "ca_es": "Xarxa de seguretat",
+        "cs_cz": "Ochranná síť",
+        "da_dk": "Sikkerhedsnet",
+        "en_pt": "Rigging"
       },
       "send_to": [
         "vanilla",
@@ -2706,7 +3381,13 @@
         "ru_ru": "Холщовый коврик",
         "zh_cn": "粗布毯",
         "it_it": "Tappeto di tela",
-        "ko_kr": "천 깔개"
+        "ko_kr": "천 깔개",
+        "be_by": "Цыноўка",
+        "bg_bg": "Платнен килим",
+        "ca_es": "Lona",
+        "cs_cz": "Plátěná rohož",
+        "da_dk": "Kanvas tæppe",
+        "en_pt": "Sail Rug"
       },
       "send_to": [
         "vanilla",
@@ -2729,7 +3410,13 @@
         "ru_ru": "Блок татами",
         "zh_cn": "榻榻米方块",
         "it_it": "Blocco di tatami",
-        "ko_kr": "다다미 블록"
+        "ko_kr": "다다미 블록",
+        "be_by": "Блок татамі",
+        "bg_bg": "Татами блок",
+        "ca_es": "Bloc de tatami",
+        "cs_cz": "Blok tatami",
+        "da_dk": "Tatami blok",
+        "en_pt": "Block o' Padded Sails"
       },
       "send_to": [
         "vanilla",
@@ -2752,7 +3439,13 @@
         "ru_ru": "Целый мат татами",
         "zh_cn": "长榻榻米垫",
         "it_it": "Tappeto tatami intero",
-        "ko_kr": "다다미 매트"
+        "ko_kr": "다다미 매트",
+        "be_by": "Поўная татамі-мата",
+        "bg_bg": "Цяла татами постелка",
+        "ca_es": "Tatami",
+        "cs_cz": "Celá rohož tatami",
+        "da_dk": "Fuld Tatami måtte",
+        "en_pt": "Tarp o' Padded Sails"
       },
       "send_to": [
         "vanilla",
@@ -2775,7 +3468,13 @@
         "ru_ru": "Половина мата татами",
         "zh_cn": "短榻榻米垫",
         "it_it": "Tappeto tatami a metà",
-        "ko_kr": "다다미 반 매트"
+        "ko_kr": "다다미 반 매트",
+        "be_by": "Палова татамі-маты",
+        "bg_bg": "Половин татами постелка",
+        "ca_es": "Mig tatami",
+        "cs_cz": "Poloviční rohož tatami",
+        "da_dk": "Halv Tatami måtte",
+        "en_pt": "Wee Tarp o' Padded Sails"
       },
       "send_to": [
         "vanilla",
@@ -2798,7 +3497,13 @@
         "ru_ru": "Органический компост",
         "zh_cn": "有机堆肥",
         "it_it": "Composto organico",
-        "ko_kr": "유기농 퇴비"
+        "ko_kr": "유기농 퇴비",
+        "be_by": "Арганічны кампост",
+        "bg_bg": "Органичен компост",
+        "ca_es": "Compost orgànic",
+        "cs_cz": "Organický kompost",
+        "da_dk": "Økologisk kompost",
+        "en_pt": "Pile o' Garbage"
       },
       "send_to": [
         "vanilla",
@@ -2821,7 +3526,13 @@
         "ru_ru": "Плодородная почва",
         "zh_cn": "沃土",
         "it_it": "Terra fertile",
-        "ko_kr": "기름진 흙"
+        "ko_kr": "기름진 흙",
+        "be_by": "Урадлівая глеба",
+        "bg_bg": "Богата почва",
+        "ca_es": "Sòl ric",
+        "cs_cz": "Úrodná půda",
+        "da_dk": "Rig Jord",
+        "en_pt": "Rich Filth"
       },
       "send_to": [
         "vanilla",
@@ -2844,7 +3555,13 @@
         "ru_ru": "Плодородная пашня",
         "zh_cn": "沃土耕地",
         "it_it": "Terra fertile zappata",
-        "ko_kr": "기름진 경작지"
+        "ko_kr": "기름진 경작지",
+        "be_by": "Урадлівая ралля",
+        "bg_bg": "Богата обработваема земя",
+        "ca_es": "Terres de cultiu de sòl ric",
+        "cs_cz": "Zoraná úrodná půda",
+        "da_dk": "Rig Jord landbrugsjord",
+        "en_pt": "Rich Trodden Filth"
       },
       "send_to": [
         "vanilla",
@@ -2867,7 +3584,13 @@
         "ru_ru": "Ящик с морковью",
         "zh_cn": "箱装胡萝卜",
         "it_it": "Cassa di carote",
-        "ko_kr": "당근 상자"
+        "ko_kr": "당근 상자",
+        "be_by": "Скрыня морквы",
+        "bg_bg": "Щайга с моркови",
+        "ca_es": "Caixa de pastanagues",
+        "cs_cz": "Bedna mrkve",
+        "da_dk": "Gulerodskasse",
+        "en_pt": "Crate o' Orange Veggies"
       },
       "send_to": [
         "vanilla",
@@ -2890,7 +3613,13 @@
         "ru_ru": "Ящик с картофелем",
         "zh_cn": "箱装马铃薯",
         "it_it": "Cassa di patate",
-        "ko_kr": "감자 상자"
+        "ko_kr": "감자 상자",
+        "be_by": "Скрыня бульбы",
+        "bg_bg": "Щайга с картофи",
+        "ca_es": "Caixa de patates",
+        "cs_cz": "Bedna brambor",
+        "da_dk": "Kartoffelkasse",
+        "en_pt": "Crate o' Taters"
       },
       "send_to": [
         "vanilla",
@@ -2913,7 +3642,13 @@
         "ru_ru": "Ящик со свёклой",
         "zh_cn": "箱装甜菜根",
         "it_it": "Cassa di barbabietole",
-        "ko_kr": "비트 상자"
+        "ko_kr": "비트 상자",
+        "be_by": "Скрыня буракоў",
+        "bg_bg": "Щайга с цвекло",
+        "ca_es": "Caixa de remolatxa",
+        "cs_cz": "Bedna červené řepy",
+        "da_dk": "Rødbedekasse",
+        "en_pt": "Crate o' Bloody Potatoes"
       },
       "send_to": [
         "vanilla",
@@ -2936,7 +3671,13 @@
         "ru_ru": "Ящик с капустой",
         "zh_cn": "箱装卷心菜",
         "it_it": "Cassa di cavoli",
-        "ko_kr": "양배추 상자"
+        "ko_kr": "양배추 상자",
+        "be_by": "Скрыня капусты",
+        "bg_bg": "Щайга със зеле",
+        "ca_es": "Caixa de cols",
+        "cs_cz": "Bedna zelí",
+        "da_dk": "Kålkasse",
+        "en_pt": "Crate o' Leafers"
       },
       "send_to": [
         "vanilla",
@@ -2959,7 +3700,13 @@
         "ru_ru": "Ящик с томатами",
         "zh_cn": "箱装番茄",
         "it_it": "Cassa di pomodori",
-        "ko_kr": "토마토 상자"
+        "ko_kr": "토마토 상자",
+        "be_by": "Скрыня памідораў",
+        "bg_bg": "Щайга с домати",
+        "ca_es": "Caixa de tomàquets",
+        "cs_cz": "Bedna rajčat",
+        "da_dk": "Tomatkasse",
+        "en_pt": "Crate o' Tomatoes"
       },
       "send_to": [
         "vanilla",
@@ -2982,7 +3729,13 @@
         "ru_ru": "Ящик с луком",
         "zh_cn": "箱装洋葱",
         "it_it": "Cassa di cipolle",
-        "ko_kr": "양파 상자"
+        "ko_kr": "양파 상자",
+        "be_by": "Скрыня цыбулі",
+        "bg_bg": "Щайга с лук",
+        "ca_es": "Caixa de cebes",
+        "cs_cz": "Bedna cibule",
+        "da_dk": "Løgkasse",
+        "en_pt": "Crate o' Stink Bulbs"
       },
       "send_to": [
         "vanilla",
@@ -3005,7 +3758,13 @@
         "ru_ru": "Рисовый тюк",
         "zh_cn": "稻穗捆",
         "it_it": "Balla di riso",
-        "ko_kr": "볏짚 더미"
+        "ko_kr": "볏짚 더미",
+        "be_by": "Цюк рысу",
+        "bg_bg": "Бала ориз",
+        "ca_es": "Bala d'arròs",
+        "cs_cz": "Balík rýže",
+        "da_dk": "Risballe",
+        "en_pt": "Bale o' Rice"
       },
       "send_to": [
         "vanilla",
@@ -3028,7 +3787,13 @@
         "ru_ru": "Мешок риса",
         "zh_cn": "袋装稻米",
         "it_it": "Sacco di riso",
-        "ko_kr": "쌀 자루"
+        "ko_kr": "쌀 자루",
+        "be_by": "Мяшок рысу",
+        "bg_bg": "Торба с ориз",
+        "ca_es": "Bossa d'arròs",
+        "cs_cz": "Pytel rýže",
+        "da_dk": "Pose ris",
+        "en_pt": "Sack o' Rice"
       },
       "send_to": [
         "vanilla",
@@ -3051,7 +3816,13 @@
         "ru_ru": "Тюк соломы",
         "zh_cn": "草捆",
         "it_it": "Balla di paglia",
-        "ko_kr": "지푸라기 묶음"
+        "ko_kr": "지푸라기 묶음",
+        "be_by": "Цюк саломы",
+        "bg_bg": "Бала слама",
+        "ca_es": "Bala de palla",
+        "cs_cz": "Balík slámy",
+        "da_dk": "Halmballe",
+        "en_pt": "Bale o' Fiber"
       },
       "send_to": [
         "vanilla",
@@ -3074,7 +3845,13 @@
         "ru_ru": "Холщовая табличка",
         "zh_cn": "粗布告示牌",
         "it_it": "Cartello di tela",
-        "ko_kr": "천 표지판"
+        "ko_kr": "천 표지판",
+        "be_by": "Палатняная шыльда",
+        "bg_bg": "Платнена табела",
+        "ca_es": "Senyal de tela",
+        "cs_cz": "Plátěná cedule",
+        "da_dk": "Lærredsskilt",
+        "en_pt": "Seal o' sails"
       },
       "send_to": [
         "vanilla",
@@ -3097,7 +3874,13 @@
         "ru_ru": "Белая холщовая табличка",
         "zh_cn": "白色粗布告示牌",
         "it_it": "Cartello di tela bianco",
-        "ko_kr": "하얀색 천 표지판"
+        "ko_kr": "하얀색 천 표지판",
+        "be_by": "Белая палатняная шыльда",
+        "bg_bg": "Бяла платнена табела",
+        "ca_es": "Senyal de tela blanca",
+        "cs_cz": "Bílá plátěná cedule",
+        "da_dk": "Hvidt lærredsskilt",
+        "en_pt": "Seal o' white sails"
       },
       "send_to": [
         "vanilla",
@@ -3120,7 +3903,13 @@
         "ru_ru": "Оранжевая холщовая табличка",
         "zh_cn": "橙色粗布告示牌",
         "it_it": "Cartello di tela arancione",
-        "ko_kr": "주황색 천 표지판"
+        "ko_kr": "주황색 천 표지판",
+        "be_by": "Аранжавая палатняная шыльда",
+        "bg_bg": "Оранжева платнена табела",
+        "ca_es": "Senyal de tela taronja",
+        "cs_cz": "Oranžová plátěná cedule",
+        "da_dk": "Orange lærredsskilt",
+        "en_pt": "Seal o' orange sails"
       },
       "send_to": [
         "vanilla",
@@ -3143,7 +3932,13 @@
         "ru_ru": "Пурпурная холщовая табличка",
         "zh_cn": "品红色粗布告示牌",
         "it_it": "Cartello di tela magenta",
-        "ko_kr": "자홍색 천 표지판"
+        "ko_kr": "자홍색 천 표지판",
+        "be_by": "Пурпурная палатняная шыльда",
+        "bg_bg": "Пурпурна платнена табела",
+        "ca_es": "Senyal de tela magenta",
+        "cs_cz": "Purpurová plátěná cedule",
+        "da_dk": "Magenta lærredsskilt",
+        "en_pt": "Seal o' magenta sails"
       },
       "send_to": [
         "vanilla",
@@ -3166,7 +3961,13 @@
         "ru_ru": "Голубая холщовая табличка",
         "zh_cn": "淡蓝色粗布告示牌",
         "it_it": "Cartello di tela azzurro",
-        "ko_kr": "하늘색 천 표지판"
+        "ko_kr": "하늘색 천 표지판",
+        "be_by": "Блакітная палатняная шыльда",
+        "bg_bg": "Светлосиня платнена табела",
+        "ca_es": "Senyal de tela blau cel",
+        "cs_cz": "Světle modrá plátěná cedule",
+        "da_dk": "Lyseblåt lærredsskilt",
+        "en_pt": "Seal o' light blue sails"
       },
       "send_to": [
         "vanilla",
@@ -3189,7 +3990,13 @@
         "ru_ru": "Жёлтая холщовая табличка",
         "zh_cn": "黄色粗布告示牌",
         "it_it": "Cartello di tela giallo",
-        "ko_kr": "노란색 천 표지판"
+        "ko_kr": "노란색 천 표지판",
+        "be_by": "Жоўтая палатняная шыльда",
+        "bg_bg": "Жълта платнена табела",
+        "ca_es": "Senyal de tela groga",
+        "cs_cz": "Žlutá plátěná cedule",
+        "da_dk": "Gult lærredsskilt",
+        "en_pt": "Seal o' yellow sails"
       },
       "send_to": [
         "vanilla",
@@ -3212,7 +4019,13 @@
         "ru_ru": "Лаймовая холщовая табличка",
         "zh_cn": "黄绿色粗布告示牌",
         "it_it": "Cartello di tela lime",
-        "ko_kr": "연두색 천 표지판"
+        "ko_kr": "연두색 천 표지판",
+        "be_by": "Лаймавая палатняная шыльда",
+        "bg_bg": "Жълто-зелена платнена табела",
+        "ca_es": "Senyal de tela llima",
+        "cs_cz": "Limetková plátěná cedule",
+        "da_dk": "Lime lærredsskilt",
+        "en_pt": "Seal o' lime sails"
       },
       "send_to": [
         "vanilla",
@@ -3235,7 +4048,13 @@
         "ru_ru": "Розовая холщовая табличка",
         "zh_cn": "粉红色粗布告示牌",
         "it_it": "Cartello di tela rosa",
-        "ko_kr": "분홍색 천 표지판"
+        "ko_kr": "분홍색 천 표지판",
+        "be_by": "Ружовая палатняная шыльда",
+        "bg_bg": "Розова платнена табела",
+        "ca_es": "Senyal de tela rosa",
+        "cs_cz": "Růžová plátěná cedule",
+        "da_dk": "Lyserødt lærredsskilt",
+        "en_pt": "Seal o' pink sails"
       },
       "send_to": [
         "vanilla",
@@ -3258,7 +4077,14 @@
         "ru_ru": "Серая холщовая табличка",
         "zh_cn": "灰色粗布告示牌",
         "it_it": "Cartello di tela grigio",
-        "ko_kr": "회색 천 표지판"
+        "ko_kr": "회색 천 표지판",
+        "be_by": "Шэрая палатняная шыльда",
+        "bg_bg": "Сива платнена табела",
+        "ca_es": "Senyal de tela grisa",
+        "cs_cz": "Šedá plátěná cedule",
+        "da_dk": "Grå lærredsskilt",
+        "en_nz": "Grey Canvas Sign",
+        "en_pt": "Seal o' gray sails"
       },
       "send_to": [
         "vanilla",
@@ -3281,7 +4107,14 @@
         "ru_ru": "Светло-серая холщовая табличка",
         "zh_cn": "淡灰色粗布告示牌",
         "it_it": "Cartello di tela grigio chiaro",
-        "ko_kr": "회백색 천 표지판"
+        "ko_kr": "회백색 천 표지판",
+        "be_by": "Светла-шэрая палатняная шыльда",
+        "bg_bg": "Светлосива платнена табела",
+        "ca_es": "Senyal de tela gris clar",
+        "cs_cz": "Světle šedá plátěná cedule",
+        "da_dk": "Lysegrå lærredsskilt",
+        "en_nz": "Light Grey Canvas Sign",
+        "en_pt": "Seal o' light gray sails"
       },
       "send_to": [
         "vanilla",
@@ -3304,7 +4137,13 @@
         "ru_ru": "Бирюзовая холщовая табличка",
         "zh_cn": "青色粗布告示牌",
         "it_it": "Cartello di tela ciano",
-        "ko_kr": "청록색 천 표지판"
+        "ko_kr": "청록색 천 표지판",
+        "be_by": "Бірузовая палатняная шыльда",
+        "bg_bg": "Синьо-зелена платнена табела",
+        "ca_es": "Senyal de tela cian",
+        "cs_cz": "Azurová plátěná cedule",
+        "da_dk": "Cyan lærredsskilt",
+        "en_pt": "Seal o' cyan sails"
       },
       "send_to": [
         "vanilla",
@@ -3327,7 +4166,13 @@
         "ru_ru": "Фиолетовая холщовая табличка",
         "zh_cn": "紫色粗布告示牌",
         "it_it": "Cartello di tela viola",
-        "ko_kr": "보라색 천 표지판"
+        "ko_kr": "보라색 천 표지판",
+        "be_by": "Фіялетавая палатняная шыльда",
+        "bg_bg": "Лилава платнена табела",
+        "ca_es": "Senyal de tela lila",
+        "cs_cz": "Fialová plátěná cedule",
+        "da_dk": "Lilla lærredsskilt",
+        "en_pt": "Seal o' purple sails"
       },
       "send_to": [
         "vanilla",
@@ -3350,7 +4195,13 @@
         "ru_ru": "Синяя холщовая табличка",
         "zh_cn": "蓝色粗布告示牌",
         "it_it": "Cartello di tela blu",
-        "ko_kr": "파란색 천 표지판"
+        "ko_kr": "파란색 천 표지판",
+        "be_by": "Сіняя палатняная шыльда",
+        "bg_bg": "Синя платнена табела",
+        "ca_es": "Senyal de tela blava",
+        "cs_cz": "Modrá plátěná cedule",
+        "da_dk": "Blåt lærredsskilt",
+        "en_pt": "Seal o' blue sails"
       },
       "send_to": [
         "vanilla",
@@ -3373,7 +4224,13 @@
         "ru_ru": "Коричневая холщовая табличка",
         "zh_cn": "棕色粗布告示牌",
         "it_it": "Cartello di tela marrone",
-        "ko_kr": "갈색 천 표지판"
+        "ko_kr": "갈색 천 표지판",
+        "be_by": "Карычневая палатняная шыльда",
+        "bg_bg": "Кафява платнена табела",
+        "ca_es": "Senyal de tela marró",
+        "cs_cz": "Hnědá plátěná cedule",
+        "da_dk": "Brunt lærredsskilt",
+        "en_pt": "Seal o' brown sails"
       },
       "send_to": [
         "vanilla",
@@ -3396,7 +4253,13 @@
         "ru_ru": "Зелёная холщовая табличка",
         "zh_cn": "绿色粗布告示牌",
         "it_it": "Cartello di tela verde",
-        "ko_kr": "초록색 천 표지판"
+        "ko_kr": "초록색 천 표지판",
+        "be_by": "Зялёная палатняная шыльда",
+        "bg_bg": "Зелена платнена табела",
+        "ca_es": "Senyal de tela verda",
+        "cs_cz": "Zelená plátěná cedule",
+        "da_dk": "Grønt lærredsskilt",
+        "en_pt": "Seal o' green sails"
       },
       "send_to": [
         "vanilla",
@@ -3419,7 +4282,13 @@
         "ru_ru": "Красная холщовая табличка",
         "zh_cn": "红色粗布告示牌",
         "it_it": "Cartello di tela rosso",
-        "ko_kr": "빨간색 천 표지판"
+        "ko_kr": "빨간색 천 표지판",
+        "be_by": "Чырвоная палатняная шыльда",
+        "bg_bg": "Червена платнена табела",
+        "ca_es": "Senyal de tela vermella",
+        "cs_cz": "Červená plátěná cedule",
+        "da_dk": "Rødt lærredsskilt",
+        "en_pt": "Seal o' red sails"
       },
       "send_to": [
         "vanilla",
@@ -3442,7 +4311,13 @@
         "ru_ru": "Чёрная холщовая табличка",
         "zh_cn": "黑色粗布告示牌",
         "it_it": "Cartello di tela nero",
-        "ko_kr": "검은색 천 표지판"
+        "ko_kr": "검은색 천 표지판",
+        "be_by": "Чорная палатняная шыльда",
+        "bg_bg": "Черна платнена табела",
+        "ca_es": "Senyal de tela negra",
+        "cs_cz": "Černá plátěná cedule",
+        "da_dk": "Sort lærredsskilt",
+        "en_pt": "Seal o' black sails"
       },
       "send_to": [
         "vanilla",
@@ -3461,7 +4336,10 @@
         "pt_br": "Placa de Lona de Parede",
         "ru_ru": "Настенная холщовая табличка",
         "zh_cn": "墙上的粗布告示牌",
-        "ko_kr": "벽 천 표지판"
+        "ko_kr": "벽 천 표지판",
+        "bg_bg": "Платнена табела на стена",
+        "cs_cz": "Plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' sails"
       },
       "send_to": [
         "vanilla",
@@ -3480,7 +4358,10 @@
         "pt_br": "Placa de Lona Branca de Parede",
         "ru_ru": "Белая настенная холщовая табличка",
         "zh_cn": "墙上的白色粗布告示牌",
-        "ko_kr": "하얀색 벽 천 표지판"
+        "ko_kr": "하얀색 벽 천 표지판",
+        "bg_bg": "Бяла платнена табела на стена",
+        "cs_cz": "Bílá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' white sails"
       },
       "send_to": [
         "vanilla",
@@ -3499,7 +4380,10 @@
         "pt_br": "Placa de Lona Laranja de Parede",
         "ru_ru": "Оранжевая настенная холщовая табличка",
         "zh_cn": "墙上的橙色粗布告示牌",
-        "ko_kr": "주황색 벽 천 표지판"
+        "ko_kr": "주황색 벽 천 표지판",
+        "bg_bg": "Оранжева платнена табела на стена",
+        "cs_cz": "Oranžová plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' orange sails"
       },
       "send_to": [
         "vanilla",
@@ -3518,7 +4402,10 @@
         "pt_br": "Placa de Lona Magenta de Parede",
         "ru_ru": "Пурпурная настенная холщовая табличка",
         "zh_cn": "墙上的品红色粗布告示牌",
-        "ko_kr": "자홍색 벽 천 표지판"
+        "ko_kr": "자홍색 벽 천 표지판",
+        "bg_bg": "Пурпурна платнена табела на стена",
+        "cs_cz": "Purpurová plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' magenta sails"
       },
       "send_to": [
         "vanilla",
@@ -3537,7 +4424,10 @@
         "pt_br": "Placa de Lona Azul-Clara de Parede",
         "ru_ru": "Голубая настенная холщовая табличка",
         "zh_cn": "墙上的淡蓝色粗布告示牌",
-        "ko_kr": "하늘색 벽 천 표지판"
+        "ko_kr": "하늘색 벽 천 표지판",
+        "bg_bg": "Светлосиня платнена табела на стена",
+        "cs_cz": "Světle modrá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' light blue sails"
       },
       "send_to": [
         "vanilla",
@@ -3556,7 +4446,10 @@
         "pt_br": "Placa de Lona Amarela de Parede",
         "ru_ru": "Жёлтая настенная холщовая табличка",
         "zh_cn": "墙上的黄色粗布告示牌",
-        "ko_kr": "노란색 벽 천 표지판"
+        "ko_kr": "노란색 벽 천 표지판",
+        "bg_bg": "Жълта платнена табела на стена",
+        "cs_cz": "Žlutá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' yellow sails"
       },
       "send_to": [
         "vanilla",
@@ -3575,7 +4468,10 @@
         "pt_br": "Placa de Lona Verde-Limão de Parede",
         "ru_ru": "Лаймовая настенная холщовая табличка",
         "zh_cn": "墙上的黄绿色粗布告示牌",
-        "ko_kr": "연두색 벽 천 표지판"
+        "ko_kr": "연두색 벽 천 표지판",
+        "bg_bg": "Жълто-зелена платнена табела на стена",
+        "cs_cz": "Limetková plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' lime sails"
       },
       "send_to": [
         "vanilla",
@@ -3594,7 +4490,10 @@
         "pt_br": "Placa de Lona Rosa de Parede",
         "ru_ru": "Розовая настенная холщовая табличка",
         "zh_cn": "墙上的粉红色粗布告示牌",
-        "ko_kr": "분홍색 벽 천 표지판"
+        "ko_kr": "분홍색 벽 천 표지판",
+        "bg_bg": "Розова платнена табела на стена",
+        "cs_cz": "Růžová plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' pink sails"
       },
       "send_to": [
         "vanilla",
@@ -3613,7 +4512,10 @@
         "pt_br": "Placa de Lona Cinza de Parede",
         "ru_ru": "Серая настенная холщовая табличка",
         "zh_cn": "墙上的灰色粗布告示牌",
-        "ko_kr": "회색 벽 천 표지판"
+        "ko_kr": "회색 벽 천 표지판",
+        "bg_bg": "Сива платнена табела на стена",
+        "cs_cz": "Šedá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' gray sails"
       },
       "send_to": [
         "vanilla",
@@ -3632,7 +4534,10 @@
         "pt_br": "Placa de Lona Cinza-Claro de Parede",
         "ru_ru": "Светло-серая настенная холщовая табличка",
         "zh_cn": "墙上的淡灰色粗布告示牌",
-        "ko_kr": "회백색 벽 천 표지판"
+        "ko_kr": "회백색 벽 천 표지판",
+        "bg_bg": "Светлосива платнена табела на стена",
+        "cs_cz": "Světle šedá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' light gray sails"
       },
       "send_to": [
         "vanilla",
@@ -3651,7 +4556,10 @@
         "pt_br": "Placa de Lona Ciano de Parede",
         "ru_ru": "Бирюзовая настенная холщовая табличка",
         "zh_cn": "墙上的青色粗布告示牌",
-        "ko_kr": "청록색 벽 천 표지판"
+        "ko_kr": "청록색 벽 천 표지판",
+        "bg_bg": "Синьо-зелена платнена табела на стена",
+        "cs_cz": "Azurová plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' cyan sails"
       },
       "send_to": [
         "vanilla",
@@ -3670,7 +4578,10 @@
         "pt_br": "Placa de Lona Roxa de Parede",
         "ru_ru": "Фиолетовая настенная холщовая табличка",
         "zh_cn": "墙上的紫色粗布告示牌",
-        "ko_kr": "보라색 벽 천 표지판"
+        "ko_kr": "보라색 벽 천 표지판",
+        "bg_bg": "Лилава платнена табела на стена",
+        "cs_cz": "Fialová plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' purple sails"
       },
       "send_to": [
         "vanilla",
@@ -3689,7 +4600,10 @@
         "pt_br": "Placa de Lona Azul de Parede",
         "ru_ru": "Синяя настенная холщовая табличка",
         "zh_cn": "墙上的蓝色粗布告示牌",
-        "ko_kr": "파란색 벽 천 표지판"
+        "ko_kr": "파란색 벽 천 표지판",
+        "bg_bg": "Синя платнена табела на стена",
+        "cs_cz": "Modrá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' blue sails"
       },
       "send_to": [
         "vanilla",
@@ -3708,7 +4622,10 @@
         "pt_br": "Placa de Lona Marrom de Parede",
         "ru_ru": "Коричневая настенная холщовая табличка",
         "zh_cn": "墙上的棕色粗布告示牌",
-        "ko_kr": "갈색 벽 천 표지판"
+        "ko_kr": "갈색 벽 천 표지판",
+        "bg_bg": "Кафява платнена табела на стена",
+        "cs_cz": "Hnědá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' brown sails"
       },
       "send_to": [
         "vanilla",
@@ -3727,7 +4644,10 @@
         "pt_br": "Placa de Lona Verde de Parede",
         "ru_ru": "Зелёная настенная холщовая табличка",
         "zh_cn": "墙上的绿色粗布告示牌",
-        "ko_kr": "초록색 벽 천 표지판"
+        "ko_kr": "초록색 벽 천 표지판",
+        "bg_bg": "Зелена платнена табела на стена",
+        "cs_cz": "Zelená plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' green sails"
       },
       "send_to": [
         "vanilla",
@@ -3746,7 +4666,10 @@
         "pt_br": "Placa de Lona Vermelha de Parede",
         "ru_ru": "Красная настенная холщовая табличка",
         "zh_cn": "墙上的红色粗布告示牌",
-        "ko_kr": "빨간색 벽 천 표지판"
+        "ko_kr": "빨간색 벽 천 표지판",
+        "bg_bg": "Червена платнена табела на стена",
+        "cs_cz": "Červená plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' red sails"
       },
       "send_to": [
         "vanilla",
@@ -3765,7 +4688,10 @@
         "pt_br": "Placa de Lona Preta de Parede",
         "ru_ru": "Чёрная настенная холщовая табличка",
         "zh_cn": "墙上的黑色粗布告示牌",
-        "ko_kr": "검은색 벽 천 표지판"
+        "ko_kr": "검은색 벽 천 표지판",
+        "bg_bg": "Черна платнена табела на стена",
+        "cs_cz": "Černá plátěná nástěnná cedule",
+        "en_pt": "Wall seal o' black sails"
       },
       "send_to": [
         "vanilla",
@@ -3788,7 +4714,12 @@
         "ru_ru": "Подвесная холщовая табличка",
         "zh_cn": "悬挂式粗布告示牌",
         "it_it": "Cartello di tela pensile",
-        "ko_kr": "매다는 천 표지판"
+        "ko_kr": "매다는 천 표지판",
+        "be_by": "Падвесная палатняная шыльда",
+        "bg_bg": "Висяща платнена табела",
+        "cs_cz": "Závěsná plátěná cedule",
+        "da_dk": "Hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' sails"
       },
       "send_to": [
         "vanilla",
@@ -3811,7 +4742,12 @@
         "ru_ru": "Белая подвесная холщовая табличка",
         "zh_cn": "悬挂式白色粗布告示牌",
         "it_it": "Cartello di tela bianco pensile",
-        "ko_kr": "하얀색 매다는 천 표지판"
+        "ko_kr": "하얀색 매다는 천 표지판",
+        "be_by": "Белая падвесная палатняная шыльда",
+        "bg_bg": "Бяла висяща платнена табела",
+        "cs_cz": "Bílá závěsná plátěná cedule",
+        "da_dk": "Hvidt hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' white sails"
       },
       "send_to": [
         "vanilla",
@@ -3834,7 +4770,12 @@
         "ru_ru": "Оранжевая подвесная холщовая табличка",
         "zh_cn": "悬挂式橙色粗布告示牌",
         "it_it": "Cartello di tela arancione",
-        "ko_kr": "주황색 매다는 천 표지판"
+        "ko_kr": "주황색 매다는 천 표지판",
+        "be_by": "Аранжавая падвесная палатняная шыльда",
+        "bg_bg": "Оранжева висяща платнена табела",
+        "cs_cz": "Oranžová závěsná plátěná cedule",
+        "da_dk": "Orange hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' orange sails"
       },
       "send_to": [
         "vanilla",
@@ -3857,7 +4798,12 @@
         "ru_ru": "Пурпурная подвесная холщовая табличка",
         "zh_cn": "悬挂式品红色粗布告示牌",
         "it_it": "Cartello di tela magenta pensile",
-        "ko_kr": "자홍색 매다는 천 표지판"
+        "ko_kr": "자홍색 매다는 천 표지판",
+        "be_by": "Пурпурная падвесная палатняная шыльда",
+        "bg_bg": "Пурпурна висяща платнена табела",
+        "cs_cz": "Purpurová závěsná plátěná cedule",
+        "da_dk": "Magenta hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' magenta sails"
       },
       "send_to": [
         "vanilla",
@@ -3880,7 +4826,12 @@
         "ru_ru": "Голубая подвесная холщовая табличка",
         "zh_cn": "悬挂式淡蓝色粗布告示牌",
         "it_it": "Cartello di tela azzurro pensile",
-        "ko_kr": "하늘색 매다는 천 표지판"
+        "ko_kr": "하늘색 매다는 천 표지판",
+        "be_by": "Блакітная падвесная палатняная шыльда",
+        "bg_bg": "Светлосиня висяща платнена табела",
+        "cs_cz": "Světle modrá závěsná plátěná cedule",
+        "da_dk": "Lyseblåt hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' light blue sails"
       },
       "send_to": [
         "vanilla",
@@ -3903,7 +4854,12 @@
         "ru_ru": "Жёлтая подвесная холщовая табличка",
         "zh_cn": "悬挂式黄色粗布告示牌",
         "it_it": "Cartello di tela giallo pensile",
-        "ko_kr": "노란색 매다는 천 표지판"
+        "ko_kr": "노란색 매다는 천 표지판",
+        "be_by": "Жоўтая падвесная палатняная шыльда",
+        "bg_bg": "Жълта висяща платнена табела",
+        "cs_cz": "Žlutá závěsná plátěná cedule",
+        "da_dk": "Gult hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' yellow sails"
       },
       "send_to": [
         "vanilla",
@@ -3926,7 +4882,12 @@
         "ru_ru": "Лаймовая подвесная холщовая табличка",
         "zh_cn": "悬挂式黄绿色粗布告示牌",
         "it_it": "Cartello di tela lime pensile",
-        "ko_kr": "연두색 매다는 천 표지판"
+        "ko_kr": "연두색 매다는 천 표지판",
+        "be_by": "Лаймавая падвесная палатняная шыльда",
+        "bg_bg": "Жълто-зелена висяща платнена табела",
+        "cs_cz": "Limetková závěsná plátěná cedule",
+        "da_dk": "Lime hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' lime sails"
       },
       "send_to": [
         "vanilla",
@@ -3949,7 +4910,12 @@
         "ru_ru": "Розовая подвесная холщовая табличка",
         "zh_cn": "悬挂式粉红色粗布告示牌",
         "it_it": "Cartello di tela rosa pensile",
-        "ko_kr": "분홍색 매다는 천 표지판"
+        "ko_kr": "분홍색 매다는 천 표지판",
+        "be_by": "Ружовая падвесная палатняная шыльда",
+        "bg_bg": "Розова висяща платнена табела",
+        "cs_cz": "Růžová závěsná plátěná cedule",
+        "da_dk": "Pink hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' pink sails"
       },
       "send_to": [
         "vanilla",
@@ -3972,7 +4938,13 @@
         "ru_ru": "Серая подвесная холщовая табличка",
         "zh_cn": "悬挂式灰色粗布告示牌",
         "it_it": "Cartello di tela grigio pensile",
-        "ko_kr": "회색 매다는 천 표지판"
+        "ko_kr": "회색 매다는 천 표지판",
+        "be_by": "Шэрая падвесная палатняная шыльда",
+        "bg_bg": "Сива висяща платнена табела",
+        "cs_cz": "Šedá závěsná plátěná cedule",
+        "da_dk": "Grå hængende lærredsskilt",
+        "en_nz": "Grey Hanging Canvas Sign",
+        "en_pt": "Danglin' seal o' gray sails"
       },
       "send_to": [
         "vanilla",
@@ -3995,7 +4967,13 @@
         "ru_ru": "Светло-серая подвесная холщовая табличка",
         "zh_cn": "悬挂式淡灰色粗布告示牌",
         "it_it": "Cartello di tela grigio chiaro pensile",
-        "ko_kr": "회백색 매다는 천 표지판"
+        "ko_kr": "회백색 매다는 천 표지판",
+        "be_by": "Светла-шэрая падвесная палатняная шыльда",
+        "bg_bg": "Светлосива висяща платнена табела",
+        "cs_cz": "Světle šedá závěsná plátěná cedule",
+        "da_dk": "Lysegrå hængende lærredsskilt",
+        "en_nz": "Light Grey Hanging Canvas Sign",
+        "en_pt": "Danglin' seal o' light gray sails"
       },
       "send_to": [
         "vanilla",
@@ -4018,7 +4996,12 @@
         "ru_ru": "Бирюзовая подвесная холщовая табличка",
         "zh_cn": "悬挂式青色粗布告示牌",
         "it_it": "Cartello di tela ciano pensile",
-        "ko_kr": "청록색 매다는 천 표지판"
+        "ko_kr": "청록색 매다는 천 표지판",
+        "be_by": "Бірузовая падвесная палатняная шыльда",
+        "bg_bg": "Синьо-зелена висяща платнена табела",
+        "cs_cz": "Azurová závěsná plátěná cedule",
+        "da_dk": "Cyan hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' cyan sails"
       },
       "send_to": [
         "vanilla",
@@ -4041,7 +5024,12 @@
         "ru_ru": "Фиолетовая подвесная холщовая табличка",
         "zh_cn": "悬挂式紫色粗布告示牌",
         "it_it": "Cartello di tela viola pensile",
-        "ko_kr": "보라색 매다는 천 표지판"
+        "ko_kr": "보라색 매다는 천 표지판",
+        "be_by": "Фіялетавая падвесная палатняная шыльда",
+        "bg_bg": "Лилава висяща платнена табела",
+        "cs_cz": "Fialová závěsná plátěná cedule",
+        "da_dk": "Lilla hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' purple sails"
       },
       "send_to": [
         "vanilla",
@@ -4064,7 +5052,12 @@
         "ru_ru": "Синяя подвесная холщовая табличка",
         "zh_cn": "悬挂式蓝色粗布告示牌",
         "it_it": "Cartello di tela blu pensile",
-        "ko_kr": "파란색 매다는 천 표지판"
+        "ko_kr": "파란색 매다는 천 표지판",
+        "be_by": "Сіняя падвесная палатняная шыльда",
+        "bg_bg": "Синя висяща платнена табела",
+        "cs_cz": "Modrá závěsná plátěná cedule",
+        "da_dk": "Blåt hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' blue sails"
       },
       "send_to": [
         "vanilla",
@@ -4087,7 +5080,12 @@
         "ru_ru": "Коричневая подвесная холщовая табличка",
         "zh_cn": "悬挂式棕色粗布告示牌",
         "it_it": "Cartello di tela marrone pensile",
-        "ko_kr": "갈색 매다는 천 표지판"
+        "ko_kr": "갈색 매다는 천 표지판",
+        "be_by": "Карычневая падвесная палатняная шыльда",
+        "bg_bg": "Кафява висяща платнена табела",
+        "cs_cz": "Hnědá závěsná plátěná cedule",
+        "da_dk": "Brunt hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' brown sails"
       },
       "send_to": [
         "vanilla",
@@ -4110,7 +5108,12 @@
         "ru_ru": "Зелёная подвесная холщовая табличка",
         "zh_cn": "悬挂式绿色粗布告示牌",
         "it_it": "Cartello di tela verde pensile",
-        "ko_kr": "초록색 매다는 천 표지판"
+        "ko_kr": "초록색 매다는 천 표지판",
+        "be_by": "Зялёная падвесная палатняная шыльда",
+        "bg_bg": "Зелена висяща платнена табела",
+        "cs_cz": "Zelená závěsná plátěná cedule",
+        "da_dk": "Grønt hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' green sails"
       },
       "send_to": [
         "vanilla",
@@ -4133,7 +5136,12 @@
         "ru_ru": "Красная подвесная холщовая табличка",
         "zh_cn": "悬挂式红色粗布告示牌",
         "it_it": "Cartello di tela rosso pensile",
-        "ko_kr": "빨간색 매다는 천 표지판"
+        "ko_kr": "빨간색 매다는 천 표지판",
+        "be_by": "Чырвоная падвесная палатняная шыльда",
+        "bg_bg": "Червена висяща платнена табела",
+        "cs_cz": "Červená závěsná plátěná cedule",
+        "da_dk": "Rødt hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' red sails"
       },
       "send_to": [
         "vanilla",
@@ -4156,7 +5164,12 @@
         "ru_ru": "Чёрная подвесная холщовая табличка",
         "zh_cn": "悬挂式黑色粗布告示牌",
         "it_it": "Cartello di tela nero pensile",
-        "ko_kr": "검은색 매다는 천 표지판"
+        "ko_kr": "검은색 매다는 천 표지판",
+        "be_by": "Чорная падвесная палатняная шыльда",
+        "bg_bg": "Черна висяща платнена табела",
+        "cs_cz": "Černá závěsná plátěná cedule",
+        "da_dk": "Sort hængende lærredsskilt",
+        "en_pt": "Danglin' seal o' black sails"
       },
       "send_to": [
         "vanilla",
@@ -4175,7 +5188,10 @@
         "pt_br": "Placa Suspensa de Lona de Parede",
         "ru_ru": "Настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式粗布告示牌",
-        "ko_kr": "벽 매다는 천 표지판"
+        "ko_kr": "벽 매다는 천 표지판",
+        "bg_bg": "Висяща платнена табела на стена",
+        "cs_cz": "Nástěnná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' sails"
       },
       "send_to": [
         "vanilla",
@@ -4194,7 +5210,10 @@
         "pt_br": "Placa Suspensa de Lona Branca de Parede",
         "ru_ru": "Белая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式白色粗布告示牌",
-        "ko_kr": "하얀색 벽 매다는 천 표지판"
+        "ko_kr": "하얀색 벽 매다는 천 표지판",
+        "bg_bg": "Бяла висяща платнена табела на стена",
+        "cs_cz": "Bílá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' white sails"
       },
       "send_to": [
         "vanilla",
@@ -4213,7 +5232,10 @@
         "pt_br": "Placa Suspensa de Lona Laranja de Parede",
         "ru_ru": "Оранжевая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式橙色粗布告示牌",
-        "ko_kr": "주황색 벽 매다는 천 표지판"
+        "ko_kr": "주황색 벽 매다는 천 표지판",
+        "bg_bg": "Оранжева висяща платнена табела на стена",
+        "cs_cz": "Oranžová závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' orange sails"
       },
       "send_to": [
         "vanilla",
@@ -4232,7 +5254,10 @@
         "pt_br": "Placa Suspensa de Lona Magenta de Parede",
         "ru_ru": "Пурпурная настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式品红色粗布告示牌",
-        "ko_kr": "자홍색 벽 매다는 천 표지판"
+        "ko_kr": "자홍색 벽 매다는 천 표지판",
+        "bg_bg": "Пурпурна висяща платнена табела на стена",
+        "cs_cz": "Purpurová závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' magenta sails"
       },
       "send_to": [
         "vanilla",
@@ -4251,7 +5276,10 @@
         "pt_br": "Placa Suspensa de Lona Azul-Clara de Parede",
         "ru_ru": "Голубая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式淡蓝色粗布告示牌",
-        "ko_kr": "하늘색 벽 매다는 천 표지판"
+        "ko_kr": "하늘색 벽 매다는 천 표지판",
+        "bg_bg": "Светлосиня висяща платнена табела на стена",
+        "cs_cz": "Světle modrá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' light blue sails"
       },
       "send_to": [
         "vanilla",
@@ -4270,7 +5298,10 @@
         "pt_br": "Placa Suspensa de Lona Amarela de Parede",
         "ru_ru": "Жёлтая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式黄色粗布告示牌",
-        "ko_kr": "노란색 벽 매다는 천 표지판"
+        "ko_kr": "노란색 벽 매다는 천 표지판",
+        "bg_bg": "Жълта висяща платнена табела на стена",
+        "cs_cz": "Žlutá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' yellow sails"
       },
       "send_to": [
         "vanilla",
@@ -4289,7 +5320,10 @@
         "pt_br": "Placa Suspensa de Lona Verde-Limão de Parede",
         "ru_ru": "Лаймовая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式黄绿色粗布告示牌",
-        "ko_kr": "연두색 벽 매다는 천 표지판"
+        "ko_kr": "연두색 벽 매다는 천 표지판",
+        "bg_bg": "Жълто-зелена висяща платнена табела на стена",
+        "cs_cz": "Limetková závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' lime sails"
       },
       "send_to": [
         "vanilla",
@@ -4308,7 +5342,10 @@
         "pt_br": "Placa Suspensa de Lona Rosa de Parede",
         "ru_ru": "Розовая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式粉红色粗布告示牌",
-        "ko_kr": "분홍색 벽 매다는 천 표지판"
+        "ko_kr": "분홍색 벽 매다는 천 표지판",
+        "bg_bg": "Розова висяща платнена табела на стена",
+        "cs_cz": "Růžová závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' pink sails"
       },
       "send_to": [
         "vanilla",
@@ -4327,7 +5364,10 @@
         "pt_br": "Placa Suspensa de Lona Cinza de Parede",
         "ru_ru": "Серая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式灰色粗布告示牌",
-        "ko_kr": "회색 벽 매다는 천 표지판"
+        "ko_kr": "회색 벽 매다는 천 표지판",
+        "bg_bg": "Сива висяща платнена табела на стена",
+        "cs_cz": "Šedá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' gray sails"
       },
       "send_to": [
         "vanilla",
@@ -4346,7 +5386,10 @@
         "pt_br": "Placa Suspensa de Lona Cinza-Claro de Parede",
         "ru_ru": "Светло-серая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式淡灰色粗布告示牌",
-        "ko_kr": "회백색 벽 매다는 천 표지판"
+        "ko_kr": "회백색 벽 매다는 천 표지판",
+        "bg_bg": "Светлосива висяща платнена табела на стена",
+        "cs_cz": "Světle šedá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' light gray sails"
       },
       "send_to": [
         "vanilla",
@@ -4365,7 +5408,10 @@
         "pt_br": "Placa Suspensa de Lona Ciano de Parede",
         "ru_ru": "Бирюзовая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式青色粗布告示牌",
-        "ko_kr": "청록색 벽 매다는 천 표지판"
+        "ko_kr": "청록색 벽 매다는 천 표지판",
+        "bg_bg": "Синьо-зелена висяща платнена табела на стена",
+        "cs_cz": "Azurová závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' cyan sails"
       },
       "send_to": [
         "vanilla",
@@ -4384,7 +5430,10 @@
         "pt_br": "Placa Suspensa de Lona Roxa de Parede",
         "ru_ru": "Фиолетовая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式紫色粗布告示牌",
-        "ko_kr": "보라색 벽 매다는 천 표지판"
+        "ko_kr": "보라색 벽 매다는 천 표지판",
+        "bg_bg": "Лилава висяща платнена табела на стена",
+        "cs_cz": "Fialová závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' purple sails"
       },
       "send_to": [
         "vanilla",
@@ -4403,7 +5452,10 @@
         "pt_br": "Placa Suspensa de Lona Azul de Parede",
         "ru_ru": "Синяя настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式蓝色粗布告示牌",
-        "ko_kr": "파란색 벽 매다는 천 표지판"
+        "ko_kr": "파란색 벽 매다는 천 표지판",
+        "bg_bg": "Синя висяща платнена табела на стена",
+        "cs_cz": "Modrá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' blue sails"
       },
       "send_to": [
         "vanilla",
@@ -4422,7 +5474,10 @@
         "pt_br": "Placa Suspensa de Lona Marrom de Parede",
         "ru_ru": "Коричневая настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式棕色粗布告示牌",
-        "ko_kr": "갈색 벽 매다는 천 표지판"
+        "ko_kr": "갈색 벽 매다는 천 표지판",
+        "bg_bg": "Кафява висяща платнена табела на стена",
+        "cs_cz": "Hnědá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' brown sails"
       },
       "send_to": [
         "vanilla",
@@ -4441,7 +5496,10 @@
         "pt_br": "Placa Suspensa de Lona Verde de Parede",
         "ru_ru": "Зелёная настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式绿色粗布告示牌",
-        "ko_kr": "초록색 벽 매다는 천 표지판"
+        "ko_kr": "초록색 벽 매다는 천 표지판",
+        "bg_bg": "Зелена висяща платнена табела на стена",
+        "cs_cz": "Zelená závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' green sails"
       },
       "send_to": [
         "vanilla",
@@ -4460,7 +5518,10 @@
         "pt_br": "Placa Suspensa de Lona Vermelha de Parede",
         "ru_ru": "Красная настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式红色粗布告示牌",
-        "ko_kr": "빨간색 벽 매다는 천 표지판"
+        "ko_kr": "빨간색 벽 매다는 천 표지판",
+        "bg_bg": "Червена висяща платнена табела на стена",
+        "cs_cz": "Červená závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' red sails"
       },
       "send_to": [
         "vanilla",
@@ -4479,7 +5540,10 @@
         "pt_br": "Placa Suspensa de Lona Preta de Parede",
         "ru_ru": "Чёрная настенная подвесная холщовая табличка",
         "zh_cn": "墙上的悬挂式黑色粗布告示牌",
-        "ko_kr": "검은색 벽 매다는 천 표지판"
+        "ko_kr": "검은색 벽 매다는 천 표지판",
+        "bg_bg": "Черна висяща платнена табела на стена",
+        "cs_cz": "Černá závěsná plátěná cedule",
+        "en_pt": "Wall danglin' seal o' black sails"
       },
       "send_to": [
         "vanilla",
@@ -4502,7 +5566,13 @@
         "ru_ru": "Цветущая томатная лоза",
         "zh_cn": "萌芽的番茄藤蔓",
         "it_it": "Bacche di pomodoro in maturazione",
-        "ko_kr": "싹 틔우는 토마토"
+        "ko_kr": "싹 틔우는 토마토",
+        "be_by": "Квітучы памідор",
+        "bg_bg": "Покълваща доматена лоза",
+        "ca_es": "Cep de tomàquets creixent",
+        "cs_cz": "Rajče s poupaty",
+        "da_dk": "Spirende tomatvinstokke",
+        "en_pt": "Buddin' Tomato Vine"
       },
       "send_to": [
         "vanilla",
@@ -4525,7 +5595,13 @@
         "ru_ru": "Томатная лоза",
         "zh_cn": "番茄藤蔓",
         "it_it": "Pomodori maturi",
-        "ko_kr": "토마토 덩굴"
+        "ko_kr": "토마토 덩굴",
+        "be_by": "Памідор",
+        "bg_bg": "Доматена лоза",
+        "ca_es": "Tomàquets",
+        "cs_cz": "Rajče",
+        "da_dk": "Tomatvinstokke",
+        "en_pt": "Tomato Vine"
       },
       "send_to": [
         "vanilla",
@@ -4544,7 +5620,10 @@
         "pt_br": "Cipó de Tomates em Corda",
         "ru_ru": "Томатная лоза на верёвке",
         "zh_cn": "绳上的番茄藤蔓",
-        "ko_kr": "줄에 매달린 토마토 덩굴"
+        "ko_kr": "줄에 매달린 토마토 덩굴",
+        "bg_bg": "Доматена лоза на въже",
+        "cs_cz": "Rajče na provaze",
+        "en_pt": "Tomato Vine Tied to Rigging"
       },
       "send_to": [
         "vanilla",
@@ -4567,7 +5646,13 @@
         "ru_ru": "Капуста",
         "zh_cn": "卷心菜",
         "it_it": "Cavoli",
-        "ko_kr": "양배추"
+        "ko_kr": "양배추",
+        "be_by": "Капуста",
+        "bg_bg": "Зеле",
+        "ca_es": "Cols",
+        "cs_cz": "Zelí",
+        "da_dk": "Kål",
+        "en_pt": "Leafer Harvest"
       },
       "send_to": [
         "vanilla",
@@ -4590,7 +5675,13 @@
         "ru_ru": "Лук",
         "zh_cn": "洋葱",
         "it_it": "Cipolle",
-        "ko_kr": "양파"
+        "ko_kr": "양파",
+        "be_by": "Цыбуля",
+        "bg_bg": "Лук",
+        "ca_es": "Cebes",
+        "cs_cz": "Cibule",
+        "da_dk": "Løg",
+        "en_pt": "Stink Bulbs"
       },
       "send_to": [
         "vanilla",
@@ -4613,7 +5704,13 @@
         "ru_ru": "Посев риса",
         "zh_cn": "稻米",
         "it_it": "Coltura di riso",
-        "ko_kr": "벼"
+        "ko_kr": "벼",
+        "be_by": "Пасеў рысу",
+        "bg_bg": "Оризови посеви",
+        "ca_es": "Cultius d'arròs",
+        "cs_cz": "Rýže",
+        "da_dk": "Risafgrøder",
+        "en_pt": "Rice Harvest"
       },
       "send_to": [
         "vanilla",
@@ -4636,7 +5733,13 @@
         "ru_ru": "Рисовые паникулы",
         "zh_cn": "稻米",
         "it_it": "Colture di riso",
-        "ko_kr": "벼"
+        "ko_kr": "벼",
+        "be_by": "Каласы рысу",
+        "bg_bg": "Оризови метлици",
+        "ca_es": "Beina d'arròs",
+        "cs_cz": "Rýžové klasy",
+        "da_dk": "Risafgrøder",
+        "en_pt": "Rice Harvest"
       },
       "send_to": [
         "vanilla",
@@ -4659,7 +5762,13 @@
         "ru_ru": "Колония коричневых грибов",
         "zh_cn": "棕色蘑菇菌落",
         "it_it": "Colonia di funghi marroni",
-        "ko_kr": "갈색 버섯 군집"
+        "ko_kr": "갈색 버섯 군집",
+        "be_by": "Калонія баравікоў",
+        "bg_bg": "Колония от кафяви гъби",
+        "ca_es": "Colònia de bolets marrons",
+        "cs_cz": "Kolonie hnědých hub",
+        "da_dk": "Brun svampekoloni",
+        "en_pt": "Infestation o' Tarnished Shrooms"
       },
       "send_to": [
         "vanilla",
@@ -4682,7 +5791,13 @@
         "ru_ru": "Колония красных грибов",
         "zh_cn": "红色蘑菇菌落",
         "it_it": "Colonia di funghi rossi",
-        "ko_kr": "빨간색 버섯 군집"
+        "ko_kr": "빨간색 버섯 군집",
+        "be_by": "Калонія мухамораў",
+        "bg_bg": "Колония от червени гъби",
+        "ca_es": "Colònia de bolets vermells ",
+        "cs_cz": "Kolonie červených hub",
+        "da_dk": "Rød svampekoloni",
+        "en_pt": "Infestation o' Scarlet Shrooms"
       },
       "send_to": [
         "vanilla",
@@ -4705,7 +5820,13 @@
         "ru_ru": "Песчаный куст",
         "zh_cn": "沙生灌木",
         "it_it": "Arbusto sabbioso",
-        "ko_kr": "거친 관목"
+        "ko_kr": "거친 관목",
+        "be_by": "Пустынны куст",
+        "bg_bg": "Пясъчен храст",
+        "ca_es": "Arbust sorrenc",
+        "cs_cz": "Písečný keř",
+        "da_dk": "Sandet busk",
+        "en_pt": "Shrub o' the Beach"
       },
       "send_to": [
         "vanilla",
@@ -4728,7 +5849,13 @@
         "ru_ru": "Дикая капуста",
         "zh_cn": "野生卷心菜",
         "it_it": "Cavolo selvatico",
-        "ko_kr": "야생 양배추"
+        "ko_kr": "야생 양배추",
+        "be_by": "Дзікая капуста",
+        "bg_bg": "Диво зеле",
+        "ca_es": "Cols silvestres",
+        "cs_cz": "Divoké zelí",
+        "da_dk": "Vildkål",
+        "en_pt": "Bush o' Green Leafs"
       },
       "send_to": [
         "vanilla",
@@ -4751,7 +5878,13 @@
         "ru_ru": "Томатный куст",
         "zh_cn": "番茄灌木",
         "it_it": "Arbusto di pomodoro",
-        "ko_kr": "야생 토마토"
+        "ko_kr": "야생 토마토",
+        "be_by": "Памідоравы куст",
+        "bg_bg": "Доматен храст",
+        "ca_es": "Tomaqueres",
+        "cs_cz": "Divoké rajče",
+        "da_dk": "Tomatbusk",
+        "en_pt": "Tomato Bramble"
       },
       "send_to": [
         "vanilla",
@@ -4774,7 +5907,13 @@
         "ru_ru": "Дикий лук",
         "zh_cn": "野生洋葱",
         "it_it": "Cipolle selvatiche",
-        "ko_kr": "야생 양파"
+        "ko_kr": "야생 양파",
+        "be_by": "Дзікая цыбуля",
+        "bg_bg": "Див лук",
+        "ca_es": "Cebes silvestres",
+        "cs_cz": "Divoká cibule",
+        "da_dk": "Vilde Løg",
+        "en_pt": "Bush o' Pink Stinkers"
       },
       "send_to": [
         "vanilla",
@@ -4797,7 +5936,13 @@
         "ru_ru": "Дикая морковь",
         "zh_cn": "野生胡萝卜",
         "it_it": "Carote selvatiche",
-        "ko_kr": "야생 당근"
+        "ko_kr": "야생 당근",
+        "be_by": "Дзікая морква",
+        "bg_bg": "Диви моркови",
+        "ca_es": "Pastanagues silvestres",
+        "cs_cz": "Divoká mrkev",
+        "da_dk": "Vild gulerod",
+        "en_pt": "Bush o' Orange Weed"
       },
       "send_to": [
         "vanilla",
@@ -4820,7 +5965,13 @@
         "ru_ru": "Дикий картофель",
         "zh_cn": "野生马铃薯",
         "it_it": "Patate selvatiche",
-        "ko_kr": "야생 감자"
+        "ko_kr": "야생 감자",
+        "be_by": "Дзікая бульба",
+        "bg_bg": "Диви картофи",
+        "ca_es": "Patates silvestres",
+        "cs_cz": "Divoká brambora",
+        "da_dk": "Vild kartoffel",
+        "en_pt": "Bush o' Flowering Tater"
       },
       "send_to": [
         "vanilla",
@@ -4843,7 +5994,13 @@
         "ru_ru": "Морская свёкла",
         "zh_cn": "海甜菜",
         "it_it": "Barbabietola di mare",
-        "ko_kr": "야생 비트"
+        "ko_kr": "야생 비트",
+        "be_by": "Дзікі бурак",
+        "bg_bg": "Диво цвекло",
+        "ca_es": "Remolatxes de mar silvestres",
+        "cs_cz": "Divoká řepa",
+        "da_dk": "Havroe",
+        "en_pt": "Buried Bloody Potato"
       },
       "send_to": [
         "vanilla",
@@ -4866,7 +6023,13 @@
         "ru_ru": "Дикий рис",
         "zh_cn": "野生稻米",
         "it_it": "Riso selvatico",
-        "ko_kr": "야생 벼"
+        "ko_kr": "야생 벼",
+        "be_by": "Дзікі рыс",
+        "bg_bg": "Див ориз",
+        "ca_es": "Arròs silvestre",
+        "cs_cz": "Divoká rýže",
+        "da_dk": "Vilde ris",
+        "en_pt": "Soggy Weed o' Rice"
       },
       "send_to": [
         "vanilla",
@@ -4889,7 +6052,13 @@
         "ru_ru": "Яблочный пирог",
         "zh_cn": "苹果派",
         "it_it": "Torta di mele",
-        "ko_kr": "사과 파이"
+        "ko_kr": "사과 파이",
+        "be_by": "Яблычны пірог",
+        "bg_bg": "Ябълков пай",
+        "ca_es": "Pastís de poma",
+        "cs_cz": "Jablečný koláč",
+        "da_dk": "Æbletærte",
+        "en_pt": "Tart o' Apple Mash"
       },
       "send_to": [
         "vanilla",
@@ -4912,7 +6081,13 @@
         "ru_ru": "Чизкейк со сладкими ягодами",
         "zh_cn": "甜浆果芝士派",
         "it_it": "Cheesecake di bacche dolci",
-        "ko_kr": "달콤한 열매 치즈케이크"
+        "ko_kr": "달콤한 열매 치즈케이크",
+        "be_by": "Ягадны чызкейк",
+        "bg_bg": "Чийзкейк с горски плодове",
+        "ca_es": "Pastís de formatge amb fruites del bosc",
+        "cs_cz": "Cheesecake s lesními plody",
+        "da_dk": "Sød bærostkage",
+        "en_pt": "Cheesy Tart o' Land Capers"
       },
       "send_to": [
         "vanilla",
@@ -4935,7 +6110,13 @@
         "ru_ru": "Шоколадный пирог",
         "zh_cn": "巧克力派",
         "it_it": "Torta di cioccolato",
-        "ko_kr": "초콜릿 파이"
+        "ko_kr": "초콜릿 파이",
+        "be_by": "Шакаладны пірог",
+        "bg_bg": "Шоколадов пай",
+        "ca_es": "Pastís de xocolata",
+        "cs_cz": "Čokoládový koláč",
+        "da_dk": "Chokolade tærte",
+        "en_pt": "Tart o' Cacao"
       },
       "send_to": [
         "vanilla",
@@ -4954,7 +6135,10 @@
         "pt_br": "Torta de Abóbora",
         "ru_ru": "Тыквенный пирог",
         "zh_cn": "南瓜派",
-        "ko_kr": "호박 파이"
+        "ko_kr": "호박 파이",
+        "bg_bg": "Тиквен пай",
+        "cs_cz": "Dýňový koláč",
+        "en_pt": "Tart o' Gourd"
       },
       "send_to": [
         "vanilla",
@@ -4992,7 +6176,13 @@
         "ru_ru": "Обжареная курица",
         "zh_cn": "烤鸡",
         "it_it": "Pollo arrosto",
-        "ko_kr": "로스트 치킨"
+        "ko_kr": "로스트 치킨",
+        "be_by": "Запечаная курыца",
+        "bg_bg": "Печено пиле",
+        "ca_es": "Pollastre rostit",
+        "cs_cz": "Pečené kuře",
+        "da_dk": "Stegt kylling",
+        "en_pt": "Stuff'd Fowl Roast"
       },
       "send_to": [
         "vanilla",
@@ -5015,7 +6205,13 @@
         "ru_ru": "Фаршированная тыква",
         "zh_cn": "填馅南瓜",
         "it_it": "Zucca ripiena",
-        "ko_kr": "속 채운 호박"
+        "ko_kr": "속 채운 호박",
+        "be_by": "Фаршыраваны гарбуз",
+        "bg_bg": "Пълнена тиква",
+        "ca_es": "Carbassa farcida",
+        "cs_cz": "Plněná dýně",
+        "da_dk": "Fyldt græskar",
+        "en_pt": "Stuff'd Gourd"
       },
       "send_to": [
         "vanilla",
@@ -5038,7 +6234,13 @@
         "ru_ru": "Ветчина в медовой глазури",
         "zh_cn": "蜜汁火腿",
         "it_it": "Prosciutto glassato al miele",
-        "ko_kr": "꿀 바른 햄"
+        "ko_kr": "꿀 바른 햄",
+        "be_by": "Вяндліна ў мядовай глазуры",
+        "bg_bg": "Шунка с медена глазура",
+        "ca_es": "Pernil glassejat amb mel",
+        "cs_cz": "Šunka v medové polevě",
+        "da_dk": "Honningglaseret skinke",
+        "en_pt": "Hog's Leg Roast"
       },
       "send_to": [
         "vanilla",
@@ -5061,7 +6263,13 @@
         "ru_ru": "Пастуший пирог",
         "zh_cn": "牧羊人派",
         "it_it": "Pasticcio di patate",
-        "ko_kr": "셰퍼드 파이"
+        "ko_kr": "셰퍼드 파이",
+        "be_by": "Пастухоўскі пірог",
+        "bg_bg": "Пастирски пай",
+        "ca_es": "Pastís de carn",
+        "cs_cz": "Pastýřský koláč",
+        "da_dk": "Hyrdekage",
+        "en_pt": "Sheep Herder's Specialty"
       },
       "send_to": [
         "vanilla",
@@ -5080,7 +6288,10 @@
         "pt_br": "Salada Brilhante",
         "ru_ru": "Блестящий салат",
         "zh_cn": "闪亮沙拉",
-        "ko_kr": "빛나는 샐러드"
+        "ko_kr": "빛나는 샐러드",
+        "bg_bg": "Сияйна салата",
+        "cs_cz": "Zářivý salát",
+        "en_pt": "Shinin' Bowl o' Veggies"
       },
       "send_to": [
         "vanilla",
@@ -5103,7 +6314,12 @@
         "ru_ru": "Ассорти из роллов",
         "zh_cn": "寿司拼盘",
         "it_it": "Rotoli di riso misti",
-        "ko_kr": "모듬 초밥"
+        "ko_kr": "모듬 초밥",
+        "be_by": "Сушы асарці",
+        "bg_bg": "Микс от оризови ролца",
+        "cs_cz": "Směs rýžových závitků",
+        "da_dk": "Risrulle-medley",
+        "en_pt": "All Kinds o' Ricey Rolls"
       },
       "send_to": [
         "vanilla",
@@ -5128,7 +6344,13 @@
         "ru_ru": "Гнилой томат",
         "zh_cn": "烂番茄",
         "it_it": "Pomodoro marcio",
-        "ko_kr": "썩은 토마토"
+        "ko_kr": "썩은 토마토",
+        "be_by": "Гнілы памідор",
+        "bg_bg": "Развален домат",
+        "ca_es": "Tomàquet podrit",
+        "cs_cz": "Zkažené rajče",
+        "da_dk": "Rådne Tomater",
+        "en_pt": "Rottin' Tomato"
       },
       "send_to": [
         "vanilla",
@@ -5201,7 +6423,13 @@
           "ru_ru": "Фермерские изыски",
           "zh_cn": "农夫乐事",
           "it_it": "Farmer's Delight",
-          "ko_kr": "Farmer's Delight"
+          "ko_kr": "Farmer's Delight",
+          "be_by": "Farmer's Delight",
+          "bg_bg": "Farmer's Delight",
+          "ca_es": "Farmer's Delight",
+          "cs_cz": "Farmer's Delight",
+          "da_dk": "Landmandsglæde",
+          "en_pt": "Farmer's Delight"
         },
         "send_to": [
           "vanilla",
@@ -5224,7 +6452,14 @@
           "ru_ru": "Вас ждёт целый мир разнообразных вкусов!",
           "zh_cn": "美味的世界在等着你！",
           "it_it": "Un mondo di sapori ti aspetta!",
-          "ko_kr": "맛의 세계가 당신을 기다립니다!"
+          "ko_kr": "맛의 세계가 당신을 기다립니다!",
+          "be_by": "Свет самых розных смакаў чакае цябе!",
+          "bg_bg": "Очаква ви свят от вкусотии!",
+          "ca_es": "Un món de sabor a l'espera!",
+          "cs_cz": "Čeká na tebe svět plný chutí!",
+          "da_dk": "En verden af smag venter på dig!",
+          "en_nz": "A world of flavour awaits you!",
+          "en_pt": "A great sea o' flavor awaits ye!"
         },
         "send_to": [
           "vanilla",
@@ -5249,7 +6484,13 @@
           "ru_ru": "Охота и собирательство",
           "zh_cn": "刀耕火种",
           "it_it": "Caccia e raccogli",
-          "ko_kr": "수렵과 채집"
+          "ko_kr": "수렵과 채집",
+          "be_by": "Палюй і збірай",
+          "bg_bg": "Лов и билки",
+          "ca_es": "Caça i recol·lecció",
+          "cs_cz": "Lov a sběr",
+          "da_dk": "Jagt og Saml",
+          "en_pt": "Plunder n' Pillage"
         },
         "send_to": [
           "vanilla",
@@ -5272,7 +6513,13 @@
           "ru_ru": "Создайте нож, чтобы добывать больше продуктов из растений и животных",
           "zh_cn": "合成一把刀来从植物和动物上获取更多资源！",
           "it_it": "Costruisci un coltello per raccogliere più beni da piante e animali",
-          "ko_kr": "식칼을 제작하여 동식물에서 아이템을 더 많이 얻으세요"
+          "ko_kr": "식칼을 제작하여 동식물에서 아이템을 더 많이 얻으세요",
+          "be_by": "Стварыце нож каб здабываць больш рэсурсаў з раслін і жывёл",
+          "bg_bg": "Направи нож, за да събереш допълнителни дреболии от животни и растения",
+          "ca_es": "Crea un ganivet per obtenir més bens de les plantes i els animals.",
+          "cs_cz": "Vyrob si nůž a získej z rostlin i zvířat více surovin",
+          "da_dk": "Lav en kniv for at fjerne ekstra gods fra planter og dyr",
+          "en_pt": "Make yerself a Dagger ta plunder more bounty from plant an' animal alike"
         },
         "send_to": [
           "vanilla",
@@ -5297,7 +6544,13 @@
           "ru_ru": "Хватаясь за соломинку",
           "zh_cn": "救命稻草",
           "it_it": "Afferrando le paglie",
-          "ko_kr": "정원 관리"
+          "ko_kr": "정원 관리",
+          "be_by": "...і за саломінку ўхопішся",
+          "bg_bg": "Схващане за слама",
+          "ca_es": "Bon cop de falç",
+          "cs_cz": "Stébla všude kolem",
+          "da_dk": "Griber efter halmstrå",
+          "en_pt": "Weavin' Rigging"
         },
         "send_to": [
           "vanilla",
@@ -5320,7 +6573,13 @@
           "ru_ru": "Срежьте траву ножом, чтобы получить солому",
           "zh_cn": "使用刀割下长草的植物以获取一些草秆",
           "it_it": "Raccogli piante erbacee e colture con un coltello per ottenere della paglia",
-          "ko_kr": "식칼로 밀, 쌀, 잔디를 베어내어 지푸라기를 얻으세요"
+          "ko_kr": "식칼로 밀, 쌀, 잔디를 베어내어 지푸라기를 얻으세요",
+          "be_by": "Збярыце траву, пшаніцу або рыс нажом, каб атрымаць салому",
+          "bg_bg": "Режете трева, жито или ориз с нож, за да съберете слама",
+          "ca_es": "Collir plantes i cultius d'herba amb un ganivet per a obtenir palla.",
+          "cs_cz": "Sklízej trávu, pšenici nebo rýži pomocí nože a získej slámu",
+          "da_dk": "Høst græs, hvede eller ris med en kniv for at samle halm",
+          "en_pt": "Stab them grasses, wheats or rices, ta gather fiber fer yer sail rig"
         },
         "send_to": [
           "vanilla",
@@ -5345,7 +6604,13 @@
           "ru_ru": "Продвинутое компостирование",
           "zh_cn": "先进堆肥",
           "it_it": "Compostaggio avanzato",
-          "ko_kr": "고급 퇴비"
+          "ko_kr": "고급 퇴비",
+          "be_by": "Перадавое кампаставанне",
+          "bg_bg": "Разширено компостиране",
+          "ca_es": "Compostatge avançat",
+          "cs_cz": "Pokročilé kompostování",
+          "da_dk": "Avanceret kompostering",
+          "en_pt": "Stinkin' ol' Landlubbin'!"
         },
         "send_to": [
           "vanilla",
@@ -5368,7 +6633,13 @@
           "ru_ru": "Разместите органический компост. Он разлагается лучше с солнцем, водой и грибами!",
           "zh_cn": "放置一些有机堆肥。要是有阳光、水和蘑菇就更好了!",
           "it_it": "Piazza qualche composto organico. Si composta meglio sotto il sole, in acqua e con i funghi!",
-          "ko_kr": "유기농 퇴비를 설치하세요. 햇빛과 물, 버섯이 분해를 돕습니다!"
+          "ko_kr": "유기농 퇴비를 설치하세요. 햇빛과 물, 버섯이 분해를 돕습니다!",
+          "be_by": "Пастаўце арганічны кампост. Сонца, вада і грыбы спрыяюць кампаставанню!",
+          "bg_bg": "Поставете Органичен компост. Компостира по-добре със слънце, вода и гъби!",
+          "ca_es": "Col·loca compost orgànic. Es composta millor amb sol, aigua i bolets!",
+          "cs_cz": "Umísti organický kompost. Na slunci, s vodou a houbami se rozkládá mnohem lépe!",
+          "da_dk": "Læg lidt organisk kompost ned. Den komposterer bedre med sol, vand og svampe!",
+          "en_pt": "Put down sum Piles o' Garbage. Ward off the stench quicker wit' sun, bilgewater an' shrooms!"
         },
         "send_to": [
           "vanilla",
@@ -5393,7 +6664,13 @@
           "ru_ru": "Растительная пища",
           "zh_cn": "植物肥料",
           "it_it": "Cibo per piante",
-          "ko_kr": "식물의 먹을거리"
+          "ko_kr": "식물의 먹을거리",
+          "be_by": "Угнаенне",
+          "bg_bg": "Зеленчукова суперхрана",
+          "ca_es": "Menjar per les plantes",
+          "cs_cz": "Výživa pro rostliny",
+          "da_dk": "Planteføde",
+          "en_pt": "Plant Grub"
         },
         "send_to": [
           "vanilla",
@@ -5416,7 +6693,13 @@
           "ru_ru": "Оставьте немного органического компоста разлагаться, пока он не превратится в плодородную почву. Грибы могут помочь!",
           "zh_cn": "有机堆肥会慢慢分解最终变成沃土，为你的农场增光添彩！",
           "it_it": "Fai decomporre un composto organico fino a quando diventa terra arricchita. I funghi potrebbero aiutare!",
-          "ko_kr": "유기농 퇴비는 더 풍요로운 농장을 만들 기름진 흙으로 분해됩니다!"
+          "ko_kr": "유기농 퇴비는 더 풍요로운 농장을 만들 기름진 흙으로 분해됩니다!",
+          "be_by": "Арганічны кампост павольна ператвараецца ў урадлівую глебу, паляпшэнне для вашага агароду!",
+          "bg_bg": "Органичният компост бавно изгнива в богата почва, голямо подобрение за вашите ферми!",
+          "ca_es": "El compost orgànic lentament es converteix en sòl ric, una millora per la teva granja!",
+          "cs_cz": "Organický kompost se postupně mění na úrodnou půdu – skvělé vylepšení pro tvá pole!",
+          "da_dk": "Økologisk kompost henfalder langsomt til Rich Soil, en opgradering til dine gårde!",
+          "en_pt": "Piles o' Garbage turn inta Rich Filth, eh? Hmph! Ain't no pirate gon' need ta improve no farm!"
         },
         "send_to": [
           "vanilla",
@@ -5441,7 +6724,13 @@
           "ru_ru": "Дикий мясник",
           "zh_cn": "狂野屠夫",
           "it_it": "Macellaio selvatico",
-          "ko_kr": "신선한 고기"
+          "ko_kr": "신선한 고기",
+          "be_by": "Дзікі мяснік",
+          "bg_bg": "Див касапин",
+          "ca_es": "Carnicer salvatge",
+          "cs_cz": "Divoký řezník",
+          "da_dk": "Vild Slagter",
+          "en_pt": "Ye Old Chop Chop"
         },
         "send_to": [
           "vanilla",
@@ -5464,7 +6753,13 @@
           "ru_ru": "Используйте нож для извлечения больших кусков мяса из Свиней",
           "zh_cn": "刀可以更精准仔细地切开动物的肉。刀劈有时候能产出更大的肉块！",
           "it_it": "Usa un coltello per estrarre tagli di carne maggiori dai maiali",
-          "ko_kr": "식칼을 이용해 돼지나 호글린에게서 햄을 얻으세요"
+          "ko_kr": "식칼을 이용해 돼지나 호글린에게서 햄을 얻으세요",
+          "be_by": "Атрымайце вяндліну з свінні або гогліна з дапамогай нажа",
+          "bg_bg": "Използвайки нож, извадете шунка от прасе или хоглин",
+          "ca_es": "Els ganivets poden recollir els materials dels animals amb més cura. Alguns poden inclús produir trossos de carn més grans!",
+          "cs_cz": "Použij nůž a získej šunku z prasat nebo hoglinů",
+          "da_dk": "Brug en kniv til at udtrække skinke fra grise eller hoglins",
+          "en_pt": "Slay them hogs or hoglins wit' yer dagger ta get a juicy cut o' Hog's Leg!"
         },
         "send_to": [
           "vanilla",
@@ -5489,7 +6784,13 @@
           "ru_ru": "Берегите пальцы",
           "zh_cn": "当心伤手……",
           "it_it": "Fai attenzione alle dita",
-          "ko_kr": "손을 조심하세요"
+          "ko_kr": "손을 조심하세요",
+          "be_by": "Беражыце пальцы!",
+          "bg_bg": "Зяпай си пръстите",
+          "ca_es": "Compte amb els dits",
+          "cs_cz": "Pozor na prsty!",
+          "da_dk": "Pas på dine fingre",
+          "en_pt": "Keep Yer Gaff Steady"
         },
         "send_to": [
           "vanilla",
@@ -5512,7 +6813,13 @@
           "ru_ru": "Держа инструмент в руках, используйте его на разделочной доске, чтобы разделать некоторые предметы",
           "zh_cn": "工具到手，在砧板上切开一些东西",
           "it_it": "Con un attrezzo in mano, usalo su un tagliere per dividere alcuni oggetti",
-          "ko_kr": "도구를 손에 들고, 도마를 사용해 아이템을 잘라보세요"
+          "ko_kr": "도구를 손에 들고, 도마를 사용해 아이템을 잘라보세요",
+          "be_by": "Трымая інструмент у руцэ, скарыстуйцеся днушкай, каб апрацаваць прадмет",
+          "bg_bg": "С инструмент в ръка, използвайте Дъска за рязане, че да раздробите предмет",
+          "ca_es": "Amb una eina a la mà, utilitza-la en una taula per tallar per dividir alguns elements.",
+          "cs_cz": "Vezmi nástroj, polož jej na krájecí prkénko a zpracuj suroviny",
+          "da_dk": "Med et værktøj i hånden, brug et skærebræt til at nedbryde en genstand",
+          "en_pt": "Wield yer tool o' choice, an' chop up a thing in the Choppin' Block"
         },
         "send_to": [
           "vanilla",
@@ -5537,7 +6844,13 @@
           "ru_ru": "Не выносишь жару...",
           "zh_cn": "没这金刚钻的话……",
           "it_it": "Se non riesci a sopportare il calore...",
-          "ko_kr": "열을 견딜 수 없다면..."
+          "ko_kr": "열을 견딜 수 없다면...",
+          "be_by": "Калі занадта горача...",
+          "bg_bg": "Ако не можеш да издържиш на жегата...",
+          "ca_es": "Si no pots aguantar la calor...",
+          "cs_cz": "Kdo se bojí, nesmí do kuchyně...",
+          "da_dk": "Hvis du ikke kan tage varmen...",
+          "en_pt": "If Ye Dive Too Deep..."
         },
         "send_to": [
           "vanilla",
@@ -5560,7 +6873,13 @@
           "ru_ru": "Потратьте целый незеритовый слиток, чтобы улучшить свой нож! Или свалите с кухни.",
           "zh_cn": "要么在你的刀上花一整块下界合金锭，要么从厨房里出去",
           "it_it": "Spendi un intero lingotto di netherite per potenziare il tuo coltello! Oppure esci dalla cucina.",
-          "ko_kr": "네더라이트 주괴를 사용해 식칼을 강화하세요! 아니면 부엌을 나가세요"
+          "ko_kr": "네더라이트 주괴를 사용해 식칼을 강화하세요! 아니면 부엌을 나가세요",
+          "be_by": "Патрацьце цэлы нэдарытавы злітак на паляпшэнне нажа. Або прэч з кухні!",
+          "bg_bg": "Използвайте цяло Недърайт кюлче, за да подобриш своя нож! Или напусни кухнята.",
+          "ca_es": "Gasta un lingot de netherita per millorar el teu ganivet! O surt de la cuina.",
+          "cs_cz": "Obětuj celý netheritový ingot a vylepši svůj nůž! Jinak raději opusť kuchyni.",
+          "da_dk": "Brug en hel Netherite barre for at opgradere din kniv! Eller kom ud af køkkenet.",
+          "en_pt": "Ye might just get yer dagger decked in Blackbeard's Alloy! But beware, lest ye incur his wrath..."
         },
         "send_to": [
           "vanilla",
@@ -5585,7 +6904,13 @@
           "ru_ru": "Урожаи дикой природы",
           "zh_cn": "野生作物",
           "it_it": "Semi selvaggi",
-          "ko_kr": "야생의 작물들"
+          "ko_kr": "야생의 작물들",
+          "be_by": "Дзікія расліны",
+          "bg_bg": "Диви култури",
+          "ca_es": "Cultiu silvestre",
+          "cs_cz": "Plodiny z divočiny",
+          "da_dk": "Vildmarkens afgrøder",
+          "en_pt": "Crops o' the Wild"
         },
         "send_to": [
           "vanilla",
@@ -5608,7 +6933,13 @@
           "ru_ru": "Четыре новых культуры можно найти в дикой природе, в разных климатах... или где-нибудь в сундуках.",
           "zh_cn": "有四种新的作物在野外等待着你，你需要跨越山和大海……或者只需要翻翻箱子。",
           "it_it": "Quattro nuovi semi possono essere trovati selvatici, fra diversi climi... o in qualche baule da qualche parte.",
-          "ko_kr": "다양한 생물 군계에서 4가지의 새로운 작물을 찾아보세요... 아니면 상자 속에서요"
+          "ko_kr": "다양한 생물 군계에서 4가지의 새로운 작물을 찾아보세요... 아니면 상자 속에서요",
+          "be_by": "У дзікай прыродзе можна знайсці чатыры новых культуры, у розных біёмах... або дзесьці ў куфры.",
+          "bg_bg": "Четири нови култури могат да бъдат открити в дивото, из различните климати... или в някой сандък.",
+          "ca_es": "Es poden trobar quatre cultius nous a la naturalesa, entre els diferents climes... o potser en algun cofre amagat.",
+          "cs_cz": "V divočině, napříč různými klimatickými pásmy, lze najít čtyři nové plodiny... nebo možná někde v truhle.",
+          "da_dk": "Fire nye afgrøder kan findes i naturen, på tværs af mange klimaer... eller måske i en kiste et eller andet sted.",
+          "en_pt": "Rumours sing o' four veggies growin' wild in many lands... but ye bet they got 'em in booty somewhere!"
         },
         "send_to": [
           "vanilla",
@@ -5633,7 +6964,13 @@
           "ru_ru": "Пускать корни",
           "zh_cn": "倾斜稻根",
           "it_it": "Immergi le tue radici",
-          "ko_kr": "모내기"
+          "ko_kr": "모내기",
+          "be_by": "Акуная карані",
+          "bg_bg": "Потапяне на връхчетата на косата",
+          "ca_es": "Mullar-se els peus",
+          "cs_cz": "Zapustit kořeny do vody",
+          "da_dk": "Dyp dine rødder",
+          "en_pt": "Soggy Weeds"
         },
         "send_to": [
           "vanilla",
@@ -5656,7 +6993,13 @@
           "ru_ru": "Посадите рис в неглубокий водоём",
           "zh_cn": "在浅水洼里种一些稻米",
           "it_it": "Pianta dei chicchi di riso in una pozzanghera",
-          "ko_kr": "벼를 얕은 물 웅덩이에 심으세요"
+          "ko_kr": "벼를 얕은 물 웅덩이에 심으세요",
+          "be_by": "Пасадзіце рыс ў неглыбокі вадаём",
+          "bg_bg": "Засадете зърна ориз в плитка локва вода",
+          "ca_es": "Planta grans d'arròs en un basal poc profund.",
+          "cs_cz": "Zasaďte zrnka rýže do mělké vodní tůňky.",
+          "da_dk": "Plant riskorn i en vandpyt med lavt vand",
+          "en_pt": "Plant a buncha Rice grains in a puddle o' bilgewater"
         },
         "send_to": [
           "vanilla",
@@ -5681,7 +7024,12 @@
           "ru_ru": "Шпалера",
           "zh_cn": "采田艹加",
           "it_it": "Pomo-corda",
-          "ko_kr": "덩굴 토마토"
+          "ko_kr": "덩굴 토마토",
+          "be_by": "Памі-доўгі",
+          "bg_bg": "Високи домати",
+          "cs_cz": "Vysoká rajčata",
+          "da_dk": "Høj-mato",
+          "en_pt": "To tha Crow's Nest!"
         },
         "send_to": [
           "vanilla",
@@ -5704,7 +7052,12 @@
           "ru_ru": "Повесьте верёвку над томатной лозой, чтобы она росла выше",
           "zh_cn": "在番茄顶上挂些绳子，让它长得更高",
           "it_it": "Posiziona una corda sopra una coltura di pomodori per farla crescere più in alto",
-          "ko_kr": "토마토 줄기 위에 밧줄을 설치해 더 크게 기르세요"
+          "ko_kr": "토마토 줄기 위에 밧줄을 설치해 더 크게 기르세요",
+          "be_by": "Павесьце вяроўку над памідорам, каб ён вырас вышэй",
+          "bg_bg": "Окачи въже над насаждение на домат, за да го накараш да расте по-висока",
+          "cs_cz": "Pověste nad rajčata provaz, aby vyrostla do větší výšky.",
+          "da_dk": "Hæng noget reb over en tomatafgrøde for at få den til at vokse sig højere",
+          "en_pt": "Yer tomato vines be mighty skilled at climbin' rope o'er them, so get ta hangin'!"
         },
         "send_to": [
           "vanilla",
@@ -5729,7 +7082,13 @@
           "ru_ru": "Фуу! Позор!",
           "zh_cn": "嘘！去！",
           "it_it": "Buuuuuuu! Vai a casa!",
-          "ko_kr": "워! 놀랬지!"
+          "ko_kr": "워! 놀랬지!",
+          "be_by": "Фу-у! Прэч!",
+          "bg_bg": "Буу! Не ставаш!",
+          "ca_es": "Boo! Foraaaa!",
+          "cs_cz": "Fuj! Hanba!",
+          "da_dk": "Bøh! Hvisle!",
+          "en_pt": "To tha plank wit' ye!"
         },
         "send_to": [
           "vanilla",
@@ -5752,7 +7111,13 @@
           "ru_ru": "Бросьте гнилой томат в надоедливого разбойника!",
           "zh_cn": "向那些讨厌的入侵者扔一个烂番茄！",
           "it_it": "Lancia un pomodoro marcio su uno di questi fastidiosi predoni!",
-          "ko_kr": "성가신 습격자들에게 썩은 토마토를 던져버리세요!"
+          "ko_kr": "성가신 습격자들에게 썩은 토마토를 던져버리세요!",
+          "be_by": "Кіньце гнілы памідор у аднаго з гэтых надакучлівых нападнікаў!",
+          "bg_bg": "Хвърли развален домат по един от онези досадни крадци!",
+          "ca_es": "Llança un tomàquet podrit a un d'aquets apestosos assaltants!",
+          "cs_cz": "Hoď shnilé rajče po jednom z těch otravných nájezdníků!",
+          "da_dk": "Kast en rådden tomat efter en af disse irriterende raiders!",
+          "en_pt": "Show them raiders yer mettle... with a rottin' tomato?"
         },
         "send_to": [
           "vanilla",
@@ -5777,7 +7142,13 @@
           "ru_ru": "Грибы среди нас",
           "zh_cn": "我们当中出了内“菌”",
           "it_it": "Un fungo tra di noi",
-          "ko_kr": "버섯의 힘이 솟아난다"
+          "ko_kr": "버섯의 힘이 솟아난다",
+          "be_by": "Падазроны грыб",
+          "bg_bg": "Гъбички",
+          "ca_es": "Tallar o arrancar",
+          "cs_cz": "Houbová kolonie",
+          "da_dk": "Svamp blandt os",
+          "en_pt": "Not Mushroom Left!"
         },
         "send_to": [
           "vanilla",
@@ -5800,7 +7171,13 @@
           "ru_ru": "Посадите грибы в тёмное место, дождитесь образования колонии, а затем срежьте её!",
           "zh_cn": "在暗处的沃土上种点蘑菇，看着菌落长出来，然后剪掉它！",
           "it_it": "Pianta dei funghi sulla terra arricchita al buio, guarda una colonia prendere forma, e poi distruggili con cesoie!",
-          "ko_kr": "완전히 자란 버섯 군집을 가위질하세요. 버섯 군집은 기름진 흙에서 자란다고 합니다..."
+          "ko_kr": "완전히 자란 버섯 군집을 가위질하세요. 버섯 군집은 기름진 흙에서 자란다고 합니다...",
+          "be_by": "Састрыжыце дарослую калонію грыбоў. Каб вырасціць цэлую калонію спатрэбіцца вельмі ўрадлівая глеба…",
+          "bg_bg": "Подстрижете напълно зряла гъбена колония. За да ги отглеждате по този начин, ще ви е необходима много богата почва...",
+          "ca_es": "Planta els bolets en un sòl ric a la foscor, observa com es converteix en una colonia i despres talla'ls.",
+          "cs_cz": "Odstřihni nůžkami plně vyvinutou houbovou kolonii. Aby takhle vyrostla, potřebuješ velmi úrodnou půdu...",
+          "da_dk": "Klip en fuldt moden svampekoloni. For at dyrke dem på denne måde, har du brug for en meget rig jord...",
+          "en_pt": "Shear up a shroom infestation. Harr, they only grow this crazy in some real rich filth..."
         },
         "send_to": [
           "vanilla",
@@ -5825,7 +7202,13 @@
           "ru_ru": "Севооборот",
           "zh_cn": "轮作",
           "it_it": "Rotazione delle colture",
-          "ko_kr": "돌려짓기"
+          "ko_kr": "돌려짓기",
+          "be_by": "Севазварот",
+          "bg_bg": "Сеитбообращение",
+          "ca_es": "Rotació de cultius",
+          "cs_cz": "Střídání plodin",
+          "da_dk": "Sædeskifte",
+          "en_pt": "Landlubber's Bounty"
         },
         "send_to": [
           "vanilla",
@@ -5848,7 +7231,13 @@
           "ru_ru": "Вырастите все фрукты, овощи, грибы и корни, какие только сможете найти!",
           "zh_cn": "种植所有你找得到的水果、蔬菜，或是菌类！",
           "it_it": "Coltiva tutti i frutti, verdure, funghi o radici che riesci a trovare!",
-          "ko_kr": "채소, 과일, 뿌리, 버섯 등 음식과 관련된 모든 작물을 재배하세요!"
+          "ko_kr": "채소, 과일, 뿌리, 버섯 등 음식과 관련된 모든 작물을 재배하세요!",
+          "be_by": "Вырасціце ўсе харчовыя расліны, такія як агародніна, садавіна або грыбы!",
+          "bg_bg": "Cultivate every food-related plant you can find, such as vegetables, fruits, fungi or roots!",
+          "ca_es": "Cultiva totes les plantes comestibles que puguis trobar, com fruita, verdura, bolets o arrels.",
+          "cs_cz": "Vypěstuj všechny jedlé plodiny, které najdeš – zeleninu, ovoce, houby i kořenové plodiny!",
+          "da_dk": "Dyrk enhver fødevarerelaterede plante, du kan finde, såsom grøntsager, frugter, svampe eller rødder!",
+          "en_pt": "Sow them foodie plants o' all kinds: veggies, 'shrooms, tubers an' fruits!"
         },
         "send_to": [
           "vanilla",
@@ -5873,7 +7262,13 @@
           "ru_ru": "Костер зажжён",
           "zh_cn": "点燃营火",
           "it_it": "Falò acceso",
-          "ko_kr": "모닥불 점화"
+          "ko_kr": "모닥불 점화",
+          "be_by": "Вогнішча запалена",
+          "bg_bg": "Bonfire Lit",
+          "ca_es": "Foguera encesa",
+          "cs_cz": "Rozdělaný oheň",
+          "da_dk": "Bål tændt",
+          "en_pt": "Bonfire Lit"
         },
         "send_to": [
           "vanilla",
@@ -5896,7 +7291,13 @@
           "ru_ru": "Поставьте костёр, чтобы согреться ночью",
           "zh_cn": "放置一个营火，让夜晚不再寒冷",
           "it_it": "Piazza un fuoco da campo per tenerti caldo durante la notte",
-          "ko_kr": "모닥불을 설치하여 음식을 요리하세요"
+          "ko_kr": "모닥불을 설치하여 음식을 요리하세요",
+          "be_by": "Зрабіце вогнішча каб прыгатаваць трошкі ежы",
+          "bg_bg": "Place down a Campfire to cook some food",
+          "ca_es": "Crea una foguera per mantenir-te calent per la nit.",
+          "cs_cz": "Postav táborák a připrav si na něm jídlo",
+          "da_dk": "Sæt et bål ned for at lave mad",
+          "en_pt": "Warm yerself an' yer food around a Campfire"
         },
         "send_to": [
           "vanilla",
@@ -5921,7 +7322,13 @@
           "ru_ru": "Готовка на ходу",
           "zh_cn": "移动厨房",
           "it_it": "Cucina Portatile",
-          "ko_kr": "휴대용 조리기구"
+          "ko_kr": "휴대용 조리기구",
+          "be_by": "Пераносная кухня",
+          "bg_bg": "Portable Cooking",
+          "ca_es": "Cuina portàtil",
+          "cs_cz": "Vaření na cestách",
+          "da_dk": "Bærbar madlavning",
+          "en_pt": "Fryin' Over Yonder"
         },
         "send_to": [
           "vanilla",
@@ -5944,7 +7351,13 @@
           "ru_ru": "Сковороды позволяют готовить на ходу. Встаньте возле огня, и держите еду в другой руке!",
           "zh_cn": "煎锅能让你轻松烹饪食物。在另一只手上把食物拿好，然后离热源近些！",
           "it_it": "Le Padelle ti permettono di cucinare in movimento. Stai vicino al calore, quindi tieni il cibo nell'altra mano!",
-          "ko_kr": "프라이팬은 간편한 조리기구입니다. 열원 근처에 서고, 다른 손에 음식을 드세요!"
+          "ko_kr": "프라이팬은 간편한 조리기구입니다. 열원 근처에 서고, 다른 손에 음식을 드세요!",
+          "be_by": "Патэльні дазваляюць гатаваць на хаду. Станьце каля цяпла, і трымайце ежу ў другой руцэ!",
+          "bg_bg": "Тиганите ви позволяват да готвите дори в движение. Застанете близо до котлона, след което дръжте храната в другата си ръка.",
+          "ca_es": "Les paelles et permeten cuinar quan viatges. Posat aprop d'una font de calor, i tingues menjar en l'altre mà!",
+          "cs_cz": "S pánví můžeš vařit i na cestách. Postav se blízko zdroje tepla a do druhé ruky vezmi suroviny!",
+          "da_dk": "Skillets lader dig lave mad på farten. Stå i nærheden af varme, og hold derefter maden i din anden hånd!",
+          "en_pt": "Bring ye ol' Skillet ta cook in long trips. Wield yer grub an' heat 'em up!"
         },
         "send_to": [
           "vanilla",
@@ -5969,7 +7382,13 @@
           "ru_ru": "Осторожно, горячо!",
           "zh_cn": "滋滋火热！",
           "it_it": "Bollente!",
-          "ko_kr": "지글지글!"
+          "ko_kr": "지글지글!",
+          "be_by": "Асцярожна, горача!",
+          "bg_bg": "Цвърти!",
+          "ca_es": "Espurnes!",
+          "cs_cz": "Žhavá pánev!",
+          "da_dk": "Varmt varmt!",
+          "en_pt": "Scaldin' Irons!"
         },
         "send_to": [
           "vanilla",
@@ -5992,7 +7411,13 @@
           "ru_ru": "Поставьте свою сковороду на блок крадучись",
           "zh_cn": "潜行时把煎锅作为方块放置下来",
           "it_it": "Piazza la tua pentola come un blocco mentre ti accovacci",
-          "ko_kr": "웅크린채로 프라이팬을 설치하세요"
+          "ko_kr": "웅크린채로 프라이팬을 설치하세요",
+          "be_by": "Крадзіцеся, каб паставіць патэльню як блок",
+          "bg_bg": "Клекнете, за да поставите тигана си като блок",
+          "ca_es": "Deixa caura la teva paella com un bloc quan t'amaguis.",
+          "cs_cz": "Podřepni a umísti pánev jako blok",
+          "da_dk": "Snig for at placere din stegepande som en blok",
+          "en_pt": "Tired o' wieldin' yer skillet? Crouch an' plop it down!"
         },
         "send_to": [
           "vanilla",
@@ -6016,7 +7441,13 @@
           "ru_ru": "Кушать подано!",
           "zh_cn": "晚餐上桌喽！",
           "it_it": "La cena è servita!",
-          "ko_kr": "요리 시작!"
+          "ko_kr": "요리 시작!",
+          "be_by": "Прашу да стала!",
+          "bg_bg": "Вечеря!",
+          "ca_es": "El sopar es a taula!",
+          "cs_cz": "Večeře je na stole!",
+          "da_dk": "Middagen serveres!",
+          "en_pt": "Come Eat, Ye Scallywags!"
         },
         "send_to": [
           "vanilla",
@@ -6038,7 +7469,13 @@
           "ru_ru": "Поставьте кухонный котёл и приступайте за готовку!",
           "zh_cn": "放置一个厨锅，准备做饭！",
           "it_it": "Piazza una pentola e inizia a preparare dei pasti!",
-          "ko_kr": "조리용 냄비를 설치하고 식사를 준비하세요!"
+          "ko_kr": "조리용 냄비를 설치하고 식사를 준비하세요!",
+          "be_by": "Пастаўце рондаль і пачніце гатаваць стравы!",
+          "bg_bg": "Сложете тенджера за готвене и започнете да приготвяте храна!",
+          "ca_es": "Posa l'olla al foc i comença a preparar el menjar!",
+          "cs_cz": "Postav hrnec na vaření a pusť se do přípravy pokrmů!",
+          "da_dk": "Læg en gryde fra dig og begynd at tilberede måltider!",
+          "en_pt": "Heat up a pot and get ta cookin' up some grub!"
         },
         "send_to": [
           "vanilla",
@@ -6063,7 +7500,13 @@
           "ru_ru": "Вкусно и питательно",
           "zh_cn": "服务周到",
           "it_it": "Ben servito",
-          "ko_kr": "배부르다!"
+          "ko_kr": "배부르다!",
+          "be_by": "Сытна!",
+          "bg_bg": "Апетитно!",
+          "ca_es": "Atipat",
+          "cs_cz": "Pořádná porce živin!",
+          "da_dk": "Nærende!",
+          "en_pt": "Hearty an' Full!"
         },
         "send_to": [
           "vanilla",
@@ -6086,7 +7529,13 @@
           "ru_ru": "Сытное блюдо подарит вам сытость на длительное время!",
           "zh_cn": "一盘丰盛的食物会让你获得滋养很长一段时间！",
           "it_it": "Un piatto sostanzioso di cibo ti terrà sazio per molto tempo!",
-          "ko_kr": "그릇에 담긴 음식은 오랫동안 배고프지 않게 만듭니다!"
+          "ko_kr": "그릇에 담긴 음식은 오랫동안 배고프지 않게 만듭니다!",
+          "be_by": "Стравы на талерках папярэдзяць голад і стамленне на некаторы час!",
+          "bg_bg": "Балансираното и богато хранене ви държи сити и здрави за дълго време!",
+          "ca_es": "Un bon plat de menjar et mantindrà alimentat per molt de temps!",
+          "cs_cz": "Vyvážené a pestré jídlo tě zasytí a udrží ve zdraví na dlouhou dobu!",
+          "da_dk": "Belagte måltider vil forhindre dig i at blive udmattet eller sulten i et stykke tid!",
+          "en_pt": "If ye cook up yer ingredients into a hearty meal, ye will be fed an' healthy fer a good while!"
         },
         "send_to": [
           "vanilla",
@@ -6111,7 +7560,13 @@
           "ru_ru": "Пир на весь мир",
           "zh_cn": "一顿盛宴",
           "it_it": "Un banchetto glorioso",
-          "ko_kr": "성대한 잔치"
+          "ko_kr": "성대한 잔치",
+          "be_by": "Выдатны банкет!",
+          "bg_bg": "Славен празник",
+          "ca_es": "Quin banquet",
+          "cs_cz": "Velkolepá hostina",
+          "da_dk": "En herlig fest",
+          "en_pt": "Captain's Treat"
         },
         "send_to": [
           "vanilla",
@@ -6134,7 +7589,13 @@
           "ru_ru": "Некоторые блюда лучше всего подавать на стол, чтобы разделить их с друзьями. Приготовьте свои миски!",
           "zh_cn": "有些食物最好拿到台面上分享给朋友。准备好盛饭的餐具吧！",
           "it_it": "Alcuni pasti sono meglio serviti su un tavolo, da condividere con gli amici. Preparate le vostre ciotole!",
-          "ko_kr": "몇몇 음식은 너무 커서 내려놓고 친구들과 함께 즐겨야 합니다!"
+          "ko_kr": "몇몇 음식은 너무 커서 내려놓고 친구들과 함께 즐겨야 합니다!",
+          "be_by": "Некаторыя стравы настолькі вялікія, каб паставіць на стол і падзяліць з сябрамі!",
+          "bg_bg": "Някои ястия са достатъчно големи, за да бъдат сервирани и споделени с приятели!",
+          "ca_es": "Alguns menjars es serveixen millor en una taula, per compartir-la amb els amics. Prepara el teu plat!",
+          "cs_cz": "Některá jídla jsou tak velká, že je lze položit na stůl a podělit se o ně s přáteli!",
+          "da_dk": "Nogle måltider er store nok til at blive lagt ned og deles med venner!",
+          "en_pt": "Aye, some grubs be big enough ta put down an' serve a whole crew!"
         },
         "send_to": [
           "vanilla",
@@ -6159,7 +7620,13 @@
           "ru_ru": "Шеф-повар",
           "zh_cn": "厨神当道",
           "it_it": "Master chef",
-          "ko_kr": "마스터 셰프"
+          "ko_kr": "마스터 셰프",
+          "be_by": "Шэф-кухар",
+          "bg_bg": "Мастър Шеф",
+          "ca_es": "Crític culinari",
+          "cs_cz": "Mistr kuchař",
+          "da_dk": "Mesterkok",
+          "en_pt": "Grand Frigate's Cook"
         },
         "send_to": [
           "vanilla",
@@ -6182,7 +7649,13 @@
           "ru_ru": "Попробуйте все доступные виды блюд!",
           "zh_cn": "把全部菜肴都品尝一遍！",
           "it_it": "Mangia una portata di tutti i pasti disponibili!",
-          "ko_kr": "가능한 모든 요리를 먹어보세요!"
+          "ko_kr": "가능한 모든 요리를 먹어보세요!",
+          "be_by": "Паспрабуйце кожную страву!",
+          "bg_bg": "Изяж по чиния от всяка възможна гозба!",
+          "ca_es": "Menja un plat de cada menjar disponible!",
+          "cs_cz": "Ochutnej každé jídlo, které je k dispozici!",
+          "da_dk": "Spis en ret af hvert tilgængeligt måltid!",
+          "en_pt": "Have a taste o' every grub ye can get yer hook on!"
         },
         "send_to": [
           "vanilla",
@@ -6192,5 +7665,40 @@
         ]
       }
     }
+  },
+  "language_fallbacks": {
+    "be": "be_by",
+    "bg": "bg_bg",
+    "ca": "ca_es",
+    "cs": "cs_cz",
+    "da": "da_dk",
+    "de": "de_de",
+    "en": "en_us",
+    "es": "es_es",
+    "fi": "fi_fi",
+    "fr": "fr_fr",
+    "hu": "hu_hu",
+    "id": "id_id",
+    "it": "it_it",
+    "ja": "ja_jp",
+    "kk": "kk_kz",
+    "ko": "ko_kr",
+    "lol": "lol_us",
+    "lzh": "lzh",
+    "nl": "nl_nl",
+    "no": "no_no",
+    "pl": "pl_pl",
+    "pt": "pt_br",
+    "ru": "ru_ru",
+    "ry": "ry_ua",
+    "sk": "sk_sk",
+    "sr": "sr_sp",
+    "sv": "sv_se",
+    "tok": "tok",
+    "tr": "tr_tr",
+    "uk": "uk_ua",
+    "vi": "vi_vn",
+    "vp": "vp_vl",
+    "zh": "zh_cn"
   }
 }
