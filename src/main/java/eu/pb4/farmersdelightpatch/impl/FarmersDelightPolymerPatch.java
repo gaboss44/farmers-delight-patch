@@ -6,8 +6,6 @@ import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
-import eu.pb4.polymer.networking.api.PolymerNetworking;
-import eu.pb4.polymer.networking.api.server.PolymerServerNetworking;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.resourcepack.extras.api.ResourcePackExtras;
 import eu.pb4.polymer.resourcepack.extras.api.format.item.ItemAsset;
@@ -17,6 +15,8 @@ import eu.pb4.polymer.resourcepack.extras.api.format.item.property.bool.BooleanP
 import eu.pb4.polymer.resourcepack.extras.api.format.item.special.SpecialModel;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -40,14 +40,13 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
 
         ClientVisualProfileProvider.register();
 
-        PolymerNetworking.registerCommonVersioned(
+        PayloadTypeRegistry.playC2S().register(
                 eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
-                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.PROTOCOL_VERSION,
                 eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.CODEC
         );
-        PolymerServerNetworking.registerPlayHandler(
-                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.class,
-                (server, handler, payload) -> ClientVisualProfileProvider.onClientCapabilities(handler.player, payload)
+        ServerPlayNetworking.registerGlobalReceiver(
+                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
+                (payload, context) -> ClientVisualProfileProvider.onClientCapabilities(context.player(), payload)
         );
 
         PolymerResourcePackUtils.addModAssets("farmersdelight");
