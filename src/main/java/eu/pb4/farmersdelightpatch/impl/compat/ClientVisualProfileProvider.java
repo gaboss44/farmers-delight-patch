@@ -17,8 +17,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /**
- * Resolves visual delivery per player and checks registry compatibility at the
- * granularity required by item stacks and placed blocks.
+ * Resolves visual delivery per player and tracks resource-pack acceptance
+ * across both configuration and play phases.
  */
 public final class ClientVisualProfileProvider {
     private static final ConcurrentMap<UUID, ResourcePackState> RESOURCE_PACK_STATES = new ConcurrentHashMap<>();
@@ -28,6 +28,29 @@ public final class ClientVisualProfileProvider {
     }
 
     public static void register() {
+        // AutoHost sends Polymer's main pack during the configuration phase,
+        // before the ServerPlayer/ServerPlayerConnection exists. The dedicated
+        // configuration listener mixin records that response by profile UUID.
+        // The UUID state is deliberately retained when the player enters play.
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayer player = handler.player;
+            ResourcePackState packState = getResourcePackState(player);
+            VisualProfile profile = getVisualProfile(player);
+
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Initial visual profile for {}: Polymer main pack state {}, selected profile {}",
+                    player.getGameProfile().name(),
+                    packState,
+                    profile
+            );
+
+            if (profile == VisualProfile.POLYMER_PACK) {
+                // Refresh once after configuration-phase negotiation so the
+                // first play-phase chunk stream uses the resource-pack models.
+                PolymerUtils.reloadLevel(player);
+            }
+        });
+
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             UUID playerId = handler.player.getUUID();
             RESOURCE_PACK_STATES.remove(playerId);
@@ -35,6 +58,33 @@ public final class ClientVisualProfileProvider {
         });
     }
 
+    /**
+     * Records a main-pack response while the player is still in configuration.
+     * This phase has a GameProfile but no ServerPlayer, so the response must be
+     * stored by UUID and consumed later by getVisualProfile(ServerPlayer).
+     */
+    public static void onConfigurationResourcePackResponse(UUID playerId,
+                                                           ServerboundResourcePackPacket packet) {
+        if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())) {
+            return;
+        }
+
+        ResourcePackState next = toResourcePackState(packet.action());
+        ResourcePackState previous = RESOURCE_PACK_STATES.put(playerId, next);
+        if (previous != next) {
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Polymer main resource-pack response during configuration for {}: {} (state {})",
+                    playerId,
+                    packet.action(),
+                    next
+            );
+        }
+    }
+
+    /**
+     * Records main-pack responses received after a ServerPlayer exists (for
+     * example, when an administrator re-sends the pack during play).
+     */
     public static void onResourcePackResponse(ServerCommonPacketListenerImpl listener,
                                               ServerboundResourcePackPacket packet) {
         if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())) {
@@ -46,26 +96,39 @@ public final class ClientVisualProfileProvider {
         }
 
         ServerPlayer player = playerConnection.getPlayer();
-        UUID playerId = player.getUUID();
-
         VisualProfile previousProfile = getVisualProfile(player);
-        ResourcePackState next = switch (packet.action()) {
+        ResourcePackState next = toResourcePackState(packet.action());
+        ResourcePackState previousState = RESOURCE_PACK_STATES.put(player.getUUID(), next);
+
+        if (previousState != next) {
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Polymer main resource-pack response from {}: {} (state {})",
+                    player.getGameProfile().name(),
+                    packet.action(),
+                    next
+            );
+        }
+
+        VisualProfile selectedProfile = getVisualProfile(player);
+        if (previousProfile != selectedProfile) {
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Visual profile changed for {} after resource-pack response: {} -> {}",
+                    player.getGameProfile().name(),
+                    previousProfile,
+                    selectedProfile
+            );
+            PolymerUtils.reloadLevel(player);
+        }
+    }
+
+    private static ResourcePackState toResourcePackState(ServerboundResourcePackPacket.Action action) {
+        return switch (action) {
             case ACCEPTED -> ResourcePackState.ACCEPTED;
             case DOWNLOADED -> ResourcePackState.DOWNLOADED;
             case SUCCESSFULLY_LOADED -> ResourcePackState.LOADED;
             case DECLINED -> ResourcePackState.DECLINED;
             case FAILED_DOWNLOAD, INVALID_URL, FAILED_RELOAD, DISCARDED -> ResourcePackState.FAILED;
         };
-
-        if (next == ResourcePackState.NOT_REQUESTED) {
-            RESOURCE_PACK_STATES.remove(playerId);
-        } else {
-            RESOURCE_PACK_STATES.put(playerId, next);
-        }
-
-        if (previousProfile != getVisualProfile(player)) {
-            PolymerUtils.reloadLevel(player);
-        }
     }
 
     /**
@@ -129,9 +192,6 @@ public final class ClientVisualProfileProvider {
         if (previousProfile != selectedProfile) {
             PolymerUtils.reloadLevel(player);
         } else if (report.hasAnyNativeRegistryCompatibility()) {
-            // A profile can remain LOCAL_ASSETS while one registry category is
-            // native-compatible. Refresh chunks/inventory so that category
-            // switches to its original registry entries immediately.
             PolymerUtils.reloadLevel(player);
         }
     }
