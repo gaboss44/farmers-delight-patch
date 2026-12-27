@@ -23,7 +23,7 @@ The complete default includes the block equivalents whose native properties matc
 - Canvas signs and hanging canvas signs use spruce sign variants.
 - Several wild crops use tall grass; crop blocks use wheat where that is a suitable visual proxy. Feast blocks use cake, and tatami blocks use white wool. Rice crop is deliberately left without a proxy because Farmer’s Delight overrides its strength.
 
-For Polymer-pack profiles the defaults preserve Farmer’s Delight’s actual model (`model_enabled` remains enabled by default); the vanilla replacement map is used for packless clients. The beetroot crate retains the tested special case that uses oak planks in both profiles. A proxy that does not reproduce the source's break rules is not assigned, so `auto` keeps server-authoritative mining where needed.
+For the Polymer-pack profile, the same 122 verified mining proxies are assigned and `model_enabled: false` disables the virtual break-stage model path for those blocks. This deliberately favors a reliable vanilla crack overlay on the server-pack profile. Blocks without an equivalent proxy keep their normal Polymer/FactoryTools model path and remain server-authoritative when `auto` detects a mismatch. The `native` profile still sends the original Farmer’s Delight block state and retains its full model. The beetroot crate is the tested reference case; all 13 cabinets, including bamboo, now use `minecraft:barrel` in both fallback profiles.
 
 Mining modes:
 - `auto`: recommended; use local crack prediction only when measured progress matches.
