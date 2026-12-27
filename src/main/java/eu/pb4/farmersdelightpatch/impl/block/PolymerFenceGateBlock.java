@@ -4,7 +4,6 @@ import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
-import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.polymer.blocks.api.BlockModelType;
@@ -30,7 +29,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumMap;
 import java.util.function.BiFunction;
 
-public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumMap<Direction, BlockState> open, boolean tick, BiFunction<BlockState, BlockPos, BlockModel> modelFunction) implements FactoryBlock, PolymerTexturedBlock, BSMMParticleBlock {
+public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumMap<Direction, BlockState> open, boolean tick, BiFunction<BlockState, BlockPos, BlockModel> modelFunction) implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
     public static final PolymerFenceGateBlock INSTANCE = new PolymerFenceGateBlock(Util.make(new EnumMap<>(Direction.class), map -> {
         for (var dir : Direction.Plane.HORIZONTAL) {
             map.put(dir, PolymerBlockResourceUtils.requestEmpty(BlockModelType.getGate(dir.getClockWise().getAxis(), false, false)));

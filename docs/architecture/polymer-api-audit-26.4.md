@@ -109,7 +109,11 @@ Relevant patch source:
 
 ### Profile-aware block-breaking particles
 
-FactoryTools' stock `BSMMParticleBlock` derives its break effect from the block model and emits an item particle. For Farmer's Delight models, that particle can reference a modded item model which a vanilla client without the Farmer's Delight assets cannot resolve. The patch now uses `BlockParticleOption(ParticleTypes.BLOCK, blockState)` instead. Polymer rewrites the embedded block state through its per-recipient block-state packet codec, so the break particle follows the same profile-specific fallback as the block itself: vanilla-safe state for `VANILLA`, generated state for `POLYMER_PACK`, and the appropriate local/native proxy for companion clients. The four FactoryTools block adapters retain the custom break-particle hook but no longer leak model-derived Farmer's Delight item stacks.
+FactoryTools' normal model-derived particle is not safe for a client that lacks Farmer's Delight assets. The patch handles break particles per recipient. For `POLYMER_PACK`, it reserves a vanilla Polymer host state whose generated block model points to the original Farmer's Delight block model; Minecraft therefore reads the same `particle` texture that the visible model uses. For `VANILLA` and proxy clients, the particle carries the profile's Polymer block replacement. For a verified native client, the server omits its particle packets so the client's own predicted particles remain the only effect. The server still emits the break sound once. This avoids unresolved particles on pack-only clients and duplicate particles on native clients.
+
+### Placement/destruction swing echo
+
+During Farmer's Delight block-item placement and block destruction, the patch scopes a marker around the server's `ServerPlayerGameMode` action. Its packet filter suppresses only swing-animation packets whose entity ID is the receiving player's own ID. Other players still receive the animation, and unrelated interactions are not filtered. The scope is cleared in `finally` blocks.
 
 ## Current implementation status
 

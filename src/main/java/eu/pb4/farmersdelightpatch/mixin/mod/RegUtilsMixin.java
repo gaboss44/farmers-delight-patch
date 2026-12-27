@@ -130,6 +130,10 @@ public class RegUtilsMixin {
             polymerBlock = block instanceof SimpleWaterloggedBlock ? WaterloggableFactoryBlock.BARRIER : BaseFactoryBlock.BARRIER;
         }
 
+        if (polymerBlock instanceof PolymerSafeBreakParticles) {
+            BreakParticleStateRegistry.register(block, key.identifier());
+        }
+
         PolymerBlock.registerOverlay(block, polymerBlock);
         BlockWithElementHolder.registerOverlay(block, polymerBlock);
         BlockStateModelManager.addBlock(FarmersDelight.id(name), block);
