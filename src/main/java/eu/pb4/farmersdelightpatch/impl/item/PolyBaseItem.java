@@ -28,10 +28,17 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     public Item getPolymerItem(ItemStack itemStack, PacketContext packetContext) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
         Item fallback = switch (profile) {
-            case POLYMER_PACK -> Items.TRIAL_KEY;
-            case NATIVE -> item;
+            case POLYMER_PACK, NATIVE -> Items.TRIAL_KEY;
             case VANILLA -> getVanillaFallback(itemStack);
         };
+
+        // Native-assets clients still receive a vanilla registry item. Its
+        // ITEM_MODEL points at Farmer's Delight's locally installed asset.
+        // This avoids sending an item registry ID reordered by Polymer RSM.
+        if (profile == VisualProfile.NATIVE) {
+            return fallback;
+        }
+
         return VisualResourceConfig.itemReplacement(BuiltInRegistries.ITEM.getKey(item), profile, fallback);
     }
 
@@ -45,6 +52,11 @@ public record PolyBaseItem(Item item) implements PolymerItem {
             return null;
         }
 
+        if (profile == VisualProfile.NATIVE) {
+            Identifier nativeModel = stack.get(DataComponents.ITEM_MODEL);
+            return nativeModel != null ? nativeModel : BuiltInRegistries.ITEM.getKey(item);
+        }
+
         Identifier configuredModel = VisualResourceConfig.itemModel(BuiltInRegistries.ITEM.getKey(item), profile);
         return configuredModel != null ? configuredModel : PolymerItem.super.getPolymerItemModel(stack, context, lookup);
     }
@@ -52,9 +64,13 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     @Override
     public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context,
                                          HolderLookup.Provider lookup) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
+        if (profile == VisualProfile.NATIVE) {
+            return out;
+        }
+
         if (!out.has(DataComponents.CUSTOM_NAME)) {
-            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
             String configuredName = VisualResourceConfig.itemDisplayName(BuiltInRegistries.ITEM.getKey(item), profile);
             if (configuredName != null) {
                 out.set(DataComponents.ITEM_NAME, Component.literal(configuredName));
