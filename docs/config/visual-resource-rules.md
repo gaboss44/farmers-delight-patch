@@ -2,6 +2,8 @@
 
 The patch creates `config/farmers-delight-polymer-patch.json` on first startup. It is a server-side JSON file and can be edited while the server is running.
 
+The defaults below are written only when the file does not already exist. Updating the patch does not overwrite an administrator's existing config; merge any new rules into that file before running `/fdpatch reload`.
+
 Reload it with:
 
 - `/fdpatch reload` (operator permission level 2). The command validates the entire file and resends online players' levels so block and model changes are applied.
@@ -36,7 +38,7 @@ The generated file includes concrete rules for tomato seeds, tomato crops, wild 
 
 For `polymer_pack`, block items use `minecraft:trial_key` as a non-placeable carrier while keeping the original Farmer's Delight item model from the server stack. The model field is intentionally omitted: Polymer's loaded pack already contains the original `farmersdelight:item/...` assets, and the original item name is retained for translation. This avoids client-side placement prediction with an unrelated vanilla `BlockItem`. Placed blocks enable their generated Polymer models with `model_enabled: true`.
 
-The `vanilla` rules remain independent: tomato seeds use wheat seeds, tomato crops use wheat, wild tomatoes use azure bluet, and the stove uses a smoker. This addresses the previous plank/sapling fallback: its item and block use the vanilla azure bluet representation when the client has no pack, while the Polymer profile retains the generated model.
+The `vanilla` rules remain independent: tomato seeds use wheat seeds, tomato crops use wheat, wild tomatoes use azure bluet, and the stove uses a smoker. This keeps the packless representation safe while allowing pack users to see the original models.
 
 The following is the same profile strategy in a minimal form. Omit `model` for Polymer-pack items when you want to inherit the item's model identifier from the original server stack.
 
