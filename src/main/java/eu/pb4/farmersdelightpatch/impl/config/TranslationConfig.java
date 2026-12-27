@@ -514,11 +514,6 @@ public final class TranslationConfig {
             }
             TextEntry value = readText(item.getValue().getAsJsonObject(), category + "." + item.getKey());
             validateComponentKey(category, value.key);
-            if ((category.equals("entities") || category.equals("particles"))
-                    && value.targets.contains(Target.VANILLA)) {
-                throw new IllegalArgumentException(category + "." + item.getKey()
-                        + " cannot target vanilla: the vanilla protocol has no language-dictionary channel for these resources");
-            }
             out.put(id.toString(), value);
         }
         return Map.copyOf(out);
@@ -587,12 +582,20 @@ public final class TranslationConfig {
                 if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) {
                     throw new IllegalArgumentException(location + ".send_to values must be strings");
                 }
-                targets.add(switch (value.getAsString()) {
+                String targetName = value.getAsString();
+                if (targetName.equals("vanilla")
+                        && (location.startsWith("entities.") || location.startsWith("particles."))) {
+                    System.getLogger("farmers-delight-polymer-patch").log(System.Logger.Level.WARNING,
+                            "Ignoring unsupported send_to=vanilla for " + location
+                                    + "; vanilla has no language-dictionary protocol for entities or particles.");
+                    continue;
+                }
+                targets.add(switch (targetName) {
                     case "vanilla" -> Target.VANILLA;
                     case "polymer_pack" -> Target.POLYMER_PACK;
                     case "native" -> Target.NATIVE;
                     case "local_assets" -> Target.LOCAL_ASSETS;
-                    default -> throw new IllegalArgumentException("Unknown translation send_to target: " + value.getAsString());
+                    default -> throw new IllegalArgumentException("Unknown translation send_to target: " + targetName);
                 });
             }
         }
