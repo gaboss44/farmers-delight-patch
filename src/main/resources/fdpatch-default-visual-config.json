@@ -1,11 +1,581 @@
 {
   "schema_version": 1,
   "items": {
+    "farmersdelight:tomato": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cabbage": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:onion": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:rice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cabbage_seeds": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
     "farmersdelight:tomato_seeds": {
       "vanilla": {
         "replacement": "minecraft:wheat_seeds",
         "display_name": "Tomato Seeds"
       },
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:rice_panicle": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:rotten_tomato": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:straw": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:canvas": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:tree_bark": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:tomato_sauce": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:fried_egg": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:milk_bottle": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:hot_cocoa": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:apple_cider": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:melon_juice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:wheat_dough": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:raw_pasta": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:pumpkin_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cabbage_leaf": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:minced_beef": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:beef_patty": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:chicken_cuts": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cooked_chicken_cuts": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:bacon": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cooked_bacon": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cod_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cooked_cod_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:salmon_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cooked_salmon_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:mutton_chops": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cooked_mutton_chops": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:ham": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:smoked_ham": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:pie_crust": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cake_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:apple_pie_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:sweet_berry_cheesecake_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:chocolate_pie_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:pumpkin_pie_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:fruit_salad": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:sweet_berry_cookie": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:honey_cookie": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:melon_popsicle": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:glow_berry_custard": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:earthworm": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:flint_knife": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:copper_knife": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:iron_knife": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:golden_knife": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:diamond_knife": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:netherite_knife": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:barbecue_stick": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:egg_sandwich": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:chicken_sandwich": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:hamburger": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:bacon_sandwich": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:mutton_wrap": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:dumplings": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:stuffed_potato": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cabbage_rolls": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:salmon_roll": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cod_roll": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:kelp_roll": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:kelp_roll_slice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cooked_rice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:mixed_salad": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:nether_salad": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:beef_stew": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:chicken_soup": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:vegetable_soup": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:fish_stew": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:fried_rice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:pumpkin_soup": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:baked_cod_stew": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:noodle_soup": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:onion_soup": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:bone_broth": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:bacon_and_eggs": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:pasta_with_meatballs": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:pasta_with_mutton_chop": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:roasted_mutton_chops": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:steak_and_potatoes": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:vegetable_noodles": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:ratatouille": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:squid_ink_pasta": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:grilled_salmon": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:mushroom_rice": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:roast_chicken": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:stuffed_pumpkin": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:honey_glazed_ham": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:shepherds_pie": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:gleaming_salad": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:dog_food": {
+      "vanilla": {},
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:horse_feed": {
+      "vanilla": {},
       "polymer_pack": {
         "replacement": "minecraft:trial_key"
       }
@@ -62,9 +632,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:bricks",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -111,9 +679,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:oak_planks",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -206,9 +772,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -232,9 +796,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -258,9 +820,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -284,9 +844,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -310,9 +868,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -336,9 +892,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -362,9 +916,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -388,9 +940,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -414,9 +964,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -440,9 +988,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -466,9 +1012,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -492,9 +1036,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -518,9 +1060,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:barrel",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -651,7 +1191,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:white_wool"
       },
       "polymer_pack": {
         "properties": {
@@ -674,7 +1215,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:white_wool"
       },
       "polymer_pack": {
         "properties": {
@@ -751,9 +1293,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:dirt",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -777,9 +1317,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:farmland",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -803,9 +1341,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:oak_planks",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -829,9 +1365,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:oak_planks",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -881,9 +1415,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:oak_planks",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -907,9 +1439,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:oak_planks",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -933,9 +1463,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:oak_planks",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -959,9 +1487,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:hay_block",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -985,9 +1511,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:white_wool",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1011,9 +1535,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:hay_block",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1037,9 +1559,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1063,9 +1583,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1089,9 +1607,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1115,9 +1631,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1141,9 +1655,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1167,9 +1679,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1193,9 +1703,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1219,9 +1727,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1245,9 +1751,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1271,9 +1775,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1297,9 +1799,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1323,9 +1823,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1349,9 +1847,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1375,9 +1871,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1401,9 +1895,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1427,9 +1919,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1453,9 +1943,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1471,7 +1959,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1494,7 +1983,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1517,7 +2007,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1540,7 +2031,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1563,7 +2055,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1586,7 +2079,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1609,7 +2103,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1632,7 +2127,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1655,7 +2151,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1678,7 +2175,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1701,7 +2199,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1724,7 +2223,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1747,7 +2247,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1770,7 +2271,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1793,7 +2295,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1816,7 +2319,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1839,7 +2343,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:spruce_wall_sign"
       },
       "polymer_pack": {
         "properties": {
@@ -1870,9 +2375,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1896,9 +2399,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1922,9 +2423,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1948,9 +2447,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -1974,9 +2471,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2000,9 +2495,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2026,9 +2519,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2052,9 +2543,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2078,9 +2567,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2104,9 +2591,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2130,9 +2615,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2156,9 +2639,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2182,9 +2663,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2208,9 +2687,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2234,9 +2711,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2260,9 +2735,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2286,9 +2759,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2305,16 +2776,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2331,16 +2800,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2357,16 +2824,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2383,16 +2848,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2409,16 +2872,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2435,16 +2896,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2461,16 +2920,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2487,16 +2944,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2513,16 +2968,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2539,16 +2992,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2565,16 +3016,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2591,16 +3040,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2617,16 +3064,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2643,16 +3088,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2669,16 +3112,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2695,16 +3136,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2721,16 +3160,14 @@
             "mode": "auto"
           }
         },
-        "replacement": "minecraft:spruce_hanging_sign"
+        "replacement": "minecraft:spruce_wall_hanging_sign"
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:spruce_hanging_sign",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2754,9 +3191,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2780,9 +3215,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2806,9 +3239,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2832,9 +3263,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2858,9 +3287,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2876,17 +3303,14 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat"
+        }
       },
       "polymer_pack": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2910,9 +3334,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:wheat",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2936,9 +3358,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:brown_mushroom",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2962,9 +3382,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:red_mushroom",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -2988,9 +3406,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3014,9 +3430,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3040,9 +3454,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3066,9 +3478,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3092,9 +3502,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3118,9 +3526,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3144,9 +3550,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3170,9 +3574,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:tall_grass",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3196,9 +3598,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:cake",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3222,9 +3622,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:cake",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3248,9 +3646,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:cake",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3274,9 +3670,7 @@
           "mining": {
             "mode": "auto"
           }
-        },
-        "replacement": "minecraft:cake",
-        "model_enabled": false
+        }
       },
       "native": {
         "properties": {
@@ -3309,36 +3703,14 @@
         }
       }
     },
-    "farmersdelight:hay_bed": {
-      "vanilla": {
-        "properties": {
-          "mining": {
-            "mode": "auto"
-          }
-        }
-      },
-      "polymer_pack": {
-        "properties": {
-          "mining": {
-            "mode": "auto"
-          }
-        }
-      },
-      "native": {
-        "properties": {
-          "mining": {
-            "mode": "auto"
-          }
-        }
-      }
-    },
     "farmersdelight:roast_chicken_block": {
       "vanilla": {
         "properties": {
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:cake"
       },
       "polymer_pack": {
         "properties": {
@@ -3361,7 +3733,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:cake"
       },
       "polymer_pack": {
         "properties": {
@@ -3384,7 +3757,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:cake"
       },
       "polymer_pack": {
         "properties": {
@@ -3407,7 +3781,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:cake"
       },
       "polymer_pack": {
         "properties": {
@@ -3430,7 +3805,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:cake"
       },
       "polymer_pack": {
         "properties": {
@@ -3453,7 +3829,8 @@
           "mining": {
             "mode": "auto"
           }
-        }
+        },
+        "replacement": "minecraft:cake"
       },
       "polymer_pack": {
         "properties": {

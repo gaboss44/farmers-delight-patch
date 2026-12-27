@@ -88,6 +88,14 @@ public final class TranslationConfig {
      * Returns an item display name only for Farmer's Delight registry entries.
      * Block-items use their block translation rule when there is no item rule.
      */
+    public static boolean hasItemTranslationRule(Identifier itemId) {
+        if (!isFarmerDelightId(itemId)) {
+            return false;
+        }
+        Snapshot s = active;
+        return s.items.containsKey(itemId.toString()) || s.blocks.containsKey(itemId.toString());
+    }
+
     public static String itemDisplayName(Identifier itemId, ServerPlayer player, VisualProfile profile) {
         if (!isFarmerDelightId(itemId) || player == null) {
             return null;
@@ -145,33 +153,67 @@ public final class TranslationConfig {
     public static void addResourcePackTranslations(ResourcePackBuilder builder) {
         Snapshot s = active;
         Map<String, JsonObject> byLocale = new TreeMap<>();
-        addPackEntries(byLocale, s.items);
-        addPackEntries(byLocale, s.blocks);
-        addPackEntries(byLocale, s.entities);
-        addPackEntries(byLocale, s.particles);
+        Set<String> configuredLocales = new TreeSet<>();
+        configuredLocales.add(s.defaultLocale);
+        collectLocales(configuredLocales, s.items);
+        collectLocales(configuredLocales, s.blocks);
+        collectLocales(configuredLocales, s.entities);
+        collectLocales(configuredLocales, s.particles);
         for (AdvancementText text : s.advancements.values()) {
-            addPackEntry(byLocale, text.title);
-            addPackEntry(byLocale, text.description);
+            collectLocales(configuredLocales, text.title);
+            collectLocales(configuredLocales, text.description);
+        }
+        addPackEntries(byLocale, s.items, configuredLocales);
+        addPackEntries(byLocale, s.blocks, configuredLocales);
+        addPackEntries(byLocale, s.entities, configuredLocales);
+        addPackEntries(byLocale, s.particles, configuredLocales);
+        for (AdvancementText text : s.advancements.values()) {
+            addPackEntry(byLocale, text.title, configuredLocales);
+            addPackEntry(byLocale, text.description, configuredLocales);
         }
         for (Map.Entry<String, JsonObject> locale : byLocale.entrySet()) {
-            builder.addStringData("assets/farmersdelight/lang/" + locale.getKey() + ".json",
-                    GSON.toJson(locale.getValue()));
+            String path = "assets/farmersdelight/lang/" + locale.getKey() + ".json";
+            JsonObject merged = new JsonObject();
+            byte[] existing = builder.getDataOrSource(path);
+            if (existing != null) {
+                JsonElement parsed = JsonParser.parseString(new String(existing, StandardCharsets.UTF_8));
+                if (parsed.isJsonObject()) {
+                    merged = parsed.getAsJsonObject();
+                }
+            }
+            // Server configuration intentionally wins over the mod's packaged default.
+            for (Map.Entry<String, JsonElement> override : locale.getValue().entrySet()) {
+                merged.add(override.getKey(), override.getValue().deepCopy());
+            }
+            builder.addStringData(path, GSON.toJson(merged));
         }
     }
 
-    private static void addPackEntries(Map<String, JsonObject> byLocale, Map<String, TextEntry> entries) {
+    private static void addPackEntries(Map<String, JsonObject> byLocale, Map<String, TextEntry> entries,
+                                       Set<String> configuredLocales) {
         for (TextEntry entry : entries.values()) {
-            addPackEntry(byLocale, entry);
+            addPackEntry(byLocale, entry, configuredLocales);
         }
     }
 
-    private static void addPackEntry(Map<String, JsonObject> byLocale, TextEntry entry) {
+    private static void collectLocales(Set<String> target, Map<String, TextEntry> entries) {
+        for (TextEntry entry : entries.values()) {
+            collectLocales(target, entry);
+        }
+    }
+
+    private static void collectLocales(Set<String> target, TextEntry entry) {
+        if (entry != null) {
+            target.addAll(entry.locales.keySet());
+        }
+    }
+
+    private static void addPackEntry(Map<String, JsonObject> byLocale, TextEntry entry,
+                                     Set<String> configuredLocales) {
         if (entry == null || !entry.targets.contains(Target.POLYMER_PACK)) {
             return;
         }
-        Set<String> locales = new TreeSet<>(entry.locales.keySet());
-        locales.add(active.defaultLocale);
-        for (String locale : locales) {
+        for (String locale : configuredLocales) {
             byLocale.computeIfAbsent(locale, ignored -> new JsonObject())
                     .addProperty(entry.key, resolve(entry, locale, active.defaultLocale));
         }
@@ -183,12 +225,11 @@ public final class TranslationConfig {
      * in this advancement packet are fully supported by the vanilla protocol.
      */
     public static Packet<?> translateVanillaAdvancements(Packet<?> packet, ServerPlayer player) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player);
         if (!(packet instanceof ClientboundUpdateAdvancementsPacket update)
-                || ClientVisualProfileProvider.getVisualProfile(player) != VisualProfile.VANILLA) {
+                || (profile != VisualProfile.VANILLA && profile != VisualProfile.POLYMER_PACK)) {
             return packet;
         }
-
-        String locale = playerLocale(player);
         List<ClientboundUpdateAdvancementsPacket.PositionedAdvancement> added = new ArrayList<>(update.added().size());
         boolean changed = false;
         for (ClientboundUpdateAdvancementsPacket.PositionedAdvancement positioned : update.added()) {
@@ -204,8 +245,8 @@ public final class TranslationConfig {
                 if (rule == null) {
                     return info;
                 }
-                String title = resolveForProfile(rule.title, player, VisualProfile.VANILLA);
-                String description = resolveForProfile(rule.description, player, VisualProfile.VANILLA);
+                String title = resolveForProfile(rule.title, player, profile);
+                String description = resolveForProfile(rule.description, player, profile);
                 if (title == null && description == null) {
                     return info;
                 }
@@ -303,8 +344,96 @@ public final class TranslationConfig {
             if (!element.isJsonObject()) {
                 throw new IllegalArgumentException("Bundled translation defaults must be an object");
             }
-            return element.getAsJsonObject();
+            JsonObject defaults = element.getAsJsonObject();
+            addMissingRegistryTranslations(defaults);
+            return defaults;
         }
+    }
+
+    /**
+     * Adds an editable fallback name for any newly registered Farmer's Delight
+     * item/block/entity/particle that has no upstream language entry yet.
+     */
+    private static void addMissingRegistryTranslations(JsonObject root) {
+        JsonObject items = translationCategory(root, "items");
+        JsonObject blocks = translationCategory(root, "blocks");
+        BuiltInRegistries.ITEM.forEach(item -> {
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
+            if (isFarmerDelightId(id) && !items.has(id.toString()) && !blocks.has(id.toString())) {
+                String value = defaultDisplayName(id);
+                items.add(id.toString(), defaultTextEntry("item." + id.getNamespace() + "." + id.getPath(), value));
+            }
+        });
+
+        BuiltInRegistries.BLOCK.forEach(block -> {
+            Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+            if (isFarmerDelightId(id) && !blocks.has(id.toString())) {
+                String value = defaultDisplayName(id);
+                blocks.add(id.toString(), defaultTextEntry("block." + id.getNamespace() + "." + id.getPath(), value));
+            }
+        });
+
+        JsonObject entities = translationCategory(root, "entities");
+        BuiltInRegistries.ENTITY_TYPE.forEach(entity -> {
+            Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(entity);
+            if (isFarmerDelightId(id) && !entities.has(id.toString())) {
+                entities.add(id.toString(), defaultTextEntry(
+                        "entity." + id.getNamespace() + "." + id.getPath(), defaultDisplayName(id)));
+            }
+        });
+
+        JsonObject particles = translationCategory(root, "particles");
+        BuiltInRegistries.PARTICLE_TYPE.forEach(particle -> {
+            Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(particle);
+            if (isFarmerDelightId(id) && !particles.has(id.toString())) {
+                particles.add(id.toString(), defaultTextEntry(
+                        "particle." + id.getNamespace() + "." + id.getPath(), defaultDisplayName(id)));
+            }
+        });
+    }
+
+    private static JsonObject translationCategory(JsonObject root, String name) {
+        JsonElement existing = root.get(name);
+        if (existing == null || !existing.isJsonObject()) {
+            JsonObject created = new JsonObject();
+            root.add(name, created);
+            return created;
+        }
+        return existing.getAsJsonObject();
+    }
+
+    private static JsonObject defaultTextEntry(String key, String value) {
+        JsonObject entry = new JsonObject();
+        entry.addProperty("key", key);
+        entry.addProperty("default", value);
+        JsonObject locales = new JsonObject();
+        locales.addProperty("en_us", value);
+        entry.add("locales", locales);
+        JsonArray sendTo = new JsonArray();
+        sendTo.add("vanilla");
+        sendTo.add("polymer_pack");
+        sendTo.add("native");
+        sendTo.add("local_assets");
+        entry.add("send_to", sendTo);
+        return entry;
+    }
+
+    private static String defaultDisplayName(Identifier id) {
+        String[] words = id.getPath().replace('_', ' ').split(" +");
+        StringBuilder name = new StringBuilder();
+        for (String word : words) {
+            if (word.isEmpty()) {
+                continue;
+            }
+            if (!name.isEmpty()) {
+                name.append(' ');
+            }
+            name.append(Character.toUpperCase(word.charAt(0)));
+            if (word.length() > 1) {
+                name.append(word.substring(1));
+            }
+        }
+        return name.isEmpty() ? id.toString() : name.toString();
     }
 
     private static boolean mergeMissing(JsonObject target, JsonObject defaults) {

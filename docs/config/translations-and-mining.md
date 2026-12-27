@@ -13,7 +13,7 @@ Every registered Farmer's Delight block receives a per-profile `properties.minin
 
 The complete default includes the block equivalents whose native properties match Farmer's Delight:
 
-- All wood cabinets, including bamboo, use `minecraft:barrel`.
+- All 13 wood cabinets, including bamboo, use `minecraft:barrel`.
 - Crop crates use `minecraft:oak_planks`.
 - Stove uses `minecraft:bricks`; cutting board uses oak planks.
 - Rice and straw bales use `minecraft:hay_block`; rice bag uses white wool.
@@ -21,9 +21,9 @@ The complete default includes the block equivalents whose native properties matc
 - Mushroom colonies use their corresponding vanilla mushroom.
 - Pies use cake.
 - Canvas signs and hanging canvas signs use spruce sign variants.
-- Several wild crops use tall grass; crop blocks use wheat where that is a suitable visual proxy.
+- Several wild crops use tall grass; crop blocks use wheat where that is a suitable visual proxy. Feast blocks use cake, and tatami blocks use white wool. Rice crop is deliberately left without a proxy because Farmer’s Delight overrides its strength.
 
-For Polymer-pack profiles, `model_enabled: false` is set when the configured proxy should be the visible client block as well as the mining-equivalent state. Other blocks keep the original FactoryTools/Polymer representation. A proxy that does not reproduce the source's break rules should not be forced into client prediction.
+For Polymer-pack profiles the defaults preserve Farmer’s Delight’s actual model (`model_enabled` remains enabled by default); the vanilla replacement map is used for packless clients. The beetroot crate retains the tested special case that uses oak planks in both profiles. A proxy that does not reproduce the source's break rules is not assigned, so `auto` keeps server-authoritative mining where needed.
 
 Mining modes:
 - `auto`: recommended; use local crack prediction only when measured progress matches.
@@ -49,7 +49,7 @@ Each item, block, entity or particle entry has this structure:
 }
 ```
 
-The top-level `default_locale` is used when the player's locale is not present. Resolution order is: exact player locale, another configured locale with the same language (for example `es_es` for `es_pe`), `default_locale`, then the entry's `default`.
+The top-level `default_locale` is used when the player's locale is not present. Resolution order is: exact player locale, another configured locale with the same language (for example `es_es` for `es_pe`), `default_locale`, then the entry's `default`. For the shared Polymer resource pack, the generator creates a complete dictionary for every locale configured anywhere in the file and writes the default value for any missing entry in those locales.
 
 The same text-entry structure is used for achievement `title` and `description` under an advancement identifier such as `farmersdelight:main/root`.
 
@@ -59,7 +59,7 @@ Supported `send_to` values:
 - `native`: the optional companion when registry compatibility is exact.
 - `local_assets`: the companion when its local assets are available but raw registry passthrough is not safe.
 
-The default file includes all 96 item-name keys, 136 block-name keys, the registered rotten-tomato entity key, three Farmer's Delight particle identifiers, and title/description pairs for all 21 Farmer's Delight advancements. The default translations include the upstream English, Spanish (Spain), and Spanish (Mexico) values that exist in the upstream language files. Missing Spanish strings deliberately fall back to the English default.
+The bundled translation file includes all 96 upstream item-name keys, 135 active block-name keys (the obsolete `hay_bed` language key is excluded), the registered rotten-tomato entity key, the three registered Farmer's Delight particle identifiers, and title/description pairs for all 21 visible Farmer's Delight advancements. It includes upstream values for 11 locales: English, Spanish (Spain and Mexico), German, French, Japanese, Portuguese (Brazil), Russian, Simplified Chinese, Italian and Korean. Entries missing from a particular locale fall back to the configured default. Other locales can be added directly to each `locales` object.
 
 ## Protocol limits and vanilla names
 
@@ -71,4 +71,4 @@ A vanilla client cannot receive an arbitrary server-side language dictionary. Co
 
 ## Reload behavior
 
-Use `/fdpatch reload` to reload both JSON files, refresh online player states, and resend companion dictionaries. Polymer resource-pack language files are generated when the pack is built; after changing entries that target `polymer_pack`, restart the server (or trigger a fresh pack build) so the generated pack contains those edits.
+Use `/fdpatch reload` to reload both JSON files, refresh online player states, and resend companion dictionaries. The config merge is additive: new registered resources are added on updates without replacing existing custom values. Polymer resource-pack language files are generated when the pack is built; after changing entries that target `polymer_pack`, restart the server (or trigger a fresh pack build) so the generated pack contains those edits.

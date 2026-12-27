@@ -202,14 +202,98 @@ public final class VisualResourceConfig {
     private static JsonObject readBundledDefaults() throws Exception {
         try (InputStream stream = VisualResourceConfig.class.getResourceAsStream("/fdpatch-default-visual-config.json")) {
             if (stream == null) {
-                return JsonParser.parseString(DEFAULT_CONFIG).getAsJsonObject();
+                JsonObject legacy = JsonParser.parseString(DEFAULT_CONFIG).getAsJsonObject();
+                addMissingRegistryRules(legacy);
+                return legacy;
             }
             JsonElement parsed = JsonParser.parseString(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
             if (!parsed.isJsonObject()) {
                 throw new IllegalArgumentException("Bundled visual defaults must be an object");
             }
-            return parsed.getAsJsonObject();
+            JsonObject defaults = parsed.getAsJsonObject();
+            addMissingRegistryRules(defaults);
+            return defaults;
         }
+    }
+
+    /**
+     * Adds editable default entries for every registered Farmer's Delight
+     * resource, including resources that do not have a standalone lang key.
+     * This keeps the generated config complete when FD adds registry entries.
+     */
+    private static void addMissingRegistryRules(JsonObject root) {
+        JsonObject items = categoryObject(root, "items");
+        BuiltInRegistries.ITEM.forEach(item -> {
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
+            if (id != null && "farmersdelight".equals(id.getNamespace())) {
+                if (!items.has(id.toString())) {
+                    items.add(id.toString(), defaultVisualRule(false, true));
+                }
+            }
+        });
+
+        JsonObject blocks = categoryObject(root, "blocks");
+        BuiltInRegistries.BLOCK.forEach(block -> {
+            Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+            if (id != null && "farmersdelight".equals(id.getNamespace()) && !blocks.has(id.toString())) {
+                blocks.add(id.toString(), defaultVisualRule(true, false));
+            }
+        });
+
+        JsonObject entities = categoryObject(root, "entities");
+        BuiltInRegistries.ENTITY_TYPE.forEach(entity -> {
+            Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(entity);
+            if (id != null && "farmersdelight".equals(id.getNamespace()) && !entities.has(id.toString())) {
+                entities.add(id.toString(), defaultVisualRule(false, false));
+            }
+        });
+
+        JsonObject particles = categoryObject(root, "particles");
+        BuiltInRegistries.PARTICLE_TYPE.forEach(particle -> {
+            Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(particle);
+            if (id != null && "farmersdelight".equals(id.getNamespace()) && !particles.has(id.toString())) {
+                particles.add(id.toString(), defaultVisualRule(false, false));
+            }
+        });
+    }
+
+    private static JsonObject categoryObject(JsonObject root, String name) {
+        JsonElement current = root.get(name);
+        if (current == null || !current.isJsonObject()) {
+            JsonObject created = new JsonObject();
+            root.add(name, created);
+            return created;
+        }
+        return current.getAsJsonObject();
+    }
+
+    private static JsonObject defaultVisualRule(boolean block, boolean item) {
+        JsonObject result = new JsonObject();
+        JsonObject vanilla = new JsonObject();
+        JsonObject polymerPack = new JsonObject();
+        JsonObject nativeProfile = new JsonObject();
+
+        if (block) {
+            addDefaultMining(vanilla);
+            addDefaultMining(polymerPack);
+            addDefaultMining(nativeProfile);
+        }
+        if (item) {
+            polymerPack.addProperty("replacement", "minecraft:trial_key");
+        }
+
+        result.add("vanilla", vanilla);
+        result.add("polymer_pack", polymerPack);
+        result.add("native", nativeProfile);
+        return result;
+    }
+
+    private static void addDefaultMining(JsonObject profile) {
+        JsonObject properties = new JsonObject();
+        JsonObject mining = new JsonObject();
+        mining.addProperty("mode", "auto");
+        properties.add("mining", mining);
+        profile.add("properties", properties);
     }
 
     private static boolean mergeMissing(JsonObject target, JsonObject defaults) {

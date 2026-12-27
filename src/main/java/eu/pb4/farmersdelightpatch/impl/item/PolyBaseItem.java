@@ -77,15 +77,21 @@ public record PolyBaseItem(Item item) implements PolymerItem {
         }
 
         Identifier originalId = BuiltInRegistries.ITEM.getKey(item);
-        if ("farmersdelight".equals(originalId.getNamespace()) && !out.has(DataComponents.CUSTOM_NAME)) {
+        if ("farmersdelight".equals(originalId.getNamespace())
+                && !out.has(DataComponents.CUSTOM_NAME)
+                && !out.has(DataComponents.ITEM_NAME)) {
             var player = PolymerCommonUtils.getPlayer(context);
-            String translatedName = TranslationConfig.itemDisplayName(originalId, player, profile);
-            if (translatedName == null) {
+            String translatedName;
+            if (TranslationConfig.hasItemTranslationRule(originalId)) {
+                // An explicit send_to exclusion must not be bypassed by a legacy visual name.
+                translatedName = TranslationConfig.itemDisplayName(originalId, player, profile);
+            } else {
                 translatedName = VisualResourceConfig.itemDisplayName(originalId, profile);
             }
             if (translatedName != null) {
                 out.set(DataComponents.ITEM_NAME, Component.literal(translatedName));
-            } else if (profile == VisualProfile.VANILLA) {
+            } else if (profile == VisualProfile.VANILLA
+                    && !TranslationConfig.hasItemTranslationRule(originalId)) {
                 out.set(DataComponents.ITEM_NAME, Component.literal(getFallbackName()));
             }
         }
