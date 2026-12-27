@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 
 /**
  * Client companion entrypoint.
@@ -14,7 +13,7 @@ import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
  * it must remain loadable without Polymer present on the client.
  */
 public final class ClientCompatInitializer implements ClientModInitializer {
-    private static final String MOD_ID = "farmers-delight-polymer-patch";
+    private static final String CLIENT_MOD_ID = "farmers-delight-patch-client";
 
     @Override
     public void onInitializeClient() {
@@ -29,17 +28,18 @@ public final class ClientCompatInitializer implements ClientModInitializer {
             }
 
             String farmersDelightVersion = getModVersion("farmersdelight");
-            String patchVersion = getModVersion(MOD_ID);
+            String patchVersion = getModVersion(CLIENT_MOD_ID);
             if (farmersDelightVersion.equals("unknown") || patchVersion.equals("unknown")) {
                 return;
             }
 
             String registryFingerprint = RegistryLayoutFingerprint.calculate();
-            handler.send(new ServerboundCustomPayloadPacket(new ClientCapabilitiesPayload(
+            ClientPlayNetworking.send(new ClientCapabilitiesPayload(
+                    ClientCapabilitiesPayload.PROTOCOL_VERSION,
                     farmersDelightVersion,
                     patchVersion,
                     registryFingerprint
-            )));
+            ));
         });
     }
 
