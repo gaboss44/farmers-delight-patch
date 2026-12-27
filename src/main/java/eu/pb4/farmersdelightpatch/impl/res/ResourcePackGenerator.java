@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.res;
 
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
+import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.factorytools.api.resourcepack.ModelModifiers;
 import eu.pb4.polymer.resourcepack.api.AssetPaths;
 import eu.pb4.polymer.resourcepack.api.PackResource;
@@ -108,5 +109,6 @@ public class ResourcePackGenerator {
         var atlas = AtlasAsset.builder();
 
         builder.addData("assets/minecraft/atlases/blocks.json", atlas.build());
+        TranslationConfig.addResourcePackTranslations(builder);
     }
 }

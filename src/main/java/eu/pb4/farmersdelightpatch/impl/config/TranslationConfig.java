@@ -1,0 +1,466 @@
+package eu.pb4.farmersdelightpatch.impl.config;
+
+import com.google.gson.*;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.polymer.resourcepack.api.ResourcePackBuilder;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.DisplayInfo;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Server-owned translation overrides. Values are resolved per player locale and
+ * delivered through the transport selected for that player's negotiated profile.
+ */
+public final class TranslationConfig {
+    private static final Path CONFIG_FILE = FabricLoader.getInstance().getConfigDir()
+            .resolve("farmers-delight-patch-translations.json");
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final Object LOCK = new Object();
+    private static final List<String> DEFAULT_TARGETS = List.of("vanilla", "polymer_pack", "native", "local_assets");
+    private static volatile Snapshot active = Snapshot.empty();
+
+    private TranslationConfig() {
+    }
+
+    public static boolean initialize() {
+        return reload();
+    }
+
+    /** Loads defaults, merges only missing keys, and atomically publishes the result. */
+    public static boolean reload() {
+        synchronized (LOCK) {
+            try {
+                Files.createDirectories(CONFIG_FILE.getParent());
+                JsonObject defaults = readBundledDefaults();
+                JsonObject root;
+                if (Files.notExists(CONFIG_FILE)) {
+                    root = defaults.deepCopy();
+                    Files.writeString(CONFIG_FILE, GSON.toJson(root), StandardCharsets.UTF_8);
+                } else {
+                    JsonElement parsed = JsonParser.parseString(Files.readString(CONFIG_FILE, StandardCharsets.UTF_8));
+                    if (!parsed.isJsonObject()) {
+                        throw new IllegalArgumentException("Translation config root must be an object");
+                    }
+                    root = parsed.getAsJsonObject();
+                    if (mergeMissing(root, defaults)) {
+                        Files.writeString(CONFIG_FILE, GSON.toJson(root), StandardCharsets.UTF_8);
+                    }
+                }
+
+                Snapshot candidate = parse(root);
+                active = candidate;
+                return true;
+            } catch (Exception exception) {
+                System.getLogger("farmers-delight-polymer-patch").log(System.Logger.Level.ERROR,
+                        "Could not load translation config " + CONFIG_FILE + "; retaining previous translations.", exception);
+                return false;
+            }
+        }
+    }
+
+    public static Path getConfigFile() {
+        return CONFIG_FILE;
+    }
+
+    public static int getRuleCount() {
+        Snapshot s = active;
+        return s.items.size() + s.blocks.size() + s.entities.size() + s.particles.size() + s.advancements.size();
+    }
+
+    /**
+     * Returns an item display name only for Farmer's Delight registry entries.
+     * Block-items use their block translation rule when there is no item rule.
+     */
+    public static String itemDisplayName(Identifier itemId, ServerPlayer player, VisualProfile profile) {
+        if (!isFarmerDelightId(itemId) || player == null) {
+            return null;
+        }
+        Snapshot s = active;
+        TextEntry entry = s.items.get(itemId.toString());
+        if (entry == null) {
+            entry = s.blocks.get(itemId.toString());
+        }
+        return resolveForProfile(entry, player, profile);
+    }
+
+    public static void sendClientOverrides(ServerPlayer player) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player);
+        if (profile != VisualProfile.NATIVE && profile != VisualProfile.LOCAL_ASSETS) {
+            return;
+        }
+        if (!ServerPlayNetworking.canSend(player, ClientTranslationsPayload.TYPE)) {
+            return;
+        }
+        Map<String, String> values = clientOverrides(player, profile);
+        ServerPlayNetworking.send(player, new ClientTranslationsPayload(values));
+    }
+
+    private static Map<String, String> clientOverrides(ServerPlayer player, VisualProfile profile) {
+        String locale = playerLocale(player);
+        Snapshot s = active;
+        Map<String, String> out = new TreeMap<>();
+        addClientEntries(out, s.items, locale, profile);
+        addClientEntries(out, s.blocks, locale, profile);
+        addClientEntries(out, s.entities, locale, profile);
+        addClientEntries(out, s.particles, locale, profile);
+        for (AdvancementText text : s.advancements.values()) {
+            addClientEntry(out, text.title, locale, profile);
+            addClientEntry(out, text.description, locale, profile);
+        }
+        return Map.copyOf(out);
+    }
+
+    private static void addClientEntries(Map<String, String> out, Map<String, TextEntry> entries,
+                                         String locale, VisualProfile profile) {
+        for (TextEntry entry : entries.values()) {
+            addClientEntry(out, entry, locale, profile);
+        }
+    }
+
+    private static void addClientEntry(Map<String, String> out, TextEntry entry, String locale,
+                                       VisualProfile profile) {
+        if (entry != null && accepts(entry.targets, profile)) {
+            out.put(entry.key, resolve(entry, locale, active.defaultLocale));
+        }
+    }
+
+    /** Writes Polymer-pack translations; Polymer merges this JSON with the upstream FD lang file. */
+    public static void addResourcePackTranslations(ResourcePackBuilder builder) {
+        Snapshot s = active;
+        Map<String, JsonObject> byLocale = new TreeMap<>();
+        addPackEntries(byLocale, s.items);
+        addPackEntries(byLocale, s.blocks);
+        addPackEntries(byLocale, s.entities);
+        addPackEntries(byLocale, s.particles);
+        for (AdvancementText text : s.advancements.values()) {
+            addPackEntry(byLocale, text.title);
+            addPackEntry(byLocale, text.description);
+        }
+        for (Map.Entry<String, JsonObject> locale : byLocale.entrySet()) {
+            builder.addStringData("assets/farmersdelight/lang/" + locale.getKey() + ".json",
+                    GSON.toJson(locale.getValue()));
+        }
+    }
+
+    private static void addPackEntries(Map<String, JsonObject> byLocale, Map<String, TextEntry> entries) {
+        for (TextEntry entry : entries.values()) {
+            addPackEntry(byLocale, entry);
+        }
+    }
+
+    private static void addPackEntry(Map<String, JsonObject> byLocale, TextEntry entry) {
+        if (entry == null || !entry.targets.contains(Target.POLYMER_PACK)) {
+            return;
+        }
+        Set<String> locales = new TreeSet<>(entry.locales.keySet());
+        locales.add(active.defaultLocale);
+        for (String locale : locales) {
+            byLocale.computeIfAbsent(locale, ignored -> new JsonObject())
+                    .addProperty(entry.key, resolve(entry, locale, active.defaultLocale));
+        }
+    }
+
+    /**
+     * Rewrites the display components only for packless vanilla clients. Their
+     * language registry cannot be extended by the server, but literal components
+     * in this advancement packet are fully supported by the vanilla protocol.
+     */
+    public static Packet<?> translateVanillaAdvancements(Packet<?> packet, ServerPlayer player) {
+        if (!(packet instanceof ClientboundUpdateAdvancementsPacket update)
+                || ClientVisualProfileProvider.getVisualProfile(player) != VisualProfile.VANILLA) {
+            return packet;
+        }
+
+        String locale = playerLocale(player);
+        List<ClientboundUpdateAdvancementsPacket.PositionedAdvancement> added = new ArrayList<>(update.added().size());
+        boolean changed = false;
+        for (ClientboundUpdateAdvancementsPacket.PositionedAdvancement positioned : update.added()) {
+            AdvancementHolder holder = positioned.advancement();
+            if (!isFarmerDelightId(holder.id())) {
+                added.add(positioned);
+                continue;
+            }
+
+            Advancement advancement = holder.value();
+            Optional<DisplayInfo> display = advancement.display().map(info -> {
+                AdvancementText rule = active.advancements.get(holder.id().toString());
+                if (rule == null) {
+                    return info;
+                }
+                String title = resolveForProfile(rule.title, player, VisualProfile.VANILLA);
+                String description = resolveForProfile(rule.description, player, VisualProfile.VANILLA);
+                if (title == null && description == null) {
+                    return info;
+                }
+                return new DisplayInfo(
+                        info.icon(),
+                        title == null ? info.title() : Component.literal(title),
+                        description == null ? info.description() : Component.literal(description),
+                        info.background(), info.type(), info.showToast(), info.announceToChat(), info.hidden()
+                );
+            });
+
+            if (display.equals(advancement.display())) {
+                added.add(positioned);
+                continue;
+            }
+
+            changed = true;
+            Advancement translated = new Advancement(
+                    advancement.parent(), display, advancement.rewards(), advancement.criteria(),
+                    advancement.requirements(), advancement.sendsTelemetryEvent(), advancement.name()
+            );
+            added.add(new ClientboundUpdateAdvancementsPacket.PositionedAdvancement(
+                    new AdvancementHolder(holder.id(), translated), positioned.x(), positioned.y()
+            ));
+        }
+
+        return changed
+                ? new ClientboundUpdateAdvancementsPacket(update.shouldReset(), added, update.removed(),
+                        update.progress(), update.showAdvancements())
+                : packet;
+    }
+
+    private static String resolveForProfile(TextEntry entry, ServerPlayer player, VisualProfile profile) {
+        if (entry == null || player == null || !accepts(entry.targets, profile)) {
+            return null;
+        }
+        return resolve(entry, playerLocale(player), active.defaultLocale);
+    }
+
+    private static boolean accepts(Set<Target> targets, VisualProfile profile) {
+        return switch (profile) {
+            case VANILLA -> targets.contains(Target.VANILLA);
+            case POLYMER_PACK -> targets.contains(Target.POLYMER_PACK);
+            case NATIVE -> targets.contains(Target.NATIVE);
+            case LOCAL_ASSETS -> targets.contains(Target.LOCAL_ASSETS) || targets.contains(Target.NATIVE);
+        };
+    }
+
+    private static boolean isFarmerDelightId(Identifier id) {
+        return id != null && id.getNamespace().equals("farmersdelight");
+    }
+
+    private static String playerLocale(ServerPlayer player) {
+        String locale = player.clientInformation().language();
+        return normalizeLocale(locale == null || locale.isBlank() ? "en_us" : locale);
+    }
+
+    private static String resolve(TextEntry entry, String requestedLocale, String defaultLocale) {
+        String locale = normalizeLocale(requestedLocale);
+        String exact = entry.locales.get(locale);
+        if (exact != null) {
+            return exact;
+        }
+
+        // Minecraft clients may use regional locales not explicitly listed in the config.
+        int separator = locale.indexOf('_');
+        String language = separator < 0 ? locale : locale.substring(0, separator);
+        if (!language.isBlank()) {
+            if (defaultLocale.startsWith(language + "_")) {
+                String languageDefault = entry.locales.get(defaultLocale);
+                if (languageDefault != null) {
+                    return languageDefault;
+                }
+            }
+            for (Map.Entry<String, String> candidate : new TreeMap<>(entry.locales).entrySet()) {
+                if (candidate.getKey().startsWith(language + "_")) {
+                    return candidate.getValue();
+                }
+            }
+        }
+
+        return entry.locales.getOrDefault(defaultLocale, entry.defaultValue);
+    }
+
+    private static String normalizeLocale(String locale) {
+        return locale.toLowerCase(Locale.ROOT).replace('-', '_');
+    }
+
+    private static JsonObject readBundledDefaults() throws Exception {
+        try (InputStream stream = TranslationConfig.class.getResourceAsStream("/fdpatch-default-translations.json")) {
+            if (stream == null) {
+                throw new IllegalStateException("Missing fdpatch-default-translations.json in the mod jar");
+            }
+            JsonElement element = JsonParser.parseString(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+            if (!element.isJsonObject()) {
+                throw new IllegalArgumentException("Bundled translation defaults must be an object");
+            }
+            return element.getAsJsonObject();
+        }
+    }
+
+    private static boolean mergeMissing(JsonObject target, JsonObject defaults) {
+        boolean changed = false;
+        for (Map.Entry<String, JsonElement> entry : defaults.entrySet()) {
+            JsonElement existing = target.get(entry.getKey());
+            if (existing == null) {
+                target.add(entry.getKey(), entry.getValue().deepCopy());
+                changed = true;
+            } else if (existing.isJsonObject() && entry.getValue().isJsonObject()) {
+                changed |= mergeMissing(existing.getAsJsonObject(), entry.getValue().getAsJsonObject());
+            }
+        }
+        return changed;
+    }
+
+    private static Snapshot parse(JsonObject root) {
+        if (!root.has("schema_version") || root.get("schema_version").getAsInt() != 1) {
+            throw new IllegalArgumentException("Unsupported or missing translation schema_version; expected 1");
+        }
+        String defaultLocale = normalizeLocale(root.has("default_locale")
+                ? root.get("default_locale").getAsString() : "en_us");
+        return new Snapshot(
+                readCategory(root, "items"),
+                readCategory(root, "blocks"),
+                readCategory(root, "entities"),
+                readCategory(root, "particles"),
+                readAdvancements(root),
+                defaultLocale
+        );
+    }
+
+    private static Map<String, TextEntry> readCategory(JsonObject root, String category) {
+        JsonObject object = optionalObject(root, category);
+        Map<String, TextEntry> out = new HashMap<>();
+        for (Map.Entry<String, JsonElement> item : object.entrySet()) {
+            Identifier id = Identifier.tryParse(item.getKey());
+            if (!isFarmerDelightId(id)) {
+                throw new IllegalArgumentException(category + " resource IDs must use the farmersdelight namespace: " + item.getKey());
+            }
+            if (!item.getValue().isJsonObject()) {
+                throw new IllegalArgumentException(category + "." + item.getKey() + " must be an object");
+            }
+            TextEntry value = readText(item.getValue().getAsJsonObject(), category + "." + item.getKey());
+            validateComponentKey(category, value.key);
+            out.put(id.toString(), value);
+        }
+        return Map.copyOf(out);
+    }
+
+    private static Map<String, AdvancementText> readAdvancements(JsonObject root) {
+        JsonObject object = optionalObject(root, "advancements");
+        Map<String, AdvancementText> out = new HashMap<>();
+        for (Map.Entry<String, JsonElement> item : object.entrySet()) {
+            Identifier id = Identifier.tryParse(item.getKey());
+            if (!isFarmerDelightId(id)) {
+                throw new IllegalArgumentException("advancements resource IDs must use farmersdelight namespace: " + item.getKey());
+            }
+            if (!item.getValue().isJsonObject()) {
+                throw new IllegalArgumentException("advancements." + item.getKey() + " must be an object");
+            }
+            JsonObject entry = item.getValue().getAsJsonObject();
+            TextEntry title = entry.has("title") ? readText(entry.getAsJsonObject("title"), item.getKey() + ".title") : null;
+            TextEntry description = entry.has("description") ? readText(entry.getAsJsonObject("description"), item.getKey() + ".description") : null;
+            if (title == null && description == null) {
+                throw new IllegalArgumentException("Advancement " + item.getKey() + " must define title and/or description");
+            }
+            if (title != null) validateComponentKey("advancement title", title.key);
+            if (description != null) validateComponentKey("advancement description", description.key);
+            out.put(id.toString(), new AdvancementText(title, description));
+        }
+        return Map.copyOf(out);
+    }
+
+    private static TextEntry readText(JsonObject object, String location) {
+        String key = requiredString(object, "key", location);
+        String defaultValue = requiredString(object, "default", location);
+        if (key.length() > 256 || defaultValue.length() > 1024 || defaultValue.isBlank()) {
+            throw new IllegalArgumentException(location + " key/default has an invalid length or an empty default");
+        }
+
+        Map<String, String> locales = new HashMap<>();
+        if (object.has("locales")) {
+            JsonObject localeObject = optionalObject(object, "locales");
+            for (Map.Entry<String, JsonElement> entry : localeObject.entrySet()) {
+                String locale = normalizeLocale(entry.getKey());
+                if (!entry.getValue().isJsonPrimitive() || !entry.getValue().getAsJsonPrimitive().isString()) {
+                    throw new IllegalArgumentException(location + ".locales." + locale + " must be a string");
+                }
+                String value = entry.getValue().getAsString();
+                if (value.isBlank() || value.length() > 1024) {
+                    throw new IllegalArgumentException(location + ".locales." + locale + " must contain 1..1024 characters");
+                }
+                locales.put(locale, value);
+            }
+        }
+
+        Set<Target> targets = EnumSet.allOf(Target.class);
+        if (object.has("send_to")) {
+            JsonElement element = object.get("send_to");
+            if (!element.isJsonArray() || element.getAsJsonArray().isEmpty()) {
+                throw new IllegalArgumentException(location + ".send_to must be a non-empty array");
+            }
+            targets.clear();
+            for (JsonElement value : element.getAsJsonArray()) {
+                if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) {
+                    throw new IllegalArgumentException(location + ".send_to values must be strings");
+                }
+                targets.add(switch (value.getAsString()) {
+                    case "vanilla" -> Target.VANILLA;
+                    case "polymer_pack" -> Target.POLYMER_PACK;
+                    case "native" -> Target.NATIVE;
+                    case "local_assets" -> Target.LOCAL_ASSETS;
+                    default -> throw new IllegalArgumentException("Unknown translation send_to target: " + value.getAsString());
+                });
+            }
+        }
+        return new TextEntry(key, defaultValue, Map.copyOf(locales), Set.copyOf(targets));
+    }
+
+    private static void validateComponentKey(String category, String key) {
+        if (key.startsWith("item.minecraft.") || key.startsWith("block.minecraft.")) {
+            throw new IllegalArgumentException("Refusing to override a vanilla item/block component translation key: " + key);
+        }
+    }
+
+    private static String requiredString(JsonObject object, String key, String location) {
+        JsonElement element = object.get(key);
+        if (element == null || !element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
+            throw new IllegalArgumentException(location + "." + key + " must be a string");
+        }
+        return element.getAsString();
+    }
+
+    private static JsonObject optionalObject(JsonObject object, String key) {
+        JsonElement element = object.get(key);
+        if (element == null) return new JsonObject();
+        if (!element.isJsonObject()) throw new IllegalArgumentException(key + " must be an object");
+        return element.getAsJsonObject();
+    }
+
+    private enum Target {
+        VANILLA, POLYMER_PACK, NATIVE, LOCAL_ASSETS
+    }
+
+    private record TextEntry(String key, String defaultValue, Map<String, String> locales, Set<Target> targets) {
+    }
+
+    private record AdvancementText(TextEntry title, TextEntry description) {
+    }
+
+    private record Snapshot(Map<String, TextEntry> items, Map<String, TextEntry> blocks,
+                            Map<String, TextEntry> entities, Map<String, TextEntry> particles,
+                            Map<String, AdvancementText> advancements, String defaultLocale) {
+        private static Snapshot empty() {
+            return new Snapshot(Map.of(), Map.of(), Map.of(), Map.of(), Map.of(), "en_us");
+        }
+    }
+}

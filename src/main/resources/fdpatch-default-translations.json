@@ -1,0 +1,4124 @@
+{
+  "schema_version": 1,
+  "default_locale": "en_us",
+  "items": {
+    "farmersdelight:tomato": {
+      "key": "item.farmersdelight.tomato",
+      "default": "Tomato",
+      "locales": {
+        "en_us": "Tomato",
+        "es_es": "Tomate",
+        "es_mx": "Tomate"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cabbage": {
+      "key": "item.farmersdelight.cabbage",
+      "default": "Cabbage",
+      "locales": {
+        "en_us": "Cabbage",
+        "es_es": "Col",
+        "es_mx": "Repollo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:onion": {
+      "key": "item.farmersdelight.onion",
+      "default": "Onion",
+      "locales": {
+        "en_us": "Onion",
+        "es_es": "Cebolla",
+        "es_mx": "Cebolla"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rice": {
+      "key": "item.farmersdelight.rice",
+      "default": "Rice",
+      "locales": {
+        "en_us": "Rice",
+        "es_es": "Arroz",
+        "es_mx": "Arroz"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cabbage_seeds": {
+      "key": "item.farmersdelight.cabbage_seeds",
+      "default": "Cabbage Seeds",
+      "locales": {
+        "en_us": "Cabbage Seeds",
+        "es_es": "Semillas de col",
+        "es_mx": "Semillas de repollo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:tomato_seeds": {
+      "key": "item.farmersdelight.tomato_seeds",
+      "default": "Tomato Seeds",
+      "locales": {
+        "en_us": "Tomato Seeds",
+        "es_es": "Semillas de tomate",
+        "es_mx": "Semillas de tomate"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rice_panicle": {
+      "key": "item.farmersdelight.rice_panicle",
+      "default": "Rice Panicle",
+      "locales": {
+        "en_us": "Rice Panicle",
+        "es_es": "Panícula de arroz",
+        "es_mx": "Panícula de arroz"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rotten_tomato": {
+      "key": "item.farmersdelight.rotten_tomato",
+      "default": "Rotten Tomato",
+      "locales": {
+        "en_us": "Rotten Tomato",
+        "es_es": "Tomate podrido",
+        "es_mx": "Tomate podrido"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:straw": {
+      "key": "item.farmersdelight.straw",
+      "default": "Straw",
+      "locales": {
+        "en_us": "Straw",
+        "es_es": "Paja",
+        "es_mx": "Paja"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:canvas": {
+      "key": "item.farmersdelight.canvas",
+      "default": "Canvas",
+      "locales": {
+        "en_us": "Canvas",
+        "es_es": "Tela",
+        "es_mx": "Lienzo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:tree_bark": {
+      "key": "item.farmersdelight.tree_bark",
+      "default": "Tree Bark",
+      "locales": {
+        "en_us": "Tree Bark",
+        "es_es": "Corteza de árbol",
+        "es_mx": "Corteza de árbol"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:tomato_sauce": {
+      "key": "item.farmersdelight.tomato_sauce",
+      "default": "Tomato Sauce",
+      "locales": {
+        "en_us": "Tomato Sauce",
+        "es_es": "Salsa de tomate",
+        "es_mx": "Salsa de tomate"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:fried_egg": {
+      "key": "item.farmersdelight.fried_egg",
+      "default": "Fried Egg",
+      "locales": {
+        "en_us": "Fried Egg",
+        "es_es": "Huevo frito",
+        "es_mx": "Huevo estrellado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:milk_bottle": {
+      "key": "item.farmersdelight.milk_bottle",
+      "default": "Milk Bottle",
+      "locales": {
+        "en_us": "Milk Bottle",
+        "es_es": "Botella de leche",
+        "es_mx": "Botella de leche"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:hot_cocoa": {
+      "key": "item.farmersdelight.hot_cocoa",
+      "default": "Hot Cocoa",
+      "locales": {
+        "en_us": "Hot Cocoa",
+        "es_es": "Chocolate caliente",
+        "es_mx": "Chocolate caliente"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:apple_cider": {
+      "key": "item.farmersdelight.apple_cider",
+      "default": "Apple Cider",
+      "locales": {
+        "en_us": "Apple Cider",
+        "es_es": "Sidra de manzana",
+        "es_mx": "Sidra de manzana"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:melon_juice": {
+      "key": "item.farmersdelight.melon_juice",
+      "default": "Melon Juice",
+      "locales": {
+        "en_us": "Melon Juice",
+        "es_es": "Zumo de melón",
+        "es_mx": "Jugo de sandía"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wheat_dough": {
+      "key": "item.farmersdelight.wheat_dough",
+      "default": "Wheat Dough",
+      "locales": {
+        "en_us": "Wheat Dough",
+        "es_es": "Masa de trigo",
+        "es_mx": "Masa de trigo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:raw_pasta": {
+      "key": "item.farmersdelight.raw_pasta",
+      "default": "Raw Pasta",
+      "locales": {
+        "en_us": "Raw Pasta",
+        "es_es": "Pasta cruda",
+        "es_mx": "Pasta cruda"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pumpkin_slice": {
+      "key": "item.farmersdelight.pumpkin_slice",
+      "default": "Pumpkin Slice",
+      "locales": {
+        "en_us": "Pumpkin Slice",
+        "es_es": "Rodaja de calabaza",
+        "es_mx": "Rebanada de calabaza"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cabbage_leaf": {
+      "key": "item.farmersdelight.cabbage_leaf",
+      "default": "Cabbage Leaf",
+      "locales": {
+        "en_us": "Cabbage Leaf",
+        "es_es": "Hoja de col",
+        "es_mx": "Hoja de repollo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:minced_beef": {
+      "key": "item.farmersdelight.minced_beef",
+      "default": "Minced Beef",
+      "locales": {
+        "en_us": "Minced Beef",
+        "es_es": "Carne picada",
+        "es_mx": "Carne molida"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:beef_patty": {
+      "key": "item.farmersdelight.beef_patty",
+      "default": "Beef Patty",
+      "locales": {
+        "en_us": "Beef Patty",
+        "es_es": "Hamburguesa",
+        "es_mx": "Carne molida asada"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:chicken_cuts": {
+      "key": "item.farmersdelight.chicken_cuts",
+      "default": "Raw Chicken Cuts",
+      "locales": {
+        "en_us": "Raw Chicken Cuts",
+        "es_es": "Cortes de pollo crudos",
+        "es_mx": "Cortes de pollo crudos"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cooked_chicken_cuts": {
+      "key": "item.farmersdelight.cooked_chicken_cuts",
+      "default": "Cooked Chicken Cuts",
+      "locales": {
+        "en_us": "Cooked Chicken Cuts",
+        "es_es": "Cortes de pollo cocidos",
+        "es_mx": "Cortes de pollo asados"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:bacon": {
+      "key": "item.farmersdelight.bacon",
+      "default": "Raw Bacon",
+      "locales": {
+        "en_us": "Raw Bacon",
+        "es_es": "Tocino crudo",
+        "es_mx": "Tocino"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cooked_bacon": {
+      "key": "item.farmersdelight.cooked_bacon",
+      "default": "Cooked Bacon",
+      "locales": {
+        "en_us": "Cooked Bacon",
+        "es_es": "Tocino cocido",
+        "es_mx": "Tocino asado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cod_slice": {
+      "key": "item.farmersdelight.cod_slice",
+      "default": "Raw Cod Slice",
+      "locales": {
+        "en_us": "Raw Cod Slice",
+        "es_es": "Rebanada de bacalao crudo",
+        "es_mx": "Rebanada de bacalao crudo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cooked_cod_slice": {
+      "key": "item.farmersdelight.cooked_cod_slice",
+      "default": "Cooked Cod Slice",
+      "locales": {
+        "en_us": "Cooked Cod Slice",
+        "es_es": "Rebanada de bacalao cocido",
+        "es_mx": "Rebanada de bacalao asado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:salmon_slice": {
+      "key": "item.farmersdelight.salmon_slice",
+      "default": "Raw Salmon Slice",
+      "locales": {
+        "en_us": "Raw Salmon Slice",
+        "es_es": "Rebanada de salmón crudo",
+        "es_mx": "Rebanada de salmón crudo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cooked_salmon_slice": {
+      "key": "item.farmersdelight.cooked_salmon_slice",
+      "default": "Cooked Salmon Slice",
+      "locales": {
+        "en_us": "Cooked Salmon Slice",
+        "es_es": "Rebanada de salmón cocido",
+        "es_mx": "Rebanada de salmón asado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:mutton_chops": {
+      "key": "item.farmersdelight.mutton_chops",
+      "default": "Raw Mutton Chops",
+      "locales": {
+        "en_us": "Raw Mutton Chops",
+        "es_es": "Chuletas de cordero crudas",
+        "es_mx": "Chuletas de cordero crudas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cooked_mutton_chops": {
+      "key": "item.farmersdelight.cooked_mutton_chops",
+      "default": "Cooked Mutton Chops",
+      "locales": {
+        "en_us": "Cooked Mutton Chops",
+        "es_es": "Chuletas de cordero cocidas",
+        "es_mx": "Chuletas de cordero asadas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:ham": {
+      "key": "item.farmersdelight.ham",
+      "default": "Ham",
+      "locales": {
+        "en_us": "Ham",
+        "es_es": "Jamón",
+        "es_mx": "Jamón"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:smoked_ham": {
+      "key": "item.farmersdelight.smoked_ham",
+      "default": "Smoked Ham",
+      "locales": {
+        "en_us": "Smoked Ham",
+        "es_es": "Jamón cocido",
+        "es_mx": "Jamón ahumado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pie_crust": {
+      "key": "item.farmersdelight.pie_crust",
+      "default": "Pie Crust",
+      "locales": {
+        "en_us": "Pie Crust",
+        "es_es": "Corteza de tarta",
+        "es_mx": "Corteza de pastel"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cake_slice": {
+      "key": "item.farmersdelight.cake_slice",
+      "default": "Slice of Cake",
+      "locales": {
+        "en_us": "Slice of Cake",
+        "es_es": "Porción de pastel",
+        "es_mx": "Pedazo de pastel"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:apple_pie_slice": {
+      "key": "item.farmersdelight.apple_pie_slice",
+      "default": "Slice of Apple Pie",
+      "locales": {
+        "en_us": "Slice of Apple Pie",
+        "es_es": "Porción de pastel de manzana",
+        "es_mx": "Pedazo de pastel de manzana"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:sweet_berry_cheesecake_slice": {
+      "key": "item.farmersdelight.sweet_berry_cheesecake_slice",
+      "default": "Slice of Sweet Berry Cheesecake",
+      "locales": {
+        "en_us": "Slice of Sweet Berry Cheesecake",
+        "es_es": "Porción de Cheesecake de bayas dulces",
+        "es_mx": "Pedazo de pastel de bayas dulces"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:chocolate_pie_slice": {
+      "key": "item.farmersdelight.chocolate_pie_slice",
+      "default": "Slice of Chocolate Pie",
+      "locales": {
+        "en_us": "Slice of Chocolate Pie",
+        "es_es": "Porción de pastel de chocolate",
+        "es_mx": "Pedazo de pastel de chocolate"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pumpkin_pie_slice": {
+      "key": "item.farmersdelight.pumpkin_pie_slice",
+      "default": "Slice of Pumpkin Pie",
+      "locales": {
+        "en_us": "Slice of Pumpkin Pie"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:fruit_salad": {
+      "key": "item.farmersdelight.fruit_salad",
+      "default": "Fruit Salad",
+      "locales": {
+        "en_us": "Fruit Salad",
+        "es_es": "Ensalada de frutas",
+        "es_mx": "Ensalada"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:sweet_berry_cookie": {
+      "key": "item.farmersdelight.sweet_berry_cookie",
+      "default": "Sweet Berry Cookie",
+      "locales": {
+        "en_us": "Sweet Berry Cookie",
+        "es_es": "Galleta de bayas dulces",
+        "es_mx": "Galleta de bayas dulces"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:honey_cookie": {
+      "key": "item.farmersdelight.honey_cookie",
+      "default": "Honey Cookie",
+      "locales": {
+        "en_us": "Honey Cookie",
+        "es_es": "Galleta de miel",
+        "es_mx": "Galleta de miel"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:melon_popsicle": {
+      "key": "item.farmersdelight.melon_popsicle",
+      "default": "Melon Popsicle",
+      "locales": {
+        "en_us": "Melon Popsicle",
+        "es_es": "Palito de melón",
+        "es_mx": "Paleta de sandía"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:glow_berry_custard": {
+      "key": "item.farmersdelight.glow_berry_custard",
+      "default": "Glow Berry Custard",
+      "locales": {
+        "en_us": "Glow Berry Custard",
+        "es_es": "Natilla de bayas luminosas",
+        "es_mx": "Batido de bayas brillantes"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:earthworm": {
+      "key": "item.farmersdelight.earthworm",
+      "default": "Earthworm",
+      "locales": {
+        "en_us": "Earthworm",
+        "es_es": "Lombriz",
+        "es_mx": "Lombriz"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:flint_knife": {
+      "key": "item.farmersdelight.flint_knife",
+      "default": "Flint Knife",
+      "locales": {
+        "en_us": "Flint Knife",
+        "es_es": "Cuchillo de pedernal",
+        "es_mx": "Cuchillo de pedernal"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:copper_knife": {
+      "key": "item.farmersdelight.copper_knife",
+      "default": "Copper Knife",
+      "locales": {
+        "en_us": "Copper Knife"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:iron_knife": {
+      "key": "item.farmersdelight.iron_knife",
+      "default": "Iron Knife",
+      "locales": {
+        "en_us": "Iron Knife",
+        "es_es": "Cuchillo de hierro",
+        "es_mx": "Cuchillo de hierro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:golden_knife": {
+      "key": "item.farmersdelight.golden_knife",
+      "default": "Golden Knife",
+      "locales": {
+        "en_us": "Golden Knife",
+        "es_es": "Cuchillo de oro",
+        "es_mx": "Cuchillo de oro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:diamond_knife": {
+      "key": "item.farmersdelight.diamond_knife",
+      "default": "Diamond Knife",
+      "locales": {
+        "en_us": "Diamond Knife",
+        "es_es": "Cuchillo de diamante",
+        "es_mx": "Cuchillo de diamante"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:netherite_knife": {
+      "key": "item.farmersdelight.netherite_knife",
+      "default": "Netherite Knife",
+      "locales": {
+        "en_us": "Netherite Knife",
+        "es_es": "Cuchillo de netherita",
+        "es_mx": "Cuchillo de netherita"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:barbecue_stick": {
+      "key": "item.farmersdelight.barbecue_stick",
+      "default": "Barbecue on a Stick",
+      "locales": {
+        "en_us": "Barbecue on a Stick",
+        "es_es": "Brocheta de carne asada",
+        "es_mx": "Brocheta de carne asada"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:egg_sandwich": {
+      "key": "item.farmersdelight.egg_sandwich",
+      "default": "Egg Sandwich",
+      "locales": {
+        "en_us": "Egg Sandwich",
+        "es_es": "Sándwich de huevo",
+        "es_mx": "Sándwich de huevo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:chicken_sandwich": {
+      "key": "item.farmersdelight.chicken_sandwich",
+      "default": "Chicken Sandwich",
+      "locales": {
+        "en_us": "Chicken Sandwich",
+        "es_es": "Sándwich de pollo",
+        "es_mx": "Sándwich de pollo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:hamburger": {
+      "key": "item.farmersdelight.hamburger",
+      "default": "Hamburger",
+      "locales": {
+        "en_us": "Hamburger",
+        "es_es": "Hamburguesa",
+        "es_mx": "Hamburguesa"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:bacon_sandwich": {
+      "key": "item.farmersdelight.bacon_sandwich",
+      "default": "Bacon Sandwich",
+      "locales": {
+        "en_us": "Bacon Sandwich",
+        "es_es": "Sándwich de tocino",
+        "es_mx": "Sándwich de tocino"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:mutton_wrap": {
+      "key": "item.farmersdelight.mutton_wrap",
+      "default": "Mutton Wrap",
+      "locales": {
+        "en_us": "Mutton Wrap",
+        "es_es": "Wrap de cordero",
+        "es_mx": "Wrap de cordero"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:dumplings": {
+      "key": "item.farmersdelight.dumplings",
+      "default": "Dumplings",
+      "locales": {
+        "en_us": "Dumplings",
+        "es_es": "Albóndigas",
+        "es_mx": "Albóndigas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:stuffed_potato": {
+      "key": "item.farmersdelight.stuffed_potato",
+      "default": "Stuffed Potato",
+      "locales": {
+        "en_us": "Stuffed Potato",
+        "es_es": "Patata rellena",
+        "es_mx": "Papa rellena"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cabbage_rolls": {
+      "key": "item.farmersdelight.cabbage_rolls",
+      "default": "Cabbage Rolls",
+      "locales": {
+        "en_us": "Cabbage Rolls",
+        "es_es": "Rollos de col",
+        "es_mx": "Rollos de repollo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:salmon_roll": {
+      "key": "item.farmersdelight.salmon_roll",
+      "default": "Salmon Roll",
+      "locales": {
+        "en_us": "Salmon Roll",
+        "es_es": "Rollos de salmon",
+        "es_mx": "Rollo de salmón"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cod_roll": {
+      "key": "item.farmersdelight.cod_roll",
+      "default": "Cod Roll",
+      "locales": {
+        "en_us": "Cod Roll",
+        "es_es": "Rollos de bacalao",
+        "es_mx": "Rollo de bacalao"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:kelp_roll": {
+      "key": "item.farmersdelight.kelp_roll",
+      "default": "Kelp Roll",
+      "locales": {
+        "en_us": "Kelp Roll",
+        "es_es": "Rollos de sargazo",
+        "es_mx": "Rollo de algas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:kelp_roll_slice": {
+      "key": "item.farmersdelight.kelp_roll_slice",
+      "default": "Kelp Roll Slice",
+      "locales": {
+        "en_us": "Kelp Roll Slice",
+        "es_es": "Rebanada de rollo de sargazo",
+        "es_mx": "Pedazo de rollo de algas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cooked_rice": {
+      "key": "item.farmersdelight.cooked_rice",
+      "default": "Cooked Rice",
+      "locales": {
+        "en_us": "Cooked Rice",
+        "es_es": "Arroz cocido",
+        "es_mx": "Arroz cocido"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:mixed_salad": {
+      "key": "item.farmersdelight.mixed_salad",
+      "default": "Mixed Salad",
+      "locales": {
+        "en_us": "Mixed Salad",
+        "es_es": "Ensalada mixta",
+        "es_mx": "Ensalada mixta"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:nether_salad": {
+      "key": "item.farmersdelight.nether_salad",
+      "default": "Nether Salad",
+      "locales": {
+        "en_us": "Nether Salad",
+        "es_es": "Ensalada del Nether",
+        "es_mx": "Ensalada del Nether"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:beef_stew": {
+      "key": "item.farmersdelight.beef_stew",
+      "default": "Beef Stew",
+      "locales": {
+        "en_us": "Beef Stew",
+        "es_es": "Estofado de carne",
+        "es_mx": "Guisado de carne"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:chicken_soup": {
+      "key": "item.farmersdelight.chicken_soup",
+      "default": "Chicken Soup",
+      "locales": {
+        "en_us": "Chicken Soup",
+        "es_es": "Sopa de pollo",
+        "es_mx": "Sopa de pollo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:vegetable_soup": {
+      "key": "item.farmersdelight.vegetable_soup",
+      "default": "Vegetable Soup",
+      "locales": {
+        "en_us": "Vegetable Soup",
+        "es_es": "Sopa de verduras",
+        "es_mx": "Sopa de verduras"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:fish_stew": {
+      "key": "item.farmersdelight.fish_stew",
+      "default": "Fish Stew",
+      "locales": {
+        "en_us": "Fish Stew",
+        "es_es": "Estofado de pescado",
+        "es_mx": "Guisado de pescado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:fried_rice": {
+      "key": "item.farmersdelight.fried_rice",
+      "default": "Fried Rice",
+      "locales": {
+        "en_us": "Fried Rice",
+        "es_es": "Arroz frito",
+        "es_mx": "Arroz frito"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pumpkin_soup": {
+      "key": "item.farmersdelight.pumpkin_soup",
+      "default": "Pumpkin Soup",
+      "locales": {
+        "en_us": "Pumpkin Soup",
+        "es_es": "Sopa de calabaza",
+        "es_mx": "Sopa de calabaza"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:baked_cod_stew": {
+      "key": "item.farmersdelight.baked_cod_stew",
+      "default": "Baked Cod Stew",
+      "locales": {
+        "en_us": "Baked Cod Stew",
+        "es_es": "Estofado de bacalao al horno",
+        "es_mx": "Guisado de bacalao al horno"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:noodle_soup": {
+      "key": "item.farmersdelight.noodle_soup",
+      "default": "Noodle Soup",
+      "locales": {
+        "en_us": "Noodle Soup",
+        "es_es": "Sopa de fideos",
+        "es_mx": "Sopa de fideos"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:onion_soup": {
+      "key": "item.farmersdelight.onion_soup",
+      "default": "Onion Soup",
+      "locales": {
+        "en_us": "Onion Soup"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:bone_broth": {
+      "key": "item.farmersdelight.bone_broth",
+      "default": "Bone Broth",
+      "locales": {
+        "en_us": "Bone Broth",
+        "es_es": "Caldo de huesos",
+        "es_mx": "Caldo de hueso"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:bacon_and_eggs": {
+      "key": "item.farmersdelight.bacon_and_eggs",
+      "default": "Bacon and Eggs",
+      "locales": {
+        "en_us": "Bacon and Eggs",
+        "es_es": "Tocino con huevos",
+        "es_mx": "Huevos con tocino"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pasta_with_meatballs": {
+      "key": "item.farmersdelight.pasta_with_meatballs",
+      "default": "Pasta with Meatballs",
+      "locales": {
+        "en_us": "Pasta with Meatballs",
+        "es_es": "Pasta con albóndigas",
+        "es_mx": "Pasta con albóndigas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pasta_with_mutton_chop": {
+      "key": "item.farmersdelight.pasta_with_mutton_chop",
+      "default": "Pasta with Mutton Chop",
+      "locales": {
+        "en_us": "Pasta with Mutton Chop",
+        "es_es": "Pasta con chuleta de cordero",
+        "es_mx": "Pasta con chuletas de Cordero"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:roasted_mutton_chops": {
+      "key": "item.farmersdelight.roasted_mutton_chops",
+      "default": "Roasted Mutton Chops",
+      "locales": {
+        "en_us": "Roasted Mutton Chops",
+        "es_es": "Chuletas de cordero asadas",
+        "es_mx": "Chuletas de cordero asadas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:steak_and_potatoes": {
+      "key": "item.farmersdelight.steak_and_potatoes",
+      "default": "Steak and Potatoes",
+      "locales": {
+        "en_us": "Steak and Potatoes",
+        "es_es": "Bistec y patatas",
+        "es_mx": "Carne con papas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:vegetable_noodles": {
+      "key": "item.farmersdelight.vegetable_noodles",
+      "default": "Vegetable Noodles",
+      "locales": {
+        "en_us": "Vegetable Noodles",
+        "es_es": "Fideos de verduras",
+        "es_mx": "Fideos de verduras"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:ratatouille": {
+      "key": "item.farmersdelight.ratatouille",
+      "default": "Ratatouille",
+      "locales": {
+        "en_us": "Ratatouille",
+        "es_es": "Ratatouille",
+        "es_mx": "Ratatouille"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:squid_ink_pasta": {
+      "key": "item.farmersdelight.squid_ink_pasta",
+      "default": "Squid Ink Pasta",
+      "locales": {
+        "en_us": "Squid Ink Pasta",
+        "es_es": "Pasta con tinta de calamar",
+        "es_mx": "Pasta de tinta de calamar"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:grilled_salmon": {
+      "key": "item.farmersdelight.grilled_salmon",
+      "default": "Grilled Salmon",
+      "locales": {
+        "en_us": "Grilled Salmon",
+        "es_es": "Salmón a la parrilla",
+        "es_mx": "Salmón a la parrilla"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:mushroom_rice": {
+      "key": "item.farmersdelight.mushroom_rice",
+      "default": "Mushroom Rice",
+      "locales": {
+        "en_us": "Mushroom Rice",
+        "es_es": "Arroz con champiñones",
+        "es_mx": "Arroz con hongos"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:roast_chicken": {
+      "key": "item.farmersdelight.roast_chicken",
+      "default": "Plate of Roast Chicken",
+      "locales": {
+        "en_us": "Plate of Roast Chicken",
+        "es_es": "Plato de pollo asado",
+        "es_mx": "Plato de pollo asado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:stuffed_pumpkin": {
+      "key": "item.farmersdelight.stuffed_pumpkin",
+      "default": "Bowl of Stuffed Pumpkin",
+      "locales": {
+        "en_us": "Bowl of Stuffed Pumpkin",
+        "es_es": "Tazón de calabaza rellena",
+        "es_mx": "Plato de calabaza rellena"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:honey_glazed_ham": {
+      "key": "item.farmersdelight.honey_glazed_ham",
+      "default": "Plate of Honey Glazed Ham",
+      "locales": {
+        "en_us": "Plate of Honey Glazed Ham",
+        "es_es": "Plato de jamón glaseado con miel",
+        "es_mx": "Plato de jamón ahumado con miel"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:shepherds_pie": {
+      "key": "item.farmersdelight.shepherds_pie",
+      "default": "Plate of Shepherd's Pie",
+      "locales": {
+        "en_us": "Plate of Shepherd's Pie",
+        "es_es": "Plato de Pastel de Pastor",
+        "es_mx": "Plato de pastel al pastor"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:gleaming_salad": {
+      "key": "item.farmersdelight.gleaming_salad",
+      "default": "Bowl of Gleaming Salad",
+      "locales": {
+        "en_us": "Bowl of Gleaming Salad"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:dog_food": {
+      "key": "item.farmersdelight.dog_food",
+      "default": "Dog Food",
+      "locales": {
+        "en_us": "Dog Food",
+        "es_es": "Comida para perros",
+        "es_mx": "Comida para perro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:horse_feed": {
+      "key": "item.farmersdelight.horse_feed",
+      "default": "Horse Feed",
+      "locales": {
+        "en_us": "Horse Feed",
+        "es_es": "Comida para caballos",
+        "es_mx": "Comida para caballo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    }
+  },
+  "blocks": {
+    "farmersdelight:stove": {
+      "key": "block.farmersdelight.stove",
+      "default": "Stove",
+      "locales": {
+        "en_us": "Stove",
+        "es_es": "Parrilla",
+        "es_mx": "Parrilla"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cooking_pot": {
+      "key": "block.farmersdelight.cooking_pot",
+      "default": "Cooking Pot",
+      "locales": {
+        "en_us": "Cooking Pot",
+        "es_es": "Olla",
+        "es_mx": "Olla para cocer"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cutting_board": {
+      "key": "block.farmersdelight.cutting_board",
+      "default": "Cutting Board",
+      "locales": {
+        "en_us": "Cutting Board",
+        "es_es": "Tabla de picar",
+        "es_mx": "Tabla para cortar"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:skillet": {
+      "key": "block.farmersdelight.skillet",
+      "default": "Skillet",
+      "locales": {
+        "en_us": "Skillet",
+        "es_es": "Sartén",
+        "es_mx": "Sartén"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wooden_basket": {
+      "key": "block.farmersdelight.wooden_basket",
+      "default": "Basket",
+      "locales": {
+        "en_us": "Basket",
+        "es_mx": "Canasta"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:bamboo_basket": {
+      "key": "block.farmersdelight.bamboo_basket",
+      "default": "Bamboo Basket",
+      "locales": {
+        "en_us": "Bamboo Basket"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:oak_cabinet": {
+      "key": "block.farmersdelight.oak_cabinet",
+      "default": "Oak Cabinet",
+      "locales": {
+        "en_us": "Oak Cabinet",
+        "es_es": "Despensa de roble",
+        "es_mx": "Gabinete de roble"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:birch_cabinet": {
+      "key": "block.farmersdelight.birch_cabinet",
+      "default": "Birch Cabinet",
+      "locales": {
+        "en_us": "Birch Cabinet",
+        "es_es": "Despensa de abedul",
+        "es_mx": "Gabinete de abedul"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:spruce_cabinet": {
+      "key": "block.farmersdelight.spruce_cabinet",
+      "default": "Spruce Cabinet",
+      "locales": {
+        "en_us": "Spruce Cabinet",
+        "es_es": "Despensa de abeto",
+        "es_mx": "Gabinete de abeto"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:jungle_cabinet": {
+      "key": "block.farmersdelight.jungle_cabinet",
+      "default": "Jungle Cabinet",
+      "locales": {
+        "en_us": "Jungle Cabinet",
+        "es_es": "Despensa de jungla",
+        "es_mx": "Gabinete de jungla"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:acacia_cabinet": {
+      "key": "block.farmersdelight.acacia_cabinet",
+      "default": "Acacia Cabinet",
+      "locales": {
+        "en_us": "Acacia Cabinet",
+        "es_es": "Despensa de acacia",
+        "es_mx": "Gabinete de acacia"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:dark_oak_cabinet": {
+      "key": "block.farmersdelight.dark_oak_cabinet",
+      "default": "Dark Oak Cabinet",
+      "locales": {
+        "en_us": "Dark Oak Cabinet",
+        "es_es": "Despensa de roble oscuro",
+        "es_mx": "Gabinete de roble oscuro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:mangrove_cabinet": {
+      "key": "block.farmersdelight.mangrove_cabinet",
+      "default": "Mangrove Cabinet",
+      "locales": {
+        "en_us": "Mangrove Cabinet",
+        "es_es": "Despensa de mangle",
+        "es_mx": "Gabinete de mangle"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cherry_cabinet": {
+      "key": "block.farmersdelight.cherry_cabinet",
+      "default": "Cherry Cabinet",
+      "locales": {
+        "en_us": "Cherry Cabinet",
+        "es_es": "Despensa de cerezo",
+        "es_mx": "Gabinete de cerezo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pale_oak_cabinet": {
+      "key": "block.farmersdelight.pale_oak_cabinet",
+      "default": "Pale Oak Cabinet",
+      "locales": {
+        "en_us": "Pale Oak Cabinet"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:poplar_cabinet": {
+      "key": "block.farmersdelight.poplar_cabinet",
+      "default": "Poplar Cabinet",
+      "locales": {
+        "en_us": "Poplar Cabinet"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:bamboo_cabinet": {
+      "key": "block.farmersdelight.bamboo_cabinet",
+      "default": "Bamboo Cabinet",
+      "locales": {
+        "en_us": "Bamboo Cabinet",
+        "es_es": "Despensa de bambú",
+        "es_mx": "Gabinete de bambú"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:crimson_cabinet": {
+      "key": "block.farmersdelight.crimson_cabinet",
+      "default": "Crimson Cabinet",
+      "locales": {
+        "en_us": "Crimson Cabinet",
+        "es_es": "Despensa carmesí",
+        "es_mx": "Gabinete carmesí"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:warped_cabinet": {
+      "key": "block.farmersdelight.warped_cabinet",
+      "default": "Warped Cabinet",
+      "locales": {
+        "en_us": "Warped Cabinet",
+        "es_es": "Despensa deformada",
+        "es_mx": "Gabinete retorcido"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rope": {
+      "key": "block.farmersdelight.rope",
+      "default": "Rope",
+      "locales": {
+        "en_us": "Rope",
+        "es_es": "Cuerda",
+        "es_mx": "Cuerda"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rope_fence": {
+      "key": "block.farmersdelight.rope_fence",
+      "default": "Rope Fence",
+      "locales": {
+        "en_us": "Rope Fence"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rope_fence_gate": {
+      "key": "block.farmersdelight.rope_fence_gate",
+      "default": "Rope Fence Gate",
+      "locales": {
+        "en_us": "Rope Fence Gate"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:safety_net": {
+      "key": "block.farmersdelight.safety_net",
+      "default": "Safety Net",
+      "locales": {
+        "en_us": "Safety Net",
+        "es_es": "Red de seguridad",
+        "es_mx": "Red de seguridad"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:canvas_rug": {
+      "key": "block.farmersdelight.canvas_rug",
+      "default": "Canvas Rug",
+      "locales": {
+        "en_us": "Canvas Rug",
+        "es_es": "Alfombra de tela",
+        "es_mx": "Alfombra de lienzo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:tatami": {
+      "key": "block.farmersdelight.tatami",
+      "default": "Tatami Block",
+      "locales": {
+        "en_us": "Tatami Block",
+        "es_es": "Tatami",
+        "es_mx": "Bloque tatami"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:full_tatami_mat": {
+      "key": "block.farmersdelight.full_tatami_mat",
+      "default": "Full Tatami Mat",
+      "locales": {
+        "en_us": "Full Tatami Mat",
+        "es_es": "Tatami completo",
+        "es_mx": "Tatami completo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:half_tatami_mat": {
+      "key": "block.farmersdelight.half_tatami_mat",
+      "default": "Half Tatami Mat",
+      "locales": {
+        "en_us": "Half Tatami Mat",
+        "es_es": "Medio tatami",
+        "es_mx": "Medio tatami"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:organic_compost": {
+      "key": "block.farmersdelight.organic_compost",
+      "default": "Organic Compost",
+      "locales": {
+        "en_us": "Organic Compost",
+        "es_es": "Abono orgánico",
+        "es_mx": "Abono orgánico"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rich_soil": {
+      "key": "block.farmersdelight.rich_soil",
+      "default": "Rich Soil",
+      "locales": {
+        "en_us": "Rich Soil",
+        "es_es": "Suelo rico",
+        "es_mx": "Tierra enriquecida"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rich_soil_farmland": {
+      "key": "block.farmersdelight.rich_soil_farmland",
+      "default": "Rich Soil Farmland",
+      "locales": {
+        "en_us": "Rich Soil Farmland",
+        "es_es": "Tierras de cultivo de suelo rico",
+        "es_mx": "Tierra para sembrar enriquecida"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:carrot_crate": {
+      "key": "block.farmersdelight.carrot_crate",
+      "default": "Carrot Crate",
+      "locales": {
+        "en_us": "Carrot Crate",
+        "es_es": "Cajón de zanahorias",
+        "es_mx": "Caja de zanahorias"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:potato_crate": {
+      "key": "block.farmersdelight.potato_crate",
+      "default": "Potato Crate",
+      "locales": {
+        "en_us": "Potato Crate",
+        "es_es": "Cajón de patatas",
+        "es_mx": "Caja de papas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:beetroot_crate": {
+      "key": "block.farmersdelight.beetroot_crate",
+      "default": "Beetroot Crate",
+      "locales": {
+        "en_us": "Beetroot Crate",
+        "es_es": "Cajón de remolacha",
+        "es_mx": "Caja de betabeles"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cabbage_crate": {
+      "key": "block.farmersdelight.cabbage_crate",
+      "default": "Cabbage Crate",
+      "locales": {
+        "en_us": "Cabbage Crate",
+        "es_es": "Cajón de coles",
+        "es_mx": "Caja de repollos"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:tomato_crate": {
+      "key": "block.farmersdelight.tomato_crate",
+      "default": "Tomato Crate",
+      "locales": {
+        "en_us": "Tomato Crate",
+        "es_es": "Cajón de tomates",
+        "es_mx": "Caja de tomates"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:onion_crate": {
+      "key": "block.farmersdelight.onion_crate",
+      "default": "Onion Crate",
+      "locales": {
+        "en_us": "Onion Crate",
+        "es_es": "Cajón de cebollas",
+        "es_mx": "Caja de cebollas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rice_bale": {
+      "key": "block.farmersdelight.rice_bale",
+      "default": "Rice Bale",
+      "locales": {
+        "en_us": "Rice Bale",
+        "es_es": "Paca de arroz",
+        "es_mx": "Paca de arroz"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rice_bag": {
+      "key": "block.farmersdelight.rice_bag",
+      "default": "Bag of Rice",
+      "locales": {
+        "en_us": "Bag of Rice",
+        "es_es": "Bolsa de arroz",
+        "es_mx": "Bolsa de arroz"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:straw_bale": {
+      "key": "block.farmersdelight.straw_bale",
+      "default": "Straw Bale",
+      "locales": {
+        "en_us": "Straw Bale",
+        "es_es": "Paca de paja",
+        "es_mx": "Paca de paja"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:canvas_sign": {
+      "key": "block.farmersdelight.canvas_sign",
+      "default": "Canvas Sign",
+      "locales": {
+        "en_us": "Canvas Sign",
+        "es_es": "Cartel de tela",
+        "es_mx": "Letrero de lienzo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:white_canvas_sign": {
+      "key": "block.farmersdelight.white_canvas_sign",
+      "default": "White Canvas Sign",
+      "locales": {
+        "en_us": "White Canvas Sign",
+        "es_es": "Cartel de tela blanca",
+        "es_mx": "Letrero de lienzo blanco"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:orange_canvas_sign": {
+      "key": "block.farmersdelight.orange_canvas_sign",
+      "default": "Orange Canvas Sign",
+      "locales": {
+        "en_us": "Orange Canvas Sign",
+        "es_es": "Cartel de tela naranja",
+        "es_mx": "Letrero de lienzo naranja"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:magenta_canvas_sign": {
+      "key": "block.farmersdelight.magenta_canvas_sign",
+      "default": "Magenta Canvas Sign",
+      "locales": {
+        "en_us": "Magenta Canvas Sign",
+        "es_es": "Cartel de tela magenta",
+        "es_mx": "Letrero de lienzo magenta"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_blue_canvas_sign": {
+      "key": "block.farmersdelight.light_blue_canvas_sign",
+      "default": "Light Blue Canvas Sign",
+      "locales": {
+        "en_us": "Light Blue Canvas Sign",
+        "es_es": "Cartel de tela azul claro",
+        "es_mx": "Letrero de lienzo azul claro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:yellow_canvas_sign": {
+      "key": "block.farmersdelight.yellow_canvas_sign",
+      "default": "Yellow Canvas Sign",
+      "locales": {
+        "en_us": "Yellow Canvas Sign",
+        "es_es": "Cartel de tela amarilla",
+        "es_mx": "Letrero de lienzo amarillo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:lime_canvas_sign": {
+      "key": "block.farmersdelight.lime_canvas_sign",
+      "default": "Lime Canvas Sign",
+      "locales": {
+        "en_us": "Lime Canvas Sign",
+        "es_es": "Cartel de tela verde lima",
+        "es_mx": "Letrero de lienzo verde lima"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pink_canvas_sign": {
+      "key": "block.farmersdelight.pink_canvas_sign",
+      "default": "Pink Canvas Sign",
+      "locales": {
+        "en_us": "Pink Canvas Sign",
+        "es_es": "Cartel de tela rosa",
+        "es_mx": "Letrero de lienzo rosa"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:gray_canvas_sign": {
+      "key": "block.farmersdelight.gray_canvas_sign",
+      "default": "Gray Canvas Sign",
+      "locales": {
+        "en_us": "Gray Canvas Sign",
+        "es_es": "Cartel de tela gris",
+        "es_mx": "Letrero de lienzo gris"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_gray_canvas_sign": {
+      "key": "block.farmersdelight.light_gray_canvas_sign",
+      "default": "Light Gray Canvas Sign",
+      "locales": {
+        "en_us": "Light Gray Canvas Sign",
+        "es_es": "Cartel de tela gris claro",
+        "es_mx": "Letrero de lienzo gris claro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cyan_canvas_sign": {
+      "key": "block.farmersdelight.cyan_canvas_sign",
+      "default": "Cyan Canvas Sign",
+      "locales": {
+        "en_us": "Cyan Canvas Sign",
+        "es_es": "Cartel de tela cian",
+        "es_mx": "Letrero de lienzo cian"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:purple_canvas_sign": {
+      "key": "block.farmersdelight.purple_canvas_sign",
+      "default": "Purple Canvas Sign",
+      "locales": {
+        "en_us": "Purple Canvas Sign",
+        "es_es": "Cartel de tela morada",
+        "es_mx": "Letrero de lienzo morado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:blue_canvas_sign": {
+      "key": "block.farmersdelight.blue_canvas_sign",
+      "default": "Blue Canvas Sign",
+      "locales": {
+        "en_us": "Blue Canvas Sign",
+        "es_es": "Cartel de tela azul",
+        "es_mx": "Letrero de lienzo azul"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:brown_canvas_sign": {
+      "key": "block.farmersdelight.brown_canvas_sign",
+      "default": "Brown Canvas Sign",
+      "locales": {
+        "en_us": "Brown Canvas Sign",
+        "es_es": "Cartel de tela marrón",
+        "es_mx": "Letrero de lienzo café"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:green_canvas_sign": {
+      "key": "block.farmersdelight.green_canvas_sign",
+      "default": "Green Canvas Sign",
+      "locales": {
+        "en_us": "Green Canvas Sign",
+        "es_es": "Cartel de tela verde",
+        "es_mx": "Letrero de lienzo verde"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:red_canvas_sign": {
+      "key": "block.farmersdelight.red_canvas_sign",
+      "default": "Red Canvas Sign",
+      "locales": {
+        "en_us": "Red Canvas Sign",
+        "es_es": "Cartel de tela roja",
+        "es_mx": "Letrero de lienzo rojo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:black_canvas_sign": {
+      "key": "block.farmersdelight.black_canvas_sign",
+      "default": "Black Canvas Sign",
+      "locales": {
+        "en_us": "Black Canvas Sign",
+        "es_es": "Cartel de tela negra",
+        "es_mx": "Letrero de lienzo negro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:canvas_wall_sign": {
+      "key": "block.farmersdelight.canvas_wall_sign",
+      "default": "Canvas Wall Sign",
+      "locales": {
+        "en_us": "Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:white_canvas_wall_sign": {
+      "key": "block.farmersdelight.white_canvas_wall_sign",
+      "default": "White Canvas Wall Sign",
+      "locales": {
+        "en_us": "White Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:orange_canvas_wall_sign": {
+      "key": "block.farmersdelight.orange_canvas_wall_sign",
+      "default": "Orange Canvas Wall Sign",
+      "locales": {
+        "en_us": "Orange Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:magenta_canvas_wall_sign": {
+      "key": "block.farmersdelight.magenta_canvas_wall_sign",
+      "default": "Magenta Canvas Wall Sign",
+      "locales": {
+        "en_us": "Magenta Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_blue_canvas_wall_sign": {
+      "key": "block.farmersdelight.light_blue_canvas_wall_sign",
+      "default": "Light Blue Canvas Wall Sign",
+      "locales": {
+        "en_us": "Light Blue Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:yellow_canvas_wall_sign": {
+      "key": "block.farmersdelight.yellow_canvas_wall_sign",
+      "default": "Yellow Canvas Wall Sign",
+      "locales": {
+        "en_us": "Yellow Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:lime_canvas_wall_sign": {
+      "key": "block.farmersdelight.lime_canvas_wall_sign",
+      "default": "Lime Canvas Wall Sign",
+      "locales": {
+        "en_us": "Lime Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pink_canvas_wall_sign": {
+      "key": "block.farmersdelight.pink_canvas_wall_sign",
+      "default": "Pink Canvas Wall Sign",
+      "locales": {
+        "en_us": "Pink Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:gray_canvas_wall_sign": {
+      "key": "block.farmersdelight.gray_canvas_wall_sign",
+      "default": "Gray Canvas Wall Sign",
+      "locales": {
+        "en_us": "Gray Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_gray_canvas_wall_sign": {
+      "key": "block.farmersdelight.light_gray_canvas_wall_sign",
+      "default": "Light Gray Canvas Wall Sign",
+      "locales": {
+        "en_us": "Light Gray Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cyan_canvas_wall_sign": {
+      "key": "block.farmersdelight.cyan_canvas_wall_sign",
+      "default": "Cyan Canvas Wall Sign",
+      "locales": {
+        "en_us": "Cyan Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:purple_canvas_wall_sign": {
+      "key": "block.farmersdelight.purple_canvas_wall_sign",
+      "default": "Purple Canvas Wall Sign",
+      "locales": {
+        "en_us": "Purple Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:blue_canvas_wall_sign": {
+      "key": "block.farmersdelight.blue_canvas_wall_sign",
+      "default": "Blue Canvas Wall Sign",
+      "locales": {
+        "en_us": "Blue Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:brown_canvas_wall_sign": {
+      "key": "block.farmersdelight.brown_canvas_wall_sign",
+      "default": "Brown Canvas Wall Sign",
+      "locales": {
+        "en_us": "Brown Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:green_canvas_wall_sign": {
+      "key": "block.farmersdelight.green_canvas_wall_sign",
+      "default": "Green Canvas Wall Sign",
+      "locales": {
+        "en_us": "Green Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:red_canvas_wall_sign": {
+      "key": "block.farmersdelight.red_canvas_wall_sign",
+      "default": "Red Canvas Wall Sign",
+      "locales": {
+        "en_us": "Red Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:black_canvas_wall_sign": {
+      "key": "block.farmersdelight.black_canvas_wall_sign",
+      "default": "Black Canvas Wall Sign",
+      "locales": {
+        "en_us": "Black Canvas Wall Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:hanging_canvas_sign": {
+      "key": "block.farmersdelight.hanging_canvas_sign",
+      "default": "Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela",
+        "es_mx": "Letrero colgante de lienzo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:white_hanging_canvas_sign": {
+      "key": "block.farmersdelight.white_hanging_canvas_sign",
+      "default": "White Hanging Canvas Sign",
+      "locales": {
+        "en_us": "White Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela blanca",
+        "es_mx": "Letrero colgante de lienzo blanco"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:orange_hanging_canvas_sign": {
+      "key": "block.farmersdelight.orange_hanging_canvas_sign",
+      "default": "Orange Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Orange Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela naranja",
+        "es_mx": "Letrero colgante de lienzo naranja"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:magenta_hanging_canvas_sign": {
+      "key": "block.farmersdelight.magenta_hanging_canvas_sign",
+      "default": "Magenta Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Magenta Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela magenta",
+        "es_mx": "Letrero colgante de lienzo magenta"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_blue_hanging_canvas_sign": {
+      "key": "block.farmersdelight.light_blue_hanging_canvas_sign",
+      "default": "Light Blue Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Light Blue Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela azul claro",
+        "es_mx": "Letrero colgante de lienzo azul claro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:yellow_hanging_canvas_sign": {
+      "key": "block.farmersdelight.yellow_hanging_canvas_sign",
+      "default": "Yellow Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Yellow Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela amarilla",
+        "es_mx": "Letrero colgante de lienzo amarillo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:lime_hanging_canvas_sign": {
+      "key": "block.farmersdelight.lime_hanging_canvas_sign",
+      "default": "Lime Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Lime Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela verde lima",
+        "es_mx": "Letrero colgante de lienzo verde lima"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pink_hanging_canvas_sign": {
+      "key": "block.farmersdelight.pink_hanging_canvas_sign",
+      "default": "Pink Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Pink Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela rosa",
+        "es_mx": "Letrero colgante de lienzo rosa"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:gray_hanging_canvas_sign": {
+      "key": "block.farmersdelight.gray_hanging_canvas_sign",
+      "default": "Gray Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Gray Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela gris",
+        "es_mx": "Letrero colgante de lienzo gris"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_gray_hanging_canvas_sign": {
+      "key": "block.farmersdelight.light_gray_hanging_canvas_sign",
+      "default": "Light Gray Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Light Gray Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela gris claro",
+        "es_mx": "Letrero colgante de lienzo gris claro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cyan_hanging_canvas_sign": {
+      "key": "block.farmersdelight.cyan_hanging_canvas_sign",
+      "default": "Cyan Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Cyan Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela cian",
+        "es_mx": "Letrero colgante de lienzo cian"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:purple_hanging_canvas_sign": {
+      "key": "block.farmersdelight.purple_hanging_canvas_sign",
+      "default": "Purple Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Purple Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela morada",
+        "es_mx": "Letrero colgante de lienzo morado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:blue_hanging_canvas_sign": {
+      "key": "block.farmersdelight.blue_hanging_canvas_sign",
+      "default": "Blue Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Blue Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela azul",
+        "es_mx": "Letrero colgante de lienzo azul"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:brown_hanging_canvas_sign": {
+      "key": "block.farmersdelight.brown_hanging_canvas_sign",
+      "default": "Brown Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Brown Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela marrón",
+        "es_mx": "Letrero colgante de lienzo café"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:green_hanging_canvas_sign": {
+      "key": "block.farmersdelight.green_hanging_canvas_sign",
+      "default": "Green Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Green Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela verde",
+        "es_mx": "Letrero colgante de lienzo verde"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:red_hanging_canvas_sign": {
+      "key": "block.farmersdelight.red_hanging_canvas_sign",
+      "default": "Red Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Red Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela roja",
+        "es_mx": "Letrero colgante de lienzo rojo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:black_hanging_canvas_sign": {
+      "key": "block.farmersdelight.black_hanging_canvas_sign",
+      "default": "Black Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Black Hanging Canvas Sign",
+        "es_es": "Cartel colgante de tela negra",
+        "es_mx": "Letrero colgante de lienzo negro"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.wall_hanging_canvas_sign",
+      "default": "Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:white_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.white_wall_hanging_canvas_sign",
+      "default": "White Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "White Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:orange_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.orange_wall_hanging_canvas_sign",
+      "default": "Orange Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Orange Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:magenta_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.magenta_wall_hanging_canvas_sign",
+      "default": "Magenta Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Magenta Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_blue_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.light_blue_wall_hanging_canvas_sign",
+      "default": "Light Blue Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Light Blue Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:yellow_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.yellow_wall_hanging_canvas_sign",
+      "default": "Yellow Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Yellow Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:lime_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.lime_wall_hanging_canvas_sign",
+      "default": "Lime Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Lime Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pink_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.pink_wall_hanging_canvas_sign",
+      "default": "Pink Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Pink Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:gray_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.gray_wall_hanging_canvas_sign",
+      "default": "Gray Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Gray Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:light_gray_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.light_gray_wall_hanging_canvas_sign",
+      "default": "Light Gray Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Light Gray Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cyan_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.cyan_wall_hanging_canvas_sign",
+      "default": "Cyan Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Cyan Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:purple_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.purple_wall_hanging_canvas_sign",
+      "default": "Purple Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Purple Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:blue_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.blue_wall_hanging_canvas_sign",
+      "default": "Blue Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Blue Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:brown_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.brown_wall_hanging_canvas_sign",
+      "default": "Brown Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Brown Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:green_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.green_wall_hanging_canvas_sign",
+      "default": "Green Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Green Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:red_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.red_wall_hanging_canvas_sign",
+      "default": "Red Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Red Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:black_wall_hanging_canvas_sign": {
+      "key": "block.farmersdelight.black_wall_hanging_canvas_sign",
+      "default": "Black Wall Hanging Canvas Sign",
+      "locales": {
+        "en_us": "Black Wall Hanging Canvas Sign"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:budding_tomatoes": {
+      "key": "block.farmersdelight.budding_tomatoes",
+      "default": "Budding Tomato Vine",
+      "locales": {
+        "en_us": "Budding Tomato Vine",
+        "es_es": "Vid de tomate en ciernes",
+        "es_mx": "Planta de tomate en brote"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:tomatoes": {
+      "key": "block.farmersdelight.tomatoes",
+      "default": "Tomato Vine",
+      "locales": {
+        "en_us": "Tomato Vine",
+        "es_es": "Tomates",
+        "es_mx": "Planta de tomate"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:tomatoes_on_rope": {
+      "key": "block.farmersdelight.tomatoes_on_rope",
+      "default": "Tomato Vine on Rope",
+      "locales": {
+        "en_us": "Tomato Vine on Rope"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:cabbages": {
+      "key": "block.farmersdelight.cabbages",
+      "default": "Cabbage",
+      "locales": {
+        "en_us": "Cabbage",
+        "es_es": "Coles",
+        "es_mx": "Repollo"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:onions": {
+      "key": "block.farmersdelight.onions",
+      "default": "Onions",
+      "locales": {
+        "en_us": "Onions",
+        "es_es": "Cebollas",
+        "es_mx": "Cebollas"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rice": {
+      "key": "block.farmersdelight.rice",
+      "default": "Rice Crops",
+      "locales": {
+        "en_us": "Rice Crops",
+        "es_es": "Cultivos de arroz",
+        "es_mx": "Cultivo de arroz"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rice_panicles": {
+      "key": "block.farmersdelight.rice_panicles",
+      "default": "Rice Panicles",
+      "locales": {
+        "en_us": "Rice Panicles",
+        "es_es": "Cultivos de arroz superiores",
+        "es_mx": "Cultivo de arroz alto"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:brown_mushroom_colony": {
+      "key": "block.farmersdelight.brown_mushroom_colony",
+      "default": "Brown Mushroom Colony",
+      "locales": {
+        "en_us": "Brown Mushroom Colony",
+        "es_es": "Colonia de hongos marrones",
+        "es_mx": "Colonia de hongos cafés"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:red_mushroom_colony": {
+      "key": "block.farmersdelight.red_mushroom_colony",
+      "default": "Red Mushroom Colony",
+      "locales": {
+        "en_us": "Red Mushroom Colony",
+        "es_es": "Colonia de hongos rojos",
+        "es_mx": "Colonia de hongos rojos"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:sandy_shrub": {
+      "key": "block.farmersdelight.sandy_shrub",
+      "default": "Sandy Shrub",
+      "locales": {
+        "en_us": "Sandy Shrub",
+        "es_es": "Arbusto arenoso",
+        "es_mx": "Arbusto arenoso"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wild_cabbages": {
+      "key": "block.farmersdelight.wild_cabbages",
+      "default": "Wild Cabbage",
+      "locales": {
+        "en_us": "Wild Cabbage",
+        "es_es": "Col silvestre",
+        "es_mx": "Repollo silvestre"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wild_tomatoes": {
+      "key": "block.farmersdelight.wild_tomatoes",
+      "default": "Tomato Shrub",
+      "locales": {
+        "en_us": "Tomato Shrub",
+        "es_es": "Vides de tomate silvestre",
+        "es_mx": "Planta de tomate silvestre"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wild_onions": {
+      "key": "block.farmersdelight.wild_onions",
+      "default": "Wild Onion",
+      "locales": {
+        "en_us": "Wild Onion",
+        "es_es": "Cebolla silvestre",
+        "es_mx": "Cebolla silvestre"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wild_carrots": {
+      "key": "block.farmersdelight.wild_carrots",
+      "default": "Wild Carrot",
+      "locales": {
+        "en_us": "Wild Carrot",
+        "es_es": "Zanahoria silvestre",
+        "es_mx": "Zanahoria silvestre"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wild_potatoes": {
+      "key": "block.farmersdelight.wild_potatoes",
+      "default": "Wild Potato",
+      "locales": {
+        "en_us": "Wild Potato",
+        "es_es": "Patata silvestre",
+        "es_mx": "Papa silvestre"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wild_beetroots": {
+      "key": "block.farmersdelight.wild_beetroots",
+      "default": "Sea Beet",
+      "locales": {
+        "en_us": "Sea Beet",
+        "es_es": "Remolacha de mar silvestre",
+        "es_mx": "Betabel silvestre"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:wild_rice": {
+      "key": "block.farmersdelight.wild_rice",
+      "default": "Wild Rice",
+      "locales": {
+        "en_us": "Wild Rice",
+        "es_es": "Arroz silvestre",
+        "es_mx": "Arroz silvestre"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:apple_pie": {
+      "key": "block.farmersdelight.apple_pie",
+      "default": "Apple Pie",
+      "locales": {
+        "en_us": "Apple Pie",
+        "es_es": "Tarta de manzana",
+        "es_mx": "Pastel de manzana"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:sweet_berry_cheesecake": {
+      "key": "block.farmersdelight.sweet_berry_cheesecake",
+      "default": "Sweet Berry Cheesecake",
+      "locales": {
+        "en_us": "Sweet Berry Cheesecake",
+        "es_es": "Cheesecake con bayas dulces",
+        "es_mx": "Pastel de bayas dulces"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:chocolate_pie": {
+      "key": "block.farmersdelight.chocolate_pie",
+      "default": "Chocolate Pie",
+      "locales": {
+        "en_us": "Chocolate Pie",
+        "es_es": "Pastel de chocolate",
+        "es_mx": "Pastel de chocolate"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:pumpkin_pie": {
+      "key": "block.farmersdelight.pumpkin_pie",
+      "default": "Pumpkin Pie",
+      "locales": {
+        "en_us": "Pumpkin Pie"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:straw_bed": {
+      "key": "block.farmersdelight.straw_bed",
+      "default": "Straw Bed",
+      "locales": {
+        "en_us": "Straw Bed"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:hay_bed": {
+      "key": "block.farmersdelight.hay_bed",
+      "default": "Hay Bed",
+      "locales": {
+        "en_us": "Hay Bed"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:roast_chicken_block": {
+      "key": "block.farmersdelight.roast_chicken_block",
+      "default": "Roast Chicken",
+      "locales": {
+        "en_us": "Roast Chicken",
+        "es_es": "Pollo asado",
+        "es_mx": "Pollo asado"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:stuffed_pumpkin_block": {
+      "key": "block.farmersdelight.stuffed_pumpkin_block",
+      "default": "Stuffed Pumpkin",
+      "locales": {
+        "en_us": "Stuffed Pumpkin",
+        "es_es": "Calabaza rellena",
+        "es_mx": "Calabaza rellena"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:honey_glazed_ham_block": {
+      "key": "block.farmersdelight.honey_glazed_ham_block",
+      "default": "Honey Glazed Ham",
+      "locales": {
+        "en_us": "Honey Glazed Ham",
+        "es_es": "Jamón glaseado con miel",
+        "es_mx": "Jamón ahumado con miel"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:shepherds_pie_block": {
+      "key": "block.farmersdelight.shepherds_pie_block",
+      "default": "Shepherd's Pie",
+      "locales": {
+        "en_us": "Shepherd's Pie",
+        "es_es": "Pastel de pastor",
+        "es_mx": "Pastel al pastor"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:gleaming_salad_block": {
+      "key": "block.farmersdelight.gleaming_salad_block",
+      "default": "Gleaming Salad",
+      "locales": {
+        "en_us": "Gleaming Salad"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:rice_roll_medley_block": {
+      "key": "block.farmersdelight.rice_roll_medley_block",
+      "default": "Rice Roll Medley",
+      "locales": {
+        "en_us": "Rice Roll Medley",
+        "es_es": "Rollos de arroz",
+        "es_mx": "Mezcla de rollos de arroz"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    }
+  },
+  "entities": {
+    "farmersdelight:rotten_tomato": {
+      "key": "entity.farmersdelight.rotten_tomato",
+      "default": "Rotten Tomato",
+      "locales": {
+        "en_us": "Rotten Tomato",
+        "es_es": "Tomate podrido",
+        "es_mx": "Tomate podrido"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    }
+  },
+  "particles": {
+    "farmersdelight:star": {
+      "key": "particle.farmersdelight.star",
+      "default": "Star",
+      "locales": {
+        "en_us": "Star",
+        "es_es": "Estrella"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:steam": {
+      "key": "particle.farmersdelight.steam",
+      "default": "Steam",
+      "locales": {
+        "en_us": "Steam",
+        "es_es": "Vapor"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    },
+    "farmersdelight:sparkle": {
+      "key": "particle.farmersdelight.sparkle",
+      "default": "Sparkle",
+      "locales": {
+        "en_us": "Sparkle",
+        "es_es": "Destello"
+      },
+      "send_to": [
+        "vanilla",
+        "polymer_pack",
+        "native",
+        "local_assets"
+      ]
+    }
+  },
+  "advancements": {
+    "farmersdelight:main/root": {
+      "title": {
+        "key": "advancements.farmersdelight.root.title",
+        "default": "Farmer's Delight",
+        "locales": {
+          "en_us": "Farmer's Delight",
+          "es_es": "Farmer's Delight",
+          "es_mx": "Farmer's Delight"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.root.description",
+        "default": "A world of flavor awaits you!",
+        "locales": {
+          "en_us": "A world of flavor awaits you!",
+          "es_es": "Un mundo de sabor le espera!",
+          "es_mx": "¡Te espera un mundo de sabores!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/craft_knife": {
+      "title": {
+        "key": "advancements.farmersdelight.craft_knife.title",
+        "default": "Hunt and Gather",
+        "locales": {
+          "en_us": "Hunt and Gather",
+          "es_es": "Caza y recolección",
+          "es_mx": "Caza y recolección"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.craft_knife.description",
+        "default": "Craft a Knife to scavenge extra goods from plants and animals",
+        "locales": {
+          "en_us": "Craft a Knife to scavenge extra goods from plants and animals",
+          "es_es": "Crea un Cuchillo para obtener más bienes de las plantas y los animales",
+          "es_mx": "Crea un cuchillo para obtener más recursos de las plantas y animales."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/harvest_straw": {
+      "title": {
+        "key": "advancements.farmersdelight.harvest_straw.title",
+        "default": "Grasping at Straws",
+        "locales": {
+          "en_us": "Grasping at Straws",
+          "es_es": "Agarrándose a las pajas",
+          "es_mx": "Agarrándose a las pajas"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.harvest_straw.description",
+        "default": "Harvest grass, wheat or rice with a Knife to collect Straw",
+        "locales": {
+          "en_us": "Harvest grass, wheat or rice with a Knife to collect Straw",
+          "es_es": "Cosechar plantas y cultivos de hierba con un cuchillo para obtener paja",
+          "es_mx": "Cosecha plantas y cultivos de hierba con un cuchillo para obtener paja."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/place_organic_compost": {
+      "title": {
+        "key": "advancements.farmersdelight.place_organic_compost.title",
+        "default": "Advanced Composting",
+        "locales": {
+          "en_us": "Advanced Composting",
+          "es_es": "Advanced Composting",
+          "es_mx": "Composta avanzada"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.place_organic_compost.description",
+        "default": "Place down some Organic Compost. It composts better with sun, water and mushrooms!",
+        "locales": {
+          "en_us": "Place down some Organic Compost. It composts better with sun, water and mushrooms!",
+          "es_es": "Place down some Organic Compost. It composts better with sun, water and mushrooms!",
+          "es_mx": "Coloca un par de bloques de composta orgánica. Es mejor cuando está bajo el sol, con algo de agua y hongos!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/get_rich_soil": {
+      "title": {
+        "key": "advancements.farmersdelight.get_rich_soil.title",
+        "default": "Plant Food",
+        "locales": {
+          "en_us": "Plant Food",
+          "es_es": "Alimentos para plantas",
+          "es_mx": "Alimento para plantas"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.get_rich_soil.description",
+        "default": "Organic Compost slowly decays into Rich Soil, an upgrade for your farms!",
+        "locales": {
+          "en_us": "Organic Compost slowly decays into Rich Soil, an upgrade for your farms!",
+          "es_es": "Deja un poco de compost orgánico para que se descomponga hasta que se convierta en un suelo rico. ¡Los hongos podrían ayudar!",
+          "es_mx": "Deja un poco de composta orgánica para que se descomponga hasta convertirse en tierra enriquecida. ¡Los hongos podrían ayudar!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/get_ham": {
+      "title": {
+        "key": "advancements.farmersdelight.get_ham.title",
+        "default": "Wild Butcher",
+        "locales": {
+          "en_us": "Wild Butcher",
+          "es_es": "Carnicero salvaje",
+          "es_mx": "Carnicero salvaje"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.get_ham.description",
+        "default": "Use a Knife to extract Ham from Pigs or Hoglins",
+        "locales": {
+          "en_us": "Use a Knife to extract Ham from Pigs or Hoglins",
+          "es_es": "Los cuchillos pueden recoger los despojos de los animales con más cuidado. ¡Algunos de ellos pueden incluso producir cortes de carne más grandes!",
+          "es_mx": "Los cuchillos te ayudarán a obtener más despojos de los animales, al ser una herrramienta más precisa. ¡Algunos de ellos pueden incluso producir cortes de carne más grandes!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/use_cutting_board": {
+      "title": {
+        "key": "advancements.farmersdelight.use_cutting_board.title",
+        "default": "Watch Your Fingers",
+        "locales": {
+          "en_us": "Watch Your Fingers",
+          "es_es": "Cuida tus dedos",
+          "es_mx": "¡Cuidado con los dedos!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.use_cutting_board.description",
+        "default": "With a tool in hand, use a Cutting Board to break down an item",
+        "locales": {
+          "en_us": "With a tool in hand, use a Cutting Board to break down an item",
+          "es_es": "Con una herramienta en la mano, utilízala en una tabla de picar para dividir algunos elementos",
+          "es_mx": "Con una herramienta en la mano, usa una Tabla para cortar y obtén otros objetos."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/obtain_netherite_knife": {
+      "title": {
+        "key": "advancements.farmersdelight.obtain_netherite_knife.title",
+        "default": "If You Can't Take the Heat...",
+        "locales": {
+          "en_us": "If You Can't Take the Heat...",
+          "es_es": "Si no puedes soportar el calor...",
+          "es_mx": "Si no puedes soportar el calor..."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.obtain_netherite_knife.description",
+        "default": "Spend a whole Netherite Ingot to upgrade your knife! Or get out of the kitchen.",
+        "locales": {
+          "en_us": "Spend a whole Netherite Ingot to upgrade your knife! Or get out of the kitchen.",
+          "es_es": "Gasta un lingote de netherita entero para mejorar tu cuchillo. O sal de la cocina.",
+          "es_mx": "Usa un lingote de netherita para mejorar tu cuchillo. Eso o sal de la cocina."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/get_fd_seed": {
+      "title": {
+        "key": "advancements.farmersdelight.get_fd_seed.title",
+        "default": "Crops of the Wild",
+        "locales": {
+          "en_us": "Crops of the Wild",
+          "es_es": "Cultivos silvestres",
+          "es_mx": "Cultivos de lo salvaje"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.get_fd_seed.description",
+        "default": "Four new crops may be found in the wild, across many climates... or maybe in a chest somewhere.",
+        "locales": {
+          "en_us": "Four new crops may be found in the wild, across many climates... or maybe in a chest somewhere.",
+          "es_es": "Cuatro nuevos cultivos se pueden encontrar en la naturaleza, atraves de varios climas... o en algun cofre en algun lado.",
+          "es_mx": "Se pueden encontrar cuatro cultivos nuevos en la naturaleza, en diversos climas... o tal vez en un cofre en algún lugar."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/plant_rice": {
+      "title": {
+        "key": "advancements.farmersdelight.plant_rice.title",
+        "default": "Dipping Your Roots",
+        "locales": {
+          "en_us": "Dipping Your Roots",
+          "es_es": "Sumergir las raíces",
+          "es_mx": "Hechando raíces"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.plant_rice.description",
+        "default": "Plant grains of Rice in a shallow water puddle",
+        "locales": {
+          "en_us": "Plant grains of Rice in a shallow water puddle",
+          "es_es": "Planta granos de arroz en un charco poco profundo",
+          "es_mx": "Planta arroz en un charco poco profundo."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/harvest_ropelogged_tomato": {
+      "title": {
+        "key": "advancements.farmersdelight.harvest_ropelogged_tomato.title",
+        "default": "Tall-mato",
+        "locales": {
+          "en_us": "Tall-mato",
+          "es_es": "Alto-mato",
+          "es_mx": "Alto-mate"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.harvest_ropelogged_tomato.description",
+        "default": "Hang some rope above a tomato crop to make it grow taller",
+        "locales": {
+          "en_us": "Hang some rope above a tomato crop to make it grow taller",
+          "es_es": "Cuelga una cuerda sobre un cultivo de tomate para que crezca más alto.",
+          "es_mx": "Coloca algunas cuerdas sobre una planta de tomate para hacerla crecer más alta."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/hit_raider_with_rotten_tomato": {
+      "title": {
+        "key": "advancements.farmersdelight.hit_raider_with_rotten_tomato.title",
+        "default": "Boo! Hiss!",
+        "locales": {
+          "en_us": "Boo! Hiss!",
+          "es_es": "¡Buuu!",
+          "es_mx": "Buuuuuuh!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.hit_raider_with_rotten_tomato.description",
+        "default": "Throw a Rotten Tomato at one of these pesky raiders!",
+        "locales": {
+          "en_us": "Throw a Rotten Tomato at one of these pesky raiders!",
+          "es_es": "¡Lánzale un tomate podrido a uno de estos molestos asaltantes!",
+          "es_mx": "¡Lanza un tomate podrido a uno de esos molestos saqueadores!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/get_mushroom_colony": {
+      "title": {
+        "key": "advancements.farmersdelight.get_mushroom_colony.title",
+        "default": "Fungus Among Us",
+        "locales": {
+          "en_us": "Fungus Among Us",
+          "es_es": "Hongos entre nosotros",
+          "es_mx": "Hongos entre nosotros..."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.get_mushroom_colony.description",
+        "default": "Shear a fully mature Mushroom Colony. To grow them like this, you'll need a very rich soil...",
+        "locales": {
+          "en_us": "Shear a fully mature Mushroom Colony. To grow them like this, you'll need a very rich soil...",
+          "es_es": "Planta los hongos en un suelo rico bajo la oscuridad, observa cómo se forma una colonia y luego córtalos.",
+          "es_mx": "Planta hongos en un bloque de tierra enriquecida bajo la oscuridad, observa cómo se forma una colonia y luego córtalos."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/plant_all_crops": {
+      "title": {
+        "key": "advancements.farmersdelight.plant_all_crops.title",
+        "default": "Crop Rotation",
+        "locales": {
+          "en_us": "Crop Rotation",
+          "es_es": "Rotación de cultivos",
+          "es_mx": "Rotación de cultivos"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.plant_all_crops.description",
+        "default": "Cultivate every food-related plant you can find, such as vegetables, fruits, fungi or roots!",
+        "locales": {
+          "en_us": "Cultivate every food-related plant you can find, such as vegetables, fruits, fungi or roots!",
+          "es_es": "Cultiva cualquier fruta, verdura, hongo o raíz que encuentres.",
+          "es_mx": "Cultiva cada planta-comestible que te encuentres, como vegetales, frutas, hongos o raices!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/place_campfire": {
+      "title": {
+        "key": "advancements.farmersdelight.place_campfire.title",
+        "default": "Bonfire Lit",
+        "locales": {
+          "en_us": "Bonfire Lit",
+          "es_es": "Hoguera encendida",
+          "es_mx": "Hoguera encendida"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.place_campfire.description",
+        "default": "Place down a Campfire to cook some food",
+        "locales": {
+          "en_us": "Place down a Campfire to cook some food",
+          "es_es": "Coloca una hoguera para mantenerte caliente por la noche",
+          "es_mx": "Coloca una hoguera para mantenerte caliente por la noche."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/use_skillet": {
+      "title": {
+        "key": "advancements.farmersdelight.use_skillet.title",
+        "default": "Portable Cooking",
+        "locales": {
+          "en_us": "Portable Cooking",
+          "es_es": "Portable Cooking",
+          "es_mx": "Cocina portátil"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.use_skillet.description",
+        "default": "Skillets let you cook on the go. Stand near heat, then hold food in your other hand!",
+        "locales": {
+          "en_us": "Skillets let you cook on the go. Stand near heat, then hold food in your other hand!",
+          "es_es": "Skillets let you cook on the go. Stand near heat, then hold food in your other hand!",
+          "es_mx": "El sartén te permite cocinar en la marcha. Parate cerca de una fuente de calor, y luego ¡Sostén la comida en la otra mano!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/place_skillet": {
+      "title": {
+        "key": "advancements.farmersdelight.place_skillet.title",
+        "default": "Sizzling Hot!",
+        "locales": {
+          "en_us": "Sizzling Hot!",
+          "es_es": "Sizzling Hot!",
+          "es_mx": "¡Caliente y candente!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.place_skillet.description",
+        "default": "Sneak to place your Skillet down as a block",
+        "locales": {
+          "en_us": "Sneak to place your Skillet down as a block",
+          "es_es": "Place down your Skillet as a block while sneaking",
+          "es_mx": "Agáchate para colocar un sartén como un bloque."
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/place_cooking_pot": {
+      "title": {
+        "key": "advancements.farmersdelight.place_cooking_pot.title",
+        "default": "Dinner's Served!",
+        "locales": {
+          "en_us": "Dinner's Served!",
+          "es_mx": "¡La cena está servida!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.place_cooking_pot.description",
+        "default": "Put down a Cooking Pot and start preparing meals!",
+        "locales": {
+          "en_us": "Put down a Cooking Pot and start preparing meals!",
+          "es_mx": "Pon una olla y empieza a preparar las comidas!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/eat_nourishing_food": {
+      "title": {
+        "key": "advancements.farmersdelight.eat_nourishing_food.title",
+        "default": "Nourishing!",
+        "locales": {
+          "en_us": "Nourishing!",
+          "es_es": "Bien servido",
+          "es_mx": "Bien servido"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.eat_nourishing_food.description",
+        "default": "A balanced and diverse meal will keep you fed and healthy for a long time!",
+        "locales": {
+          "en_us": "A balanced and diverse meal will keep you fed and healthy for a long time!",
+          "es_es": "Un buen plato de comida te mantendrá alimentado durante mucho tiempo!",
+          "es_mx": "Un buen plato de comida te mantendrá satisfecho durante mucho tiempo!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/place_feast": {
+      "title": {
+        "key": "advancements.farmersdelight.place_feast.title",
+        "default": "A Glorious Feast",
+        "locales": {
+          "en_us": "A Glorious Feast",
+          "es_es": "Un festín glorioso",
+          "es_mx": "Un festín glorioso"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.place_feast.description",
+        "default": "Some meals are big enough to be placed down and shared with friends!",
+        "locales": {
+          "en_us": "Some meals are big enough to be placed down and shared with friends!",
+          "es_es": "Algunas comidas se sirven mejor en una mesa, para compartirlas con los amigos. ¡Prepara tus cuencos!",
+          "es_mx": "Algunas comidas se sirven mejor en una mesa para compartirlas con los amigos. ¡Prepara esos platos!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    },
+    "farmersdelight:main/master_chef": {
+      "title": {
+        "key": "advancements.farmersdelight.master_chef.title",
+        "default": "Master Chef",
+        "locales": {
+          "en_us": "Master Chef",
+          "es_es": "Master Chef",
+          "es_mx": "Master Chef"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      },
+      "description": {
+        "key": "advancements.farmersdelight.master_chef.description",
+        "default": "Eat a course of every meal available!",
+        "locales": {
+          "en_us": "Eat a course of every meal available!",
+          "es_es": "¡Coma un plato de cada comida disponible!",
+          "es_mx": "¡Come un plato de cada comida disponible!"
+        },
+        "send_to": [
+          "vanilla",
+          "polymer_pack",
+          "native",
+          "local_assets"
+        ]
+      }
+    }
+  }
+}

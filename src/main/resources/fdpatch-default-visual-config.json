@@ -1,0 +1,3510 @@
+{
+  "schema_version": 1,
+  "items": {
+    "farmersdelight:tomato_seeds": {
+      "vanilla": {
+        "replacement": "minecraft:wheat_seeds",
+        "display_name": "Tomato Seeds"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:wild_tomatoes": {
+      "vanilla": {
+        "replacement": "minecraft:azure_bluet",
+        "display_name": "Wild Tomatoes"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:stove": {
+      "vanilla": {
+        "replacement": "minecraft:smoker",
+        "display_name": "Stove"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:cutting_board": {
+      "vanilla": {
+        "replacement": "minecraft:oak_trapdoor",
+        "display_name": "Cutting Board"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    },
+    "farmersdelight:skillet": {
+      "vanilla": {
+        "replacement": "minecraft:iron_ingot",
+        "display_name": "Skillet"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    }
+  },
+  "blocks": {
+    "farmersdelight:stove": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:bricks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:bricks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cooking_pot": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cutting_board": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:skillet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wooden_basket": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:bamboo_basket": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:oak_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:birch_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:spruce_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:jungle_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:acacia_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:dark_oak_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:mangrove_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cherry_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:pale_oak_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:poplar_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:bamboo_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:crimson_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:warped_cabinet": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:barrel",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rope": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rope_fence": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rope_fence_gate": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:safety_net": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:canvas_rug": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:tatami": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:full_tatami_mat": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:half_tatami_mat": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:organic_compost": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rich_soil": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:dirt"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:dirt",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rich_soil_farmland": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:farmland"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:farmland",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:carrot_crate": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:potato_crate": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:beetroot_crate": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cabbage_crate": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:tomato_crate": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:onion_crate": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rice_bale": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:hay_block"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:hay_block",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rice_bag": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:white_wool"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:white_wool",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:straw_bale": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:hay_block"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:hay_block",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:white_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:orange_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:magenta_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_blue_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:yellow_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:lime_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:pink_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:gray_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_gray_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cyan_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:purple_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:blue_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:brown_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:green_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:red_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:black_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:white_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:orange_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:magenta_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_blue_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:yellow_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:lime_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:pink_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:gray_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_gray_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cyan_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:purple_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:blue_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:brown_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:green_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:red_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:black_canvas_wall_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:white_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:orange_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:magenta_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_blue_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:yellow_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:lime_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:pink_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:gray_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_gray_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cyan_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:purple_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:blue_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:brown_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:green_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:red_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:black_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:white_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:orange_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:magenta_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_blue_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:yellow_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:lime_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:pink_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:gray_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:light_gray_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cyan_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:purple_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:blue_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:brown_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:green_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:red_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:black_wall_hanging_canvas_sign": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:spruce_hanging_sign",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:budding_tomatoes": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:tomatoes": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:tomatoes_on_rope": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:cabbages": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:onions": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rice": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rice_panicles": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:wheat",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:brown_mushroom_colony": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:brown_mushroom"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:brown_mushroom",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:red_mushroom_colony": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:red_mushroom"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:red_mushroom",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:sandy_shrub": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wild_cabbages": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wild_tomatoes": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wild_onions": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wild_carrots": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wild_potatoes": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wild_beetroots": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:wild_rice": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:tall_grass",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:apple_pie": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:sweet_berry_cheesecake": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:chocolate_pie": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:pumpkin_pie": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake"
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        },
+        "replacement": "minecraft:cake",
+        "model_enabled": false
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:straw_bed": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:hay_bed": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:roast_chicken_block": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:stuffed_pumpkin_block": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:honey_glazed_ham_block": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:shepherds_pie_block": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:gleaming_salad_block": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    },
+    "farmersdelight:rice_roll_medley_block": {
+      "vanilla": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
+    }
+  },
+  "entities": {
+    "farmersdelight:rotten_tomato": {
+      "vanilla": {
+        "replacement": "minecraft:snowball"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:snowball"
+      }
+    }
+  },
+  "particles": {
+    "farmersdelight:star": {
+      "vanilla": {
+        "replacement": "minecraft:firework"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:firework"
+      }
+    },
+    "farmersdelight:steam": {
+      "vanilla": {
+        "replacement": "minecraft:cloud"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:cloud"
+      }
+    },
+    "farmersdelight:sparkle": {
+      "vanilla": {
+        "replacement": "minecraft:happy_villager"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:happy_villager"
+      }
+    }
+  }
+}

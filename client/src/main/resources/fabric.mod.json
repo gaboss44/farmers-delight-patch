@@ -4,7 +4,10 @@
   "version": "${version}",
   "name": "Farmer's Delight Patch (Client Companion)",
   "description": "Optional capability reporter and local model bridges for Farmer's Delight Polymer Patch. Does not depend on Polymer.",
-  "authors": ["Patbox", "GalaxyCraft contributors"],
+  "authors": [
+    "Patbox",
+    "GalaxyCraft contributors"
+  ],
   "license": "LGPLv3",
   "environment": "client",
   "entrypoints": {
@@ -18,5 +21,11 @@
     "minecraft": ">=26.4-",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    {
+      "config": "farmers-delight-patch-client.mixins.json",
+      "environment": "client"
+    }
+  ]
 }

@@ -15,6 +15,9 @@ sourceSets {
             setSrcDirs(['src/main/java', '../common/src/main/java'])
             include 'eu/pb4/farmersdelightpatch/impl/compat/ClientCompatInitializer.java'
             include 'eu/pb4/farmersdelightpatch/impl/compat/ClientCapabilitiesPayload.java'
+            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientTranslationsPayload.java'
+            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientTranslationStore.java'
+            include 'eu/pb4/farmersdelightpatch/mixin/ClientLanguageMixin.java'
             include 'eu/pb4/farmersdelightpatch/impl/compat/RegistryLayoutFingerprint.java'
         }
         resources {

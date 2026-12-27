@@ -3,6 +3,7 @@ package eu.pb4.farmersdelightpatch.impl;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.config.VisualConfigCommand;
 import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
+import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
@@ -31,6 +32,7 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
     @Override
     public void onInitialize() {
         VisualResourceConfig.initialize();
+        TranslationConfig.initialize();
         VisualConfigCommand.register();
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
             if (success && !VisualConfigCommand.reloadAndRefresh(server)) {
@@ -44,9 +46,16 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
                 eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
                 eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.CODEC
         );
+        PayloadTypeRegistry.clientboundPlay().register(
+                eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload.TYPE,
+                eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload.CODEC
+        );
         ServerPlayNetworking.registerGlobalReceiver(
                 eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
-                (payload, context) -> ClientVisualProfileProvider.onClientCapabilities(context.player(), payload)
+                (payload, context) -> {
+                    ClientVisualProfileProvider.onClientCapabilities(context.player(), payload);
+                    TranslationConfig.sendClientOverrides(context.player());
+                }
         );
 
         PolymerResourcePackUtils.addModAssets("farmersdelight");

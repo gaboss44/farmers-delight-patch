@@ -20,6 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.Reader;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -176,7 +177,53 @@ public final class VisualResourceConfig {
 
     /** Creates the first config file and loads its initial snapshot. */
     public static boolean initialize() {
+        try {
+            Files.createDirectories(CONFIG_FILE.getParent());
+            JsonObject defaults = readBundledDefaults();
+            if (Files.notExists(CONFIG_FILE)) {
+                Files.writeString(CONFIG_FILE, GSON.toJson(defaults), StandardCharsets.UTF_8);
+            } else {
+                JsonElement parsed = JsonParser.parseString(Files.readString(CONFIG_FILE, StandardCharsets.UTF_8));
+                if (!parsed.isJsonObject()) {
+                    throw new IllegalArgumentException("Visual config root must be an object");
+                }
+                JsonObject existing = parsed.getAsJsonObject();
+                if (mergeMissing(existing, defaults)) {
+                    Files.writeString(CONFIG_FILE, GSON.toJson(existing), StandardCharsets.UTF_8);
+                }
+            }
+        } catch (Exception exception) {
+            LOGGER.error("Could not merge bundled visual defaults into {}.", CONFIG_FILE, exception);
+            return false;
+        }
         return reload();
+    }
+
+    private static JsonObject readBundledDefaults() throws Exception {
+        try (InputStream stream = VisualResourceConfig.class.getResourceAsStream("/fdpatch-default-visual-config.json")) {
+            if (stream == null) {
+                return JsonParser.parseString(DEFAULT_CONFIG).getAsJsonObject();
+            }
+            JsonElement parsed = JsonParser.parseString(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) {
+                throw new IllegalArgumentException("Bundled visual defaults must be an object");
+            }
+            return parsed.getAsJsonObject();
+        }
+    }
+
+    private static boolean mergeMissing(JsonObject target, JsonObject defaults) {
+        boolean changed = false;
+        for (Map.Entry<String, JsonElement> entry : defaults.entrySet()) {
+            JsonElement current = target.get(entry.getKey());
+            if (current == null) {
+                target.add(entry.getKey(), entry.getValue().deepCopy());
+                changed = true;
+            } else if (current.isJsonObject() && entry.getValue().isJsonObject()) {
+                changed |= mergeMissing(current.getAsJsonObject(), entry.getValue().getAsJsonObject());
+            }
+        }
+        return changed;
     }
 
     /**

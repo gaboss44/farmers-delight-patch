@@ -3,6 +3,8 @@ package eu.pb4.farmersdelightpatch.impl.item;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
+import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
+import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.HolderLookup;
@@ -74,10 +76,15 @@ public record PolyBaseItem(Item item) implements PolymerItem {
             return out;
         }
 
-        if (!out.has(DataComponents.CUSTOM_NAME)) {
-            String configuredName = VisualResourceConfig.itemDisplayName(BuiltInRegistries.ITEM.getKey(item), profile);
-            if (configuredName != null) {
-                out.set(DataComponents.ITEM_NAME, Component.literal(configuredName));
+        Identifier originalId = BuiltInRegistries.ITEM.getKey(item);
+        if ("farmersdelight".equals(originalId.getNamespace()) && !out.has(DataComponents.CUSTOM_NAME)) {
+            var player = PolymerCommonUtils.getPlayer(context);
+            String translatedName = TranslationConfig.itemDisplayName(originalId, player, profile);
+            if (translatedName == null) {
+                translatedName = VisualResourceConfig.itemDisplayName(originalId, profile);
+            }
+            if (translatedName != null) {
+                out.set(DataComponents.ITEM_NAME, Component.literal(translatedName));
             } else if (profile == VisualProfile.VANILLA) {
                 out.set(DataComponents.ITEM_NAME, Component.literal(getFallbackName()));
             }

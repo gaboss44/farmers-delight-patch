@@ -2,6 +2,7 @@ package eu.pb4.farmersdelightpatch.impl.config;
 
 import com.mojang.brigadier.CommandDispatcher;
 import eu.pb4.polymer.core.api.utils.PolymerUtils;
+import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -36,14 +37,16 @@ public final class VisualConfigCommand {
                     }
 
                     context.getSource().sendSuccess(() -> Component.literal(
-                            "Visual rules reloaded (" + VisualResourceConfig.getRuleCount()
-                                    + " resource entries). Online players' chunks were refreshed."), true);
+                            "Visual rules (" + VisualResourceConfig.getRuleCount()
+                                    + ") and translation entries (" + TranslationConfig.getRuleCount()
+                                    + ") reloaded. Player states were refreshed; Polymer-pack language files require a pack rebuild/restart."), true);
                     return 1;
                 }))
                 .then(Commands.literal("status").executes(context -> {
                     context.getSource().sendSuccess(() -> Component.literal(
                             "Visual config: " + VisualResourceConfig.getConfigFile()
-                                    + " | " + VisualResourceConfig.getRuleCount() + " resource entries loaded."), false);
+                                    + " | " + VisualResourceConfig.getRuleCount() + " visual rules"
+                                    + " | " + TranslationConfig.getRuleCount() + " translation entries."), false);
                     return 1;
                 })));
     }
@@ -53,12 +56,13 @@ public final class VisualConfigCommand {
      * per-viewer Polymer representations take effect immediately.
      */
     public static boolean reloadAndRefresh(MinecraftServer server) {
-        if (!VisualResourceConfig.reload()) {
+        if (!VisualResourceConfig.reload() || !TranslationConfig.reload()) {
             return false;
         }
 
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             PolymerUtils.reloadLevel(player);
+            TranslationConfig.sendClientOverrides(player);
         }
         return true;
     }
