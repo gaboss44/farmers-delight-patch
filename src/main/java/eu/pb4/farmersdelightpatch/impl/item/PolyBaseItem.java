@@ -26,16 +26,18 @@ import vectorwing.farmersdelight.common.item.RottenTomatoItem;
 public record PolyBaseItem(Item item) implements PolymerItem {
     @Override
     public Item getPolymerItem(ItemStack itemStack, PacketContext packetContext) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(packetContext)) {
+            return item;
+        }
+
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
         Item fallback = switch (profile) {
-            case POLYMER_PACK, NATIVE -> Items.TRIAL_KEY;
+            case POLYMER_PACK, LOCAL_ASSETS -> Items.TRIAL_KEY;
+            case NATIVE -> item;
             case VANILLA -> getVanillaFallback(itemStack);
         };
 
-        // Native-assets clients still receive a vanilla registry item. Its
-        // ITEM_MODEL points at Farmer's Delight's locally installed asset.
-        // This avoids sending an item registry ID reordered by Polymer RSM.
-        if (profile == VisualProfile.NATIVE) {
+        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
             return fallback;
         }
 
@@ -48,11 +50,12 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     @Override
     public Identifier getPolymerItemModel(ItemStack stack, PacketContext context, HolderLookup.Provider lookup) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-        if (profile == VisualProfile.VANILLA) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
+                || profile == VisualProfile.VANILLA || profile == VisualProfile.NATIVE) {
             return null;
         }
 
-        if (profile == VisualProfile.NATIVE) {
+        if (profile == VisualProfile.LOCAL_ASSETS) {
             Identifier nativeModel = stack.get(DataComponents.ITEM_MODEL);
             return nativeModel != null ? nativeModel : BuiltInRegistries.ITEM.getKey(item);
         }
@@ -66,7 +69,8 @@ public record PolyBaseItem(Item item) implements PolymerItem {
                                          HolderLookup.Provider lookup) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
-        if (profile == VisualProfile.NATIVE) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
+                || profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
             return out;
         }
 
