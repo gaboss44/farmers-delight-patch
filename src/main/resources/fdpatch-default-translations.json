@@ -42,7 +42,14 @@
         "pt_pt": "Tomate",
         "sk_sk": "Paradajka",
         "sr_sp": "Парадајз",
-        "sv_se": "Tomat"
+        "sv_se": "Tomat",
+        "tok": "kili linja",
+        "tr_tr": "Domates",
+        "uk_ua": "Помідор",
+        "vi_vn": "Cà chua",
+        "vp_vl": "Pomodoro",
+        "zh_hk": "蕃茄",
+        "zh_tw": "番茄"
       },
       "send_to": [
         "vanilla",
@@ -91,7 +98,14 @@
         "pt_pt": "Couve",
         "sk_sk": "Kapusta",
         "sr_sp": "Купус",
-        "sv_se": "Kål"
+        "sv_se": "Kål",
+        "tok": "kasi lipu",
+        "tr_tr": "Lahana",
+        "uk_ua": "Капуста",
+        "vi_vn": "Bắp cải",
+        "vp_vl": "Erba",
+        "zh_hk": "椰菜",
+        "zh_tw": "高麗菜"
       },
       "send_to": [
         "vanilla",
@@ -140,7 +154,14 @@
         "pt_pt": "Cebola",
         "sk_sk": "Cibuľa",
         "sr_sp": "Лук",
-        "sv_se": "Lök"
+        "sv_se": "Lök",
+        "tok": "kili sike lipu",
+        "tr_tr": "Soğan",
+        "uk_ua": "Цибуля",
+        "vi_vn": "Hành tây",
+        "vp_vl": "Oishifraut",
+        "zh_hk": "洋葱",
+        "zh_tw": "洋蔥"
       },
       "send_to": [
         "vanilla",
@@ -189,7 +210,14 @@
         "pt_pt": "Arroz",
         "sk_sk": "Ryža",
         "sr_sp": "Пиринач",
-        "sv_se": "Ris"
+        "sv_se": "Ris",
+        "tok": "sike mama moku",
+        "tr_tr": "Pirinç",
+        "uk_ua": "Рис",
+        "vi_vn": "Gạo",
+        "vp_vl": "Mi",
+        "zh_hk": "稻米",
+        "zh_tw": "稻米"
       },
       "send_to": [
         "vanilla",
@@ -237,7 +265,14 @@
         "pt_pt": "Sementes de couve",
         "sk_sk": "Kapustové semienka",
         "sr_sp": "Семе купуса",
-        "sv_se": "Kålfrön"
+        "sv_se": "Kålfrön",
+        "tok": "sike mama pi kasi lipu",
+        "tr_tr": "Lahana Tohumları",
+        "uk_ua": "Насіння капусти",
+        "vi_vn": "Hạt bắp cải",
+        "vp_vl": "Erbapie",
+        "zh_hk": "椰菜種子",
+        "zh_tw": "高麗菜種子"
       },
       "send_to": [
         "vanilla",
@@ -285,7 +320,14 @@
         "pt_pt": "Sementes de tomate",
         "sk_sk": "Paradajkové semienka",
         "sr_sp": "Семе парадајза",
-        "sv_se": "Tomatfrön"
+        "sv_se": "Tomatfrön",
+        "tok": "sike mama pi kili linja",
+        "tr_tr": "Domates Tohumları",
+        "uk_ua": "Насіння помідора",
+        "vi_vn": "Hạt cà chua",
+        "vp_vl": "Pomodoropie",
+        "zh_hk": "蕃茄種子",
+        "zh_tw": "番茄種子"
       },
       "send_to": [
         "vanilla",
@@ -333,7 +375,14 @@
         "pt_pt": "Panícula de arroz",
         "sk_sk": "Rastlina ryže",
         "sr_sp": "Метлица пиринча",
-        "sv_se": "Rice Panicle"
+        "sv_se": "Rice Panicle",
+        "tok": "kipisi pi kasi telo kon",
+        "tr_tr": "Pirinç Salkımı",
+        "uk_ua": "Волоть рису",
+        "vi_vn": "Bông lúa",
+        "vp_vl": "Mi Blumeklani",
+        "zh_hk": "稻穗",
+        "zh_tw": "稻穗"
       },
       "send_to": [
         "vanilla",
@@ -376,7 +425,14 @@
         "pl_pl": "Zgniły pomidor",
         "sk_sk": "Jedovatá paradajka",
         "sr_sp": "Трули парадајз",
-        "sv_se": "Rutten tomat"
+        "sv_se": "Rutten tomat",
+        "tok": "kili linja jaki",
+        "tr_tr": "Çürük Domates",
+        "uk_ua": "Гнилий помідор",
+        "vi_vn": "Cà chua thối",
+        "vp_vl": "Flanpomodoro",
+        "zh_hk": "腐爛蕃茄",
+        "zh_tw": "腐爛番茄"
       },
       "send_to": [
         "vanilla",
@@ -425,7 +481,14 @@
         "pt_pt": "Palha",
         "sk_sk": "Slama",
         "sr_sp": "Слама",
-        "sv_se": "Strå"
+        "sv_se": "Strå",
+        "tok": "palisa pan",
+        "tr_tr": "Hasır",
+        "uk_ua": "Сіно",
+        "vi_vn": "Rạ",
+        "vp_vl": "Djotrimun",
+        "zh_hk": "禾稈草",
+        "zh_tw": "稻梗"
       },
       "send_to": [
         "vanilla",
@@ -474,7 +537,14 @@
         "pt_pt": "Tela",
         "sk_sk": "Plátno",
         "sr_sp": "Платно",
-        "sv_se": "Duk"
+        "sv_se": "Duk",
+        "tok": "len awen",
+        "tr_tr": "Kanvas",
+        "uk_ua": "Брезент",
+        "vi_vn": "Vải bố",
+        "vp_vl": "Djotrimunleti",
+        "zh_hk": "帆布",
+        "zh_tw": "帆布"
       },
       "send_to": [
         "vanilla",
@@ -523,7 +593,14 @@
         "pt_pt": "Casca de árvore",
         "sk_sk": "Kôra stromu",
         "sr_sp": "Кора дрвета",
-        "sv_se": "Bark"
+        "sv_se": "Bark",
+        "tok": "selo kasi",
+        "tr_tr": "Ağaç Kabuğu",
+        "uk_ua": "Кора дерева",
+        "vi_vn": "Vỏ cây",
+        "vp_vl": "Baumpjel",
+        "zh_hk": "樹皮",
+        "zh_tw": "樹皮"
       },
       "send_to": [
         "vanilla",
@@ -572,7 +649,14 @@
         "pt_pt": "Molho de tomate",
         "sk_sk": "Paradajková omáčka",
         "sr_sp": "Парадајз сос",
-        "sv_se": "Tomatsås"
+        "sv_se": "Tomatsås",
+        "tok": "telo pi kili linja",
+        "tr_tr": "Domates Sosu",
+        "uk_ua": "Томатний соус",
+        "vi_vn": "Sốt cà chua",
+        "vp_vl": "Pomodorosausi",
+        "zh_hk": "蕃茄汁",
+        "zh_tw": "番茄醬"
       },
       "send_to": [
         "vanilla",
@@ -621,7 +705,14 @@
         "pt_pt": "Ovo frito",
         "sk_sk": "Volské oko",
         "sr_sp": "Пржено јаје",
-        "sv_se": "Stekt ägg"
+        "sv_se": "Stekt ägg",
+        "tok": "sike mama seli",
+        "tr_tr": "Sahanda Yumurta",
+        "uk_ua": "Яєчня",
+        "vi_vn": "Trứng chiên",
+        "vp_vl": "Kunjajena Jaice",
+        "zh_hk": "煎蛋",
+        "zh_tw": "煎蛋"
       },
       "send_to": [
         "vanilla",
@@ -670,7 +761,14 @@
         "pt_pt": "Frasco de leite",
         "sk_sk": "Fľaša mlieka",
         "sr_sp": "Боца млека",
-        "sv_se": "Mjölkflaska"
+        "sv_se": "Mjölkflaska",
+        "tok": "telo walo lon poki lili",
+        "tr_tr": "Süt Şişesi",
+        "uk_ua": "Пляшка молока",
+        "vi_vn": "Chai sữa",
+        "vp_vl": "Gjunjubaksu",
+        "zh_hk": "鮮奶樽",
+        "zh_tw": "鮮奶瓶"
       },
       "send_to": [
         "vanilla",
@@ -720,7 +818,14 @@
         "pt_pt": "Chocolate quente",
         "sk_sk": "Horúca čokoláda",
         "sr_sp": "Врући какао",
-        "sv_se": "Varm choklad"
+        "sv_se": "Varm choklad",
+        "tok": "telo suwi pi kule ma",
+        "tr_tr": "Sıcak Çikolata",
+        "uk_ua": "Гаряче какао",
+        "vi_vn": "Ca cao nóng",
+        "vp_vl": "Vapacoki",
+        "zh_hk": "熱可可",
+        "zh_tw": "熱可可"
       },
       "send_to": [
         "vanilla",
@@ -765,7 +870,14 @@
         "pl_pl": "Sok jabłkowy",
         "sk_sk": "Jablkový mušt",
         "sr_sp": "Сајдер од јабуке",
-        "sv_se": "Äppelcider"
+        "sv_se": "Äppelcider",
+        "tok": "telo nasa pi kili loje",
+        "tr_tr": "Elma Şırası",
+        "uk_ua": "Яблучний сидр",
+        "vi_vn": "Giấm táo",
+        "vp_vl": "Flanringosaft",
+        "zh_hk": "蘋果酒",
+        "zh_tw": "蘋果酒"
       },
       "send_to": [
         "vanilla",
@@ -810,7 +922,14 @@
         "pl_pl": "Sok arbuzowy",
         "sk_sk": "Melonový džús",
         "sr_sp": "Сок од лубенице",
-        "sv_se": "Melonjuice"
+        "sv_se": "Melonjuice",
+        "tok": "telo pi kili suli laso",
+        "tr_tr": "Karpuz Suyu",
+        "uk_ua": "Кавуновий сік",
+        "vi_vn": "Nước ép dưa hấu",
+        "vp_vl": "Guasaft",
+        "zh_hk": "西瓜汁",
+        "zh_tw": "西瓜汁"
       },
       "send_to": [
         "vanilla",
@@ -859,7 +978,14 @@
         "pt_pt": "Massa de trigo",
         "sk_sk": "Cesto z múky",
         "sr_sp": "Пшенично тесто",
-        "sv_se": "Vetedeg"
+        "sv_se": "Vetedeg",
+        "tok": "pan lete",
+        "tr_tr": "Buğday Hamuru",
+        "uk_ua": "Пшеничне тісто",
+        "vi_vn": "Bột mì",
+        "vp_vl": "Protopan",
+        "zh_hk": "小麥麪團",
+        "zh_tw": "小麥麵團"
       },
       "send_to": [
         "vanilla",
@@ -908,7 +1034,14 @@
         "pt_pt": "Massa crua",
         "sk_sk": "Neuvarené cestoviny",
         "sr_sp": "Сирова тестенина",
-        "sv_se": "Rå pasta"
+        "sv_se": "Rå pasta",
+        "tok": "pan linja lete",
+        "tr_tr": "Çiğ Makarna",
+        "uk_ua": "Сира паста",
+        "vi_vn": "Mì ống sống",
+        "vp_vl": "Najkunjajena Etlet",
+        "zh_hk": "生意粉",
+        "zh_tw": "生義麵"
       },
       "send_to": [
         "vanilla",
@@ -957,7 +1090,14 @@
         "pt_pt": "Fatia de abóbora",
         "sk_sk": "Plátok melónu",
         "sr_sp": "Кришка бундеве",
-        "sv_se": "Pumpa skiva"
+        "sv_se": "Pumpa skiva",
+        "tok": "kipisi pi kili suli jelo",
+        "tr_tr": "Balkabağı Dilimi",
+        "uk_ua": "Скибка гарбуза",
+        "vi_vn": "Lát bí ngô",
+        "vp_vl": "Achorfrauttel",
+        "zh_hk": "南瓜片",
+        "zh_tw": "南瓜片"
       },
       "send_to": [
         "vanilla",
@@ -1006,7 +1146,14 @@
         "pt_pt": "Folha de couve",
         "sk_sk": "Kapustový list",
         "sr_sp": "Лист купуса",
-        "sv_se": "Kålblad"
+        "sv_se": "Kålblad",
+        "tok": "kipisi pi kasi lipu",
+        "tr_tr": "Lahana Yaprağı",
+        "uk_ua": "Капустяний лист",
+        "vi_vn": "Lá bắp cải",
+        "vp_vl": "Erbaleti",
+        "zh_hk": "椰菜葉",
+        "zh_tw": "高麗菜葉"
       },
       "send_to": [
         "vanilla",
@@ -1055,7 +1202,14 @@
         "pt_pt": "Carne picada",
         "sk_sk": "Mleté hovädzie mäso",
         "sr_sp": "Млевена говедина",
-        "sv_se": "Malet nötkött"
+        "sv_se": "Malet nötkött",
+        "tok": "ko soweli",
+        "tr_tr": "Kıyılmış Biftek",
+        "uk_ua": "Яловичий фарш",
+        "vi_vn": "Thịt bò băm",
+        "vp_vl": "Tserjena Gjusjot",
+        "zh_hk": "免治牛肉",
+        "zh_tw": "牛絞肉"
       },
       "send_to": [
         "vanilla",
@@ -1104,7 +1258,14 @@
         "pt_pt": "Hambúrger grelhado",
         "sk_sk": "Hovädzia karbonátka",
         "sr_sp": "Говеђа пљескавица",
-        "sv_se": "Nötfärsbiff"
+        "sv_se": "Nötfärsbiff",
+        "tok": "moku mani lili",
+        "tr_tr": "Köfte",
+        "uk_ua": "Яловича котлета",
+        "vi_vn": "Thịt bò băm chín",
+        "vp_vl": "Gjusjotkrais",
+        "zh_hk": "牛肉餅",
+        "zh_tw": "牛肉餅"
       },
       "send_to": [
         "vanilla",
@@ -1153,7 +1314,14 @@
         "pt_pt": "Tiras de frango cru",
         "sk_sk": "Syrové naporcované kurča",
         "sr_sp": "Сирови пилећи одресци",
-        "sv_se": "Rå kycklingsnitt"
+        "sv_se": "Rå kycklingsnitt",
+        "tok": "kipisi pi moku waso",
+        "tr_tr": "Çiğ Tavuk Parçaları",
+        "uk_ua": "Сира куряча нарізка",
+        "vi_vn": "Thịt gà sống đã chặt",
+        "vp_vl": "Najkunjajena Toritel",
+        "zh_hk": "生雞肉塊",
+        "zh_tw": "生雞肉塊"
       },
       "send_to": [
         "vanilla",
@@ -1202,7 +1370,14 @@
         "pt_pt": "Tiras de frango assado",
         "sk_sk": "Pečené naporcované kurča",
         "sr_sp": "Печени пилећи одресци",
-        "sv_se": "Stekt kycklingsnitt"
+        "sv_se": "Stekt kycklingsnitt",
+        "tok": "kipisi seli pi moku waso",
+        "tr_tr": "Pişmiş Tavuk Parçaları",
+        "uk_ua": "Смажена куряча нарізка",
+        "vi_vn": "Thịt gà chín đã chặt",
+        "vp_vl": "Kunjajena Toritel",
+        "zh_hk": "熟雞肉塊",
+        "zh_tw": "烤雞肉塊"
       },
       "send_to": [
         "vanilla",
@@ -1251,7 +1426,14 @@
         "pt_pt": "Bacon cru",
         "sk_sk": "Syrová slanina",
         "sr_sp": "Сирова сланина",
-        "sv_se": "Rå bacon"
+        "sv_se": "Rå bacon",
+        "tok": "kipisi pi soweli moku",
+        "tr_tr": "Çiğ Pastırma",
+        "uk_ua": "Сирий бекон",
+        "vi_vn": "Thịt xông khói sống",
+        "vp_vl": "Najkunjajena Svinjasjottel",
+        "zh_hk": "生煙肉",
+        "zh_tw": "生培根"
       },
       "send_to": [
         "vanilla",
@@ -1300,7 +1482,14 @@
         "pt_pt": "Bacon grelhado",
         "sk_sk": "Pečená slanina",
         "sr_sp": "Печена сланина",
-        "sv_se": "Stekt bacon"
+        "sv_se": "Stekt bacon",
+        "tok": "kipisi seli pi soweli moku",
+        "tr_tr": "Pişmiş Pastırma",
+        "uk_ua": "Смажений бекон",
+        "vi_vn": "Thịt xông khói chín",
+        "vp_vl": "Kunjajena Svinjasjottel",
+        "zh_hk": "熟煙肉",
+        "zh_tw": "烤培根"
       },
       "send_to": [
         "vanilla",
@@ -1349,7 +1538,14 @@
         "pt_pt": "Filete de bacalhau cru",
         "sk_sk": "Syrová naporcovaná treska",
         "sr_sp": "Сирови одрезак бакалара",
-        "sv_se": "Rå torskskiva"
+        "sv_se": "Rå torskskiva",
+        "tok": "kipisi pi kala walo",
+        "tr_tr": "Çiğ Morina Dilimi",
+        "uk_ua": "Шматок сирої тріски",
+        "vi_vn": "Lát cá tuyết sống",
+        "vp_vl": "Najkunjajena Shirosakanatel",
+        "zh_hk": "生鱈魚片",
+        "zh_tw": "生鱈魚片"
       },
       "send_to": [
         "vanilla",
@@ -1398,7 +1594,14 @@
         "pt_pt": "Filete de bacalhau assado",
         "sk_sk": "Pečená naporcovaná treska",
         "sr_sp": "Печени одрезак бакалара",
-        "sv_se": "Stekt torskskiva"
+        "sv_se": "Stekt torskskiva",
+        "tok": "kipisi seli pi kala walo",
+        "tr_tr": "Pişmiş Morina Dilimi",
+        "uk_ua": "Смажений шматок тріски",
+        "vi_vn": "Lát cá tuyết chín",
+        "vp_vl": "Kunjajena Shirosakanatel",
+        "zh_hk": "熟鱈魚片",
+        "zh_tw": "烤鱈魚片"
       },
       "send_to": [
         "vanilla",
@@ -1447,7 +1650,14 @@
         "pt_pt": "Filete de salmão cru",
         "sk_sk": "Syrový naporcovaný losos",
         "sr_sp": "Сирови одрезак лососа",
-        "sv_se": "Rå laxskiva"
+        "sv_se": "Rå laxskiva",
+        "tok": "kipisi pi kala loje",
+        "tr_tr": "Çiğ Somon Dilimi",
+        "uk_ua": "Шматок сирого лосося",
+        "vi_vn": "Lát cá hồi sống",
+        "vp_vl": "Najkunjajena Honosakanatel",
+        "zh_hk": "生三文魚片",
+        "zh_tw": "生鮭魚片"
       },
       "send_to": [
         "vanilla",
@@ -1496,7 +1706,14 @@
         "pt_pt": "Filete de salmão assado",
         "sk_sk": "Pečený naporcovaný losos",
         "sr_sp": "Печени одрезак лососа",
-        "sv_se": "Stekt laxskiva"
+        "sv_se": "Stekt laxskiva",
+        "tok": "kipisi seli pi kala loje",
+        "tr_tr": "Pişmiş Somon Dilimi",
+        "uk_ua": "Смажений шматок лосося",
+        "vi_vn": "Lát cá hồi chín",
+        "vp_vl": "Kunjajena Honosakanatel",
+        "zh_hk": "熟三文魚片",
+        "zh_tw": "烤鮭魚片"
       },
       "send_to": [
         "vanilla",
@@ -1545,7 +1762,14 @@
         "pt_pt": "Costeletas de carneiro cruas",
         "sk_sk": "Syrová naporcovaná baranina",
         "sr_sp": "Сирови јагњећи котлети",
-        "sv_se": "Rå fårköttskotletter"
+        "sv_se": "Rå fårköttskotletter",
+        "tok": "kipisi pi soweli len",
+        "tr_tr": "Çiğ Koyun Eti Pirzola",
+        "uk_ua": "Сирі баранячі відбивні",
+        "vi_vn": "Thịt cừu sống đã chặt",
+        "vp_vl": "Najkunjajena Lammassjottel",
+        "zh_hk": "生羊扒",
+        "zh_tw": "生羊排"
       },
       "send_to": [
         "vanilla",
@@ -1594,7 +1818,14 @@
         "pt_pt": "Costeletas de carneiro assadas",
         "sk_sk": "Pečená naporcovaná baranina",
         "sr_sp": "Печени јагњећи котлети",
-        "sv_se": "Stekt fårköttskotletter"
+        "sv_se": "Stekt fårköttskotletter",
+        "tok": "kipisi seli pi soweli len",
+        "tr_tr": "Pişmiş Koyun Eti Pirzola",
+        "uk_ua": "Смажені баранячі відбивні",
+        "vi_vn": "Thịt cừu chín đã chặt",
+        "vp_vl": "Kunjajena Lammassjottel",
+        "zh_hk": "熟羊扒",
+        "zh_tw": "烤羊排"
       },
       "send_to": [
         "vanilla",
@@ -1643,7 +1874,14 @@
         "pt_pt": "Presunto",
         "sk_sk": "Šunka",
         "sr_sp": "Шунка",
-        "sv_se": "Skinka"
+        "sv_se": "Skinka",
+        "tok": "moku pi noka soweli",
+        "tr_tr": "Jambon",
+        "uk_ua": "Шинка",
+        "vi_vn": "Thịt đùi",
+        "vp_vl": "Shiosjot",
+        "zh_hk": "火腿",
+        "zh_tw": "火腿"
       },
       "send_to": [
         "vanilla",
@@ -1692,7 +1930,14 @@
         "pt_pt": "Presunto fumado",
         "sk_sk": "Údená šunka",
         "sr_sp": "Димњена шунка",
-        "sv_se": "Rökt skinka"
+        "sv_se": "Rökt skinka",
+        "tok": "moku seli pi noka soweli",
+        "tr_tr": "Füme Jambon",
+        "uk_ua": "Копчена шинка",
+        "vi_vn": "Thịt đùi hun khói",
+        "vp_vl": "Junjajena Shiosjot",
+        "zh_hk": "煙燻火腿",
+        "zh_tw": "煙燻火腿"
       },
       "send_to": [
         "vanilla",
@@ -1741,7 +1986,14 @@
         "pt_pt": "Crosta de tarte",
         "sk_sk": "Koláčový základ",
         "sr_sp": "Кора за питу",
-        "sv_se": "Pajskal"
+        "sv_se": "Pajskal",
+        "tok": "selo pi pan suwi",
+        "tr_tr": "Turta Hamuru",
+        "uk_ua": "Корж для пирога",
+        "vi_vn": "Vỏ bánh",
+        "vp_vl": "Tortapjel",
+        "zh_hk": "派皮",
+        "zh_tw": "派皮"
       },
       "send_to": [
         "vanilla",
@@ -1790,7 +2042,14 @@
         "pt_pt": "Fatia de bolo",
         "sk_sk": "Plátok koláča",
         "sr_sp": "Парче торте",
-        "sv_se": "Tårtbit"
+        "sv_se": "Tårtbit",
+        "tok": "kipisi pi pan suwi",
+        "tr_tr": "Pasta Dilimi",
+        "uk_ua": "Шматок торта",
+        "vi_vn": "Miếng bánh",
+        "vp_vl": "Tortatel",
+        "zh_hk": "蛋糕片",
+        "zh_tw": "蛋糕片"
       },
       "send_to": [
         "vanilla",
@@ -1839,7 +2098,14 @@
         "pt_pt": "Fatia de tarte de maçã",
         "sk_sk": "Plátok jablkového koláča",
         "sr_sp": "Парче пите од јабука",
-        "sv_se": "Skiva äppelpaj"
+        "sv_se": "Skiva äppelpaj",
+        "tok": "kipisi pi pan kili",
+        "tr_tr": "Elmalı Turta Dilimi",
+        "uk_ua": "Шматок яблучного пирога",
+        "vi_vn": "Miếng bánh táo",
+        "vp_vl": "Ringotortatel",
+        "zh_hk": "蘋果批片",
+        "zh_tw": "蘋果派片"
       },
       "send_to": [
         "vanilla",
@@ -1888,7 +2154,14 @@
         "pt_pt": "Fatia de cheesecake de bagas doces",
         "sk_sk": "Plátok koláča zo sladkých bobulí",
         "sr_sp": "Парче чизкејкa од слатких бобица",
-        "sv_se": "Skiva bärostkaka"
+        "sv_se": "Skiva bärostkaka",
+        "tok": "kipisi pi pan kili suwi",
+        "tr_tr": "Tatlı Orman Meyveli Çizkek Dilimi",
+        "uk_ua": "Шматок солодко-ягідного чизкейка",
+        "vi_vn": "Miếng bánh phô mai quả mọng",
+        "vp_vl": "Sotfrautnen Uscitortatel",
+        "zh_hk": "甜莓芝士蛋糕片",
+        "zh_tw": "甜莓起司蛋糕片"
       },
       "send_to": [
         "vanilla",
@@ -1937,7 +2210,14 @@
         "pt_pt": "Fatia de tarte de chocolate",
         "sk_sk": "Plátok čokoladového koláča",
         "sr_sp": "Парче пите од чоколаде",
-        "sv_se": "Skiva Chokladpaj"
+        "sv_se": "Skiva Chokladpaj",
+        "tok": "kipisi pan pi kule ma",
+        "tr_tr": "Çikolatalı Turta Dilimi",
+        "uk_ua": "Шматок шоколадного пирога",
+        "vi_vn": "Miếng bánh sô cô la",
+        "vp_vl": "Chokitortatel",
+        "zh_hk": "朱古力批片",
+        "zh_tw": "巧克力派片"
       },
       "send_to": [
         "vanilla",
@@ -1961,7 +2241,10 @@
         "cs_cz": "Kousek dýňového koláče",
         "en_pt": "Cut Tart o' Gourd",
         "es_ar": "Rebanada de tarta de zapallo",
-        "lzh": "南瓜餠片"
+        "lzh": "南瓜餠片",
+        "uk_ua": "Шматок гарбузового пирога",
+        "zh_hk": "南瓜批片",
+        "zh_tw": "南瓜派片"
       },
       "send_to": [
         "vanilla",
@@ -2010,7 +2293,14 @@
         "pt_pt": "Salada de frutas",
         "sk_sk": "Ovocný šalát",
         "sr_sp": "Воћна салата",
-        "sv_se": "Fruktsallad"
+        "sv_se": "Fruktsallad",
+        "tok": "moku pi kili kasi",
+        "tr_tr": "Meyve Salatası",
+        "uk_ua": "Фруктовий салат",
+        "vi_vn": "Trái cây trộn",
+        "vp_vl": "Frautsalat",
+        "zh_hk": "水果沙律",
+        "zh_tw": "水果沙拉"
       },
       "send_to": [
         "vanilla",
@@ -2059,7 +2349,14 @@
         "pt_pt": "Bolacha de bagas doces",
         "sk_sk": "Sušienka zo sladkých bobulí",
         "sr_sp": "Колачић од слатких бобица",
-        "sv_se": "Söt bärkaka"
+        "sv_se": "Söt bärkaka",
+        "tok": "pan suwi sike pi loje suwi",
+        "tr_tr": "Tatlı Orman Meyveli Kurabiye",
+        "uk_ua": "Солодко-ягідне печиво",
+        "vi_vn": "Bánh quy quả mọng ngọt",
+        "vp_vl": "Sotfrautnenkekso",
+        "zh_hk": "甜莓曲奇",
+        "zh_tw": "甜莓餅乾"
       },
       "send_to": [
         "vanilla",
@@ -2108,7 +2405,14 @@
         "pt_pt": "Bolacha de mel",
         "sk_sk": "Medová sušienka",
         "sr_sp": "Медени колачић",
-        "sv_se": "Honungskaka"
+        "sv_se": "Honungskaka",
+        "tok": "pan suwi sike pi suwi pipi",
+        "tr_tr": "Ballı Kurabiye",
+        "uk_ua": "Медове печиво",
+        "vi_vn": "Bánh quy mật ong",
+        "vp_vl": "Mjaltkekso",
+        "zh_hk": "蜂蜜曲奇",
+        "zh_tw": "蜂蜜餅乾"
       },
       "send_to": [
         "vanilla",
@@ -2157,7 +2461,14 @@
         "pt_pt": "Gelado de melancia",
         "sk_sk": "Melonový nanuk",
         "sr_sp": "Штапић сладолед од лубенице",
-        "sv_se": "Melon Isglass"
+        "sv_se": "Melon Isglass",
+        "tok": "moku suwi lete pi kili suli laso",
+        "tr_tr": "Karpuzlu Meybuz",
+        "uk_ua": "Кавуновий лід",
+        "vi_vn": "Kem dưa hấu",
+        "vp_vl": "Gua Sotupash",
+        "zh_hk": "西瓜雪條",
+        "zh_tw": "西瓜冰棒"
       },
       "send_to": [
         "vanilla",
@@ -2196,7 +2507,14 @@
         "lzh": "爍莓酪膏",
         "pl_pl": "Krem ze świecących jagód",
         "sk_sk": "Puding zo svietiacich bobulí",
-        "sv_se": "Lysande bärkräm"
+        "sv_se": "Lysande bärkräm",
+        "tok": "moku ko pi kili lili suno",
+        "tr_tr": "Parlayan Meyveli Muhallebi",
+        "uk_ua": "Заварний крем із сяйних ягід",
+        "vi_vn": "Sữa trứng quả mọng phát sáng",
+        "vp_vl": "Kirkasfrautnenpana",
+        "zh_hk": "熒光莓奶黃",
+        "zh_tw": "螢光莓卡士達"
       },
       "send_to": [
         "vanilla",
@@ -2245,7 +2563,14 @@
         "pt_pt": "Minhoca",
         "sk_sk": "Dážďovka",
         "sr_sp": "Глиста",
-        "sv_se": "Daggmask"
+        "sv_se": "Daggmask",
+        "tok": "pipi linja ma",
+        "tr_tr": "Solucan",
+        "uk_ua": "Дощовий черв'як",
+        "vi_vn": "Giun đất",
+        "vp_vl": "Terbagge",
+        "zh_hk": "蚯蚓",
+        "zh_tw": "蚯蚓"
       },
       "send_to": [
         "vanilla",
@@ -2294,7 +2619,14 @@
         "pt_pt": "Faca de sílex",
         "sk_sk": "Pazúrikový nôž",
         "sr_sp": "Кремени нож",
-        "sv_se": "Flintkniv"
+        "sv_se": "Flintkniv",
+        "tok": "ilo kipisi moku pimeja",
+        "tr_tr": "Çakmaktaşı Bıçak",
+        "uk_ua": "Кремнієвий ніж",
+        "vi_vn": "Dao đá lửa",
+        "vp_vl": "Honohadji Aistio",
+        "zh_hk": "燧石刀",
+        "zh_tw": "燧石刀"
       },
       "send_to": [
         "vanilla",
@@ -2358,7 +2690,14 @@
         "pt_pt": "Faca de ferro",
         "sk_sk": "Železný nôž",
         "sr_sp": "Гвоздени нож",
-        "sv_se": "Järnkniv"
+        "sv_se": "Järnkniv",
+        "tok": "ilo kipisi moku walo",
+        "tr_tr": "Demir Bıçak",
+        "uk_ua": "Залізний ніж",
+        "vi_vn": "Dao sắt",
+        "vp_vl": "Jerkat Aistio",
+        "zh_hk": "鐵刀",
+        "zh_tw": "鐵刀"
       },
       "send_to": [
         "vanilla",
@@ -2407,7 +2746,14 @@
         "pt_pt": "Faca de ouro",
         "sk_sk": "Zlatý nôž",
         "sr_sp": "Златни нож",
-        "sv_se": "Guldkniv"
+        "sv_se": "Guldkniv",
+        "tok": "ilo kipisi moku jelo",
+        "tr_tr": "Altın Bıçak",
+        "uk_ua": "Золотий ніж",
+        "vi_vn": "Dao vàng",
+        "vp_vl": "Gelt Aistio",
+        "zh_hk": "金刀",
+        "zh_tw": "金刀"
       },
       "send_to": [
         "vanilla",
@@ -2456,7 +2802,14 @@
         "pt_pt": "Faca de diamante",
         "sk_sk": "Diamantový nôž",
         "sr_sp": "Дијамантски нож",
-        "sv_se": "Diamantkniv"
+        "sv_se": "Diamantkniv",
+        "tok": "ilo kipisi moku laso",
+        "tr_tr": "Elmas Bıçak",
+        "uk_ua": "Діамантовий ніж",
+        "vi_vn": "Dao kim cương",
+        "vp_vl": "Helenaishi Aistio",
+        "zh_hk": "鑽石刀",
+        "zh_tw": "鑽石刀"
       },
       "send_to": [
         "vanilla",
@@ -2505,7 +2858,14 @@
         "pt_pt": "Faca de netherite",
         "sk_sk": "Netheritový nôž",
         "sr_sp": "Недеритски нож",
-        "sv_se": "Netheritekniv"
+        "sv_se": "Netheritekniv",
+        "tok": "ilo kipisi moku pi mani Netherite",
+        "tr_tr": "Netherit Bıçak",
+        "uk_ua": "Незеритовий ніж",
+        "vi_vn": "Dao Netherit",
+        "vp_vl": "Netherstof Aistio",
+        "zh_hk": "地獄合金刀",
+        "zh_tw": "獄髓刀"
       },
       "send_to": [
         "vanilla",
@@ -2554,7 +2914,14 @@
         "pt_pt": "Espetada barbecue",
         "sk_sk": "Barbecue špíz",
         "sr_sp": "Роштиљ на штапу",
-        "sv_se": "Grillspett"
+        "sv_se": "Grillspett",
+        "tok": "moku soweli mute lon palisa",
+        "tr_tr": "Şişte Barbekü",
+        "uk_ua": "Барбекю на палиці",
+        "vi_vn": "Thịt nướng xiên que",
+        "vp_vl": "Namting na Vjetka",
+        "zh_hk": "烤肉串",
+        "zh_tw": "烤肉串"
       },
       "send_to": [
         "vanilla",
@@ -2603,7 +2970,14 @@
         "pt_pt": "Sandes de ovo",
         "sk_sk": "Vajíčkový sendvič",
         "sr_sp": "Сендвич са јајима",
-        "sv_se": "Äggmacka"
+        "sv_se": "Äggmacka",
+        "tok": "sike mama seli lon pan",
+        "tr_tr": "Yumurtalı Sandviç",
+        "uk_ua": "Яєчний сендвіч",
+        "vi_vn": "Bánh mì ốp la",
+        "vp_vl": "Jaicenipan",
+        "zh_hk": "夾蛋三文治",
+        "zh_tw": "夾蛋三明治"
       },
       "send_to": [
         "vanilla",
@@ -2652,7 +3026,14 @@
         "pt_pt": "Sandes de frango",
         "sk_sk": "Kurací sendvič",
         "sr_sp": "Сендвич са пилетином",
-        "sv_se": "Kycklingmacka"
+        "sv_se": "Kycklingmacka",
+        "tok": "moku waso lon pan",
+        "tr_tr": "Tavuklu Sandviç",
+        "uk_ua": "Курячий сендвіч",
+        "vi_vn": "Bánh mì kẹp thịt gà",
+        "vp_vl": "Torinipan",
+        "zh_hk": "雞肉三文治",
+        "zh_tw": "雞肉三明治"
       },
       "send_to": [
         "vanilla",
@@ -2701,7 +3082,14 @@
         "pt_pt": "Hambúrger",
         "sk_sk": "Hamburger",
         "sr_sp": "Хамбургер",
-        "sv_se": "Hamburgare"
+        "sv_se": "Hamburgare",
+        "tok": "moku mani lon pan",
+        "tr_tr": "Hamburger",
+        "uk_ua": "Гамбургер",
+        "vi_vn": "Hamburger",
+        "vp_vl": "Hamba",
+        "zh_hk": "漢堡包",
+        "zh_tw": "漢堡"
       },
       "send_to": [
         "vanilla",
@@ -2750,7 +3138,14 @@
         "pt_pt": "Sandes de bacon",
         "sk_sk": "Slaninový sendvič",
         "sr_sp": "Сендвич са сланином",
-        "sv_se": "Baconmacka"
+        "sv_se": "Baconmacka",
+        "tok": "moku pi soweli moku lon pan",
+        "tr_tr": "Pastırmalı Sandviç",
+        "uk_ua": "Сендвіч з беконом",
+        "vi_vn": "Bánh mì kẹp thịt xông khói",
+        "vp_vl": "Svinjasjottelnipan",
+        "zh_hk": "煙肉三文治",
+        "zh_tw": "培根三明治"
       },
       "send_to": [
         "vanilla",
@@ -2799,7 +3194,14 @@
         "pt_pt": "Wrap de carneiro",
         "sk_sk": "Baraní Wrap",
         "sr_sp": "Јагњеће ролнице",
-        "sv_se": "Fårkött Wrap"
+        "sv_se": "Fårkött Wrap",
+        "tok": "moku pi soweli len lon pan",
+        "tr_tr": "Koyun Etli Dürüm",
+        "uk_ua": "Врап з баранини",
+        "vi_vn": "Thịt cừu cuộn",
+        "vp_vl": "Lammassjotpan",
+        "zh_hk": "羊肉捲",
+        "zh_tw": "羊肉捲餅"
       },
       "send_to": [
         "vanilla",
@@ -2848,7 +3250,14 @@
         "pt_pt": "Bolinhos de massa",
         "sk_sk": "Kndelíčky",
         "sr_sp": "Кнедле",
-        "sv_se": "Dumplings"
+        "sv_se": "Dumplings",
+        "tok": "kasi lon insa pan",
+        "tr_tr": "Etli Hamur",
+        "uk_ua": "Вареники",
+        "vi_vn": "Bánh bao",
+        "vp_vl": "Baudze",
+        "zh_hk": "水餃",
+        "zh_tw": "水餃"
       },
       "send_to": [
         "vanilla",
@@ -2897,7 +3306,14 @@
         "pt_pt": "Batata recheada",
         "sk_sk": "Plnený zemiak",
         "sr_sp": "Пуњени кромпир",
-        "sv_se": "Fylld potatis"
+        "sv_se": "Fylld potatis",
+        "tok": "kili ma seli pona",
+        "tr_tr": "Patates Dolması",
+        "uk_ua": "Фарширована картопля",
+        "vi_vn": "Khoai tây nhồi",
+        "vp_vl": "Stofena Kartofel",
+        "zh_hk": "焗釀薯仔",
+        "zh_tw": "馬鈴薯泥"
       },
       "send_to": [
         "vanilla",
@@ -2946,7 +3362,14 @@
         "pt_pt": "Enrolados de couve",
         "sk_sk": "Kapustové rolky",
         "sr_sp": "Купус ролнице",
-        "sv_se": "Kålrullar"
+        "sv_se": "Kålrullar",
+        "tok": "moku sike pi kasi lipu",
+        "tr_tr": "Lahana Sarması",
+        "uk_ua": "Голубці",
+        "vi_vn": "Bắp cải cuộn",
+        "vp_vl": "Erbakroll",
+        "zh_hk": "椰菜捲",
+        "zh_tw": "高麗菜捲"
       },
       "send_to": [
         "vanilla",
@@ -2986,7 +3409,14 @@
         "lzh": "鮭握鮨",
         "pl_pl": "Rolka łososiowa",
         "sk_sk": "Rolky lososa",
-        "sv_se": "Laxrulle"
+        "sv_se": "Laxrulle",
+        "tok": "sike mama moku lon kala loje",
+        "tr_tr": "Somon Sarması",
+        "uk_ua": "Лососеві суші",
+        "vi_vn": "Cá hồi cuộn",
+        "vp_vl": "Honosakanakroll",
+        "zh_hk": "三文魚壽司",
+        "zh_tw": "鮭魚握壽司"
       },
       "send_to": [
         "vanilla",
@@ -3026,7 +3456,14 @@
         "lzh": "鱈握鮨",
         "pl_pl": "Rolka dorszowa",
         "sk_sk": "Treskové rolky",
-        "sv_se": "Torskrulle"
+        "sv_se": "Torskrulle",
+        "tok": "sike mama moku lon kala walo",
+        "tr_tr": "Morina Sarması",
+        "uk_ua": "Суші з тріски",
+        "vi_vn": "Cá tuyết cuộn",
+        "vp_vl": "Shirosakanakroll",
+        "zh_hk": "鱈魚壽司",
+        "zh_tw": "鱈魚握壽司"
       },
       "send_to": [
         "vanilla",
@@ -3066,7 +3503,14 @@
         "lzh": "海帶握鮨卷",
         "pl_pl": "Rolka wodorostowa",
         "sk_sk": "Chaluhové rolky",
-        "sv_se": "Kelprulle"
+        "sv_se": "Kelprulle",
+        "tok": "sike mama moku lon kasi telo seli",
+        "tr_tr": "Yosun Sarması",
+        "uk_ua": "Рол з ламінарії",
+        "vi_vn": "Tảo bẹ cuộn",
+        "vp_vl": "Mareletikroll",
+        "zh_hk": "海帶壽司卷",
+        "zh_tw": "壽司卷"
       },
       "send_to": [
         "vanilla",
@@ -3106,7 +3550,14 @@
         "lzh": "海帶握鮨",
         "pl_pl": "Kawałek rolki wodorostowej",
         "sk_sk": "Plátok chaluhovej rolky",
-        "sv_se": "Kelprulleskiva"
+        "sv_se": "Kelprulleskiva",
+        "tok": "kipisi pi sike mama moku lon kasi telo seli",
+        "tr_tr": "Yosun Sarması Dilimi",
+        "uk_ua": "Шматок ролу з ламінарії",
+        "vi_vn": "Tảo bẹ cuộn cắt lát",
+        "vp_vl": "Mareletikrolltel",
+        "zh_hk": "海帶壽司",
+        "zh_tw": "壽司卷切片"
       },
       "send_to": [
         "vanilla",
@@ -3155,7 +3606,14 @@
         "pt_pt": "Arroz cozido",
         "sk_sk": "Varená ryža",
         "sr_sp": "Кувани пиринач",
-        "sv_se": "Kokat ris"
+        "sv_se": "Kokat ris",
+        "tok": "sike mama moku seli",
+        "tr_tr": "Pişmiş Pirinç",
+        "uk_ua": "Приготований рис",
+        "vi_vn": "Cơm",
+        "vp_vl": "Kunjajena Mi",
+        "zh_hk": "飯",
+        "zh_tw": "飯"
       },
       "send_to": [
         "vanilla",
@@ -3204,7 +3662,14 @@
         "pt_pt": "Salada variada",
         "sk_sk": "Zmixovaný šalát",
         "sr_sp": "Мешана салата",
-        "sv_se": "Blandsallad"
+        "sv_se": "Blandsallad",
+        "tok": "moku kili",
+        "tr_tr": "Karışık Salata",
+        "uk_ua": "Змішаний салат",
+        "vi_vn": "Salad trộn",
+        "vp_vl": "Viskena Salat",
+        "zh_hk": "混合沙律",
+        "zh_tw": "混合沙拉"
       },
       "send_to": [
         "vanilla",
@@ -3253,7 +3718,14 @@
         "pt_pt": "Salada do Nether",
         "sk_sk": "Netherový šalát",
         "sr_sp": "Недер салата",
-        "sv_se": "Nethersallad"
+        "sv_se": "Nethersallad",
+        "tok": "soko pi ma Nether lon poki moku",
+        "tr_tr": "Nether Salatası",
+        "uk_ua": "Незерський салат",
+        "vi_vn": "Salad Địa ngục",
+        "vp_vl": "Nethersalat",
+        "zh_hk": "地獄沙律",
+        "zh_tw": "地獄沙拉"
       },
       "send_to": [
         "vanilla",
@@ -3302,7 +3774,14 @@
         "pt_pt": "Estufado de carne",
         "sk_sk": "Hovädzia polievka",
         "sr_sp": "Говеђи паприкаш",
-        "sv_se": "Köttgryta"
+        "sv_se": "Köttgryta",
+        "tok": "telo moku pi moku mani",
+        "tr_tr": "Biftekli Güveç",
+        "uk_ua": "Тушкована яловичина",
+        "vi_vn": "Thịt bò hầm",
+        "vp_vl": "Gjusjotsta",
+        "zh_hk": "燉牛肉",
+        "zh_tw": "燉牛肉"
       },
       "send_to": [
         "vanilla",
@@ -3351,7 +3830,14 @@
         "pt_pt": "Canja de galinha",
         "sk_sk": "Kuracia polievka",
         "sr_sp": "Пилећа супа",
-        "sv_se": "Kycklingsoppa"
+        "sv_se": "Kycklingsoppa",
+        "tok": "telo moku pi moku waso",
+        "tr_tr": "Tavuk Çorbası",
+        "uk_ua": "Курячий суп",
+        "vi_vn": "Súp gà",
+        "vp_vl": "Torisjotsta",
+        "zh_hk": "雞湯",
+        "zh_tw": "雞湯"
       },
       "send_to": [
         "vanilla",
@@ -3400,7 +3886,14 @@
         "pt_pt": "Sopa de vegetais",
         "sk_sk": "Zeleninová polievka",
         "sr_sp": "Супа од поврћа",
-        "sv_se": "Vegetarisk soppa"
+        "sv_se": "Vegetarisk soppa",
+        "tok": "telo moku pi kili ma",
+        "tr_tr": "Sebzeli Çorba",
+        "uk_ua": "Овочевий суп",
+        "vi_vn": "Súp rau củ",
+        "vp_vl": "Ovoshista",
+        "zh_hk": "菜湯",
+        "zh_tw": "菜湯"
       },
       "send_to": [
         "vanilla",
@@ -3449,7 +3942,14 @@
         "pt_pt": "Estufado de peixe",
         "sk_sk": "Rybacia polievka",
         "sr_sp": "Рибља чорба",
-        "sv_se": "Fiskgryta"
+        "sv_se": "Fiskgryta",
+        "tok": "telo moku pi moku kala",
+        "tr_tr": "Balık Güveç",
+        "uk_ua": "Тушкована риба",
+        "vi_vn": "Cá hầm",
+        "vp_vl": "Sakanasta",
+        "zh_hk": "燉魚",
+        "zh_tw": "燉魚"
       },
       "send_to": [
         "vanilla",
@@ -3498,7 +3998,14 @@
         "pt_pt": "Arroz frito",
         "sk_sk": "Pražená ryža",
         "sr_sp": "Пржени пиринач",
-        "sv_se": "Friterat ris"
+        "sv_se": "Friterat ris",
+        "tok": "sike mama moku pona",
+        "tr_tr": "Pilav",
+        "uk_ua": "Смажений рис",
+        "vi_vn": "Cơm chiên",
+        "vp_vl": "Gorengmi",
+        "zh_hk": "炒飯",
+        "zh_tw": "炒飯"
       },
       "send_to": [
         "vanilla",
@@ -3547,7 +4054,14 @@
         "pt_pt": "Sopa de abóbora",
         "sk_sk": "Tekvicová polievka",
         "sr_sp": "Супа од бундеве",
-        "sv_se": "Pumpasoppa"
+        "sv_se": "Pumpasoppa",
+        "tok": "telo moku pi kili suli jelo",
+        "tr_tr": "Balkabağı Çorbası",
+        "uk_ua": "Гарбузовий суп",
+        "vi_vn": "Súp bí ngô",
+        "vp_vl": "Achorfrautsta",
+        "zh_hk": "南瓜湯",
+        "zh_tw": "南瓜湯"
       },
       "send_to": [
         "vanilla",
@@ -3596,7 +4110,14 @@
         "pt_pt": "Estufado de bacalhau",
         "sk_sk": "Pečená polievka z tresky",
         "sr_sp": "Паприкаш од печеног лососа",
-        "sv_se": "Bakad torskgryta"
+        "sv_se": "Bakad torskgryta",
+        "tok": "telo moku pi kala walo",
+        "tr_tr": "Pişmiş Morina Güveç",
+        "uk_ua": "Запечена тушкована тріска",
+        "vi_vn": "Cá tuyết hầm",
+        "vp_vl": "Kunjajena Shirosakanasta",
+        "zh_hk": "燉烤鱈魚",
+        "zh_tw": "燉烤鱈魚"
       },
       "send_to": [
         "vanilla",
@@ -3645,7 +4166,14 @@
         "pt_pt": "Sopa de noodles",
         "sk_sk": "Rezancová polievka",
         "sr_sp": "Супа са нудлама",
-        "sv_se": "Nudelsoppa"
+        "sv_se": "Nudelsoppa",
+        "tok": "telo moku pi pan linja",
+        "tr_tr": "Erişteli Çorba",
+        "uk_ua": "Суп з локшиною",
+        "vi_vn": "Mì",
+        "vp_vl": "Etletsta",
+        "zh_hk": "湯麪",
+        "zh_tw": "湯麵"
       },
       "send_to": [
         "vanilla",
@@ -3669,7 +4197,10 @@
         "cs_cz": "Cibulová polévka",
         "en_pt": "Boiled Stink Bulbs",
         "es_ar": "Sopa de cebolla",
-        "lzh": "胡蔥湯"
+        "lzh": "胡蔥湯",
+        "uk_ua": "Цибулевий суп",
+        "zh_hk": "洋葱湯",
+        "zh_tw": "洋蔥湯"
       },
       "send_to": [
         "vanilla",
@@ -3709,7 +4240,14 @@
         "lzh": "排骨羹",
         "pl_pl": "Bulion z kości",
         "sk_sk": "Vývar z kostí",
-        "sv_se": "Benbuljong"
+        "sv_se": "Benbuljong",
+        "tok": "telo moku pi palisa sijelo",
+        "tr_tr": "Kemik Suyu",
+        "uk_ua": "Кістяний бульйон",
+        "vi_vn": "Nước hầm xương",
+        "vp_vl": "Ponesta",
+        "zh_hk": "排骨湯",
+        "zh_tw": "排骨湯"
       },
       "send_to": [
         "vanilla",
@@ -3753,7 +4291,14 @@
         "pl_pl": "Bekon z jajkami",
         "sk_sk": "Slanina a vajíčka",
         "sr_sp": "Јаја и сланина",
-        "sv_se": "Bacon och ägg"
+        "sv_se": "Bacon och ägg",
+        "tok": "kipisi pi soweli moku en sike mama",
+        "tr_tr": "Pastırmalı Yumurta",
+        "uk_ua": "Яєчня з беконом",
+        "vi_vn": "Thịt xông khói và trứng",
+        "vp_vl": "Bacon and Eggs",
+        "zh_hk": "煙肉蛋",
+        "zh_tw": "培根蛋"
       },
       "send_to": [
         "vanilla",
@@ -3801,7 +4346,14 @@
         "pt_pt": "Massa com almôndegas",
         "sk_sk": "Cestoviny s mäsovými guľkami",
         "sr_sp": "Тестенина са ћуфтама",
-        "sv_se": "Pasta med köttbullar"
+        "sv_se": "Pasta med köttbullar",
+        "tok": "sike pi moku soweli lon pan linja",
+        "tr_tr": "Köfteli Makarna",
+        "uk_ua": "Паста з фрикадельками",
+        "vi_vn": "Mì ống thịt viên",
+        "vp_vl": "Etlet mit Sjotmjah",
+        "zh_hk": "肉丸意粉",
+        "zh_tw": "肉丸義麵"
       },
       "send_to": [
         "vanilla",
@@ -3849,7 +4401,14 @@
         "pt_pt": "Massa com costeletas de carneiro",
         "sk_sk": "Cestoviny s baraninou",
         "sr_sp": "Тестенина са јагњећим котлетима",
-        "sv_se": "Pasta med fårkotlett"
+        "sv_se": "Pasta med fårkotlett",
+        "tok": "moku pi soweli len lon pan linja",
+        "tr_tr": "Koyun Pirzolalı Makarna",
+        "uk_ua": "Паста з баранячою відбивною",
+        "vi_vn": "Mì ống thịt cừu",
+        "vp_vl": "Etlet mit Lammassjottel",
+        "zh_hk": "羊扒意粉",
+        "zh_tw": "羊排義麵"
       },
       "send_to": [
         "vanilla",
@@ -3897,7 +4456,14 @@
         "pt_pt": "Costeletas de carneiro guarnecidas",
         "sk_sk": "Pražená naporcovaná baranina",
         "sr_sp": "Пржени јагњећи котлети",
-        "sv_se": "Rostade fårkotletter"
+        "sv_se": "Rostade fårkotletter",
+        "tok": "kipisi pona pi soweli len",
+        "tr_tr": "Kızarmış Koyun Pirzola",
+        "uk_ua": "Смажені баранячі відбивні",
+        "vi_vn": "Thịt cừu nướng",
+        "vp_vl": "Honojena Lammassjottel",
+        "zh_hk": "炙燒羊扒",
+        "zh_tw": "炙燒羊排"
       },
       "send_to": [
         "vanilla",
@@ -3945,7 +4511,14 @@
         "pt_pt": "Bife com batatas",
         "sk_sk": "Steak a zemiaky",
         "sr_sp": "Бифтек са кромпиром",
-        "sv_se": "Biff och potatis"
+        "sv_se": "Biff och potatis",
+        "tok": "moku mani en kili ma",
+        "tr_tr": "Biftek ve Patates",
+        "uk_ua": "Стейк з картоплею",
+        "vi_vn": "Bít tết và khoai tây",
+        "vp_vl": "Gjunjusjot au Kartofel",
+        "zh_hk": "薯仔牛扒",
+        "zh_tw": "馬鈴薯牛排"
       },
       "send_to": [
         "vanilla",
@@ -3993,7 +4566,14 @@
         "pt_pt": "Noodles de vegetais",
         "sk_sk": "Zeleninové rezance",
         "sr_sp": "Нудле са поврћем",
-        "sv_se": "Grönsaksnudlar"
+        "sv_se": "Grönsaksnudlar",
+        "tok": "kili ma lon pan linja",
+        "tr_tr": "Sebzeli Erişte",
+        "uk_ua": "Овочева локшина",
+        "vi_vn": "Mì xào rau củ",
+        "vp_vl": "Ovoshi-etlet",
+        "zh_hk": "椰菜麪",
+        "zh_tw": "高麗菜麵"
       },
       "send_to": [
         "vanilla",
@@ -4041,7 +4621,14 @@
         "pt_pt": "Ratatouille",
         "sk_sk": "Ratatouille",
         "sr_sp": "Рататуј",
-        "sv_se": "Ratatouille"
+        "sv_se": "Ratatouille",
+        "tok": "moku pi kili ma mute",
+        "tr_tr": "Ratatuy",
+        "uk_ua": "Рататуй",
+        "vi_vn": "Rau Củ Hầm Kiểu Pháp",
+        "vp_vl": "Mish-ovoshi",
+        "zh_hk": "普羅旺斯雜燴",
+        "zh_tw": "普羅旺斯雜燴"
       },
       "send_to": [
         "vanilla",
@@ -4089,7 +4676,14 @@
         "pt_pt": "Massa com tinta de lula",
         "sk_sk": "Cestoviny z atramentového váčku",
         "sr_sp": "Тестенина са лигњиним мастилом",
-        "sv_se": "Bläckfiskbläckpasta"
+        "sv_se": "Bläckfiskbläckpasta",
+        "tok": "pan linja pi telo pimeja kala",
+        "tr_tr": "Mürekkepli Makarna",
+        "uk_ua": "Чорнильна паста",
+        "vi_vn": "Mỳ Ý mực đen",
+        "vp_vl": "Majakahjenkuro-etlet",
+        "zh_hk": "魷魚意粉",
+        "zh_tw": "魷魚義麵"
       },
       "send_to": [
         "vanilla",
@@ -4137,7 +4731,14 @@
         "pt_pt": "Salmão grelhado",
         "sk_sk": "Grilovaný losos",
         "sr_sp": "Пржени лосос",
-        "sv_se": "Grillad lax"
+        "sv_se": "Grillad lax",
+        "tok": "moku seli pona pi kala loje",
+        "tr_tr": "Izgara Somon",
+        "uk_ua": "Грильований лосось",
+        "vi_vn": "Cá hồi nướng",
+        "vp_vl": "Honojena Honosakana",
+        "zh_hk": "烤三文魚",
+        "zh_tw": "烤鮭魚"
       },
       "send_to": [
         "vanilla",
@@ -4176,7 +4777,14 @@
         "lzh": "蕈飯",
         "pl_pl": "Ryż z grzybami",
         "sk_sk": "Hríbová ryža",
-        "sv_se": "Svampris"
+        "sv_se": "Svampris",
+        "tok": "soko lon sike mama moku",
+        "tr_tr": "Mantarlı Pilav",
+        "uk_ua": "Грибний рис",
+        "vi_vn": "Cơm nấm",
+        "vp_vl": "Manitarimi",
+        "zh_hk": "蘑菇飯",
+        "zh_tw": "蘑菇飯"
       },
       "send_to": [
         "vanilla",
@@ -4225,7 +4833,14 @@
         "pt_pt": "Malga de frango recheado",
         "sk_sk": "Porcia zapečeného kurčaťa",
         "sr_sp": "Тањир пилећег печења",
-        "sv_se": "Tallrik med Rostad kyckling"
+        "sv_se": "Tallrik med Rostad kyckling",
+        "tok": "kipisi pi moku waso seli pona",
+        "tr_tr": "Kızarmış Tavuk Tabağı",
+        "uk_ua": "Тарілка запеченої курятини",
+        "vi_vn": "Đĩa gà nướng",
+        "vp_vl": "Nampol fu Honojena Tori",
+        "zh_hk": "盤裝烤全雞",
+        "zh_tw": "盤裝烤全雞"
       },
       "send_to": [
         "vanilla",
@@ -4274,7 +4889,14 @@
         "pt_pt": "Malga de abóbora recheada",
         "sk_sk": "Miska plnenej tekvice",
         "sr_sp": "Чинија пуњене бундеве",
-        "sv_se": "Skål med Fylld pumpa"
+        "sv_se": "Skål med Fylld pumpa",
+        "tok": "kipisi pi moku mute lon kili suli loje",
+        "tr_tr": "Balkabağı Dolması Kasesi",
+        "uk_ua": "Миска фаршированого гарбуза",
+        "vi_vn": "Bát bí ngô nhồi",
+        "vp_vl": "Nampol fu Stofena Achorfraut",
+        "zh_hk": "碗裝南瓜餡",
+        "zh_tw": "碗裝南瓜餡"
       },
       "send_to": [
         "vanilla",
@@ -4323,7 +4945,14 @@
         "pt_pt": "Malga de presunto glaceado",
         "sk_sk": "Porcia šunky s nádychom medu",
         "sr_sp": "Тањир глазиране медене шунке",
-        "sv_se": "Tallrik med Honungsglaserad skinka"
+        "sv_se": "Tallrik med Honungsglaserad skinka",
+        "tok": "kipisi pi moku noka suwi",
+        "tr_tr": "Bal Kaplı Jambon Tabağı",
+        "uk_ua": "Миска шинки в медовій глазурі",
+        "vi_vn": "Đĩa đùi heo tẩm mật ong",
+        "vp_vl": "Nampol fu Mjaltpjelitena Shiosjot",
+        "zh_hk": "盤裝蜜汁火腿",
+        "zh_tw": "盤裝蜜汁火腿"
       },
       "send_to": [
         "vanilla",
@@ -4372,7 +5001,14 @@
         "pt_pt": "Malga de torta do pastor",
         "sk_sk": "Porcia Shepherdovho koláča",
         "sr_sp": "Тањир пастирске пите",
-        "sv_se": "Tallrik med Fåraherdens paj"
+        "sv_se": "Tallrik med Fåraherdens paj",
+        "tok": "kipisi pi pan soweli suli",
+        "tr_tr": "Çoban Turtası Tabağı",
+        "uk_ua": "Тарілка пастушого пирога",
+        "vi_vn": "Đĩa bánh Pie bò Shepherd",
+        "vp_vl": "Nampol fu Tserena Sjot mit Bambajena Kartofel",
+        "zh_hk": "盤裝牧羊人批",
+        "zh_tw": "盤裝牧羊人派"
       },
       "send_to": [
         "vanilla",
@@ -4396,7 +5032,9 @@
         "cs_cz": "Mísa zářivého salátu",
         "en_pt": "Shinin' Platter o' Veggies",
         "es_ar": "Cuenco de ensalada brillante",
-        "lzh": "爍拌椀"
+        "lzh": "爍拌椀",
+        "uk_ua": "Миска блискучого салату",
+        "zh_hk": "碗裝閃亮沙律"
       },
       "send_to": [
         "vanilla",
@@ -4445,7 +5083,14 @@
         "pt_pt": "Comida de cão",
         "sk_sk": "Psie žrádlo",
         "sr_sp": "Храна за псе",
-        "sv_se": "Hundmat"
+        "sv_se": "Hundmat",
+        "tok": "moku tawa soweli pona",
+        "tr_tr": "Köpek Maması",
+        "uk_ua": "Собачий корм",
+        "vi_vn": "Thức ăn cho chó",
+        "vp_vl": "Huinnamting",
+        "zh_hk": "狗糧",
+        "zh_tw": "狗食"
       },
       "send_to": [
         "vanilla",
@@ -4494,7 +5139,14 @@
         "pt_pt": "Ração de cavalo",
         "sk_sk": "Žrádlo pre koňa",
         "sr_sp": "Храна за коње",
-        "sv_se": "Hästmat"
+        "sv_se": "Hästmat",
+        "tok": "moku tawa soweli tawa",
+        "tr_tr": "At Yemi",
+        "uk_ua": "Кінський корм",
+        "vi_vn": "Thức ăn cho ngựa",
+        "vp_vl": "Hengestnamting",
+        "zh_hk": "馬糧",
+        "zh_tw": "馬糧"
       },
       "send_to": [
         "vanilla",
@@ -4545,7 +5197,14 @@
         "pt_pt": "Fogão",
         "sk_sk": "Sporák",
         "sr_sp": "Шпорет",
-        "sv_se": "Spis"
+        "sv_se": "Spis",
+        "tok": "supa pi seli moku",
+        "tr_tr": "Ocak",
+        "uk_ua": "Кухонна плита",
+        "vi_vn": "Bếp lò",
+        "vp_vl": "Honopol",
+        "zh_hk": "爐灶",
+        "zh_tw": "爐灶"
       },
       "send_to": [
         "vanilla",
@@ -4594,7 +5253,14 @@
         "pt_pt": "Panela",
         "sk_sk": "Hrniec",
         "sr_sp": "Лонац",
-        "sv_se": "Matlagningsgryta"
+        "sv_se": "Matlagningsgryta",
+        "tok": "poki seli telo",
+        "tr_tr": "Tencere",
+        "uk_ua": "Каструля",
+        "vi_vn": "Nồi nấu ăn",
+        "vp_vl": "Kunjastakline",
+        "zh_hk": "湯煲",
+        "zh_tw": "烹飪鍋"
       },
       "send_to": [
         "vanilla",
@@ -4643,7 +5309,14 @@
         "pt_pt": "Tábua de corte",
         "sk_sk": "Denko",
         "sr_sp": "Даска за сечење",
-        "sv_se": "Skärbräda"
+        "sv_se": "Skärbräda",
+        "tok": "supa kipisi",
+        "tr_tr": "Kesme Tahtası",
+        "uk_ua": "Нарізна дошка",
+        "vi_vn": "Thớt",
+        "vp_vl": "Tserpol",
+        "zh_hk": "砧板",
+        "zh_tw": "砧板"
       },
       "send_to": [
         "vanilla",
@@ -4688,7 +5361,14 @@
         "pl_pl": "Patelnia",
         "sk_sk": "Panvica",
         "sr_sp": "Тигањ",
-        "sv_se": "Stekpanna"
+        "sv_se": "Stekpanna",
+        "tok": "ilo luka pi seli moku",
+        "tr_tr": "Tava",
+        "uk_ua": "Сковорода",
+        "vi_vn": "Chảo",
+        "vp_vl": "Kunjapol",
+        "zh_hk": "平底鑊",
+        "zh_tw": "平底鍋"
       },
       "send_to": [
         "vanilla",
@@ -4735,7 +5415,14 @@
         "pt_pt": "Cesto",
         "sk_sk": "Košík",
         "sr_sp": "Корпа",
-        "sv_se": "Korg"
+        "sv_se": "Korg",
+        "tok": "poki palisa",
+        "tr_tr": "Sepet",
+        "uk_ua": "Кошик",
+        "vi_vn": "Giỏ",
+        "vp_vl": "Lanz",
+        "zh_hk": "木籃",
+        "zh_tw": "木籃"
       },
       "send_to": [
         "vanilla",
@@ -4759,7 +5446,10 @@
         "cs_cz": "Bambusový košík",
         "en_pt": "Basket o' Bamboo",
         "es_ar": "Canasta de bambú",
-        "lzh": "竹籃"
+        "lzh": "竹籃",
+        "uk_ua": "Бамбуковий кошик",
+        "zh_hk": "竹籃",
+        "zh_tw": "竹籃"
       },
       "send_to": [
         "vanilla",
@@ -4808,7 +5498,14 @@
         "pt_pt": "Armário de carvalho",
         "sk_sk": "Oak Cabinet",
         "sr_sp": "Ормарић од храста",
-        "sv_se": "Ekskåp"
+        "sv_se": "Ekskåp",
+        "tok": "poki lupa pi kasi kili",
+        "tr_tr": "Meşe Kiler",
+        "uk_ua": "Дубова шафка",
+        "vi_vn": "Tủ gỗ sồi",
+        "vp_vl": "Rus Tingbaksu",
+        "zh_hk": "橡木儲物櫃",
+        "zh_tw": "橡木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -4857,7 +5554,14 @@
         "pt_pt": "Armário de bétula",
         "sk_sk": "Brezový kabinet",
         "sr_sp": "Ормарић од брезе",
-        "sv_se": "Björkskåp"
+        "sv_se": "Björkskåp",
+        "tok": "poki lupa pi kasi walo",
+        "tr_tr": "Huş Kiler",
+        "uk_ua": "Березова шафка",
+        "vi_vn": "Tủ gỗ bạch dương",
+        "vp_vl": "Volkodja Tingbaksu",
+        "zh_hk": "樺木儲物櫃",
+        "zh_tw": "樺木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -4906,7 +5610,14 @@
         "pt_pt": "Armário de abeto",
         "sk_sk": "Smrekový kabinet",
         "sr_sp": "Ормарић од смреке",
-        "sv_se": "Granskåp"
+        "sv_se": "Granskåp",
+        "tok": "poki lupa pi kasi lete",
+        "tr_tr": "Ladin Kiler",
+        "uk_ua": "Смерекова шафка",
+        "vi_vn": "Tủ gỗ vân sam",
+        "vp_vl": "Jul Tingbaksu",
+        "zh_hk": "杉木儲物櫃",
+        "zh_tw": "杉木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -4955,7 +5666,14 @@
         "pt_pt": "Armário de madeira da selva",
         "sk_sk": "Džungľový kabinet",
         "sr_sp": "Ормарић од дрвета џунгле",
-        "sv_se": "Jungelskåp"
+        "sv_se": "Jungelskåp",
+        "tok": "poki lupa pi kasi suli",
+        "tr_tr": "Orman Ağacı Kiler",
+        "uk_ua": "Тропічна шафка",
+        "vi_vn": "Tủ gỗ rừng",
+        "vp_vl": "Pluidasos Tingbaksu",
+        "zh_hk": "叢林木儲物櫃",
+        "zh_tw": "叢林木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5004,7 +5722,14 @@
         "pt_pt": "Armário de acácia",
         "sk_sk": "Akáciový kabinet",
         "sr_sp": "Ормарић од багрема",
-        "sv_se": "Akaciaskåp"
+        "sv_se": "Akaciaskåp",
+        "tok": "poki lupa pi kasi seli",
+        "tr_tr": "Akasya Kiler",
+        "uk_ua": "Акацієва шафка",
+        "vi_vn": "Tủ gỗ xiêm gai",
+        "vp_vl": "Akasja Tingbaksu",
+        "zh_hk": "相思木儲物櫃",
+        "zh_tw": "相思木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5053,7 +5778,14 @@
         "pt_pt": "Armário de carvalho escuro",
         "sk_sk": "Kabinet z tmavého dubu",
         "sr_sp": "Ормарић од тамног храста",
-        "sv_se": "Mörk ekskåp"
+        "sv_se": "Mörk ekskåp",
+        "tok": "poki lupa pi kasi pimeja",
+        "tr_tr": "Koyu Meşe Kiler",
+        "uk_ua": "Темно-дубова шафка",
+        "vi_vn": "Tủ gỗ sồi sẫm",
+        "vp_vl": "Kurairus Tingbaksu",
+        "zh_hk": "黑橡木儲物櫃",
+        "zh_tw": "黑橡木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5091,7 +5823,13 @@
         "lol_us": "Mangrovy Stuff Hole",
         "lzh": "沒潮木櫃",
         "pl_pl": "Namorzynowa szafka",
-        "sv_se": "Mangroveskåp"
+        "sv_se": "Mangroveskåp",
+        "tok": "poki lupa pi kasi telo",
+        "uk_ua": "Мангрова шафка",
+        "vi_vn": "Tủ gỗ đước",
+        "vp_vl": "Mangerbaum Tingbaksu",
+        "zh_hk": "紅樹木儲物櫃",
+        "zh_tw": "紅樹林木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5128,7 +5866,13 @@
         "kk_kz": "Шие acaдал",
         "lol_us": "cherry stuff hole",
         "lzh": "櫻櫃",
-        "pl_pl": "Wiśniowa szafka"
+        "pl_pl": "Wiśniowa szafka",
+        "tok": "poki lupa pi kasi suwi",
+        "uk_ua": "Вишнева шафка",
+        "vi_vn": "Tủ gỗ anh đào",
+        "vp_vl": "Sakura Tingbaksu",
+        "zh_hk": "櫻花木儲物櫃",
+        "zh_tw": "櫻花木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5196,7 +5940,13 @@
         "kk_kz": "Бамбук acaдал",
         "lol_us": "Bamboo Stuff Hole",
         "lzh": "竹櫃",
-        "pl_pl": "Bambusowa szafka"
+        "pl_pl": "Bambusowa szafka",
+        "tok": "poki lupa pi kasi pimeja",
+        "uk_ua": "Бамбукова шафка",
+        "vi_vn": "Tủ gỗ tre",
+        "vp_vl": "Sembaum Tingbaksu",
+        "zh_hk": "竹儲物櫃",
+        "zh_tw": "竹儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5245,7 +5995,14 @@
         "pt_pt": "Armário carmesim",
         "sk_sk": "Karmínový kabinet",
         "sr_sp": "Гримизни ормарић",
-        "sv_se": "Karmosin"
+        "sv_se": "Karmosin",
+        "tok": "poki lupa pi soko loje",
+        "tr_tr": "Kızıl Kiler",
+        "uk_ua": "Багряна шафка",
+        "vi_vn": "Tủ gỗ đỏ thẫm",
+        "vp_vl": "Rodai Tingbaksu",
+        "zh_hk": "猩紅菌木儲物櫃",
+        "zh_tw": "緋紅蕈木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5294,7 +6051,14 @@
         "pt_pt": "Armário deformado",
         "sk_sk": "Prízračný kabinet",
         "sr_sp": "Изопачени ормарић",
-        "sv_se": "Förvrängtskåp"
+        "sv_se": "Förvrängtskåp",
+        "tok": "poki lupa pi soko laso",
+        "tr_tr": "Çarpık Kiler",
+        "uk_ua": "Химерна шафка",
+        "vi_vn": "Tủ gỗ kì dị",
+        "vp_vl": "Erstrani Tingbaksu",
+        "zh_hk": "迷離菌木儲物櫃",
+        "zh_tw": "扭曲蕈木儲藏櫃"
       },
       "send_to": [
         "vanilla",
@@ -5343,7 +6107,14 @@
         "pt_pt": "Corda",
         "sk_sk": "Lano",
         "sr_sp": "Конопац",
-        "sv_se": "Rep"
+        "sv_se": "Rep",
+        "tok": "linja suli",
+        "tr_tr": "Halat",
+        "uk_ua": "Мотузка",
+        "vi_vn": "Dây thừng",
+        "vp_vl": "Sjen",
+        "zh_hk": "繩索",
+        "zh_tw": "繩索"
       },
       "send_to": [
         "vanilla",
@@ -5367,7 +6138,10 @@
         "cs_cz": "Provazový plot",
         "en_pt": "Riggin' Mast",
         "es_ar": "Valla de cuerda",
-        "lzh": "繩檻"
+        "lzh": "繩檻",
+        "uk_ua": "Мотузковий паркан",
+        "zh_hk": "繩索欄杆",
+        "zh_tw": "繩索柵欄"
       },
       "send_to": [
         "vanilla",
@@ -5391,7 +6165,10 @@
         "cs_cz": "Brána lanového plotu",
         "en_pt": "Riggin' Hitch",
         "es_ar": "Puerta de valla de cuerda",
-        "lzh": "繩扉"
+        "lzh": "繩扉",
+        "uk_ua": "Мотузкова хвіртка",
+        "zh_hk": "繩索閘門",
+        "zh_tw": "繩索柵欄門"
       },
       "send_to": [
         "vanilla",
@@ -5440,7 +6217,14 @@
         "pt_pt": "Rede de segurança",
         "sk_sk": "Záchranná sieť",
         "sr_sp": "Сигурносна мрежа",
-        "sv_se": "Skyddsnät"
+        "sv_se": "Skyddsnät",
+        "tok": "linja pi anpa pona",
+        "tr_tr": "Emniyet Halatı",
+        "uk_ua": "Страхова сітка",
+        "vi_vn": "Lưới an toàn",
+        "vp_vl": "Ziharjet",
+        "zh_hk": "安全網",
+        "zh_tw": "安全網"
       },
       "send_to": [
         "vanilla",
@@ -5485,7 +6269,14 @@
         "pl_pl": "Słomiana wykładzina",
         "sk_sk": "Plátený koberec",
         "sr_sp": "Простирач од платна",
-        "sv_se": "Dukmatta"
+        "sv_se": "Dukmatta",
+        "tok": "len anpa awen",
+        "tr_tr": "Kanvas Kilim",
+        "uk_ua": "Брезентовий килим",
+        "vi_vn": "Thảm vải",
+        "vp_vl": "Djotrimun Lammaspol",
+        "zh_hk": "帆布地毯",
+        "zh_tw": "帆布地毯"
       },
       "send_to": [
         "vanilla",
@@ -5534,7 +6325,14 @@
         "pt_pt": "Bloco de tatami",
         "sk_sk": "Tatami kocka",
         "sr_sp": "Татами блок",
-        "sv_se": "Tatamimatta"
+        "sv_se": "Tatamimatta",
+        "tok": "len pi kasi palisa",
+        "tr_tr": "Tatami Bloğu",
+        "uk_ua": "Блок татамі",
+        "vi_vn": "Khối Tatami",
+        "vp_vl": "Djotrimun Dado",
+        "zh_hk": "榻榻米方塊",
+        "zh_tw": "榻榻米方塊"
       },
       "send_to": [
         "vanilla",
@@ -5583,7 +6381,14 @@
         "pt_pt": "Tapete de tatami",
         "sk_sk": "Celá Tatami žinienka",
         "sr_sp": "Читава татами простирка",
-        "sv_se": "Hel Tatamimatta"
+        "sv_se": "Hel Tatamimatta",
+        "tok": "len anpa pi kasi palisa",
+        "tr_tr": "Tam Tatami Paspası",
+        "uk_ua": "Цілий мат татамі",
+        "vi_vn": "Chiếu Tatami đầy đủ",
+        "vp_vl": "Hel Djotrimun Lammaspol",
+        "zh_hk": "榻榻米地墊",
+        "zh_tw": "榻榻米地墊"
       },
       "send_to": [
         "vanilla",
@@ -5632,7 +6437,14 @@
         "pt_pt": "Meio tapete de tatami",
         "sk_sk": "Polovičná Tatami žinienka",
         "sr_sp": "Половина татами простирке",
-        "sv_se": "Halv Tatamimatta"
+        "sv_se": "Halv Tatamimatta",
+        "tok": "len anpa kipisi pi kasi palisa",
+        "tr_tr": "Yarım Tatami Paspası",
+        "uk_ua": "Половина мату татамі",
+        "vi_vn": "Một nửa tấm chiếu Tatami",
+        "vp_vl": "Han Djotrimun Lammaspol",
+        "zh_hk": "榻榻米地毯",
+        "zh_tw": "榻榻米地毯"
       },
       "send_to": [
         "vanilla",
@@ -5681,7 +6493,14 @@
         "pt_pt": "Composto orgânico",
         "sk_sk": "Organický kompost",
         "sr_sp": "Органско ђубриво",
-        "sv_se": "Organisk kompost"
+        "sv_se": "Organisk kompost",
+        "tok": "ma jaki",
+        "tr_tr": "Organik Gübre",
+        "uk_ua": "Органічний компост",
+        "vi_vn": "Phân hữu cơ",
+        "vp_vl": "Namtingmyl",
+        "zh_hk": "有機堆肥",
+        "zh_tw": "有機堆肥"
       },
       "send_to": [
         "vanilla",
@@ -5730,7 +6549,14 @@
         "pt_pt": "Solo rico",
         "sk_sk": "Úrodná pôda",
         "sr_sp": "Плодна земља",
-        "sv_se": "Bördig mark"
+        "sv_se": "Bördig mark",
+        "tok": "ma moku",
+        "tr_tr": "Zengin Toprak",
+        "uk_ua": "Родючий ґрунт",
+        "vi_vn": "Đất màu mỡ",
+        "vp_vl": "Namtingmylter",
+        "zh_hk": "沃土",
+        "zh_tw": "沃土"
       },
       "send_to": [
         "vanilla",
@@ -5779,7 +6605,14 @@
         "pt_pt": "Solo rico arado",
         "sk_sk": "Zoraná úrodná pôda",
         "sr_sp": "Ораница плодне земље",
-        "sv_se": "Bördig åkerjord"
+        "sv_se": "Bördig åkerjord",
+        "tok": "ma moku mama",
+        "tr_tr": "Zengin Toprak Tarım Arazisi",
+        "uk_ua": "Родюча рілля",
+        "vi_vn": "Đất ruộng giàu dinh dưỡng",
+        "vp_vl": "Namtingmylternunchang",
+        "zh_hk": "沃土耕地",
+        "zh_tw": "沃土耕地"
       },
       "send_to": [
         "vanilla",
@@ -5828,7 +6661,14 @@
         "pt_pt": "Caixote de cenouras",
         "sk_sk": "Prepravka mrkvi",
         "sr_sp": "Гајба шаргарепе",
-        "sv_se": "Morot Spjällåda"
+        "sv_se": "Morot Spjällåda",
+        "tok": "kulupu pi kili palisa",
+        "tr_tr": "Havuç Kasası",
+        "uk_ua": "Ящик моркви",
+        "vi_vn": "Giỏ cà rốt",
+        "vp_vl": "Karotenbaksu",
+        "zh_hk": "紅蘿蔔箱",
+        "zh_tw": "胡蘿蔔箱"
       },
       "send_to": [
         "vanilla",
@@ -5877,7 +6717,14 @@
         "pt_pt": "Caixote de batatas",
         "sk_sk": "Prepravka zemiakov",
         "sr_sp": "Гајба кромпира",
-        "sv_se": "Potatis Spjällåda"
+        "sv_se": "Potatis Spjällåda",
+        "tok": "kulupu pi kili ma",
+        "tr_tr": "Patates Kasası",
+        "uk_ua": "Ящик картоплі",
+        "vi_vn": "Giỏ khoai tây",
+        "vp_vl": "Kartofelbaksu",
+        "zh_hk": "薯仔箱",
+        "zh_tw": "馬鈴薯箱"
       },
       "send_to": [
         "vanilla",
@@ -5926,7 +6773,14 @@
         "pt_pt": "Caixote de beterrabas",
         "sk_sk": "Prepravka repy",
         "sr_sp": "Гајба цвекле",
-        "sv_se": "Rödbet Spjällåda"
+        "sv_se": "Rödbet Spjällåda",
+        "tok": "kulupu pi kili ma loje",
+        "tr_tr": "Pancar Kasası",
+        "uk_ua": "Ящик буряка",
+        "vi_vn": "Giỏ củ dền",
+        "vp_vl": "Roranjabaksu",
+        "zh_hk": "紅菜頭箱",
+        "zh_tw": "甜菜根箱"
       },
       "send_to": [
         "vanilla",
@@ -5975,7 +6829,14 @@
         "pt_pt": "Caixote de couves",
         "sk_sk": "Prepravka kapusty",
         "sr_sp": "Гајба купуса",
-        "sv_se": "Kål Spjällåda"
+        "sv_se": "Kål Spjällåda",
+        "tok": "kulupu pi kasi lipu",
+        "tr_tr": "Lahana Kasası",
+        "uk_ua": "Ящик капусти",
+        "vi_vn": "Giỏ bắp cải",
+        "vp_vl": "Erbabaksu",
+        "zh_hk": "椰菜箱",
+        "zh_tw": "高麗菜箱"
       },
       "send_to": [
         "vanilla",
@@ -6024,7 +6885,14 @@
         "pt_pt": "Caixote de tomates",
         "sk_sk": "Prepravka paradajok",
         "sr_sp": "Гајба парадајза",
-        "sv_se": "Tomat Spjällåda"
+        "sv_se": "Tomat Spjällåda",
+        "tok": "kulupu pi kili linja",
+        "tr_tr": "Domates Kasası",
+        "uk_ua": "Ящик помідорів",
+        "vi_vn": "Giỏ cà chua",
+        "vp_vl": "Pomodorobaksu",
+        "zh_hk": "蕃茄箱",
+        "zh_tw": "番茄箱"
       },
       "send_to": [
         "vanilla",
@@ -6073,7 +6941,14 @@
         "pt_pt": "Caixote de cebolas",
         "sk_sk": "Prepravka cibule",
         "sr_sp": "Гајба лука",
-        "sv_se": "Lök Spjällåda"
+        "sv_se": "Lök Spjällåda",
+        "tok": "kulupu pi kili sike lipu",
+        "tr_tr": "Soğan Kasası",
+        "uk_ua": "Ящик цибулі",
+        "vi_vn": "Giỏ hành tây",
+        "vp_vl": "Oishifrautbaksu",
+        "zh_hk": "洋葱箱",
+        "zh_tw": "洋蔥箱"
       },
       "send_to": [
         "vanilla",
@@ -6122,7 +6997,14 @@
         "pt_pt": "Fardo de arroz",
         "sk_sk": "Zväzok ryže",
         "sr_sp": "Бала пиринча",
-        "sv_se": "Risbal"
+        "sv_se": "Risbal",
+        "tok": "kulupu pi kasi telo kon",
+        "tr_tr": "Pirinç Balyası",
+        "uk_ua": "Копиця рису",
+        "vi_vn": "Kiện bông lúa",
+        "vp_vl": "Midado",
+        "zh_hk": "稻米捆",
+        "zh_tw": "稻穗捆"
       },
       "send_to": [
         "vanilla",
@@ -6171,7 +7053,14 @@
         "pt_pt": "Saco de arroz",
         "sk_sk": "Vreco ryže",
         "sr_sp": "Џак пиринча",
-        "sv_se": "Påse med ris"
+        "sv_se": "Påse med ris",
+        "tok": "kulupu pi sike mama moku",
+        "tr_tr": "Pirinç Çuvalı",
+        "uk_ua": "Мішок рису",
+        "vi_vn": "Bao gạo",
+        "vp_vl": "Mikaban",
+        "zh_hk": "米袋",
+        "zh_tw": "稻米袋"
       },
       "send_to": [
         "vanilla",
@@ -6220,7 +7109,14 @@
         "pt_pt": "Fardo de palha",
         "sk_sk": "Zväzok slamy",
         "sr_sp": "Бала сламе",
-        "sv_se": "Halmbal"
+        "sv_se": "Halmbal",
+        "tok": "kulupu pi palisa pan",
+        "tr_tr": "Hasır Balyası",
+        "uk_ua": "Копиця сіна",
+        "vi_vn": "Kiện rơm",
+        "vp_vl": "Djotrimundado",
+        "zh_hk": "禾稈草捆",
+        "zh_tw": "稻梗捆"
       },
       "send_to": [
         "vanilla",
@@ -6264,7 +7160,14 @@
         "pl_pl": "Płócienna tabliczka",
         "sk_sk": "Ceduľa s plátnom",
         "sr_sp": "Знак од платна",
-        "sv_se": "Dukskylt"
+        "sv_se": "Dukskylt",
+        "tok": "lipu sitelen len",
+        "tr_tr": "Kanvas Tabela",
+        "uk_ua": "Брезентова табличка",
+        "vi_vn": "Tấm biển vải",
+        "vp_vl": "Djotrimun Kototumam",
+        "zh_hk": "帆布指示牌",
+        "zh_tw": "帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6308,7 +7211,14 @@
         "pl_pl": "Biała płócienna tabliczka",
         "sk_sk": "Ceduľa s bielym plátnom",
         "sr_sp": "Бели знак од платна",
-        "sv_se": "Vit Dukskylt"
+        "sv_se": "Vit Dukskylt",
+        "tok": "lipu sitelen len walo",
+        "tr_tr": "Beyaz Kanvas Tabela",
+        "uk_ua": "Біла брезентова табличка",
+        "vi_vn": "Tấm biển vải trắng",
+        "vp_vl": "Shiro Kototumam",
+        "zh_hk": "白色帆布指示牌",
+        "zh_tw": "白色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6352,7 +7262,14 @@
         "pl_pl": "Pomarańczowa płócienna tabliczka",
         "sk_sk": "Ceduľa s oranžovým plátnom",
         "sr_sp": "Наранџасти знак од платна",
-        "sv_se": "Orange Dukskylt"
+        "sv_se": "Orange Dukskylt",
+        "tok": "lipu sitelen len pi loje jelo",
+        "tr_tr": "Turuncu Kanvas Tabela",
+        "uk_ua": "Помаранчева брезентова табличка",
+        "vi_vn": "Tấm biển vải cam",
+        "vp_vl": "Portokali Kototumam",
+        "zh_hk": "橙色帆布指示牌",
+        "zh_tw": "橙色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6396,7 +7313,14 @@
         "pl_pl": "Karmazynowa płócienna tabliczka",
         "sk_sk": "Ceduľa s purpurovým plátnom",
         "sr_sp": "Пурпурноцрвени знак од платна",
-        "sv_se": "Ljuslila Dukskylt"
+        "sv_se": "Ljuslila Dukskylt",
+        "tok": "lipu sitelen len pi loje laso",
+        "tr_tr": "Eflatun Kanvas Tabela",
+        "uk_ua": "Пурпурова брезентова табличка",
+        "vi_vn": "Tấm biển vải đỏ sậm",
+        "vp_vl": "Romura Kototumam",
+        "zh_hk": "紫紅色帆布指示牌",
+        "zh_tw": "洋紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6440,7 +7364,14 @@
         "pl_pl": "Jasnoniebieska płócienna tabliczka",
         "sk_sk": "Ceduľa so svetlomodrým plátnom",
         "sr_sp": "Светло плави знак од платна",
-        "sv_se": "Ljusblå Dukskylt"
+        "sv_se": "Ljusblå Dukskylt",
+        "tok": "lipu sitelen len pi laso sewi",
+        "tr_tr": "Açık Mavi Kanvas Tabela",
+        "uk_ua": "Блакитна брезентова табличка",
+        "vi_vn": "Tấm biển vải xanh dương nhạt",
+        "vp_vl": "Sini Kototumam",
+        "zh_hk": "淺藍色帆布指示牌",
+        "zh_tw": "淺藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6484,7 +7415,14 @@
         "pl_pl": "Żółta płócienna tabliczka",
         "sk_sk": "Ceduľa so žltým plátnom",
         "sr_sp": "Жути знак од платна",
-        "sv_se": "Gul Dukskylt"
+        "sv_se": "Gul Dukskylt",
+        "tok": "lipu sitelen len jelo",
+        "tr_tr": "Sarı Kanvas Tabela",
+        "uk_ua": "Жовта брезентова табличка",
+        "vi_vn": "Tấm biển vải vàng",
+        "vp_vl": "Kiro Kototumam",
+        "zh_hk": "黃色帆布指示牌",
+        "zh_tw": "黃色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6528,7 +7466,14 @@
         "pl_pl": "Jasnozielona płócienna tabliczka",
         "sk_sk": "Ceduľa so svetlozeleným plátnom",
         "sr_sp": "Светло зелени знак од платна",
-        "sv_se": "Limegrön Dukskylt"
+        "sv_se": "Limegrön Dukskylt",
+        "tok": "lipu sitelen len pi laso jelo",
+        "tr_tr": "Açık Yeşil Kanvas Tabela",
+        "uk_ua": "Лаймова брезентова табличка",
+        "vi_vn": "Tấm biển vải xanh lá mạ",
+        "vp_vl": "Limonfarge Kototumam",
+        "zh_hk": "淺綠色帆布指示牌",
+        "zh_tw": "淺綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6572,7 +7517,14 @@
         "pl_pl": "Różowa płócienna tabliczka",
         "sk_sk": "Ceduľa s ružovým plátnom",
         "sr_sp": "Розе знак од платна",
-        "sv_se": "Rosa Dukskylt"
+        "sv_se": "Rosa Dukskylt",
+        "tok": "lipu sitelen len pi loje walo",
+        "tr_tr": "Pembe Kanvas Tabela",
+        "uk_ua": "Рожева брезентова табличка",
+        "vi_vn": "Tấm biển vải hồng",
+        "vp_vl": "Roza Kototumam",
+        "zh_hk": "粉紅色帆布指示牌",
+        "zh_tw": "粉紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6617,7 +7569,14 @@
         "pl_pl": "Szara płócienna tabliczka",
         "sk_sk": "Ceduľa so sivým plátnom",
         "sr_sp": "Сиви знак од платна",
-        "sv_se": "Grå Dukskylt"
+        "sv_se": "Grå Dukskylt",
+        "tok": "lipu sitelen len pi pimeja walo",
+        "tr_tr": "Gri Kanvas Tabela",
+        "uk_ua": "Сіра брезентова табличка",
+        "vi_vn": "Tấm biển vải xám",
+        "vp_vl": "Gris Kototumam",
+        "zh_hk": "灰色帆布指示牌",
+        "zh_tw": "灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6662,7 +7621,14 @@
         "pl_pl": "Jasnoszara płócienna tabliczka",
         "sk_sk": "Ceduľa so svetlosivým plátnom",
         "sr_sp": "Светло сиви знак од платна",
-        "sv_se": "Ljusgrå Dukskylt"
+        "sv_se": "Ljusgrå Dukskylt",
+        "tok": "lipu sitelen len pi walo pimeja",
+        "tr_tr": "Açık Gri Kanvas Tabela",
+        "uk_ua": "Світло-сіра брезентова табличка",
+        "vi_vn": "Tấm biển vải xám nhạt",
+        "vp_vl": "Shirogris Kototumam",
+        "zh_hk": "淺灰色帆布指示牌",
+        "zh_tw": "淺灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6706,7 +7672,14 @@
         "pl_pl": "Błękitna płócienna tabliczka",
         "sk_sk": "Ceduľa s tyrkysovým plátnom",
         "sr_sp": "Тиркизни знак од платна",
-        "sv_se": "Turkos Dukskylt"
+        "sv_se": "Turkos Dukskylt",
+        "tok": "lipu sitelen len laso",
+        "tr_tr": "Camgöbeği Kanvas Tabela",
+        "uk_ua": "Бірюзова брезентова табличка",
+        "vi_vn": "Tấm biển vải lục lam",
+        "vp_vl": "Tsulus Kototumam",
+        "zh_hk": "青藍色帆布指示牌",
+        "zh_tw": "青色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6750,7 +7723,14 @@
         "pl_pl": "Fioletowa płócienna tabliczka",
         "sk_sk": "Ceduľa s fialovým plátnom",
         "sr_sp": "Љубичасти знак од платна",
-        "sv_se": "Lila Dukskylt"
+        "sv_se": "Lila Dukskylt",
+        "tok": "lipu sitelen len pi laso loje",
+        "tr_tr": "Mor Kanvas Tabela",
+        "uk_ua": "Фіолетова брезентова табличка",
+        "vi_vn": "Tấm biển vải tím",
+        "vp_vl": "Murasaki Kototumam",
+        "zh_hk": "紫色帆布指示牌",
+        "zh_tw": "紫色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6794,7 +7774,14 @@
         "pl_pl": "Niebieska płócienna tabliczka",
         "sk_sk": "Ceduľa s modrým plátnom",
         "sr_sp": "Плави знак од платна",
-        "sv_se": "Blå Dukskylt"
+        "sv_se": "Blå Dukskylt",
+        "tok": "lipu sitelen len pi laso telo",
+        "tr_tr": "Mavi Kanvas Tabela",
+        "uk_ua": "Синя брезентова табличка",
+        "vi_vn": "Tấm biển vải xanh dương",
+        "vp_vl": "Blau Kototumam",
+        "zh_hk": "藍色帆布指示牌",
+        "zh_tw": "藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6838,7 +7825,14 @@
         "pl_pl": "Brązowa płócienna tabliczka",
         "sk_sk": "Ceduľa s hnedým plátnom",
         "sr_sp": "Браон знак од платна",
-        "sv_se": "Brun Dukskylt"
+        "sv_se": "Brun Dukskylt",
+        "tok": "lipu sitelen len pi kule ma",
+        "tr_tr": "Kahverengi Kanvas Tabela",
+        "uk_ua": "Коричнева брезентова табличка",
+        "vi_vn": "Tấm biển vải nâu",
+        "vp_vl": "Brun Kototumam",
+        "zh_hk": "啡色帆布指示牌",
+        "zh_tw": "棕色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6882,7 +7876,14 @@
         "pl_pl": "Zielona płócienna tabliczka",
         "sk_sk": "Ceduľa so zeleným plátnom",
         "sr_sp": "Зелени знак од платна",
-        "sv_se": "Grön Dukskylt"
+        "sv_se": "Grön Dukskylt",
+        "tok": "lipu sitelen len pi laso kasi",
+        "tr_tr": "Yeşil Kanvas Tabela",
+        "uk_ua": "Зелена брезентова табличка",
+        "vi_vn": "Tấm biển vải xanh lá",
+        "vp_vl": "Midori Kototumam",
+        "zh_hk": "綠色帆布指示牌",
+        "zh_tw": "綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6926,7 +7927,14 @@
         "pl_pl": "Czerwona płócienna tabliczka",
         "sk_sk": "Ceduľa s červeným plátnom",
         "sr_sp": "Црвени знак од платна",
-        "sv_se": "Röd Dukskylt"
+        "sv_se": "Röd Dukskylt",
+        "tok": "lipu sitelen len loje",
+        "tr_tr": "Kırmızı Kanvas Tabela",
+        "uk_ua": "Червона брезентова табличка",
+        "vi_vn": "Tấm biển vải đỏ",
+        "vp_vl": "Ros Kototumam",
+        "zh_hk": "紅色帆布指示牌",
+        "zh_tw": "紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6970,7 +7978,14 @@
         "pl_pl": "Czarna płócienna tabliczka",
         "sk_sk": "Ceduľa s čiernym plátnom",
         "sr_sp": "Црни знак од платна",
-        "sv_se": "Svart Dukskylt"
+        "sv_se": "Svart Dukskylt",
+        "tok": "lipu sitelen len pimeja",
+        "tr_tr": "Siyah Kanvas Tabela",
+        "uk_ua": "Чорна брезентова табличка",
+        "vi_vn": "Tấm biển vải đen",
+        "vp_vl": "Kuro Kototumam",
+        "zh_hk": "黑色帆布指示牌",
+        "zh_tw": "黑色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -6996,7 +8011,10 @@
         "es_ar": "Cartel de pared de lienzo",
         "hu_hu": "Vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas",
-        "kk_kz": "Қабырғадағы кенеп маңдайша"
+        "kk_kz": "Қабырғадағы кенеп маңдайша",
+        "uk_ua": "Брезентова настінна табличка",
+        "zh_hk": "牆上的帆布指示牌",
+        "zh_tw": "牆上的帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7022,7 +8040,10 @@
         "es_ar": "Cartel de pared de lienzo blanco",
         "hu_hu": "Fehér vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Putih",
-        "kk_kz": "Қабырғадағы ақ кенеп маңдайша"
+        "kk_kz": "Қабырғадағы ақ кенеп маңдайша",
+        "uk_ua": "Біла брезентова настінна табличка",
+        "zh_hk": "牆上的白色帆布指示牌",
+        "zh_tw": "牆上的白色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7048,7 +8069,10 @@
         "es_ar": "Cartel de pared de lienzo naranja",
         "hu_hu": "Narancssárga vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Jingga",
-        "kk_kz": "Қабырғадағы сарғыш кенеп маңдайша"
+        "kk_kz": "Қабырғадағы сарғыш кенеп маңдайша",
+        "uk_ua": "Помаранчева брезентова настінна табличка",
+        "zh_hk": "牆上的橙色帆布指示牌",
+        "zh_tw": "牆上的橙色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7074,7 +8098,10 @@
         "es_ar": "Cartel de pared de lienzo magenta",
         "hu_hu": "Bíbor vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Magenta",
-        "kk_kz": "Қабырғадағы қызылкүрең кенеп маңдайша"
+        "kk_kz": "Қабырғадағы қызылкүрең кенеп маңдайша",
+        "uk_ua": "Пурпурова брезентова настінна табличка",
+        "zh_hk": "牆上的紫紅色帆布指示牌",
+        "zh_tw": "牆上的洋紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7100,7 +8127,10 @@
         "es_ar": "Cartel de pared de lienzo celeste",
         "hu_hu": "Világoskék vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Biru Muda",
-        "kk_kz": "Қабырғадағы ашық көк кенеп маңдайша"
+        "kk_kz": "Қабырғадағы ашық көк кенеп маңдайша",
+        "uk_ua": "Блакитна брезентова настінна табличка",
+        "zh_hk": "牆上的淺藍色帆布指示牌",
+        "zh_tw": "牆上的淺藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7126,7 +8156,10 @@
         "es_ar": "Cartel de pared de lienzo amarillo",
         "hu_hu": "Sárga vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Kuning",
-        "kk_kz": "Қабырғадағы сары кенеп маңдайша"
+        "kk_kz": "Қабырғадағы сары кенеп маңдайша",
+        "uk_ua": "Жовта брезентова настінна табличка",
+        "zh_hk": "牆上的黃色帆布指示牌",
+        "zh_tw": "牆上的黃色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7152,7 +8185,10 @@
         "es_ar": "Cartel de pared de lienzo lima",
         "hu_hu": "Világoszöld vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Hijau Muda",
-        "kk_kz": "Қабырғадағы ашық жасыл кенеп маңдайша"
+        "kk_kz": "Қабырғадағы ашық жасыл кенеп маңдайша",
+        "uk_ua": "Лаймова брезентова настінна табличка",
+        "zh_hk": "牆上的淺綠色帆布指示牌",
+        "zh_tw": "牆上的淺綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7178,7 +8214,10 @@
         "es_ar": "Cartel de pared de lienzo rosa",
         "hu_hu": "Rózsaszín vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Merah Jambu",
-        "kk_kz": "Қабырғадағы қызғылт кенеп маңдайша"
+        "kk_kz": "Қабырғадағы қызғылт кенеп маңдайша",
+        "uk_ua": "Рожева брезентова настінна табличка",
+        "zh_hk": "牆上的粉紅色帆布指示牌",
+        "zh_tw": "牆上的粉紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7204,7 +8243,10 @@
         "es_ar": "Cartel de pared de lienzo gris",
         "hu_hu": "Szürke vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Kelabu",
-        "kk_kz": "Қабырғадағы сұр кенеп маңдайша"
+        "kk_kz": "Қабырғадағы сұр кенеп маңдайша",
+        "uk_ua": "Сіра брезентова настінна табличка",
+        "zh_hk": "牆上的灰色帆布指示牌",
+        "zh_tw": "牆上的灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7230,7 +8272,10 @@
         "es_ar": "Cartel de pared de lienzo gris claro",
         "hu_hu": "Világosszürke vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Kelabu Muda",
-        "kk_kz": "Қабырғадағы ашық сұр кенеп маңдайша"
+        "kk_kz": "Қабырғадағы ашық сұр кенеп маңдайша",
+        "uk_ua": "Світло-сіра брезентова настінна табличка",
+        "zh_hk": "牆上的淺灰色帆布指示牌",
+        "zh_tw": "牆上的淺灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7256,7 +8301,10 @@
         "es_ar": "Cartel de pared de lienzo cian",
         "hu_hu": "Türkizkék vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Sian",
-        "kk_kz": "Қабырғадағы көгілдір кенеп маңдайша"
+        "kk_kz": "Қабырғадағы көгілдір кенеп маңдайша",
+        "uk_ua": "Бірюзова брезентова настінна табличка",
+        "zh_hk": "牆上的青藍色帆布指示牌",
+        "zh_tw": "牆上的青色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7282,7 +8330,10 @@
         "es_ar": "Cartel de pared de lienzo morado",
         "hu_hu": "Lila vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Ungu",
-        "kk_kz": "Қабырғадағы күлгін кенеп маңдайша"
+        "kk_kz": "Қабырғадағы күлгін кенеп маңдайша",
+        "uk_ua": "Фіолетова брезентова настінна табличка",
+        "zh_hk": "牆上的紫色帆布指示牌",
+        "zh_tw": "牆上的紫色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7308,7 +8359,10 @@
         "es_ar": "Cartel de pared de lienzo azul",
         "hu_hu": "Kék vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Biru",
-        "kk_kz": "Қабырғадағы көк кенеп маңдайша"
+        "kk_kz": "Қабырғадағы көк кенеп маңдайша",
+        "uk_ua": "Синя брезентова настінна табличка",
+        "zh_hk": "牆上的藍色帆布指示牌",
+        "zh_tw": "牆上的藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7334,7 +8388,10 @@
         "es_ar": "Cartel de pared de lienzo marron",
         "hu_hu": "Barna vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Cokelat",
-        "kk_kz": "Қабырғадағы қоңыр кенеп маңдайша"
+        "kk_kz": "Қабырғадағы қоңыр кенеп маңдайша",
+        "uk_ua": "Коричнева брезентова настінна табличка",
+        "zh_hk": "牆上的啡色帆布指示牌",
+        "zh_tw": "牆上的棕色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7360,7 +8417,10 @@
         "es_ar": "Cartel de pared de lienzo verde",
         "hu_hu": "Zöld vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Hijau",
-        "kk_kz": "Қабырғадағы жасыл кенеп маңдайша"
+        "kk_kz": "Қабырғадағы жасыл кенеп маңдайша",
+        "uk_ua": "Зелена брезентова настінна табличка",
+        "zh_hk": "牆上的綠色帆布指示牌",
+        "zh_tw": "牆上的綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7386,7 +8446,10 @@
         "es_ar": "Cartel de pared de lienzo rojo",
         "hu_hu": "Vörös vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Merah",
-        "kk_kz": "Қабырғадағы қызыл кенеп маңдайша"
+        "kk_kz": "Қабырғадағы қызыл кенеп маңдайша",
+        "uk_ua": "Червона брезентова настінна табличка",
+        "zh_hk": "牆上的紅色帆布指示牌",
+        "zh_tw": "牆上的紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7412,7 +8475,10 @@
         "es_ar": "Cartel de pared de lienzo negro",
         "hu_hu": "Fekete vászon falitábla",
         "id_id": "Papan Tanda Dinding Kanvas Hitam",
-        "kk_kz": "Қабырғадағы қара кенеп маңдайша"
+        "kk_kz": "Қабырғадағы қара кенеп маңдайша",
+        "uk_ua": "Чорна брезентова настінна табличка",
+        "zh_hk": "牆上的黑色帆布指示牌",
+        "zh_tw": "牆上的黑色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7448,7 +8514,13 @@
         "id_id": "Papan Tanda Gantung Kanvas",
         "kk_kz": "Аспалы кенеп маңдайша",
         "lzh": "粗布懸牌",
-        "pl_pl": "Podwieszana płócienna tabliczka"
+        "pl_pl": "Podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len",
+        "uk_ua": "Брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo",
+        "vp_vl": "Djotrimun Shankototumam",
+        "zh_hk": "帆布吊牌",
+        "zh_tw": "懸掛式帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7484,7 +8556,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Putih",
         "kk_kz": "Ақ аспалы кенеп маңдайша",
         "lzh": "素粗布懸牌",
-        "pl_pl": "Biała podwieszana płócienna tabliczka"
+        "pl_pl": "Biała podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len walo",
+        "uk_ua": "Біла брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu trắng",
+        "vp_vl": "Shiro Shankototumam",
+        "zh_hk": "白色帆布吊牌",
+        "zh_tw": "懸掛式白色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7520,7 +8598,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Jingga",
         "kk_kz": "Сарғыш аспалы кенеп маңдайша",
         "lzh": "橙粗布懸牌",
-        "pl_pl": "Pomarańczowa podwieszana płócienna tabliczka"
+        "pl_pl": "Pomarańczowa podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi loje jelo",
+        "uk_ua": "Помаранчева брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu cam",
+        "vp_vl": "Portokali Shankototumam",
+        "zh_hk": "橙色帆布吊牌",
+        "zh_tw": "懸掛式橙色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7556,7 +8640,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Magenta",
         "kk_kz": "Қызылкүрең аспалы кенеп маңдайша",
         "lzh": "赬粗布懸牌",
-        "pl_pl": "Karmazynowa podwieszana płócienna tabliczka"
+        "pl_pl": "Karmazynowa podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi loje laso",
+        "uk_ua": "Пурпурова брезентова вивіска",
+        "vi_vn": "Bảng hiệu canvas treo màu đỏ tươi",
+        "vp_vl": "Romura Shankototumam",
+        "zh_hk": "紫紅色帆布吊牌",
+        "zh_tw": "懸掛式洋紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7592,7 +8682,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Biru Muda",
         "kk_kz": "Ашық көк аспалы кенеп маңдайша",
         "lzh": "縹粗布懸牌",
-        "pl_pl": "Jasnoniebieska podwieszana płócienna tabliczka"
+        "pl_pl": "Jasnoniebieska podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi laso kasi",
+        "uk_ua": "Блакитна брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu xanh nhạt",
+        "vp_vl": "Sini Shankototumam",
+        "zh_hk": "淺藍色帆布吊牌",
+        "zh_tw": "懸掛式淺藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7628,7 +8724,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Kuning",
         "kk_kz": "Сары аспалы кенеп маңдайша",
         "lzh": "黃粗布懸牌",
-        "pl_pl": "Żółta podwieszana płócienna tabliczka"
+        "pl_pl": "Żółta podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len jelo",
+        "uk_ua": "Жовта брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu vàng",
+        "vp_vl": "Kiro Shankototumam",
+        "zh_hk": "黃色帆布吊牌",
+        "zh_tw": "懸掛式黃色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7664,7 +8766,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Hijau Muda",
         "kk_kz": "Ашық жасыл аспалы кенеп маңдайша",
         "lzh": "翠粗布懸牌",
-        "pl_pl": "Jasnozielona podwieszana płócienna tabliczka"
+        "pl_pl": "Jasnozielona podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi laso jelo",
+        "uk_ua": "Лаймова брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo vôi",
+        "vp_vl": "Limonfarge Shankototumam",
+        "zh_hk": "淺綠色帆布吊牌",
+        "zh_tw": "懸掛式淺綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7700,7 +8808,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Merah Jambu",
         "kk_kz": "Қызғылт аспалы кенеп маңдайша",
         "lzh": "紅粗布懸牌",
-        "pl_pl": "Różowa podwieszana płócienna tabliczka"
+        "pl_pl": "Różowa podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi loje walo",
+        "uk_ua": "Рожева брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu hồng",
+        "vp_vl": "Roza Shankototumam",
+        "zh_hk": "粉紅色帆布吊牌",
+        "zh_tw": "懸掛式粉紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7737,7 +8851,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Kelabu",
         "kk_kz": "Сұр аспалы кенеп маңдайша",
         "lzh": "灰粗布懸牌",
-        "pl_pl": "Szara podwieszana płócienna tabliczka"
+        "pl_pl": "Szara podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi pimeja walo",
+        "uk_ua": "Сіра брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu xám",
+        "vp_vl": "Gris Shankototumam",
+        "zh_hk": "灰色帆布吊牌",
+        "zh_tw": "懸掛式灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7774,7 +8894,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Kelabu Muda",
         "kk_kz": "Ашық сұр аспалы кенеп маңдайша",
         "lzh": "蒼粗布懸牌",
-        "pl_pl": "Jasnoszara podwieszana płócienna tabliczka"
+        "pl_pl": "Jasnoszara podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi pimeja walo",
+        "uk_ua": "Світло-сіра брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu xám nhạt",
+        "vp_vl": "Shirogris Shankototumam",
+        "zh_hk": "淺灰色帆布吊牌",
+        "zh_tw": "懸掛式淺灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7810,7 +8936,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Sian",
         "kk_kz": "Көгілдір аспалы кенеп маңдайша",
         "lzh": "黛粗布懸牌",
-        "pl_pl": "Błękitna podwieszana płócienna tabliczka"
+        "pl_pl": "Błękitna podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len laso",
+        "uk_ua": "Бірюзова брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu lục lam",
+        "vp_vl": "Tsulus Shankototumam",
+        "zh_hk": "青藍色帆布吊牌",
+        "zh_tw": "懸掛式青色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7846,7 +8978,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Ungu",
         "kk_kz": "Күлгін аспалы кенеп маңдайша",
         "lzh": "紫粗布懸牌",
-        "pl_pl": "Fioletowa podwieszana płócienna tabliczka"
+        "pl_pl": "Fioletowa podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi laso loje",
+        "uk_ua": "Фіолетова брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu tím",
+        "vp_vl": "Murasaki Shankototumam",
+        "zh_hk": "紫色帆布吊牌",
+        "zh_tw": "懸掛式紫色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7882,7 +9020,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Biru",
         "kk_kz": "Көк аспалы кенеп маңдайша",
         "lzh": "靛粗布懸牌",
-        "pl_pl": "Niebieska podwieszana płócienna tabliczka"
+        "pl_pl": "Niebieska podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi laso kasi",
+        "uk_ua": "Синя брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu xanh",
+        "vp_vl": "Blau Shankototumam",
+        "zh_hk": "藍色帆布吊牌",
+        "zh_tw": "懸掛式藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7918,7 +9062,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Cokelat",
         "kk_kz": "Қоңыр аспалы кенеп маңдайша",
         "lzh": "褐粗布懸牌",
-        "pl_pl": "Brązowa podwieszana płócienna tabliczka"
+        "pl_pl": "Brązowa podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi kule ma",
+        "uk_ua": "Коричнева брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu nâu",
+        "vp_vl": "Brun Shankototumam",
+        "zh_hk": "啡色帆布吊牌",
+        "zh_tw": "懸掛式棕色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7954,7 +9104,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Hijau",
         "kk_kz": "Жасыл аспалы кенеп маңдайша",
         "lzh": "綠粗布懸牌",
-        "pl_pl": "Zielona podwieszana płócienna tabliczka"
+        "pl_pl": "Zielona podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pi laso kasi",
+        "uk_ua": "Зелена брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu xanh lá cây",
+        "vp_vl": "Midori Shankototumam",
+        "zh_hk": "綠色帆布吊牌",
+        "zh_tw": "懸掛式綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -7990,7 +9146,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Merah",
         "kk_kz": "Қызыл аспалы кенеп маңдайша",
         "lzh": "赤粗布懸牌",
-        "pl_pl": "Czerwona podwieszana płócienna tabliczka"
+        "pl_pl": "Czerwona podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len loje",
+        "uk_ua": "Червона брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu đỏ",
+        "vp_vl": "Ros Shankototumam",
+        "zh_hk": "紅色帆布吊牌",
+        "zh_tw": "懸掛式紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8026,7 +9188,13 @@
         "id_id": "Papan Tanda Gantung Kanvas Hitam",
         "kk_kz": "Қара аспалы кенеп маңдайша",
         "lzh": "玄粗布懸牌",
-        "pl_pl": "Czarna podwieszana płócienna tabliczka"
+        "pl_pl": "Czarna podwieszana płócienna tabliczka",
+        "tok": "lipu sitelen sewi len pimeja",
+        "uk_ua": "Чорна брезентова вивіска",
+        "vi_vn": "Bảng hiệu vải treo màu đen",
+        "vp_vl": "Kuro Shankototumam",
+        "zh_hk": "黑色帆布吊牌",
+        "zh_tw": "懸掛式黑色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8052,7 +9220,10 @@
         "es_ar": "Cartel de pared colgante de lienzo",
         "hu_hu": "Vászon fali függőtábla",
         "kk_kz": "Қабырғадағы аспалы кенеп маңдайша",
-        "lzh": "壁中粗布懸牌"
+        "lzh": "壁中粗布懸牌",
+        "uk_ua": "Настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的帆布吊牌",
+        "zh_tw": "牆上的懸掛式帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8078,7 +9249,10 @@
         "es_ar": "Cartel de pared colgante de lienzo blanco",
         "hu_hu": "Fehér vászon fali függőtábla",
         "kk_kz": "Қабырғадағы ақ аспалы кенеп маңдайша",
-        "lzh": "壁中素粗布懸牌"
+        "lzh": "壁中素粗布懸牌",
+        "uk_ua": "Біла настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的白色帆布吊牌",
+        "zh_tw": "牆上的懸掛式白色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8104,7 +9278,10 @@
         "es_ar": "Cartel de pared colgante de lienzo naranja",
         "hu_hu": "Narancssárga vászon fali függőtábla",
         "kk_kz": "Қабырғадағы сарғыш аспалы кенеп маңдайша",
-        "lzh": "壁中橙粗布懸牌"
+        "lzh": "壁中橙粗布懸牌",
+        "uk_ua": "Помаранчева настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的橙色帆布吊牌",
+        "zh_tw": "牆上的懸掛式橙色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8130,7 +9307,10 @@
         "es_ar": "Cartel de pared colgante de lienzo magenta",
         "hu_hu": "Bíbor vászon fali függőtábla",
         "kk_kz": "Қабырғадағы қызылкүрең аспалы кенеп маңдайша",
-        "lzh": "壁中赬粗布懸牌"
+        "lzh": "壁中赬粗布懸牌",
+        "uk_ua": "Пурпурова настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的紫紅色帆布吊牌",
+        "zh_tw": "牆上的懸掛式洋紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8156,7 +9336,10 @@
         "es_ar": "Cartel de pared colgante de lienzo celeste",
         "hu_hu": "Világoskék vászon fali függőtábla",
         "kk_kz": "Қабырғадағы ашық көк аспалы кенеп маңдайша",
-        "lzh": "壁中縹粗布懸牌"
+        "lzh": "壁中縹粗布懸牌",
+        "uk_ua": "Блакитна настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的淺藍色帆布吊牌",
+        "zh_tw": "牆上的懸掛式淺藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8182,7 +9365,10 @@
         "es_ar": "Cartel de pared colgante de lienzo amarillo",
         "hu_hu": "Sárga vászon fali függőtábla",
         "kk_kz": "Қабырғадағы сары аспалы кенеп маңдайша",
-        "lzh": "壁中黃粗布懸牌"
+        "lzh": "壁中黃粗布懸牌",
+        "uk_ua": "Жовта настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的黃色帆布吊牌",
+        "zh_tw": "牆上的懸掛式黃色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8208,7 +9394,10 @@
         "es_ar": "Cartel de pared colgante de lienzo lima",
         "hu_hu": "Világoszöld vászon fali függőtábla",
         "kk_kz": "Қабырғадағы ашық жасыл аспалы кенеп маңдайша",
-        "lzh": "壁中翠粗布懸牌"
+        "lzh": "壁中翠粗布懸牌",
+        "uk_ua": "Лаймова настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的淺綠色帆布吊牌",
+        "zh_tw": "牆上的懸掛式淺綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8234,7 +9423,10 @@
         "es_ar": "Cartel de pared colgante de lienzo rosa",
         "hu_hu": "Rózsaszín vászon fali függőtábla",
         "kk_kz": "Қабырғадағы қызғылт аспалы кенеп маңдайша",
-        "lzh": "壁中紅粗布懸牌"
+        "lzh": "壁中紅粗布懸牌",
+        "uk_ua": "Рожева настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的粉紅色帆布吊牌",
+        "zh_tw": "牆上的懸掛式粉紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8260,7 +9452,10 @@
         "es_ar": "Cartel de pared colgante de lienzo gris",
         "hu_hu": "Szürke vászon fali függőtábla",
         "kk_kz": "Қабырғадағы сұр аспалы кенеп маңдайша",
-        "lzh": "壁中灰粗布懸牌"
+        "lzh": "壁中灰粗布懸牌",
+        "uk_ua": "Сіра настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的灰色帆布吊牌",
+        "zh_tw": "牆上的懸掛式灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8286,7 +9481,10 @@
         "es_ar": "Cartel de pared colgante de lienzo gris claro",
         "hu_hu": "Világosszürke vászon fali függőtábla",
         "kk_kz": "Қабырғадағы ашық сұр аспалы кенеп маңдайша",
-        "lzh": "壁中蒼粗布懸牌"
+        "lzh": "壁中蒼粗布懸牌",
+        "uk_ua": "Світло-сіра настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的淺灰色帆布吊牌",
+        "zh_tw": "牆上的懸掛式淺灰色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8312,7 +9510,10 @@
         "es_ar": "Cartel de pared colgante de lienzo cian",
         "hu_hu": "Türkizkék vászon fali függőtábla",
         "kk_kz": "Қабырғадағы көгілдір аспалы кенеп маңдайша",
-        "lzh": "壁中黛粗布懸牌"
+        "lzh": "壁中黛粗布懸牌",
+        "uk_ua": "Бірюзова настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的青藍色帆布吊牌",
+        "zh_tw": "牆上的懸掛式青色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8338,7 +9539,10 @@
         "es_ar": "Cartel de pared colgante de lienzo purpura",
         "hu_hu": "Lila vászon fali függőtábla",
         "kk_kz": "Қабырғадағы күлгін аспалы кенеп маңдайша",
-        "lzh": "壁中紫粗布懸牌"
+        "lzh": "壁中紫粗布懸牌",
+        "uk_ua": "Фіолетова настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的紫色帆布吊牌",
+        "zh_tw": "牆上的懸掛式紫色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8364,7 +9568,10 @@
         "es_ar": "Cartel de pared colgante de lienzo azul",
         "hu_hu": "Kék vászon fali függőtábla",
         "kk_kz": "Қабырғадағы көк аспалы кенеп маңдайша",
-        "lzh": "壁中靛粗布懸牌"
+        "lzh": "壁中靛粗布懸牌",
+        "uk_ua": "Синя настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的藍色帆布吊牌",
+        "zh_tw": "牆上的懸掛式藍色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8390,7 +9597,10 @@
         "es_ar": "Cartel de pared colgante de lienzo marron",
         "hu_hu": "Barna vászon fali függőtábla",
         "kk_kz": "Қабырғадағы қоңыр аспалы кенеп маңдайша",
-        "lzh": "壁中褐粗布懸牌"
+        "lzh": "壁中褐粗布懸牌",
+        "uk_ua": "Коричнева настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的啡色帆布吊牌",
+        "zh_tw": "牆上的懸掛式棕色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8416,7 +9626,10 @@
         "es_ar": "Cartel de pared colgante de lienzo verde",
         "hu_hu": "Zöld vászon fali függőtábla",
         "kk_kz": "Қабырғадағы жасыл аспалы кенеп маңдайша",
-        "lzh": "壁中綠粗布懸牌"
+        "lzh": "壁中綠粗布懸牌",
+        "uk_ua": "Зелена настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的綠色帆布吊牌",
+        "zh_tw": "牆上的懸掛式綠色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8442,7 +9655,10 @@
         "es_ar": "Cartel de pared colgante de lienzo rojo",
         "hu_hu": "Vörös vászon fali függőtábla",
         "kk_kz": "Қабырғадағы қызыл аспалы кенеп маңдайша",
-        "lzh": "壁中赤粗布懸牌"
+        "lzh": "壁中赤粗布懸牌",
+        "uk_ua": "Червона настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的紅色帆布吊牌",
+        "zh_tw": "牆上的懸掛式紅色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8468,7 +9684,10 @@
         "es_ar": "Cartel de pared colgante de lienzo negro",
         "hu_hu": "Fekete vászon fali függőtábla",
         "kk_kz": "Қабырғадағы қара аспалы кенеп маңдайша",
-        "lzh": "壁中玄粗布懸牌"
+        "lzh": "壁中玄粗布懸牌",
+        "uk_ua": "Чорна настінна підвісна брезентова вивіска",
+        "zh_hk": "牆上的黑色帆布吊牌",
+        "zh_tw": "牆上的懸掛式黑色帆布牌"
       },
       "send_to": [
         "vanilla",
@@ -8507,7 +9726,14 @@
         "lzh": "番茄芽藤",
         "pl_pl": "Kwitnące pnącze pomidora",
         "sk_sk": "Pučiace paradajkové liany",
-        "sv_se": "Spirande tomatvinstockar"
+        "sv_se": "Spirande tomatvinstockar",
+        "tok": "kasi linja kili lili",
+        "tr_tr": "Tomurcuklanan Domates Sarmaşığı",
+        "uk_ua": "Брунькова томатна лоза",
+        "vi_vn": "Mầm cây cà chua",
+        "vp_vl": "Harblumejena Pomodorospadaruti",
+        "zh_hk": "發芽蕃茄",
+        "zh_tw": "發芽番茄植株"
       },
       "send_to": [
         "vanilla",
@@ -8555,7 +9781,14 @@
         "pt_pt": "Tomates",
         "sk_sk": "Paradajkové liany",
         "sr_sp": "Парадајз",
-        "sv_se": "Tomatvinstockar"
+        "sv_se": "Tomatvinstockar",
+        "tok": "kasi linja kili",
+        "tr_tr": "Domates Sarmaşığı",
+        "uk_ua": "Помідори",
+        "vi_vn": "Cà chua",
+        "vp_vl": "Pomodoro",
+        "zh_hk": "蕃茄",
+        "zh_tw": "番茄植株"
       },
       "send_to": [
         "vanilla",
@@ -8578,7 +9811,10 @@
         "bg_bg": "Доматена лоза на въже",
         "cs_cz": "Rajče na provaze",
         "en_pt": "Tomato Vine Tied to Rigging",
-        "es_ar": "Enredadera de tomates colgada"
+        "es_ar": "Enredadera de tomates colgada",
+        "uk_ua": "Помідори на мотузці",
+        "zh_hk": "繩索上的蕃茄",
+        "zh_tw": "繩索上的番茄植株"
       },
       "send_to": [
         "vanilla",
@@ -8626,7 +9862,14 @@
         "pt_pt": "Couves",
         "sk_sk": "Kapusta",
         "sr_sp": "Купус",
-        "sv_se": "Kål"
+        "sv_se": "Kål",
+        "tok": "kasi lipu",
+        "tr_tr": "Lahana",
+        "uk_ua": "Капуста",
+        "vi_vn": "Bắp cải",
+        "vp_vl": "Erba",
+        "zh_hk": "椰菜",
+        "zh_tw": "高麗菜植株"
       },
       "send_to": [
         "vanilla",
@@ -8674,7 +9917,14 @@
         "pt_pt": "Cebolas",
         "sk_sk": "Cibule",
         "sr_sp": "Лук",
-        "sv_se": "Lök"
+        "sv_se": "Lök",
+        "tok": "kili sike lipu mute",
+        "tr_tr": "Soğanlar",
+        "uk_ua": "Цибуля",
+        "vi_vn": "Hành tây",
+        "vp_vl": "Oishifraut",
+        "zh_hk": "洋葱",
+        "zh_tw": "洋蔥植株"
       },
       "send_to": [
         "vanilla",
@@ -8722,7 +9972,14 @@
         "pt_pt": "Plantação de arroz",
         "sk_sk": "Ryža",
         "sr_sp": "Усеви пиринча",
-        "sv_se": "Risgrödor"
+        "sv_se": "Risgrödor",
+        "tok": "kasi telo kon",
+        "tr_tr": "Pirinç Ekinleri",
+        "uk_ua": "Посіви рису",
+        "vi_vn": "Cây lúa",
+        "vp_vl": "Mi",
+        "zh_hk": "稻米",
+        "zh_tw": "稻穗植株"
       },
       "send_to": [
         "vanilla",
@@ -8770,7 +10027,14 @@
         "pt_pt": "Plantação de arroz",
         "sk_sk": "Rastliny ryže",
         "sr_sp": "Усеви пиринча",
-        "sv_se": "Risgrödor"
+        "sv_se": "Risgrödor",
+        "tok": "kasi telo kon",
+        "tr_tr": "Pirinç Salkımları",
+        "uk_ua": "Посіви рису",
+        "vi_vn": "Cây lúa đã trổ bông",
+        "vp_vl": "Miruti",
+        "zh_hk": "稻穗",
+        "zh_tw": "稻穗植株"
       },
       "send_to": [
         "vanilla",
@@ -8818,7 +10082,14 @@
         "pt_pt": "Colónia de cogumelos castanhos",
         "sk_sk": "Hríbová kolónia",
         "sr_sp": "Колонија браон печурака",
-        "sv_se": "Brun svampkoloni"
+        "sv_se": "Brun svampkoloni",
+        "tok": "soko kulupu pi kule ma",
+        "tr_tr": "Kahverengi Mantar Kolonisi",
+        "uk_ua": "Колонія коричневих грибів",
+        "vi_vn": "Nhúm nấm nâu",
+        "vp_vl": "Brunmanitariklani",
+        "zh_hk": "啡色蘑菇菌落",
+        "zh_tw": "棕色蘑菇菌落"
       },
       "send_to": [
         "vanilla",
@@ -8866,7 +10137,14 @@
         "pt_pt": "Colónia de cogumelos vermelhos",
         "sk_sk": "Muchotrávková kolónia",
         "sr_sp": "Колонија црвених печурака",
-        "sv_se": "Röd svampkoloni"
+        "sv_se": "Röd svampkoloni",
+        "tok": "soko kulupu loje walo",
+        "tr_tr": "Kırmızı Mantar Kolonisi",
+        "uk_ua": "Колонія червоних грибів",
+        "vi_vn": "Nhúm nấm đỏ",
+        "vp_vl": "Rosmanitariklani",
+        "zh_hk": "紅色蘑菇菌落",
+        "zh_tw": "紅色蘑菇菌落"
       },
       "send_to": [
         "vanilla",
@@ -8905,7 +10183,14 @@
         "lzh": "沙叢",
         "pl_pl": "Piaszczysty krzew",
         "sk_sk": "Piesčitý krík",
-        "sv_se": "Sandig buske"
+        "sv_se": "Sandig buske",
+        "tok": "kasi ko",
+        "tr_tr": "Kumlu Çalı",
+        "uk_ua": "Піщаний кущ",
+        "vi_vn": "Cây bụi cát",
+        "vp_vl": "Sanmjahruti",
+        "zh_hk": "沙化灌木",
+        "zh_tw": "沙化灌木"
       },
       "send_to": [
         "vanilla",
@@ -8953,7 +10238,14 @@
         "pt_pt": "Couves selvagens",
         "sk_sk": "Divoká kapusta",
         "sr_sp": "Дивљи купус",
-        "sv_se": "Vildkål"
+        "sv_se": "Vildkål",
+        "tok": "kasi lipu lon ala tomo",
+        "tr_tr": "Yabani Lahana",
+        "uk_ua": "Дика капуста",
+        "vi_vn": "Bắp cải dại",
+        "vp_vl": "Dasos Erba",
+        "zh_hk": "野生椰菜",
+        "zh_tw": "野生高麗菜"
       },
       "send_to": [
         "vanilla",
@@ -9001,7 +10293,14 @@
         "pt_pt": "Tomates selvagens",
         "sk_sk": "Paradajkový krík",
         "sr_sp": "Лоза парадајза",
-        "sv_se": "Tomat buske"
+        "sv_se": "Tomat buske",
+        "tok": "kasi pi kili kinja lon ala tomo",
+        "tr_tr": "Domates Çalısı",
+        "uk_ua": "Томатний кущ",
+        "vi_vn": "Cà chua dại",
+        "vp_vl": "Pomodoro Mjahruti",
+        "zh_hk": "野生蕃茄藤",
+        "zh_tw": "野生番茄藤"
       },
       "send_to": [
         "vanilla",
@@ -9049,7 +10348,14 @@
         "pt_pt": "Cebolas selvagens",
         "sk_sk": "Divoká cibuľa",
         "sr_sp": "Дивљи лук",
-        "sv_se": "Vildlök"
+        "sv_se": "Vildlök",
+        "tok": "kili sike lipu lon ala tomo",
+        "tr_tr": "Yabani Soğan",
+        "uk_ua": "Дика цибуля",
+        "vi_vn": "Hành tây dại",
+        "vp_vl": "Dasos Oishifraut",
+        "zh_hk": "野生洋葱",
+        "zh_tw": "野生洋蔥"
       },
       "send_to": [
         "vanilla",
@@ -9097,7 +10403,14 @@
         "pt_pt": "Cenouras selvagens",
         "sk_sk": "Divoká mrkva",
         "sr_sp": "Дивља шаргарепа",
-        "sv_se": "Vildmorot"
+        "sv_se": "Vildmorot",
+        "tok": "kili palisa lon ala tomo",
+        "tr_tr": "Yabani Havuç",
+        "uk_ua": "Дика морква",
+        "vi_vn": "Cà rốt hoang",
+        "vp_vl": "Dasos Karoten",
+        "zh_hk": "野生紅蘿蔔",
+        "zh_tw": "野生胡蘿蔔"
       },
       "send_to": [
         "vanilla",
@@ -9145,7 +10458,14 @@
         "pt_pt": "Batatas selvagens",
         "sk_sk": "Divoký zemiak",
         "sr_sp": "Дивљи кромпир",
-        "sv_se": "Vildpotatis"
+        "sv_se": "Vildpotatis",
+        "tok": "kili ma lon ala tomo",
+        "tr_tr": "Yabani Patates",
+        "uk_ua": "Дика картопля",
+        "vi_vn": "Khoai tây dại",
+        "vp_vl": "Dasos Kartofel",
+        "zh_hk": "野生薯仔",
+        "zh_tw": "野生馬鈴薯"
       },
       "send_to": [
         "vanilla",
@@ -9193,7 +10513,14 @@
         "pt_pt": "Beterrabas-marítimas",
         "sk_sk": "Morská repa",
         "sr_sp": "Морска репа",
-        "sv_se": "Havsbetor"
+        "sv_se": "Havsbetor",
+        "tok": "kili ma loje lon poka telo",
+        "tr_tr": "Deniz Pancarı",
+        "uk_ua": "Морський буряк",
+        "vi_vn": "Củ dền dại",
+        "vp_vl": "Dasos Roranja",
+        "zh_hk": "野生紅菜頭",
+        "zh_tw": "野生甜菜根"
       },
       "send_to": [
         "vanilla",
@@ -9241,7 +10568,14 @@
         "pt_pt": "Arroz selvagem",
         "sk_sk": "Divoká ryža",
         "sr_sp": "Дивљи пиринач",
-        "sv_se": "Vildris"
+        "sv_se": "Vildris",
+        "tok": "kasi telo kon lon ala tomo",
+        "tr_tr": "Yabani Pirinç",
+        "uk_ua": "Дикий рис",
+        "vi_vn": "Lúa hoang dã",
+        "vp_vl": "Dasos Mi",
+        "zh_hk": "野生水稻",
+        "zh_tw": "野生水稻"
       },
       "send_to": [
         "vanilla",
@@ -9289,7 +10623,14 @@
         "pt_pt": "Tarte de maçã",
         "sk_sk": "Jablkový koláč",
         "sr_sp": "Пита од јабука",
-        "sv_se": "Äppelpaj"
+        "sv_se": "Äppelpaj",
+        "tok": "pan pi kili loje",
+        "tr_tr": "Elmalı Turta",
+        "uk_ua": "Яблучний пиріг",
+        "vi_vn": "Bánh táo",
+        "vp_vl": "Ringotorta",
+        "zh_hk": "蘋果批",
+        "zh_tw": "蘋果派"
       },
       "send_to": [
         "vanilla",
@@ -9337,7 +10678,14 @@
         "pt_pt": "Cheesecake de bagas doces",
         "sk_sk": "Cheesecake zo sladkých bobulí",
         "sr_sp": "Чизкејк од слатких бобица",
-        "sv_se": "Söt bärostkaka"
+        "sv_se": "Söt bärostkaka",
+        "tok": "pan suwi pi kili suwi",
+        "tr_tr": "Tatlı Orman Meyveli Çizkek",
+        "uk_ua": "Солодко-ягідний чизкейк",
+        "vi_vn": "Bánh phô mai quả mọng",
+        "vp_vl": "Sotfrautnen Uscitorta",
+        "zh_hk": "甜莓芝士蛋糕",
+        "zh_tw": "甜莓起司蛋糕"
       },
       "send_to": [
         "vanilla",
@@ -9385,7 +10733,14 @@
         "pt_pt": "Tarte de chocolate",
         "sk_sk": "Čokoládový koláč",
         "sr_sp": "Пита од чоколаде",
-        "sv_se": "Chokladpaj"
+        "sv_se": "Chokladpaj",
+        "tok": "pan suwi pi kule ma",
+        "tr_tr": "Çikolatalı Turta",
+        "uk_ua": "Шоколадний пиріг",
+        "vi_vn": "Bánh Sô cô la",
+        "vp_vl": "Chokitorta",
+        "zh_hk": "朱古力批",
+        "zh_tw": "巧克力派"
       },
       "send_to": [
         "vanilla",
@@ -9409,7 +10764,10 @@
         "cs_cz": "Dýňový koláč",
         "en_pt": "Tart o' Gourd",
         "es_ar": "Tarta de zapallo",
-        "lzh": "南瓜餠"
+        "lzh": "南瓜餠",
+        "uk_ua": "Гарбузовий пиріг",
+        "zh_hk": "南瓜批",
+        "zh_tw": "南瓜派"
       },
       "send_to": [
         "vanilla",
@@ -9473,7 +10831,14 @@
         "pt_pt": "Frango recheado",
         "sk_sk": "Zapečené kurča",
         "sr_sp": "Печено пиле",
-        "sv_se": "Rostad kyckling"
+        "sv_se": "Rostad kyckling",
+        "tok": "moku waso seli pona",
+        "tr_tr": "Kızarmış Tavuk",
+        "uk_ua": "Запечена курятина",
+        "vi_vn": "Thịt gà nướng",
+        "vp_vl": "Honojena Toridado",
+        "zh_hk": "烤全雞",
+        "zh_tw": "烤全雞"
       },
       "send_to": [
         "vanilla",
@@ -9522,7 +10887,14 @@
         "pt_pt": "Abóbora recheada",
         "sk_sk": "Plnená tekvica",
         "sr_sp": "Пуњена бундева",
-        "sv_se": "Fylld pumpa"
+        "sv_se": "Fylld pumpa",
+        "tok": "moku mute lon kili suli loje",
+        "tr_tr": "Balkabağı Dolması",
+        "uk_ua": "Фарширований гарбуз",
+        "vi_vn": "Bí ngô nhồi",
+        "vp_vl": "Stofena Achorfrautdado",
+        "zh_hk": "南瓜餡",
+        "zh_tw": "南瓜餡"
       },
       "send_to": [
         "vanilla",
@@ -9571,7 +10943,14 @@
         "pt_pt": "Presunto glaceado",
         "sk_sk": "Šunka s nádychom medu",
         "sr_sp": "Глазирана медена шунка",
-        "sv_se": "Honungsglaserad skinka"
+        "sv_se": "Honungsglaserad skinka",
+        "tok": "moku noka lon suwi",
+        "tr_tr": "Bal Kaplı Jambon",
+        "uk_ua": "Шинка в медовій глазурі",
+        "vi_vn": "Đùi heo tẩm mật ong",
+        "vp_vl": "Mjaltpjelitena Shiosjotdado",
+        "zh_hk": "蜜汁火腿",
+        "zh_tw": "蜜汁火腿"
       },
       "send_to": [
         "vanilla",
@@ -9620,7 +10999,14 @@
         "pt_pt": "Torta do pastor",
         "sk_sk": "Shepherdov koláč",
         "sr_sp": "Пастирска пита",
-        "sv_se": "Fåraherdens paj"
+        "sv_se": "Fåraherdens paj",
+        "tok": "pan soweli suli",
+        "tr_tr": "Çoban Turtası",
+        "uk_ua": "Пастуший пиріг",
+        "vi_vn": "Bánh Pie bò Shepherd",
+        "vp_vl": "Tserena Sjot mit Bambajena Kartofel Dado",
+        "zh_hk": "牧羊人批",
+        "zh_tw": "牧羊人派"
       },
       "send_to": [
         "vanilla",
@@ -9644,7 +11030,9 @@
         "cs_cz": "Zářivý salát",
         "en_pt": "Shinin' Bowl o' Veggies",
         "es_ar": "Ensalada brillante",
-        "lzh": "爍拌"
+        "lzh": "爍拌",
+        "uk_ua": "Блискучий салат",
+        "zh_hk": "閃亮沙律"
       },
       "send_to": [
         "vanilla",
@@ -9683,7 +11071,14 @@
         "lzh": "握鮨碟",
         "pl_pl": "Mieszanka rolek ryżowych",
         "sk_sk": "Mix rýžových roliek",
-        "sv_se": "Risrullemedley"
+        "sv_se": "Risrullemedley",
+        "tok": "moku mute pi sike mama moku",
+        "tr_tr": "Karışık Pirinç Sarmaları",
+        "uk_ua": "Мішанка рисових ролів",
+        "vi_vn": "Đĩa cơm cuộn",
+        "vp_vl": "Nampol fu Mikroll",
+        "zh_hk": "壽司拼盤",
+        "zh_tw": "壽司拼盤"
       },
       "send_to": [
         "vanilla",
@@ -9728,7 +11123,14 @@
         "pl_pl": "Zgniły pomidor",
         "sk_sk": "Jedovatá paradajka",
         "sr_sp": "Трули парадајз",
-        "sv_se": "Rutten tomat"
+        "sv_se": "Rutten tomat",
+        "tok": "kasi linja jaki",
+        "tr_tr": "Çürük Domates",
+        "uk_ua": "Гнилий помідор",
+        "vi_vn": "Cà chua thối",
+        "vp_vl": "Flanpomodoro",
+        "zh_hk": "拋出的腐爛蕃茄",
+        "zh_tw": "腐爛番茄"
       },
       "send_to": [
         "vanilla",
@@ -9826,7 +11228,14 @@
           "pt_pt": "Farmer´s Delight",
           "sk_sk": "Potešenie farmára",
           "sr_sp": "Паорово одушевљење",
-          "sv_se": "Farmer's Delight"
+          "sv_se": "Farmer's Delight",
+          "tok": "ante Farmer's Delight",
+          "tr_tr": "Çiftçi'nin Keyfi",
+          "uk_ua": "Farmer's Delight",
+          "vi_vn": "Niềm vui của người nông dân",
+          "vp_vl": "Glaudai fu Nunchangdjin",
+          "zh_hk": "農夫樂事",
+          "zh_tw": "農夫樂事"
         },
         "send_to": [
           "vanilla",
@@ -9875,7 +11284,14 @@
           "pt_pt": "Um mundo de sabor espera por ti!",
           "sk_sk": "Čaká na vás svet chutí!",
           "sr_sp": "Свет укуса те очекује!",
-          "sv_se": "En värld av smak väntar på dig!"
+          "sv_se": "En värld av smak väntar på dig!",
+          "tok": "pilin moku mute li lon a!",
+          "tr_tr": "Dünya dolusu lezzetler sizi bekliyor!",
+          "uk_ua": "Світ смаків чекає на вас!",
+          "vi_vn": "Một thế giới đầy hương vị đang chờ bạn!",
+          "vp_vl": "Velt fu smaktropos ventima per du!",
+          "zh_hk": "更有風味嘅世界喺度等緊你！",
+          "zh_tw": "更有風味的世界正等著你！"
         },
         "send_to": [
           "vanilla",
@@ -9925,7 +11341,14 @@
           "pt_pt": "Caçador-coletor",
           "sk_sk": "Lovu zdar!",
           "sr_sp": "Лов и скупљање",
-          "sv_se": "Jaga och samla"
+          "sv_se": "Jaga och samla",
+          "tok": "alasa",
+          "tr_tr": "Avla ve Topla",
+          "uk_ua": "Полювання і збирання",
+          "vi_vn": "Săn bắt và hái lượm",
+          "vp_vl": "Vras au Bidra",
+          "zh_hk": "狩獵採集",
+          "zh_tw": "狩獵採集"
         },
         "send_to": [
           "vanilla",
@@ -9973,7 +11396,14 @@
           "pt_pt": "Constrói uma Faca para obteres mais recursos de plantas e animais",
           "sk_sk": "Vyrobte si nôž, aby ste mohli zbierať extra tovar z rastlín a zvierat",
           "sr_sp": " Направи нож како би извукао додатне ствари из животиња и биљака",
-          "sv_se": "Skapa en kniv för att fånga extra gods från växter och djur"
+          "sv_se": "Skapa en kniv för att fånga extra gods från växter och djur",
+          "tok": "o pali e ilo kipisi moku. kepeken ona la, jan li kama jo e ijo namako tan kasi, tan soweli.",
+          "tr_tr": "Bitki ve hayvanlardan ekstra ürün toplamak için bir Bıçak yapın",
+          "uk_ua": "Змайструйте ніж, щоб зібрати більше продуктів з рослин і тварин",
+          "vi_vn": "Chế tạo một con dao để thu thập thêm những sản phẩm từ thực vật và động vật",
+          "vp_vl": "Maha aistio per bidra plusting ruti au dur kara",
+          "zh_hk": "整一把刀從動植物上獲取更多資源。",
+          "zh_tw": "製作刀從動植物上獲取更多資源。"
         },
         "send_to": [
           "vanilla",
@@ -10023,7 +11453,14 @@
           "pt_pt": "Palha a palha",
           "sk_sk": "Chyť sa slamky",
           "sr_sp": "Косидба",
-          "sv_se": "Griper efter strån"
+          "sv_se": "Griper efter strån",
+          "tok": "palisa ma li pali sama!",
+          "tr_tr": "Her Şeye Hasırım",
+          "uk_ua": "Хапаючись за соломинку",
+          "vi_vn": "Ôm rơm nặng bụng",
+          "vp_vl": "Sada na Djotrimun",
+          "zh_hk": "緊握救命草",
+          "zh_tw": "稻梗收集"
         },
         "send_to": [
           "vanilla",
@@ -10071,7 +11508,14 @@
           "pt_pt": "Colhe herbáceas e plantações com uma Faca para obter Palha",
           "sk_sk": "Zbierajte trávu, pšenicu alebo ryžu nožom a zbierajte slamu",
           "sr_sp": "Покоси траву, пшеницу или пиринач ножем како би сакупио сламу",
-          "sv_se": "Skörda gräs, vete eller ris med en kniv för att samla upp strån"
+          "sv_se": "Skörda gräs, vete eller ris med en kniv för att samla upp strån",
+          "tok": "o kipisi e kasi pan anu kasi telo kon anu kasi anpa kepeken ilo kipisi moku o kama jo e palisa pan",
+          "tr_tr": "Hasır toplamak için bir Bıçakla çim, buğday veya pirinç hasat edin",
+          "uk_ua": "Зріжте траву, пшеницю або рис за допомогою ножа, щоб отримати сіно",
+          "vi_vn": "Thu hoạch cỏ, lúa mì hoặc lúa bằng Dao để thu thập Rơm",
+          "vp_vl": "Sada mun, panmun os mi mit aistio per bidra djotrimun",
+          "zh_hk": "破壞草、小麥或水稻來收集禾稈草。",
+          "zh_tw": "破壞草、小麥和水稻來收集。"
         },
         "send_to": [
           "vanilla",
@@ -10115,7 +11559,14 @@
           "pl_pl": "Zaawansowane kompostowanie",
           "sk_sk": "Pokročilé kompostovanie",
           "sr_sp": "Напредно ђубрење",
-          "sv_se": "Avancerad kompostering"
+          "sv_se": "Avancerad kompostering",
+          "tok": "pakala tenpo wawa",
+          "tr_tr": "Üstün Gübreleme",
+          "uk_ua": "Просунуте компостування",
+          "vi_vn": "Ủ phân nâng cao",
+          "vp_vl": "Plustsatain Namtingmyl",
+          "zh_hk": "高級堆肥",
+          "zh_tw": "高級堆肥"
         },
         "send_to": [
           "vanilla",
@@ -10157,7 +11608,14 @@
           "pl_pl": "Połóż trochę kompostu by uzyskać żyzną glebę. Proces ten zachodzi lepiej na słońcu, przy wodzie i grzybach!",
           "sk_sk": "Položte organický kompost. Lepšie sa kompostuje so slnkom, vodou a hríbmi!",
           "sr_sp": "Постави Органско ђубриво. Оно се брже распада са сунцем, водом и печуркама!",
-          "sv_se": "Lägg ner lite organisk kompost. Den komposterar bättre med sol, vatten och svamp!"
+          "sv_se": "Lägg ner lite organisk kompost. Den komposterar bättre med sol, vatten och svamp!",
+          "tok": "o pana e ma jaki. suno anu telo anu soko li lon poka la ona li kama ma moku kepeken tenpo lili",
+          "tr_tr": "Yere biraz Organik Gübre yerleştirin. Güneş, su ve mantarlarla daha iyi kompost olur!",
+          "uk_ua": "Розмістіть трохи органічного компосту. Краще компостується на осонні, біля води та грибів!",
+          "vi_vn": "Đặt một vài phân hữu cơ. Nó hấp thụ tốt hơn với ánh nắng mặt trời, nước và nấm!",
+          "vp_vl": "Nasi namtingmyl. Namtingmyl plusbra mit sol, ishke au manitari!",
+          "zh_hk": "放置一啲有機堆肥。與陽光、水和蘑菇接觸嘅話，堆肥效果更佳！",
+          "zh_tw": "放置一些有機堆肥。有了陽光、水和蘑菇，堆肥效果會變得更好！"
         },
         "send_to": [
           "vanilla",
@@ -10207,7 +11665,14 @@
           "pt_pt": "Plantas também comem",
           "sk_sk": "Rastlinná postrava",
           "sr_sp": "Биљна храна",
-          "sv_se": "Växtmat"
+          "sv_se": "Växtmat",
+          "tok": "moku kasi",
+          "tr_tr": "Gübre",
+          "uk_ua": "Вирощування їжі",
+          "vi_vn": "Chăn rau man",
+          "vp_vl": "Nasi Pie",
+          "zh_hk": "植物養分",
+          "zh_tw": "植物養分"
         },
         "send_to": [
           "vanilla",
@@ -10255,7 +11720,14 @@
           "pt_pt": "Deixa algum Composto orgânico a decompor-se até se tornar Solo rico. Os cogumelos ajudam!",
           "sk_sk": "Organický kompost sa pomaly rozkladá na bohatú pôdu, vylepšenie pre vaše farmy!",
           "sr_sp": "Органско ђубриво се полако распада у Плодну земљу, унапреди своју њиву!",
-          "sv_se": "Organisk kompost sönderfaller långsamt till rik åkerjord, en uppgradering för dina gårdar!"
+          "sv_se": "Organisk kompost sönderfaller långsamt till rik åkerjord, en uppgradering för dina gårdar!",
+          "tok": "tenpo la ma jaki li kama ma moku. ona li ma kasi pona a!",
+          "tr_tr": "Organik Gübre yavaşça çiftlikleriniz için bir geliştirme olan Zengin Toprak'a dönüşür!",
+          "uk_ua": "Органічний компост повільно розкладається в родючий ґрунт, покращення для ваших ферм!",
+          "vi_vn": "Phân hữu cơ từ từ phân hủy thành Đất màu mỡ, một sự nâng cấp cho trang trại của bạn!",
+          "vp_vl": "Namtingmyl hirasbli namtingmylter, ein plusbra nunchangter!",
+          "zh_hk": "有機堆肥慢慢分解成沃土，使農地更為豐饒！",
+          "zh_tw": "有機堆肥慢慢變成沃土，使農地更為豐饒！"
         },
         "send_to": [
           "vanilla",
@@ -10305,7 +11777,14 @@
           "pt_pt": "Talhante selvagem",
           "sk_sk": "Divoký mäsiar",
           "sr_sp": "Дивљи месар",
-          "sv_se": "Vild slaktare"
+          "sv_se": "Vild slaktare",
+          "tok": "jan moku lon ala tomo",
+          "tr_tr": "Vahşi Kasap",
+          "uk_ua": "Дикий м'ясник",
+          "vi_vn": "Ông chặt thịt hoang giã",
+          "vp_vl": "Dasos Sjotdjin",
+          "zh_hk": "荒野屠夫",
+          "zh_tw": "荒野屠夫"
         },
         "send_to": [
           "vanilla",
@@ -10353,7 +11832,14 @@
           "pt_pt": "Usa uma Faca para assegurar recursos extra e maiores cortes de carne!",
           "sk_sk": "Použite nôž na extrahovanie šunky z ošípaných alebo hoglinov",
           "sr_sp": "Искористи нож како би извукао Шунку из Свиња или Хоглина.",
-          "sv_se": "Använd en kniv för att extrahera skinka från grisar eller hoglins"
+          "sv_se": "Använd en kniv för att extrahera skinka från grisar eller hoglins",
+          "tok": "o kama jo e moku pi noka soweli tan soweli moku anu soweli Hoglin kepeken ilo kipisi moku",
+          "tr_tr": "Bıçak kullanarak Domuzlardan ve Hoglinlerden Jambon çıkarın",
+          "uk_ua": "Використайте ніж, щоб дістати шинку зі свиней та гоґлінів",
+          "vi_vn": "Sử dụng một con dao để lấy giăm bông từ Lợn hoặc Hoglins",
+          "vp_vl": "Bruk aistio per bidra shiosjot svinja os hoglin kara",
+          "zh_hk": "用刀喺豬或野豬獸身上獲得火腿。",
+          "zh_tw": "用刀從豬和豬布獸身上獲得火腿。"
         },
         "send_to": [
           "vanilla",
@@ -10403,7 +11889,14 @@
           "pt_pt": "Olha os dedos",
           "sk_sk": "Bacha na prsty",
           "sr_sp": "Пази прсте",
-          "sv_se": "Akta dina fingrar"
+          "sv_se": "Akta dina fingrar",
+          "tok": "o sona e luka sina",
+          "tr_tr": "Parmaklara Dikkat",
+          "uk_ua": "Слідкуй за пальцями",
+          "vi_vn": "Coi chừng mất ngón tay",
+          "vp_vl": "Da Anze Jubi fu Du!",
+          "zh_hk": "小心手指",
+          "zh_tw": "當心手指"
         },
         "send_to": [
           "vanilla",
@@ -10451,7 +11944,14 @@
           "pt_pt": "Com a ferramenta correta em mãos, usa-a na Tábua de corte para cortar alguns itens",
           "sk_sk": "S nástrojom v ruke použite denko na rozdelenie ingrediencie",
           "sr_sp": "Са алатом у руци, искористи Даску за сечење како би разложио предмет",
-          "sv_se": "Med ett verktyg i handen, använd en skärbräda för att bryta ner ett föremål"
+          "sv_se": "Med ett verktyg i handen, använd en skärbräda för att bryta ner ett föremål",
+          "tok": "sina jo e ilo pona lon luka la, o pakala e ijo kepeken supa kipisi",
+          "tr_tr": "Elinizde bir alet varken, bir öğeyi parçalamak için bir Kesme Tahtası kullanın.",
+          "uk_ua": "З інструментом у руці, використайте нарізну дошку, щоб розділити предмет",
+          "vi_vn": "Với một công cụ trong tay, sử dụng một cái thớt để cắt nhỏ một vật phẩm",
+          "vp_vl": "Med ilo ine hant, bruk Tserpol au perpa ting.",
+          "zh_hk": "喺砧板上用刀切碎一件物品。",
+          "zh_tw": "在砧板上拿刀切碎一些東西。"
         },
         "send_to": [
           "vanilla",
@@ -10501,7 +12001,14 @@
           "pt_pt": "Se não aguentas o calor...",
           "sk_sk": "Príliš teplo...",
           "sr_sp": "Ако не можеш поднети топлоту...",
-          "sv_se": "Om du inte tål värmen..."
+          "sv_se": "Om du inte tål värmen...",
+          "tok": "seli li ike tawa sina la... ",
+          "tr_tr": "Ateşi Kaldıramıyorsan...",
+          "uk_ua": "Якщо ви не можете винести спеку...",
+          "vi_vn": "Nếu bạn không chịu được nhiệt...",
+          "vp_vl": "Li Du Dekinaj Jam Mit Vapazma...",
+          "zh_hk": "如果你頂唔順呢個熱廚房⋯⋯",
+          "zh_tw": "加熱訣竅..."
         },
         "send_to": [
           "vanilla",
@@ -10549,7 +12056,14 @@
           "pt_pt": "Gasta um Barra de netherite inteira para melhorar a tua Faca! Ou sai da cozinha!",
           "sk_sk": "Použi celú netheritovú tehličku na vylepšenie noža, alebo vypadni z kuchyne!",
           "sr_sp": "Потроши читаву Недерит полугу како би унапредио свој нож! Или изађи из кухиње.",
-          "sv_se": "Spendera en hel netheritetacka för att uppgradera din kniv! Eller gå ut ur köket."
+          "sv_se": "Spendera en hel netheritetacka för att uppgradera din kniv! Eller gå ut ur köket.",
+          "tok": "o pona e ilo kipisi moku sina kepeken mani Netherite a! (ni ala la, o weka tan tomo moku)",
+          "tr_tr": "Bıçağınızı yükseltmek için bir Netherit Külçesi harcayın. Ya da mutfağı terk edin!",
+          "uk_ua": "Витратьте цілий незеритовий злиток, щоб покращити свій ніж! Або забирайся з кухні.",
+          "vi_vn": "Dành cả một phôi Netherit để nâng cấp dao của bạn! Hoặc lượn ra khỏi bếp.",
+          "vp_vl": "Bruk ein netheritdadonen per mahaplusbra aistio! Os da skekso kunjaraum.",
+          "zh_hk": "用地獄合金為你把刀升級！唔係就快啲離開廚房。",
+          "zh_tw": "用獄髓錠升級刀！要不然快離開廚房。"
         },
         "send_to": [
           "vanilla",
@@ -10593,7 +12107,14 @@
           "pl_pl": "Plony dziczy",
           "sk_sk": "Divoké rastliny",
           "sr_sp": "Усеви дивљине",
-          "sv_se": "Grödor av det vilda"
+          "sv_se": "Grödor av det vilda",
+          "tok": "kasi moku lon ala tomo",
+          "tr_tr": "Yabanın Ekinleri",
+          "uk_ua": "Дикі культури",
+          "vi_vn": "Cây trồng hoang dã",
+          "vp_vl": "Ruti Fu Dados",
+          "zh_hk": "野生作物",
+          "zh_tw": "野生作物"
         },
         "send_to": [
           "vanilla",
@@ -10635,7 +12156,14 @@
           "pl_pl": "Cztery nowe plony można znaleźć w różnych klimatach na całym świecie... lub w jakichś skrzyniach.",
           "sk_sk": "V prírode môžeš nájsť až štyri nové plodiny v rôznych klimatickýh podmienkach.... alebo možno niekde v truhlici.",
           "sr_sp": "Четири нових усева је могуће пронаћи у дивљини, кроз мноштво клима... или можда унутар ковчега негде.",
-          "sv_se": "Fyra nya grödor kan hittas i naturen, i många klimat... eller kanske i en kista någonstans."
+          "sv_se": "Fyra nya grödor kan hittas i naturen, i många klimat... eller kanske i en kista någonstans.",
+          "tok": "kasi moku sin tu tu li lon ma pi tomo ala, li lon ma mute.. li lon poki.",
+          "tr_tr": "Vahşi doğada, birçok iklimde dört yeni ekin bulunabilir... veya belki bir yerlerde bir sandıkta.",
+          "uk_ua": "Чотири нові культури можна знайти в дикій природі, у різних кліматичних умовах... або, можливо, десь у скрині.",
+          "vi_vn": "Bốn loại cây trồng mới có thể được tìm thấy trong tự nhiên, qua nhiều vùng khí hậu... hoặc có thể trong rương ở đâu đó.",
+          "vp_vl": "Du deki fina kjere neo ruti ine dados, na mangedai lant... os glaubi ine baksu ine afto velt.",
+          "zh_hk": "4 種新嘅植物能夠喺野外搵到，佢哋橫跨各種氣候⋯⋯或者埋藏喺某些地方嘅箱入面。",
+          "zh_tw": "野外有 4 種新的植物，它們橫跨各種氣候……也許能在某些地方的箱子中找到。"
         },
         "send_to": [
           "vanilla",
@@ -10685,7 +12213,14 @@
           "pt_pt": "Molhando as raízes",
           "sk_sk": "Namáčanie koreňov",
           "sr_sp": "Умочити своје корене",
-          "sv_se": "Doppa dina rötter"
+          "sv_se": "Doppa dina rötter",
+          "tok": "noka telo",
+          "tr_tr": "Salın Köklerinizi",
+          "uk_ua": "Занурюючи своє коріння",
+          "vi_vn": "Bén rễ đâm chồi",
+          "vp_vl": "Mokri Nunchang",
+          "zh_hk": "浸濕對腳",
+          "zh_tw": "浸濕雙腳"
         },
         "send_to": [
           "vanilla",
@@ -10733,7 +12268,14 @@
           "pt_pt": "Planta grãos de arroz em água rasa",
           "sk_sk": "Zasaďte zrnká ryže do plytkej vodnej kaluže",
           "sr_sp": "Засади зрна пиринча у плитку бару воде",
-          "sv_se": "Plantera riskorn i en pöl med grunt vatten"
+          "sv_se": "Plantera riskorn i en pöl med grunt vatten",
+          "tok": "o pana e sike mama pi kasi telo kon lon telo lili",
+          "tr_tr": "Sığ bir su birikintisine Pirinç taneleri ekin",
+          "uk_ua": "Посадіть насіння рису в мілководній калюжі",
+          "vi_vn": "Trồng lúa trong vũng nước nông",
+          "vp_vl": "Nasi miruti na ishkegormoinen",
+          "zh_hk": "喺淺水坑中種植水稻",
+          "zh_tw": "在淺水坑中種植水稻"
         },
         "send_to": [
           "vanilla",
@@ -10773,7 +12315,14 @@
           "lzh": "番茄開花節節高",
           "pl_pl": "Z górnej półki",
           "sk_sk": "Vysoká paradajka",
-          "sv_se": "Gigantomat"
+          "sv_se": "Gigantomat",
+          "tok": "su-linja",
+          "tr_tr": "Sırık Kadar Oldun",
+          "uk_ua": "Помідорище",
+          "vi_vn": "Tall-mato",
+          "vp_vl": "Prapa-modoro",
+          "zh_hk": "蕃茄「高」",
+          "zh_tw": "一番衝天"
         },
         "send_to": [
           "vanilla",
@@ -10811,7 +12360,14 @@
           "lzh": "垂繩藤上，藤昇疇上。",
           "pl_pl": "Rozwieś liny nad pomidorem by mógł wyrosnąć w górę",
           "sk_sk": "Zaveste lano nad plodinu paradajky, aby bola vyššia",
-          "sv_se": "Häng ett rep ovanför en tomatskörd för att få den att växa längre"
+          "sv_se": "Häng ett rep ovanför en tomatskörd för att få den att växa längre",
+          "tok": "o pana e linja suli lon sewi kasi linja kili. ni la, kasi li kama suli!",
+          "tr_tr": "Daha uzun olması için bir domates ekininin üzerine ip asın",
+          "uk_ua": "Повісьте мотузку над помідорами, щоб вони росли вище",
+          "vi_vn": "Treo một số dây phía trên cây cà chua để làm cho nó phát triển cao hơn",
+          "vp_vl": "Nasi sjen oba pomodororuti per maha ruti rupne prapa",
+          "zh_hk": "喺蕃茄藤上掛繩索，等佢生得更高",
+          "zh_tw": "在番茄藤上掛繩索讓他長得更高"
         },
         "send_to": [
           "vanilla",
@@ -10855,7 +12411,14 @@
           "pl_pl": "Buu! Okropne!",
           "sk_sk": "Boo! Ssss!",
           "sr_sp": "Буу! Шиц!",
-          "sv_se": "Bua! Väsa!"
+          "sv_se": "Bua! Väsa!",
+          "tok": "ike! jaki!",
+          "tr_tr": "YÜRÜ GİT!",
+          "uk_ua": "Вийди звідси, розбійник!",
+          "vi_vn": "Boo! Hiss!",
+          "vp_vl": "Buuu! Du Vihajena!",
+          "zh_hk": "躝屍趷路！",
+          "zh_tw": "噓！走開！"
         },
         "send_to": [
           "vanilla",
@@ -10897,7 +12460,14 @@
           "pl_pl": "Rzuć zgniłym pomidorem w jednego z tych irytujących najeźdźców!",
           "sk_sk": "Hoďte jedovatú paradajku na jedného z týchto otravných nájazdníkov!",
           "sr_sp": "Баци труо парадајз на једног од тих несносних разбојника!",
-          "sv_se": "Kasta en rutten tomat på en av dessa irriterande anfallare!"
+          "sv_se": "Kasta en rutten tomat på en av dessa irriterande anfallare!",
+          "tok": "o pana e kili jaki linja tawa jan ike a!",
+          "tr_tr": "Şu sinir bozucu yağmacılardan birine Çürük Domates fırlatın!",
+          "uk_ua": "Киньте гнилий помідор в одного з цих настирливих розбійників!",
+          "vi_vn": "Ném một quả cà chua thối vào một trong những kẻ cướp khó chịu!",
+          "vp_vl": "Jit flanpomodoro baggelyk lasena made!",
+          "zh_hk": "向搶掠者掟腐爛蕃茄！",
+          "zh_tw": "對襲擊者扔出腐爛番茄！"
         },
         "send_to": [
           "vanilla",
@@ -10947,7 +12517,14 @@
           "pt_pt": "Fungos entre nós",
           "sk_sk": "Fungus Amogus",
           "sr_sp": "Гљиве међу нама",
-          "sv_se": "Svamp bland oss"
+          "sv_se": "Svamp bland oss",
+          "tok": "musi a! mun ko li soko",
+          "tr_tr": "Fungus Among Us",
+          "uk_ua": "Підозрілий гриб",
+          "vi_vn": "Nấm Tại Đây",
+          "vp_vl": "Manitari Para Vi",
+          "zh_hk": "「菇」息養奸",
+          "zh_tw": "菌菇在我們之中"
         },
         "send_to": [
           "vanilla",
@@ -10995,7 +12572,14 @@
           "pt_pt": "Planta cogumelos em Solo rico na escuridão, vê uma colónia a formar-se, e corta-a!",
           "sk_sk": "Ostrihajte úplne zrelú kolóniu húb. Aby ste ich mohli takto pestovať, budete potrebovať veľmi bohatú pôdu...",
           "sr_sp": "Ошишај пунолетну колонију гљива. Да би израсле овако, треба ти веома богата земља...",
-          "sv_se": "Klipp en helt mogen svampkoloni. För att odla dem så här behöver du en mycket rik jord..."
+          "sv_se": "Klipp en helt mogen svampkoloni. För att odla dem så här behöver du en mycket rik jord...",
+          "tok": "o kipisi e soko kulupu suli. sina kepeken ma moku pona la soko li ken kama ni..",
+          "tr_tr": "Tamamen olgunlaşmış bir Mantar Kolonisini makasla kesin. Onları bu şekilde yetiştirmek için çok zengin bir toprağa ihtiyacın olacak...",
+          "uk_ua": "Зріжте повністю зрілу колонію грибів. Щоб виростити їх, вам знадобиться дуже родючий ґрунт...",
+          "vi_vn": "Cắt một nhúm nấm đã trưởng thành hoàn toàn. Để phát triển chúng như thế này, bạn sẽ cần một loại đất rất giàu dinh dưỡng...",
+          "vp_vl": "Bruk tsambliznets na halrupnejena manitariklani",
+          "zh_hk": "修剪一棵完整嘅蘑菇菌落。你需要沃土先可以種到出嚟⋯⋯",
+          "zh_tw": "剪下完整的蘑菇菌落。你需要沃土才能種出來..."
         },
         "send_to": [
           "vanilla",
@@ -11045,7 +12629,14 @@
           "pt_pt": "Rotação de culturas",
           "sk_sk": "Rotácia plodín",
           "sr_sp": "Ротација усева",
-          "sv_se": "Växtföljd"
+          "sv_se": "Växtföljd",
+          "tok": "ante kasi",
+          "tr_tr": "Ekin Döngüsü",
+          "uk_ua": "Сівозміна",
+          "vi_vn": "Luân canh",
+          "vp_vl": "Ruti Bidradjin",
+          "zh_hk": "輪耕",
+          "zh_tw": "輪作農夫"
         },
         "send_to": [
           "vanilla",
@@ -11093,7 +12684,14 @@
           "pt_pt": "Cultiva todas as frutas, vegetais, fungos ou raízes que encontrares!",
           "sk_sk": "Pestujte každú rastlinu súvisiacu s potravinami, ktorú nájdete, ako je zelenina, ovocie, huby alebo korene!",
           "sr_sp": "Култивиши сваку биљку повезану са храном коју пронађеш, као што су поврће, воће, гљиве и корење!",
-          "sv_se": "Odla alla matrelaterade växter du kan hitta, som grönsaker, frukter, svampar eller rötter!"
+          "sv_se": "Odla alla matrelaterade växter du kan hitta, som grönsaker, frukter, svampar eller rötter!",
+          "tok": "o mama e kili ma, e kili kasi, e soko, e noka kasi, e kasi moku ale!",
+          "tr_tr": "Sebzeler, meyveler, mantarlar veya kökler gibi yiyecekle ilgili bulabileceğiniz her türlü bitkiyi yetiştirin!",
+          "uk_ua": "Виростіть усі їстівні рослини, які тільки можете знайти, як-от овочі, фрукти, гриби чи коріння!",
+          "vi_vn": "Trồng mọi loại cây liên quan đến thực phẩm mà bạn có thể tìm thấy, chẳng hạn như rau, trái cây, nấm hoặc rễ!",
+          "vp_vl": "Rupne al namtingruti du deki finna, tatoeba ovoshi, manitari auauau",
+          "zh_hk": "種植所有你搵到嘅農作物，例如蔬菜、水果、蘑菇或根莖類！",
+          "zh_tw": "種植你能找到的所有作物，像是蔬菜、水果、蘑菇或根莖類！"
         },
         "send_to": [
           "vanilla",
@@ -11143,7 +12741,14 @@
           "pt_pt": "À volta da fogueira",
           "sk_sk": "Vatra horí",
           "sr_sp": "Ломача запаљена",
-          "sv_se": "Brasan tänd"
+          "sv_se": "Brasan tänd",
+          "tok": "seli li kama!",
+          "tr_tr": "Ateş Yakıldı",
+          "uk_ua": "Розпалили багаття",
+          "vi_vn": "Đốt lửa trại",
+          "vp_vl": "Honobetnen Nasidan",
+          "zh_hk": "營火晚會",
+          "zh_tw": "篝火晚會"
         },
         "send_to": [
           "vanilla",
@@ -11191,7 +12796,14 @@
           "pt_pt": "Acende uma Fogueira para te manteres quente à noite",
           "sk_sk": "Položte ohnisko, aby ste uvarili nejaké jedlo",
           "sr_sp": "Постави логорску ватру и испеци нешто хране",
-          "sv_se": "Sätt ner en lägereld för att laga mat"
+          "sv_se": "Sätt ner en lägereld för att laga mat",
+          "tok": "o pana e seli palisa. ona li ken seli e moku.",
+          "tr_tr": "Biraz yemek pişirmek için bir Kamp Ateşi yerleştirin",
+          "uk_ua": "Розкладіть багаття, щоб приготувати трохи їжі",
+          "vi_vn": "Đốt lửa trại để nấu một vài món ăn",
+          "vp_vl": "Nasi honobetnen au kunja namting",
+          "zh_hk": "放置營火並開始燒嘢食",
+          "zh_tw": "放置營火並開始烤食物"
         },
         "send_to": [
           "vanilla",
@@ -11237,7 +12849,14 @@
           "pl_pl": "Przenośne gotowanie",
           "sk_sk": "Prenosné varenie",
           "sr_sp": "Преносиво кување",
-          "sv_se": "Bärbar matlagning"
+          "sv_se": "Bärbar matlagning",
+          "tok": "seli moku lon ale",
+          "tr_tr": "Portatif Pişirme",
+          "uk_ua": "Портативна кулінарія",
+          "vi_vn": "Nấu nướng di động",
+          "vp_vl": "Kunja Alplas!",
+          "zh_hk": "便攜式廚房",
+          "zh_tw": "行動廚房"
         },
         "send_to": [
           "vanilla",
@@ -11281,7 +12900,14 @@
           "pl_pl": "Na patelni możesz gotować w drodze. Stań przy źródle ciepła z patelnią, a w drugiej ręce trzymaj jedzenie!",
           "sk_sk": "Panvice vám umožnia variť na cestách. Postavte sa blízko tepla a potom držte jedlo v druhej ruke!",
           "sr_sp": "Тигањи ти омогућују да куваш у покрету. Стој поред извора топлоте, и онда држи храну у твојој другој руци!",
-          "sv_se": "Stekpannor låter dig laga mat när du är på språng. Stå nära värmen och håll sedan maten i din andra hand!"
+          "sv_se": "Stekpannor låter dig laga mat när du är på språng. Stå nära värmen och håll sedan maten i din andra hand!",
+          "tok": "ma ale la sina ken seli moku kepeken ilo luka pi seli moku. o lon poka seli o luka e moku kepeken luka ante sina!",
+          "tr_tr": "Tavalar hareket halindeyken yemek pişirmenizi sağlar. Isının yakınında durun ve diğer elinizde yemekleri tutun!",
+          "uk_ua": "Сковорідки дозволяють готувати на ходу. Встаньте біля тепла, а потім візьміть їжу в іншу руку!",
+          "vi_vn": "Chảo cho phép bạn nấu ăn khi di chuyển. Đứng gần nhiệt, sau đó cầm thức ăn bằng tay khác!",
+          "vp_vl": "Kunjapol laki du kunja alplas. Skoj akote hono, de har namting ine ander hant f'du!",
+          "zh_hk": "有咗平底鑊，你隨時隨地都能夠大展廚藝。用副手揸著食材，然後靠近熱源！",
+          "zh_tw": "有了平底鍋，你隨時隨地都能夠大展廚藝。用副手拿著食材，並將身體靠近熱源！"
         },
         "send_to": [
           "vanilla",
@@ -11326,7 +12952,14 @@
           "pl_pl": "Gorące, że aż skwierczy!",
           "sk_sk": "Pekne horúce!",
           "sr_sp": "Цврчи вруће!",
-          "sv_se": "Stekande het!"
+          "sv_se": "Stekande het!",
+          "tok": "seli a!",
+          "tr_tr": "Acayip Sıcak!",
+          "uk_ua": "Гаряча штучка!",
+          "vi_vn": "Nóng hổi!",
+          "vp_vl": "Vapadai!",
+          "zh_hk": "好熱！",
+          "zh_tw": "太熱了！"
         },
         "send_to": [
           "vanilla",
@@ -11369,7 +13002,14 @@
           "pl_pl": "Skradając się, postaw swoją patelnię jako blok",
           "sk_sk": "Preplížte sa a položte svoju panvicu nadol ako blok",
           "sr_sp": "Чучни како би поставио Тигањ доле као блок",
-          "sv_se": "Smyg för att placera din stekpanna som ett block"
+          "sv_se": "Smyg för att placera din stekpanna som ett block",
+          "tok": "o leko e ilo luka sina pi seli moku kepeken nena Shift",
+          "tr_tr": "Tavanızı bir blok olarak yerleştirmek için eğilerek tıklayın",
+          "uk_ua": "Крадіться, щоб поставити сковорідку, як блок",
+          "vi_vn": "Giữ shift để đặt chảo của bạn xuống dưới dạng một khối",
+          "vp_vl": "Pinuno au nasi kunjapol-dado",
+          "zh_hk": "潛行並放置平底鑊",
+          "zh_tw": "潛行並將平底鍋放下來"
         },
         "send_to": [
           "vanilla",
@@ -11418,7 +13058,14 @@
           "pt_pt": "Jantar na mesa!",
           "sk_sk": "Večera sa podáva!",
           "sr_sp": "Вечера је постављена!",
-          "sv_se": "Middagen serveras!"
+          "sv_se": "Middagen serveras!",
+          "tok": "moku li lon!",
+          "tr_tr": "Haydi Sofraya!",
+          "uk_ua": "Вечерю подано!",
+          "vi_vn": "Bữa tối đã sẵn sàng!",
+          "vp_vl": "Her Gvelnamting!",
+          "zh_hk": "餐點上枱！",
+          "zh_tw": "餐點上桌！"
         },
         "send_to": [
           "vanilla",
@@ -11465,7 +13112,14 @@
           "pt_pt": "Arranja um Panela e começa a cozinhar!",
           "sk_sk": "Položte hrniec na varenie a začnite pripravovať jedlo!",
           "sr_sp": "Постави Лонац и почни да припремаш јела!",
-          "sv_se": "Lägg ner en kokgryta och börja laga mat!"
+          "sv_se": "Lägg ner en kokgryta och börja laga mat!",
+          "tok": "o pana e poki seli telo o kama pali e moku!",
+          "tr_tr": "Bir Tencere koyun ve yemek hazırlamaya başlayın!",
+          "uk_ua": "Поставте каструлю і почніть готувати їжу!",
+          "vi_vn": "Đặt Nồi nấu ăn xuống và bắt đầu chuẩn bị bữa ăn!",
+          "vp_vl": "Nasi kunjastakline au kunja namting!",
+          "zh_hk": "擺低個煲，準備食材！",
+          "zh_tw": "放置烹飪鍋並準備食材！"
         },
         "send_to": [
           "vanilla",
@@ -11515,7 +13169,14 @@
           "pt_pt": "Bem servido",
           "sk_sk": "Výživné!",
           "sr_sp": "Ухрањено!",
-          "sv_se": "Näringsrik!"
+          "sv_se": "Näringsrik!",
+          "tok": "moku pona!",
+          "tr_tr": "Besleyici!",
+          "uk_ua": "Ситно!",
+          "vi_vn": "Bổ dưỡng!",
+          "vp_vl": "Vonanamting!",
+          "zh_hk": "斤両十足！",
+          "zh_tw": "營養滿分！"
         },
         "send_to": [
           "vanilla",
@@ -11563,7 +13224,14 @@
           "pt_pt": "Uma refeição vigorosa irá manter-te cheio por um bom tempo!",
           "sk_sk": "Porcie jedál na chvíľu zabránia vyčerpaniu alebo hladu!",
           "sr_sp": "Оброци у тањиру ће спречити умарање илити глад за неко време!",
-          "sv_se": "Måltider på tallrik kommer att förhindra att du blir utmattad eller hungrig ett tag!"
+          "sv_se": "Måltider på tallrik kommer att förhindra att du blir utmattad eller hungrig ett tag!",
+          "tok": "sina moku e moku lon poki supa la sina wile ala moku lon tenpo mute!",
+          "tr_tr": "Tabaktaki yemekler bir süreliğine yorulmanızı veya acıkmanızı engelleyecektir!",
+          "uk_ua": "Страви в тарілках не дадуть вам виснажитися або зголодніти на деякий час!",
+          "vi_vn": "Bữa ăn trên dĩa sẽ giúp bạn không bị kiệt sức hoặc đói trong một thời gian!",
+          "vp_vl": "Nampol namting lakinaj mahaminus oharemauge, linaj bruk oharemauge per reforma.",
+          "zh_hk": "盤上嘅食物可以讓你喺一段時間之內都感覺唔到飢餓！",
+          "zh_tw": "盤上的食物可以讓你在一段時間內感覺不到飢餓！"
         },
         "send_to": [
           "vanilla",
@@ -11613,7 +13281,14 @@
           "pt_pt": "Um festim glorioso",
           "sk_sk": "Hody",
           "sr_sp": "Славна гозба",
-          "sv_se": "En strålande högtid"
+          "sv_se": "En strålande högtid",
+          "tok": "moku suli a!",
+          "tr_tr": "Görkemli Bir Ziyafet",
+          "uk_ua": "Славний бенкет",
+          "vi_vn": "Một bữa tiệc linh đình",
+          "vp_vl": "Helenadai Namting!",
+          "zh_hk": "大排筵席",
+          "zh_tw": "光榮盛宴"
         },
         "send_to": [
           "vanilla",
@@ -11661,7 +13336,14 @@
           "pt_pt": "Há refeições melhor servidas à mesa, para partilhar com amigos. Malgas a postos!",
           "sk_sk": "Niektoré jedlá sú dostatočne veľké na to, aby sa dali položiť a zdieľať s priateľmi!",
           "sr_sp": "Неки оброци су довољно велики да их је могуће поставити и поделити са пријатељима!",
-          "sv_se": "Vissa måltider är tillräckligt stora för att läggas ner och delas med vänner!"
+          "sv_se": "Vissa måltider är tillräckligt stora för att läggas ner och delas med vänner!",
+          "tok": "moku mute li ken leko li ken pana tawa jan ante!",
+          "tr_tr": "Bazı yemekler, yere konulabilecek ve arkadaşlarla paylaşılabilecek kadar büyüktür!",
+          "uk_ua": "Деякі страви досить великі, щоб розмістити їх на землі та поділитися з друзями!",
+          "vi_vn": "Một số bữa ăn đủ lớn để đặt xuống và chia sẻ với bạn bè!",
+          "vp_vl": "Jokunamting deki nasijena grun sore stur lagom au du deki anta tel mik made!",
+          "zh_hk": "有啲餐點份量夠多，可以叫埋朋友一齊享用！",
+          "zh_tw": "有些餐點份量夠多，能夠叫上朋友，一同分享！"
         },
         "send_to": [
           "vanilla",
@@ -11711,7 +13393,14 @@
           "pt_pt": "Mestre da culinária",
           "sk_sk": "Šéfkuchár",
           "sr_sp": "Главни кувар",
-          "sv_se": "Mästerkock"
+          "sv_se": "Mästerkock",
+          "tok": "jan moku sona",
+          "tr_tr": "Master Chef",
+          "uk_ua": "МастерШеф",
+          "vi_vn": "Vua đầu bếp",
+          "vp_vl": "Tsuad Kunjadjin!",
+          "zh_hk": "我要做廚神",
+          "zh_tw": "老饕"
         },
         "send_to": [
           "vanilla",
@@ -11759,7 +13448,14 @@
           "pt_pt": "Come uma porção de todas as refeições disponíveis!",
           "sk_sk": "Jedzte chod z každého dostupného jedla!",
           "sr_sp": "Поједи свако доступно јело!",
-          "sv_se": "Ät varje tillgänglig måltid!"
+          "sv_se": "Ät varje tillgänglig måltid!",
+          "tok": "o moku e moku ale tan ante ni!",
+          "tr_tr": "Mevcut her öğünden bir tane yiyin!",
+          "uk_ua": "Скуштуйте всі можливі страви!",
+          "vi_vn": "Ăn tất cả các loại đồ ăn!",
+          "vp_vl": "Nam al namting!",
+          "zh_hk": "吃勻每道菜餚！",
+          "zh_tw": "吃過每道菜餚！"
         },
         "send_to": [
           "vanilla",
