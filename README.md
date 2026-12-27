@@ -11,7 +11,7 @@ The project now builds two independent Fabric mods:
 | `farmers-delight-polymer-patch` | Dedicated server | Required |
 | `farmers-delight-patch-client` | Modded client | Not required |
 
-The client companion uses Fabric's standard custom-payload API to announce its Farmer's Delight version and independent block, item, and data-component registry fingerprints. It does not import Polymer classes or bundle Polymer libraries. A vanilla client does not need to install it.
+The client companion uses Fabric's standard custom-payload API to announce its Farmer's Delight version and independent fingerprints for Farmer's Delight block/item IDs and vanilla data-component IDs. It does not import Polymer classes or bundle Polymer libraries. A vanilla client does not need to install it.
 
 The server module owns the Polymer conversion logic, resource-pack generation, visual profiles, configuration and commands. Its mixins are restricted to the server environment.
 
