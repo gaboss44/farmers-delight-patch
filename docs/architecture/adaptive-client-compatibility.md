@@ -4,9 +4,9 @@
 
 Allow a Fabric server running Farmer's Delight: Refabricated and this Polymer patch to serve players with different client capabilities in the same world:
 
-1. **Native client candidate** — has the same Farmer's Delight and patch versions and reports them through the optional companion handshake. This is only a capability report; native passthrough remains disabled until registry parity is proven.
-2. **Polymer-pack client** — does not have Farmer's Delight, but accepts and successfully loads the server resource pack.
-3. **Vanilla fallback client** — has neither Farmer's Delight nor the pack; receives vanilla-compatible item, block, entity, and UI representations wherever possible.
+1. **Native-assets client** — has the exact Farmer's Delight and client-companion versions and reports them through the optional handshake. It renders item and block models from its locally installed Farmer's Delight assets, using vanilla-safe Polymer packet representations.
+2. **Polymer-pack client** — has no compatible companion report but successfully loads the server resource pack.
+3. **Vanilla fallback client** — has neither a compatible companion report nor a successfully loaded server pack; it receives the configured vanilla representations.
 
 The gameplay implementation remains server-authoritative. Client profiles select only the representation sent to each player.
 
@@ -26,11 +26,11 @@ A per-player profile is resolved from explicit capability information and resour
 
 | Profile | Evidence | Representation |
 | --- | --- | --- |
-| NATIVE_CANDIDATE | Versioned companion payload reports the same Farmer's Delight and patch versions | Recorded for diagnostics only; visual mode remains VANILLA or POLYMER_PACK until registry parity is proven |
-| POLYMER_PACK | Polymer pack status confirms successful load and the required assets are present | Existing Polymer overlays and generated assets |
-| VANILLA | No positive native capability and no confirmed usable pack | Vanilla-safe fallbacks |
+| NATIVE | Versioned companion payload reports exact Farmer's Delight and companion versions | Local Farmer's Delight item models and generated block-model bridges; vanilla carrier items and vanilla-safe block states; visual config ignored |
+| POLYMER_PACK | No compatible companion report; Polymer pack status confirms successful load | Existing Polymer overlays and generated server-pack assets, including `polymer_pack` config |
+| VANILLA | No compatible companion report and no confirmed usable pack | Configured vanilla-safe replacements |
 
-The first implementation does not activate native passthrough. A matching capability report is retained as a native-client candidate only. The active visual resolution is confirmed Polymer pack, otherwise vanilla. A timeout, disconnect, malformed payload, unsupported protocol, declined pack, failed pack, or ambiguous state resolves to vanilla.
+The active resolver prioritizes an exact companion version match, then a successfully loaded Polymer pack, then the configured vanilla profile. An incompatible or absent companion does not block the pack profile. A declined/failed pack falls back to vanilla unless the exact companion report has already selected NATIVE.
 
 The exact meaning and lifecycle of Polymer's resource-pack status must be verified against the pinned Polymer version before implementation. In particular, ACCEPTED or DOWNLOADED is not equivalent to a successfully applied pack.
 
@@ -61,7 +61,7 @@ Before implementing NATIVE_MOD, inspect the exact Polymer 0.19.1+26.4.1 registry
 ### 1. Capability protocol and profile lifecycle
 - Add a versioned optional client capability payload.
 - Validate the exact negotiated protocol version and reported mod versions.
-- Track the reported versions per player as a native-client candidate; do not enable native rendering yet.
+- Track the reported versions per player and select the native-assets profile when the exact versions match.
 - Track pending/confirmed/unsupported states per player.
 - Reset to safe fallback on timeout, disconnect, malformed payload, or pack failure.
 - Add diagnostics that explain why a profile was selected without exposing sensitive client data.
@@ -75,7 +75,7 @@ Before implementing NATIVE_MOD, inspect the exact Polymer 0.19.1+26.4.1 registry
 ### 3. Block and virtual representation
 - Audit all block overlays and block-entity data.
 - Replace invisible or misleading fallback states (for example, barrier-based visuals) where a reasonable vanilla state exists.
-- Ensure virtual display elements are shown only to profiles that can render them.
+- Ensure virtual display elements are shown to Polymer-pack and native-assets profiles; native-assets block-model bridges ship in the client companion.
 - Verify placement, breaking, interaction, collision, block updates, chunk reload, and player movement.
 
 ### 4. Entities, effects, and interfaces
@@ -95,7 +95,7 @@ For every relevant item/block/entity/UI, verify both visual correctness and game
 
 - Supporting multiple Minecraft versions in one build.
 - Replacing Farmer's Delight's gameplay logic.
-- Guaranteeing native-client rendering before the registry-sync gate is resolved.
+- Sending raw modded registry IDs or modded data components to the native-assets client profile.
 - Adding a general-purpose client mod-list negotiation framework beyond the capabilities required by this patch.
 
 ## Version baseline
