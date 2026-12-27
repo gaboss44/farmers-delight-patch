@@ -2,7 +2,7 @@ package eu.pb4.farmersdelightpatch.mixin;
 
 import eu.pb4.farmersdelightpatch.impl.compat.BlockActionSwingGuard;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
+import net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerPlayerConnection;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,14 +20,11 @@ public abstract class ServerCommonPacketListenerSwingGuardMixin {
     private void farmersdelightpatch$suppressOwnPredictedSwing(Packet<?> packet, CallbackInfo ci) {
         if (!BlockActionSwingGuard.isActive()
                 || !(this instanceof ServerPlayerConnection connection)
-                || !(packet instanceof ClientboundAnimatePacket animation)) {
+                || !(packet instanceof ClientboundSwingAnimationPacket animation)) {
             return;
         }
 
-        int action = animation.getAction();
-        if (animation.getId() == connection.getPlayer().getId()
-                && (action == ClientboundAnimatePacket.SWING_MAIN_HAND
-                || action == ClientboundAnimatePacket.SWING_OFF_HAND)) {
+        if (animation.entityId() == connection.getPlayer().getId()) {
             ci.cancel();
         }
     }

@@ -10,6 +10,7 @@
     "FarmerDelightVirtualElementVisibilityMixin",
     "ProfileAwareBlockBreakParticlesMixin",
     "ServerPlayerGameModeSwingGuardMixin",
+    "ServerGamePacketListenerSwingGuardMixin",
     "ServerCommonPacketListenerSwingGuardMixin",
     "mod.CanvasSignBlockMixin",
     "mod.CommonModBusEventsMixin",

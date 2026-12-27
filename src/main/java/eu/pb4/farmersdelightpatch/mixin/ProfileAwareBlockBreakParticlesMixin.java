@@ -68,11 +68,14 @@ public abstract class ProfileAwareBlockBreakParticlesMixin {
             for (ServerPlayer player : serverLevel.players()) {
                 // Native viewers already render the local prediction against the
                 // actual FD state, so a server particle packet would be duplicate.
-                if (ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player)) {
+                VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player);
+                if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
+                    // A companion client already predicts the particle against its
+                    // local view (native block or vanilla-safe proxy). Sending a
+                    // second server particle is visibly delayed and duplicates it.
                     continue;
                 }
 
-                VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player);
                 var context = player.connection.getPacketContext();
                 BlockState particleState = PolymerBlockUtils.getPolymerBlockState(state, context);
 

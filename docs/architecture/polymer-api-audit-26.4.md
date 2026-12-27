@@ -109,7 +109,7 @@ Relevant patch source:
 
 ### Profile-aware block-breaking particles
 
-FactoryTools' normal model-derived particle is not safe for a client that lacks Farmer's Delight assets. The patch handles break particles per recipient. For `POLYMER_PACK`, it reserves a vanilla Polymer host state whose generated block model points to the original Farmer's Delight block model; Minecraft therefore reads the same `particle` texture that the visible model uses. For `VANILLA` and proxy clients, the particle carries the profile's Polymer block replacement. For a verified native client, the server omits its particle packets so the client's own predicted particles remain the only effect. The server still emits the break sound once. This avoids unresolved particles on pack-only clients and duplicate particles on native clients.
+FactoryTools' normal model-derived particle is not safe for a client that lacks Farmer's Delight assets. The patch handles break particles per recipient. For `POLYMER_PACK`, it reserves a vanilla Polymer host state whose generated block model points to the original Farmer's Delight block model; Minecraft therefore reads the same `particle` texture that the visible model uses. For `VANILLA` and proxy clients, the particle carries the profile's Polymer block replacement. For clients with the exact companion, the server omits its particle packets so the client's own predicted particles remain the only effect (including proxy-backed LOCAL_ASSETS states). The server still emits the break sound once. This avoids unresolved particles on pack-only clients and duplicate particles on native clients.
 
 ### Placement/destruction swing echo
 
