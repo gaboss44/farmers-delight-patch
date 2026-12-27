@@ -8,7 +8,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionLevel;
 
 /** Administrative commands for reloading the per-resource visual rules. */
 public final class VisualConfigCommand {
@@ -23,7 +25,8 @@ public final class VisualConfigCommand {
     private static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher,
                                          CommandBuildContext buildContext) {
         dispatcher.register(Commands.literal("fdpatch")
-                .requires(source -> source.hasPermission(2))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(
+                        new Permission.HasCommandLevel(PermissionLevel.byId(2)))))
                 .then(Commands.literal("reload").executes(context -> {
                     if (!reloadAndRefresh(context.getSource().getServer())) {
                         context.getSource().sendFailure(Component.literal(
