@@ -59,7 +59,7 @@ public final class ClientVisualProfileProvider {
         ServerPlayer player = playerConnection.getPlayer();
         UUID playerId = player.getUUID();
 
-        ResourcePackState previous = RESOURCE_PACK_STATES.getOrDefault(playerId, ResourcePackState.NOT_REQUESTED);
+        VisualProfile previousProfile = getVisualProfile(player);
         ResourcePackState next = switch (packet.action()) {
             case ACCEPTED -> ResourcePackState.ACCEPTED;
             case DOWNLOADED -> ResourcePackState.DOWNLOADED;
@@ -74,10 +74,10 @@ public final class ClientVisualProfileProvider {
             RESOURCE_PACK_STATES.put(playerId, next);
         }
 
-        // Polymer's own boolean status changes on ACCEPTED, not necessarily on
-        // SUCCESSFULLY_LOADED. Refresh the player when the effective visual mode
-        // changes so chunks are resent using the newly selected representation.
-        if (toVisualProfile(previous) != toVisualProfile(next)) {
+        // A matching client companion takes precedence over pack acceptance.
+        // Compare resolved profiles so a resource-pack transition cannot override
+        // the modded-assets profile.
+        if (previousProfile != getVisualProfile(player)) {
             PolymerUtils.reloadLevel(player);
         }
     }
@@ -152,10 +152,19 @@ public final class ClientVisualProfileProvider {
     }
 
     /**
-     * Resolves only the pack-dependent profiles for now. Native mod passthrough
-     * will be added after client-side registry parity is verified.
+     * Resolve profiles in strict priority order:
+     * 1. Exact companion versions: use local Farmer's Delight assets with
+     *    vanilla-safe Polymer representations.
+     * 2. No compatible companion, but Polymer's pack fully loaded: use the
+     *    server-generated Polymer assets.
+     * 3. Otherwise: use the configured vanilla representation.
+     *
+     * The native-assets profile never sends modded registry IDs.
      */
     public static VisualProfile getVisualProfile(ServerPlayer player) {
+        if (hasMatchingNativeClientCandidate(player)) {
+            return VisualProfile.NATIVE;
+        }
         return toVisualProfile(getResourcePackState(player));
     }
 
