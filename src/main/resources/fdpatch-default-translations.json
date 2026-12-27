@@ -11133,7 +11133,6 @@
         "zh_tw": "腐爛番茄"
       },
       "send_to": [
-        "vanilla",
         "polymer_pack",
         "native",
         "local_assets"
@@ -11150,7 +11149,6 @@
         "es_mx": "Estrella"
       },
       "send_to": [
-        "vanilla",
         "polymer_pack",
         "native",
         "local_assets"
@@ -11165,7 +11163,6 @@
         "es_mx": "Vapor"
       },
       "send_to": [
-        "vanilla",
         "polymer_pack",
         "native",
         "local_assets"
@@ -11180,7 +11177,6 @@
         "es_mx": "Destello"
       },
       "send_to": [
-        "vanilla",
         "polymer_pack",
         "native",
         "local_assets"
