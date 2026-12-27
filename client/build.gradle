@@ -1,0 +1,65 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.+'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = 'farmers-delight-patch-client'
+}
+
+// The client artifact is intentionally isolated from every Polymer source/API.
+// Only protocol-neutral shared classes are compiled from the former monolithic source tree.
+sourceSets {
+    main {
+        java {
+            setSrcDirs(['src/main/java', '../src/main/java'])
+            include 'eu/pb4/farmersdelightpatch/client/mixin/**'
+            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientCompatInitializer.java'
+            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientCapabilitiesPayload.java'
+            include 'eu/pb4/farmersdelightpatch/impl/compat/RegistryLayoutFingerprint.java'
+        }
+        resources {
+            setSrcDirs(['src/main/resources'])
+        }
+    }
+}
+
+repositories {
+    maven { url 'https://api.modrinth.com/maven/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    modImplementation('maven.modrinth:farmers-delight-refabricated:26.4-3.6.32') {
+        exclude(group: 'net.fabricmc')
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from('../LICENSE') {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
