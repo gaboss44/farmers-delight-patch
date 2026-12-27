@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "farmers-delight-polymer-patch",
+  "version": "${version}",
+  "name": "Polymer Patch for Farmer's Delight (Server)",
+  "description": "Server-side Polymer compatibility layer for Farmer's Delight: Refabricated.",
+  "authors": ["Patbox", "GalaxyCraft contributors"],
+  "license": "LGPLv3",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch"
+    ],
+    "mixinsquared-adjuster": [
+      "eu.pb4.farmersdelightpatch.mixin.FarmersDelightPatchMixinAnnotationAdjuster"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "farmers-delight-polymer-patch.mixins.json",
+      "environment": "server"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "farmersdelight": "*",
+    "minecraft": ">=26.4-",
+    "java": ">=25",
+    "fabric-api": "*",
+    "polymer-core": "*",
+    "polymer-blocks": "*",
+    "polymer-resource-pack": "*",
+    "polymer-resource-pack-extras": "*",
+    "polymer-autohost": "*",
+    "polymer-virtual-entity": "*"
+  }
+}
