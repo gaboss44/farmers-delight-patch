@@ -6,6 +6,7 @@
     "EntityMixin",
     "ServerPlayerEntityMixin",
     "ResourcePackStatusMixin",
+    "ResourcePackConfigurationStatusMixin",
     "FarmerDelightVirtualElementVisibilityMixin",
     "mod.CanvasSignBlockMixin",
     "mod.CommonModBusEventsMixin",
