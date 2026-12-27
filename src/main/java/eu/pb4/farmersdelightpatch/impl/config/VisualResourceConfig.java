@@ -265,7 +265,8 @@ public final class VisualResourceConfig {
      * only the keys they own.
      */
     public static JsonObject properties(ResourceKind kind, Identifier resourceId, VisualProfile profile) {
-        ProfileRule rule = findRule(toKind(kind), resourceId, profile);
+        VisualProfile configProfile = profile == VisualProfile.LOCAL_ASSETS ? VisualProfile.NATIVE : profile;
+        ProfileRule rule = findRule(toKind(kind), resourceId, configProfile);
         return rule == null ? new JsonObject() : rule.properties().deepCopy();
     }
 
@@ -274,7 +275,8 @@ public final class VisualResourceConfig {
      * client prediction or keeps Polymer's authoritative server-side mining.
      */
     public static MiningSettings blockMiningSettings(Identifier resourceId, VisualProfile profile) {
-        ProfileRule rule = findRule(Kind.BLOCK, resourceId, profile);
+        VisualProfile configProfile = profile == VisualProfile.LOCAL_ASSETS ? VisualProfile.NATIVE : profile;
+        ProfileRule rule = findRule(Kind.BLOCK, resourceId, configProfile);
         return rule == null || rule.miningSettings() == null
                 ? MiningSettings.DEFAULT
                 : rule.miningSettings();
@@ -336,9 +338,6 @@ public final class VisualResourceConfig {
     private static ProfileRule findRule(Kind kind, Identifier resourceId, VisualProfile profile) {
         if (resourceId == null || profile == null) {
             return null;
-        }
-        if (profile == VisualProfile.LOCAL_ASSETS) {
-            profile = VisualProfile.NATIVE;
         }
 
         Snapshot snapshot = active;
@@ -557,7 +556,8 @@ public final class VisualResourceConfig {
         DISPLAY_NAME
     }
 
-    private record ProfileRule(String replacement, String model, String displayName, Boolean modelEnabled) {
+    private record ProfileRule(String replacement, String model, String displayName, Boolean modelEnabled,
+                               JsonObject properties, MiningSettings miningSettings) {
     }
 
     private record ResourceRule(Map<VisualProfile, ProfileRule> profiles) {
