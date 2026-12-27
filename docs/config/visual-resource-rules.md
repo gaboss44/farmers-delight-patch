@@ -20,11 +20,15 @@ Each registry object is configured separately under one of four maps:
 
 Each resource can contain profile rules:
 
-- `vanilla`: client has neither Farmer's Delight nor the Polymer pack.
-- `polymer_pack`: client has successfully loaded Polymer's main resource pack. This profile is still a vanilla registry client; a resource pack does not add custom registry entries.
-- `native`: reserved for a future, verified native-client passthrough. The current capability packet is only a candidate check, so this profile is intentionally not selected yet.
+- `vanilla`: no compatible client companion and no successfully loaded Polymer pack. The server uses the configured vanilla replacements.
+- `polymer_pack`: no compatible client companion, but Polymer's main resource pack has been successfully loaded. The server uses the generated Polymer item/block models and the configured `polymer_pack` rules.
+- `native`: the optional client companion reports exact Farmer's Delight and patch versions. The client uses its locally installed Farmer's Delight assets without requiring the server pack.
 
-The `replacement` identifier for `vanilla` and `polymer_pack` must use the `minecraft:` namespace. This prevents the server from accidentally sending a Farmer's Delight registry identifier to a vanilla client. The `native` profile may use modded identifiers, but is inactive until native passthrough is implemented and tested.
+The `native` profile is a **native-assets visual profile**, not raw registry passthrough. For safety, the server still sends vanilla registry entries: item stacks use a vanilla carrier item with the original Farmer's Delight `ITEM_MODEL`, and placed blocks use vanilla-safe block states plus virtual item displays. The companion bundles the small item-model bridge assets needed to render Farmer's Delight block models. The server does not send modded item, block, entity, sound, or particle registry IDs to this profile.
+
+The visual config is deliberately ignored for `native`. A compatible client always uses the assets from its installed Farmer's Delight version; entries under a `native` config key do not override that presentation.
+
+The `replacement` identifier for `vanilla` and `polymer_pack` must use the `minecraft:` namespace. This prevents the server from accidentally sending a Farmer's Delight registry identifier to a vanilla client.
 
 ## Example
 
@@ -88,10 +92,10 @@ The example identifiers are placeholders; replace them with identifiers that act
 | Field | Applies to | Meaning |
 | --- | --- | --- |
 | `replacement` | items, blocks, entities, particles | Vanilla registry object sent to that profile. For blocks, common properties are copied from the original state where supported. |
-| `model` | items | Explicit item-model asset identifier. When omitted, the existing Polymer-generated model is used for the pack profile. Packless clients never receive a modded item-model identifier. |
+| `model` | items | Explicit item-model asset identifier for the `polymer_pack` profile. When omitted, the server uses the original item model. Vanilla-profile items never receive a modded model; the native-assets profile always uses the local model from the installed mod and ignores this field. |
 | `display_name` | items | Plain-text name for the client-side stack when it has no custom name. |
-| `model_enabled` | blocks | Enables or suppresses the block's resource-pack/virtual model for this profile. Defaults to false for vanilla and true for Polymer-pack clients. |
+| `model_enabled` | blocks | Enables or suppresses the block's resource-pack/virtual model for `vanilla` or `polymer_pack`. Defaults to false for vanilla and true for Polymer-pack clients. Native-assets clients always see the locally bridged block model; this field is ignored. |
 
 Block break-event states use the same profile-aware block mapping as visible block states. This keeps crack/break particles on a vanilla block texture instead of leaking the original Farmer's Delight state.
 
-The patch continues to use the last successful config snapshot during reload. New profile rules do not activate native registry passthrough by themselves.
+The patch continues to use the last successful config snapshot during reload. Configuration cannot activate the native-assets profile or make it send modded registry entries. The companion's exact version report selects that profile automatically.
