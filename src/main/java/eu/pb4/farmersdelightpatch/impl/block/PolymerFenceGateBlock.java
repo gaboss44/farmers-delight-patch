@@ -44,7 +44,10 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-        if (profile == VisualProfile.NATIVE) {
+        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(context) && !state.hasBlockEntity()) {
+            return state;
+        }
+        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
             return Blocks.OAK_FENCE_GATE.defaultBlockState().withPropertiesOf(state);
         }
 
