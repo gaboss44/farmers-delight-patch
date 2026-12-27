@@ -41,4 +41,7 @@ jobs:
         if: ${{ github.event_name == 'release' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${GITHUB_REF_NAME}" client/build/libs/farmers-delight-patch-client-*.jar --clobber
+        run: |
+          CLIENT_JAR="$(find client/build/libs -maxdepth 1 -type f -name 'farmers-delight-patch-client-*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -print -quit)"
+          test -n "$CLIENT_JAR"
+          gh release upload "${GITHUB_REF_NAME}" "$CLIENT_JAR" --clobber
