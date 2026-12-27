@@ -22,7 +22,12 @@
         "ca_es": "Tomàquet",
         "cs_cz": "Rajče",
         "da_dk": "Tomat",
-        "en_pt": "Tomato"
+        "en_pt": "Tomato",
+        "es_ar": "Tomate",
+        "es_cl": "Tomate",
+        "es_ec": "Tomate",
+        "es_uy": "Tomate",
+        "es_ve": "Tomate"
       },
       "send_to": [
         "vanilla",
@@ -51,7 +56,12 @@
         "ca_es": "Col",
         "cs_cz": "Zelí",
         "da_dk": "Kål",
-        "en_pt": "Head o' Leafer"
+        "en_pt": "Head o' Leafer",
+        "es_ar": "Repollo",
+        "es_cl": "Repollo",
+        "es_ec": "Col",
+        "es_uy": "Col",
+        "es_ve": "Col"
       },
       "send_to": [
         "vanilla",
@@ -80,7 +90,12 @@
         "ca_es": "Ceba",
         "cs_cz": "Cibule",
         "da_dk": "Løg",
-        "en_pt": "Stink Bulb"
+        "en_pt": "Stink Bulb",
+        "es_ar": "Cebolla",
+        "es_cl": "Cebolla",
+        "es_ec": "Cebolla",
+        "es_uy": "Cebolla",
+        "es_ve": "Cebolla"
       },
       "send_to": [
         "vanilla",
@@ -109,7 +124,12 @@
         "ca_es": "Arròs",
         "cs_cz": "Rýže",
         "da_dk": "Ris",
-        "en_pt": "Rice"
+        "en_pt": "Rice",
+        "es_ar": "Arroz",
+        "es_cl": "Arroz",
+        "es_ec": "Arroz",
+        "es_uy": "Arroz",
+        "es_ve": "Arroz"
       },
       "send_to": [
         "vanilla",
@@ -138,7 +158,12 @@
         "ca_es": "Llavors de col",
         "cs_cz": "Zelné semínko",
         "da_dk": "Kålfrø",
-        "en_pt": "Seeds o' Leafers"
+        "en_pt": "Seeds o' Leafers",
+        "es_ar": "Semillas de repollo",
+        "es_cl": "Semillas de repollo",
+        "es_ec": "Semillas de col",
+        "es_uy": "Semillas de col",
+        "es_ve": "Semillas de col"
       },
       "send_to": [
         "vanilla",
@@ -167,7 +192,12 @@
         "ca_es": "Llavors de tomàquet",
         "cs_cz": "Semínko rajčete",
         "da_dk": "Tomat frø",
-        "en_pt": "Seeds o' Tomatoes"
+        "en_pt": "Seeds o' Tomatoes",
+        "es_ar": "Semillas de tomate",
+        "es_cl": "Semillas de tomate",
+        "es_ec": "Semillas de tomate",
+        "es_uy": "Semillas de tomate",
+        "es_ve": "Semillas de tomate"
       },
       "send_to": [
         "vanilla",
@@ -196,7 +226,12 @@
         "ca_es": "Panícula d'arròs",
         "cs_cz": "Rýžový klas",
         "da_dk": "Rissæk",
-        "en_pt": "Ear o' Rice"
+        "en_pt": "Ear o' Rice",
+        "es_ar": "Espiga de arroz",
+        "es_cl": "Panícula de arroz",
+        "es_ec": "Panícula de arroz",
+        "es_uy": "Panícula de arroz",
+        "es_ve": "Panícula de arroz"
       },
       "send_to": [
         "vanilla",
@@ -225,7 +260,9 @@
         "ca_es": "Tomàquet podrit",
         "cs_cz": "Zkažené rajče",
         "da_dk": "Rådne Tomater",
-        "en_pt": "Rottin' Tomato"
+        "en_pt": "Rottin' Tomato",
+        "es_ar": "Tomate podrido",
+        "es_cl": "Tomate podrido"
       },
       "send_to": [
         "vanilla",
@@ -254,7 +291,12 @@
         "ca_es": "Palla",
         "cs_cz": "Sláma",
         "da_dk": "Strå",
-        "en_pt": "Fiber"
+        "en_pt": "Fiber",
+        "es_ar": "Paja",
+        "es_cl": "Paja",
+        "es_ec": "Paja",
+        "es_uy": "Paja",
+        "es_ve": "Paja"
       },
       "send_to": [
         "vanilla",
@@ -283,7 +325,12 @@
         "ca_es": "Tela",
         "cs_cz": "Plátno",
         "da_dk": "Lærred",
-        "en_pt": "Sail Cloth"
+        "en_pt": "Sail Cloth",
+        "es_ar": "Lienzo",
+        "es_cl": "Lienzo",
+        "es_ec": "Tela",
+        "es_uy": "Tela",
+        "es_ve": "Tela"
       },
       "send_to": [
         "vanilla",
@@ -312,7 +359,12 @@
         "ca_es": "Escorça",
         "cs_cz": "Stromová kůra",
         "da_dk": "Træbark",
-        "en_pt": "Bark o' Timber"
+        "en_pt": "Bark o' Timber",
+        "es_ar": "Corteza de arbol",
+        "es_cl": "Corteza de árbol",
+        "es_ec": "Corteza de árbol",
+        "es_uy": "Corteza de árbol",
+        "es_ve": "Corteza de árbol"
       },
       "send_to": [
         "vanilla",
@@ -341,7 +393,12 @@
         "ca_es": "Salsa de tomàquet",
         "cs_cz": "Rajčatová omáčka",
         "da_dk": "Tomatsovs",
-        "en_pt": "Squash'd Tomatoes"
+        "en_pt": "Squash'd Tomatoes",
+        "es_ar": "Salsa de tomate",
+        "es_cl": "Salsa de tomate",
+        "es_ec": "Salsa de tomate",
+        "es_uy": "Salsa de tomate",
+        "es_ve": "Salsa de tomate"
       },
       "send_to": [
         "vanilla",
@@ -370,7 +427,12 @@
         "ca_es": "Ou fregit",
         "cs_cz": "Smažené vejce",
         "da_dk": "Stegt æg",
-        "en_pt": "Charred Egg"
+        "en_pt": "Charred Egg",
+        "es_ar": "Huevo frito",
+        "es_cl": "Huevo frito",
+        "es_ec": "Huevo frito",
+        "es_uy": "Huevo frito",
+        "es_ve": "Huevo frito"
       },
       "send_to": [
         "vanilla",
@@ -399,7 +461,12 @@
         "ca_es": "Ampolla de llet",
         "cs_cz": "Láhev s mlékem",
         "da_dk": "Mælkeflaske",
-        "en_pt": "Bottle o' Bovine Juice"
+        "en_pt": "Bottle o' Bovine Juice",
+        "es_ar": "Botella de leche",
+        "es_cl": "Botella de leche",
+        "es_ec": "Botella de leche",
+        "es_uy": "Botella de leche",
+        "es_ve": "Botella de leche"
       },
       "send_to": [
         "vanilla",
@@ -429,7 +496,12 @@
         "cs_cz": "Horké kakao",
         "da_dk": "Varm kakao",
         "en_nz": "Hot Chocolate",
-        "en_pt": "Cup o' Cacao Brew"
+        "en_pt": "Cup o' Cacao Brew",
+        "es_ar": "Chocolate caliente",
+        "es_cl": "Chocolate caliente",
+        "es_ec": "Chocolate caliente",
+        "es_uy": "Chocolate caliente",
+        "es_ve": "Chocolate caliente"
       },
       "send_to": [
         "vanilla",
@@ -458,7 +530,9 @@
         "ca_es": "Cidra de poma",
         "cs_cz": "Jablečný mošt",
         "da_dk": "Æblecider",
-        "en_pt": "Cup o' Apple Brew"
+        "en_pt": "Cup o' Apple Brew",
+        "es_ar": "Sidra de manzana",
+        "es_cl": "Chicha de manzana"
       },
       "send_to": [
         "vanilla",
@@ -487,7 +561,9 @@
         "ca_es": "Suc de síndria",
         "cs_cz": "Melounová šťáva",
         "da_dk": "Melonsaft",
-        "en_pt": "Cup o' Melon Squeeze"
+        "en_pt": "Cup o' Melon Squeeze",
+        "es_ar": "Jugo de sandía",
+        "es_cl": "Jugo de sandía"
       },
       "send_to": [
         "vanilla",
@@ -516,7 +592,12 @@
         "ca_es": "Massa de blat",
         "cs_cz": "Pšeničné těsto",
         "da_dk": "Hvededej",
-        "en_pt": "Raw Hard Tack"
+        "en_pt": "Raw Hard Tack",
+        "es_ar": "Masa de trigo",
+        "es_cl": "Masa de trigo",
+        "es_ec": "Masa de trigo",
+        "es_uy": "Masa de trigo",
+        "es_ve": "Masa de trigo"
       },
       "send_to": [
         "vanilla",
@@ -545,7 +626,12 @@
         "ca_es": "Pasta crua",
         "cs_cz": "Syrové těstoviny",
         "da_dk": "Rå pasta",
-        "en_pt": "Raw Noodley Tack"
+        "en_pt": "Raw Noodley Tack",
+        "es_ar": "Fideos crudos",
+        "es_cl": "Pasta cruda",
+        "es_ec": "Pasta cruda",
+        "es_uy": "Pasta cruda",
+        "es_ve": "Pasta cruda"
       },
       "send_to": [
         "vanilla",
@@ -574,7 +660,12 @@
         "ca_es": "Tall de carbassa",
         "cs_cz": "Plátek dýně",
         "da_dk": "Græskar skive",
-        "en_pt": "Slash'd Gourd"
+        "en_pt": "Slash'd Gourd",
+        "es_ar": "Rebanada de zapallo",
+        "es_cl": "Rodaja de zapallo",
+        "es_ec": "Rodaja de calabaza",
+        "es_uy": "Rodaja de calabaza",
+        "es_ve": "Rodaja de calabaza"
       },
       "send_to": [
         "vanilla",
@@ -603,7 +694,12 @@
         "ca_es": "Fulla de col",
         "cs_cz": "Zelný list",
         "da_dk": "Kålblad",
-        "en_pt": "Leaf o' Leafer"
+        "en_pt": "Leaf o' Leafer",
+        "es_ar": "Hoja de repollo",
+        "es_cl": "Hoja de col",
+        "es_ec": "Hoja de col",
+        "es_uy": "Hoja de col",
+        "es_ve": "Hoja de col"
       },
       "send_to": [
         "vanilla",
@@ -632,7 +728,12 @@
         "ca_es": "Carn picada",
         "cs_cz": "Mleté hovězí maso",
         "da_dk": "Hakket oksekød",
-        "en_pt": "Fine Beef Mince"
+        "en_pt": "Fine Beef Mince",
+        "es_ar": "Carne picada",
+        "es_cl": "Carne picada",
+        "es_ec": "Carne picada",
+        "es_uy": "Carne picada",
+        "es_ve": "Carne picada"
       },
       "send_to": [
         "vanilla",
@@ -661,7 +762,12 @@
         "ca_es": "Hamburguesa",
         "cs_cz": "Hovězí karbanátek",
         "da_dk": "Oksekød Patty",
-        "en_pt": "Roasted Meatwad"
+        "en_pt": "Roasted Meatwad",
+        "es_ar": "Medallón de carne",
+        "es_cl": "Hamburguesa",
+        "es_ec": "Hamburguesa",
+        "es_uy": "Hamburguesa",
+        "es_ve": "Hamburguesa"
       },
       "send_to": [
         "vanilla",
@@ -690,7 +796,12 @@
         "ca_es": "Talls de pollastre cru",
         "cs_cz": "Syrové kousky kuřecího masa",
         "da_dk": "Rå kyllingeudskæringer",
-        "en_pt": "Raw Slash'd Fowl"
+        "en_pt": "Raw Slash'd Fowl",
+        "es_ar": "Trozos de pollo crudo",
+        "es_cl": "Cortes de pollo crudos",
+        "es_ec": "Cortes de pollo crudos",
+        "es_uy": "Cortes de pollo crudos",
+        "es_ve": "Cortes de pollo crudos"
       },
       "send_to": [
         "vanilla",
@@ -719,7 +830,12 @@
         "ca_es": "Talls de pollastre cuit",
         "cs_cz": "Tepelně upravené kousky kuřecího masa",
         "da_dk": "Kogte kyllingeudskæringer",
-        "en_pt": "Cooked Slash'd Fowl"
+        "en_pt": "Cooked Slash'd Fowl",
+        "es_ar": "Trozos de pollo cocinado",
+        "es_cl": "Cortes de pollo cocidos",
+        "es_ec": "Cortes de pollo cocidos",
+        "es_uy": "Cortes de pollo cocidos",
+        "es_ve": "Cortes de pollo cocidos"
       },
       "send_to": [
         "vanilla",
@@ -748,7 +864,12 @@
         "ca_es": "Cansalada crua",
         "cs_cz": "Syrová slanina",
         "da_dk": "Rå bacon",
-        "en_pt": "Raw Hog's Belly"
+        "en_pt": "Raw Hog's Belly",
+        "es_ar": "Panceta cruda",
+        "es_cl": "Tocino crudo",
+        "es_ec": "Tocino crudo",
+        "es_uy": "Tocino crudo",
+        "es_ve": "Tocino crudo"
       },
       "send_to": [
         "vanilla",
@@ -777,7 +898,12 @@
         "ca_es": "Cansalada cuita",
         "cs_cz": "Tepelně upravená slanina",
         "da_dk": "Kogt bacon",
-        "en_pt": "Cooked Hog's Belly"
+        "en_pt": "Cooked Hog's Belly",
+        "es_ar": "Panceta cocinada",
+        "es_cl": "Tocino cocido",
+        "es_ec": "Tocino cocido",
+        "es_uy": "Tocino cocido",
+        "es_ve": "Tocino cocido"
       },
       "send_to": [
         "vanilla",
@@ -806,7 +932,12 @@
         "ca_es": "Tall de bacallà cru",
         "cs_cz": "Syrový plátek tresky",
         "da_dk": "Rå torskeskive",
-        "en_pt": "Raw Slash'd Cod"
+        "en_pt": "Raw Slash'd Cod",
+        "es_ar": "Rebanada de bacalao crudo",
+        "es_cl": "Rebanada de bacalao crudo",
+        "es_ec": "Rebanada de bacalao crudo",
+        "es_uy": "Rebanada de bacalao crudo",
+        "es_ve": "Rebanada de bacalao crudo"
       },
       "send_to": [
         "vanilla",
@@ -835,7 +966,12 @@
         "ca_es": "Tall de bacallà cuit",
         "cs_cz": "Tepelně upravený plátek tresky",
         "da_dk": "Kogt torskeskive",
-        "en_pt": "Smoked Slash'd Cod"
+        "en_pt": "Smoked Slash'd Cod",
+        "es_ar": "Rebanada de bacalao cocinada",
+        "es_cl": "Rebanada de bacalao cocido",
+        "es_ec": "Rebanada de bacalao cocido",
+        "es_uy": "Rebanada de bacalao cocido",
+        "es_ve": "Rebanada de bacalao cocido"
       },
       "send_to": [
         "vanilla",
@@ -864,7 +1000,12 @@
         "ca_es": "Tall de salmó cru",
         "cs_cz": "Syrový plátek lososa",
         "da_dk": "Rå lakse skive",
-        "en_pt": "Raw Slash'd Salmon"
+        "en_pt": "Raw Slash'd Salmon",
+        "es_ar": "Rebanada de salmón crudo",
+        "es_cl": "Rebanada de salmón crudo",
+        "es_ec": "Rebanada de salmón crudo",
+        "es_uy": "Rebanada de salmón crudo",
+        "es_ve": "Rebanada de salmón crudo"
       },
       "send_to": [
         "vanilla",
@@ -893,7 +1034,12 @@
         "ca_es": "Tall de salmó cuit",
         "cs_cz": "Tepelně upravený plátek lososa",
         "da_dk": "Kogt lakseskive",
-        "en_pt": "Smoked Slash'd Salmon"
+        "en_pt": "Smoked Slash'd Salmon",
+        "es_ar": "Rebanada de salmón cocinada",
+        "es_cl": "Rebanada de salmón cocido",
+        "es_ec": "Rebanada de salmón cocido",
+        "es_uy": "Rebanada de salmón cocido",
+        "es_ve": "Rebanada de salmón cocido"
       },
       "send_to": [
         "vanilla",
@@ -922,7 +1068,12 @@
         "ca_es": "Costelles de xai crues",
         "cs_cz": "Syrové skopové kotlety",
         "da_dk": "Rå fårekoteletter",
-        "en_pt": "Raw Lamb Chops"
+        "en_pt": "Raw Lamb Chops",
+        "es_ar": "Costillas de cordero crudas",
+        "es_cl": "Chuletas de cordero crudas",
+        "es_ec": "Chuletas de cordero crudas",
+        "es_uy": "Chuletas de cordero crudas",
+        "es_ve": "Chuletas de cordero crudas"
       },
       "send_to": [
         "vanilla",
@@ -951,7 +1102,12 @@
         "ca_es": "Costelles de xai cuites",
         "cs_cz": "Tepelně upravené skopové kotlety",
         "da_dk": "Kogte fårekoteletter",
-        "en_pt": "Cooked Lamb Chops"
+        "en_pt": "Cooked Lamb Chops",
+        "es_ar": "Costillas de cordero cocinadas",
+        "es_cl": "Chuletas de cordero cocidas",
+        "es_ec": "Chuletas de cordero cocidas",
+        "es_uy": "Chuletas de cordero cocidas",
+        "es_ve": "Chuletas de cordero cocidas"
       },
       "send_to": [
         "vanilla",
@@ -980,7 +1136,12 @@
         "ca_es": "Pernil",
         "cs_cz": "Šunka",
         "da_dk": "Skinke",
-        "en_pt": "Hog's Leg"
+        "en_pt": "Hog's Leg",
+        "es_ar": "Jamón",
+        "es_cl": "Jamón",
+        "es_ec": "Jamón",
+        "es_uy": "Jamón",
+        "es_ve": "Jamón"
       },
       "send_to": [
         "vanilla",
@@ -1009,7 +1170,12 @@
         "ca_es": "Pernil dolç",
         "cs_cz": "Uzená šunka",
         "da_dk": "Røget skinke",
-        "en_pt": "Charred Hog's Leg"
+        "en_pt": "Charred Hog's Leg",
+        "es_ar": "Jamón ahumado",
+        "es_cl": "Jamón ahumado",
+        "es_ec": "Jamón cocido",
+        "es_uy": "Jamón cocido",
+        "es_ve": "Jamón cocido"
       },
       "send_to": [
         "vanilla",
@@ -1038,7 +1204,12 @@
         "ca_es": "Crosta de pastís",
         "cs_cz": "Těsto na koláč",
         "da_dk": "Tærteskorpe",
-        "en_pt": "Tart Crust"
+        "en_pt": "Tart Crust",
+        "es_ar": "Masa de tarta",
+        "es_cl": "Corteza de kuchen",
+        "es_ec": "Corteza de tarta",
+        "es_uy": "Corteza de tarta",
+        "es_ve": "Corteza de tarta"
       },
       "send_to": [
         "vanilla",
@@ -1067,7 +1238,12 @@
         "ca_es": "Tros de pastís",
         "cs_cz": "Kousek dortu",
         "da_dk": "Skive kage",
-        "en_pt": "Slice o' Duff"
+        "en_pt": "Slice o' Duff",
+        "es_ar": "Rebanada de torta",
+        "es_cl": "Porción de torta",
+        "es_ec": "Porción de pastel",
+        "es_uy": "Porción de pastel",
+        "es_ve": "Porción de pastel"
       },
       "send_to": [
         "vanilla",
@@ -1096,7 +1272,12 @@
         "ca_es": "Tros de pastís de poma",
         "cs_cz": "Kousek jablečného koláče",
         "da_dk": "Skive æbletærte",
-        "en_pt": "Cut Tart o' Apple Mash"
+        "en_pt": "Cut Tart o' Apple Mash",
+        "es_ar": "Rebanada de tarta de manzana",
+        "es_cl": "Porción de kuchen de manzana",
+        "es_ec": "Porción de pastel de manzana",
+        "es_uy": "Porción de pastel de manzana",
+        "es_ve": "Porción de pastel de manzana"
       },
       "send_to": [
         "vanilla",
@@ -1125,7 +1306,12 @@
         "ca_es": "Tros de pastís de formatge amb fruites del bosc",
         "cs_cz": "Kousek tvarohového dortu s lesními plody",
         "da_dk": "Skive af sød bærostkage",
-        "en_pt": "Cut Cheesy Tart o' Land Capers"
+        "en_pt": "Cut Cheesy Tart o' Land Capers",
+        "es_ar": "Rebanada de cheesecake de bayas dulces",
+        "es_cl": "Porción de cheesecake de bayas dulces",
+        "es_ec": "Porción de Cheesecake de bayas dulces",
+        "es_uy": "Porción de Cheesecake de bayas dulces",
+        "es_ve": "Porción de Cheesecake de bayas dulces"
       },
       "send_to": [
         "vanilla",
@@ -1154,7 +1340,12 @@
         "ca_es": "Tros de pastís de formatge",
         "cs_cz": "Kousek čokoládového koláče",
         "da_dk": "Skive af chokoladetærte",
-        "en_pt": "Cut Tart o' Cacao"
+        "en_pt": "Cut Tart o' Cacao",
+        "es_ar": "Rebanada de tarta de chocolate",
+        "es_cl": "Porción de torta de chocolate",
+        "es_ec": "Porción de pastel de chocolate",
+        "es_uy": "Porción de pastel de chocolate",
+        "es_ve": "Porción de pastel de chocolate"
       },
       "send_to": [
         "vanilla",
@@ -1176,7 +1367,8 @@
         "ko_kr": "호박 파이 조각",
         "bg_bg": "Парче тиквен пай",
         "cs_cz": "Kousek dýňového koláče",
-        "en_pt": "Cut Tart o' Gourd"
+        "en_pt": "Cut Tart o' Gourd",
+        "es_ar": "Rebanada de tarta de zapallo"
       },
       "send_to": [
         "vanilla",
@@ -1205,7 +1397,12 @@
         "ca_es": "Amanida de fruites",
         "cs_cz": "Ovocný salát",
         "da_dk": "Frugtsalat",
-        "en_pt": "Bowl o' Fruit"
+        "en_pt": "Bowl o' Fruit",
+        "es_ar": "Ensalada de frutas",
+        "es_cl": "Ensalada de frutas",
+        "es_ec": "Ensalada de frutas",
+        "es_uy": "Ensalada de frutas",
+        "es_ve": "Ensalada de frutas"
       },
       "send_to": [
         "vanilla",
@@ -1234,7 +1431,12 @@
         "ca_es": "Galeta de fruites del bosc",
         "cs_cz": "Sušenka se sladkými bobulemi",
         "da_dk": "Sød bærsmåkage",
-        "en_pt": "Land Caper Biscuit"
+        "en_pt": "Land Caper Biscuit",
+        "es_ar": "Galleta de bayas dulces",
+        "es_cl": "Galleta de bayas dulces",
+        "es_ec": "Galleta de bayas dulces",
+        "es_uy": "Galleta de bayas dulces",
+        "es_ve": "Galleta de bayas dulces"
       },
       "send_to": [
         "vanilla",
@@ -1263,7 +1465,12 @@
         "ca_es": "Galeta de mel",
         "cs_cz": "Medová sušenka",
         "da_dk": "Honningkage",
-        "en_pt": "Bee Nectar Biscuit"
+        "en_pt": "Bee Nectar Biscuit",
+        "es_ar": "Galleta de miel",
+        "es_cl": "Galleta de miel",
+        "es_ec": "Galleta de miel",
+        "es_uy": "Galleta de miel",
+        "es_ve": "Galleta de miel"
       },
       "send_to": [
         "vanilla",
@@ -1292,7 +1499,12 @@
         "ca_es": "Chupachup de síndria",
         "cs_cz": "Melounový nanuk",
         "da_dk": "Melon ispinde",
-        "en_pt": "Frozen Melon in a Peg"
+        "en_pt": "Frozen Melon in a Peg",
+        "es_ar": "Palito de sandía",
+        "es_cl": "Palito de sandía",
+        "es_ec": "Palito de melón",
+        "es_uy": "Palito de melón",
+        "es_ve": "Palito de melón"
       },
       "send_to": [
         "vanilla",
@@ -1320,7 +1532,9 @@
         "bg_bg": "Крем от светещи плодове",
         "cs_cz": "Krém ze svítících bobulí",
         "da_dk": "Glødende bærcreme",
-        "en_pt": "Creamy Glowin' Capers"
+        "en_pt": "Creamy Glowin' Capers",
+        "es_ar": "Natilla de bayas luminosas",
+        "es_cl": "Batido de bayas brillantes"
       },
       "send_to": [
         "vanilla",
@@ -1349,7 +1563,12 @@
         "ca_es": "Cuc",
         "cs_cz": "Žížala",
         "da_dk": "Regnorm",
-        "en_pt": "Landgrubber"
+        "en_pt": "Landgrubber",
+        "es_ar": "Lombriz",
+        "es_cl": "Lombriz",
+        "es_ec": "Lombriz",
+        "es_uy": "Lombriz",
+        "es_ve": "Lombriz"
       },
       "send_to": [
         "vanilla",
@@ -1378,7 +1597,12 @@
         "ca_es": "Ganivet de sílex",
         "cs_cz": "Křemenný nůž",
         "da_dk": "Flint kniv",
-        "en_pt": "Dagger o' Pointy Rock"
+        "en_pt": "Dagger o' Pointy Rock",
+        "es_ar": "Cuchillo de pedernal",
+        "es_cl": "Cuchillo de pedernal",
+        "es_ec": "Cuchillo de pedernal",
+        "es_uy": "Cuchillo de pedernal",
+        "es_ve": "Cuchillo de pedernal"
       },
       "send_to": [
         "vanilla",
@@ -1422,7 +1646,12 @@
         "ca_es": "Ganivet de ferro",
         "cs_cz": "Železný nůž",
         "da_dk": "Jern kniv",
-        "en_pt": "Dagger o' Steel"
+        "en_pt": "Dagger o' Steel",
+        "es_ar": "Cuchillo de hierro",
+        "es_cl": "Cuchillo de hierro",
+        "es_ec": "Cuchillo de hierro",
+        "es_uy": "Cuchillo de hierro",
+        "es_ve": "Cuchillo de hierro"
       },
       "send_to": [
         "vanilla",
@@ -1451,7 +1680,12 @@
         "ca_es": "Ganivet d'or",
         "cs_cz": "Zlatý nůž",
         "da_dk": "Gylden Kniv",
-        "en_pt": "Dagger o' Gold"
+        "en_pt": "Dagger o' Gold",
+        "es_ar": "Cuchillo de oro",
+        "es_cl": "Cuchillo de oro",
+        "es_ec": "Cuchillo de oro",
+        "es_uy": "Cuchillo de oro",
+        "es_ve": "Cuchillo de oro"
       },
       "send_to": [
         "vanilla",
@@ -1480,7 +1714,12 @@
         "ca_es": "Ganivet de diamant",
         "cs_cz": "Diamantový nůž",
         "da_dk": "Diamant kniv",
-        "en_pt": "Dagger o' Diamond"
+        "en_pt": "Dagger o' Diamond",
+        "es_ar": "Cuchillo de diamante",
+        "es_cl": "Cuchillo de diamante",
+        "es_ec": "Cuchillo de diamante",
+        "es_uy": "Cuchillo de diamante",
+        "es_ve": "Cuchillo de diamante"
       },
       "send_to": [
         "vanilla",
@@ -1509,7 +1748,12 @@
         "ca_es": "Ganivet de netherita",
         "cs_cz": "Netheritový nůž",
         "da_dk": "Netherite kniv",
-        "en_pt": "Blackbeard's Dagger"
+        "en_pt": "Blackbeard's Dagger",
+        "es_ar": "Cuchillo de netherita",
+        "es_cl": "Cuchillo de netherita",
+        "es_ec": "Cuchillo de netherita",
+        "es_uy": "Cuchillo de netherita",
+        "es_ve": "Cuchillo de netherita"
       },
       "send_to": [
         "vanilla",
@@ -1538,7 +1782,12 @@
         "ca_es": "Broqueta de carn",
         "cs_cz": "Grilované maso na špejli",
         "da_dk": "Grill på pind",
-        "en_pt": "Roasted Goods in a Peg"
+        "en_pt": "Roasted Goods in a Peg",
+        "es_ar": "Brocheta asada",
+        "es_cl": "Brocheta de carne asada",
+        "es_ec": "Brocheta de carne asada",
+        "es_uy": "Brocheta de carne asada",
+        "es_ve": "Brocheta de carne asada"
       },
       "send_to": [
         "vanilla",
@@ -1567,7 +1816,12 @@
         "ca_es": "Entrepà d'ou",
         "cs_cz": "Vaječný sendvič",
         "da_dk": "Æggesandwich",
-        "en_pt": "Charred Eggs in a Bun"
+        "en_pt": "Charred Eggs in a Bun",
+        "es_ar": "Sánguche de huevo",
+        "es_cl": "Sánguche de huevo",
+        "es_ec": "Sándwich de huevo",
+        "es_uy": "Sándwich de huevo",
+        "es_ve": "Sándwich de huevo"
       },
       "send_to": [
         "vanilla",
@@ -1596,7 +1850,12 @@
         "ca_es": "Entrepà de pollastre",
         "cs_cz": "Kuřecí sendvič",
         "da_dk": "Kyllinge sandwich",
-        "en_pt": "Fowl Meat in a Bun"
+        "en_pt": "Fowl Meat in a Bun",
+        "es_ar": "Sánguche de pollo",
+        "es_cl": "Sánguche de pollo",
+        "es_ec": "Sándwich de pollo",
+        "es_uy": "Sándwich de pollo",
+        "es_ve": "Sándwich de pollo"
       },
       "send_to": [
         "vanilla",
@@ -1625,7 +1884,12 @@
         "ca_es": "Hamburguesa",
         "cs_cz": "Hamburger",
         "da_dk": "Hamburger",
-        "en_pt": "Sloppy Joe"
+        "en_pt": "Sloppy Joe",
+        "es_ar": "Hamburguesa",
+        "es_cl": "Hamburguesa",
+        "es_ec": "Hamburguesa",
+        "es_uy": "Hamburguesa",
+        "es_ve": "Hamburguesa"
       },
       "send_to": [
         "vanilla",
@@ -1654,7 +1918,12 @@
         "ca_es": "Sandvitx de cansalada",
         "cs_cz": "Sendvič se slaninou",
         "da_dk": "Bacon Sandwich",
-        "en_pt": "Hog's Belly in a Bun"
+        "en_pt": "Hog's Belly in a Bun",
+        "es_ar": "Sánguche de panceta",
+        "es_cl": "Sánguche de tocino",
+        "es_ec": "Sándwich de tocino",
+        "es_uy": "Sándwich de tocino",
+        "es_ve": "Sándwich de tocino"
       },
       "send_to": [
         "vanilla",
@@ -1683,7 +1952,12 @@
         "ca_es": "Wrap de xai",
         "cs_cz": "Tortilla s jehněčím",
         "da_dk": "Fåreindpakning",
-        "en_pt": "Tender Lamb in a Blanket"
+        "en_pt": "Tender Lamb in a Blanket",
+        "es_ar": "Envuelto de cordero",
+        "es_cl": "Wrap de cordero",
+        "es_ec": "Wrap de cordero",
+        "es_uy": "Wrap de cordero",
+        "es_ve": "Wrap de cordero"
       },
       "send_to": [
         "vanilla",
@@ -1712,7 +1986,12 @@
         "ca_es": "Mandonguilles",
         "cs_cz": "Knedlíčky",
         "da_dk": "Dumplinger",
-        "en_pt": "Hot Buns"
+        "en_pt": "Hot Buns",
+        "es_ar": "Dumplings",
+        "es_cl": "Albóndigas",
+        "es_ec": "Albóndigas",
+        "es_uy": "Albóndigas",
+        "es_ve": "Albóndigas"
       },
       "send_to": [
         "vanilla",
@@ -1741,7 +2020,12 @@
         "ca_es": "Patata farcida",
         "cs_cz": "Plněná brambora",
         "da_dk": "Fyldt kartoffel",
-        "en_pt": "Stuff'd Taters"
+        "en_pt": "Stuff'd Taters",
+        "es_ar": "Papa rellena",
+        "es_cl": "Papa rellena",
+        "es_ec": "Patata rellena",
+        "es_uy": "Patata rellena",
+        "es_ve": "Patata rellena"
       },
       "send_to": [
         "vanilla",
@@ -1770,7 +2054,12 @@
         "ca_es": "Rotllos de col",
         "cs_cz": "Plněné zelné listy",
         "da_dk": "Kålruller",
-        "en_pt": "Leaf'd Up Leftovers"
+        "en_pt": "Leaf'd Up Leftovers",
+        "es_ar": "Niños envueltos",
+        "es_cl": "Rollos de repollo",
+        "es_ec": "Rollos de col",
+        "es_uy": "Rollos de col",
+        "es_ve": "Rollos de col"
       },
       "send_to": [
         "vanilla",
@@ -1799,7 +2088,9 @@
         "ca_es": "Rotllo de salmó",
         "cs_cz": "Lososová rolka",
         "da_dk": "Lakserulle",
-        "en_pt": "Roll'd Salmon Cut"
+        "en_pt": "Roll'd Salmon Cut",
+        "es_ar": "Rollo de salmón",
+        "es_cl": "Rollo de salmón"
       },
       "send_to": [
         "vanilla",
@@ -1828,7 +2119,9 @@
         "ca_es": "Rotllo de bacallà",
         "cs_cz": "Rolka z tresky",
         "da_dk": "Torskerulle",
-        "en_pt": "Roll'd Cod Cut"
+        "en_pt": "Roll'd Cod Cut",
+        "es_ar": "Rollo de bacalao",
+        "es_cl": "Rollo de bacalao"
       },
       "send_to": [
         "vanilla",
@@ -1857,7 +2150,9 @@
         "ca_es": "Rotllo d'algues",
         "cs_cz": "Rolka z mořské řasy",
         "da_dk": "Tangrulle",
-        "en_pt": "Kelpy Blanket"
+        "en_pt": "Kelpy Blanket",
+        "es_ar": "Rollo de alga",
+        "es_cl": "Rollo de algas"
       },
       "send_to": [
         "vanilla",
@@ -1886,7 +2181,9 @@
         "ca_es": "Tall de rotllo d'algues",
         "cs_cz": "Plátek rolky z mořské řasy",
         "da_dk": "Tangrulleskive",
-        "en_pt": "Wee Kelpy Blanket"
+        "en_pt": "Wee Kelpy Blanket",
+        "es_ar": "Porción de rollo de alga",
+        "es_cl": "Pedazo de rollo de algas"
       },
       "send_to": [
         "vanilla",
@@ -1915,7 +2212,12 @@
         "ca_es": "Arròs cuit",
         "cs_cz": "Vařená rýže",
         "da_dk": "Kogte ris",
-        "en_pt": "Bowl o' Boiled Rice"
+        "en_pt": "Bowl o' Boiled Rice",
+        "es_ar": "Arroz cocido",
+        "es_cl": "Arroz cocido",
+        "es_ec": "Arroz cocido",
+        "es_uy": "Arroz cocido",
+        "es_ve": "Arroz cocido"
       },
       "send_to": [
         "vanilla",
@@ -1944,7 +2246,12 @@
         "ca_es": "Amanida mixta",
         "cs_cz": "Míchaný salát",
         "da_dk": "Blandet salat",
-        "en_pt": "Bowl o' Leafy Veggies"
+        "en_pt": "Bowl o' Leafy Veggies",
+        "es_ar": "Ensalada mixta",
+        "es_cl": "Ensalada mixta",
+        "es_ec": "Ensalada mixta",
+        "es_uy": "Ensalada mixta",
+        "es_ve": "Ensalada mixta"
       },
       "send_to": [
         "vanilla",
@@ -1973,7 +2280,12 @@
         "ca_es": "Amanida del Nether",
         "cs_cz": "Netherový salát",
         "da_dk": "Undersalat",
-        "en_pt": "Bowl o' Unearthly Shrooms"
+        "en_pt": "Bowl o' Unearthly Shrooms",
+        "es_ar": "Ensalada infernal",
+        "es_cl": "Ensalada del Nether",
+        "es_ec": "Ensalada del Nether",
+        "es_uy": "Ensalada del Nether",
+        "es_ve": "Ensalada del Nether"
       },
       "send_to": [
         "vanilla",
@@ -2002,7 +2314,12 @@
         "ca_es": "Estofat de carn",
         "cs_cz": "Hovězí guláš",
         "da_dk": "Oksekødsstuvning",
-        "en_pt": "Stew o' Beef"
+        "en_pt": "Stew o' Beef",
+        "es_ar": "Puchero de bife",
+        "es_cl": "Cazuela de carne",
+        "es_ec": "Estofado de carne",
+        "es_uy": "Estofado de carne",
+        "es_ve": "Estofado de carne"
       },
       "send_to": [
         "vanilla",
@@ -2031,7 +2348,12 @@
         "ca_es": "Sopa de gallina",
         "cs_cz": "Kuřecí polévka",
         "da_dk": "Hønsekødssuppe",
-        "en_pt": "Fowl's Broth"
+        "en_pt": "Fowl's Broth",
+        "es_ar": "Sopa de pollo",
+        "es_cl": "Sopa de pollo",
+        "es_ec": "Sopa de pollo",
+        "es_uy": "Sopa de pollo",
+        "es_ve": "Sopa de pollo"
       },
       "send_to": [
         "vanilla",
@@ -2060,7 +2382,12 @@
         "ca_es": "Sopa de verdures",
         "cs_cz": "Zeleninová polévka",
         "da_dk": "Grøntsagssuppe",
-        "en_pt": "Soup o' Veggies"
+        "en_pt": "Soup o' Veggies",
+        "es_ar": "Sopa de verduras",
+        "es_cl": "Sopa de verduras",
+        "es_ec": "Sopa de verduras",
+        "es_uy": "Sopa de verduras",
+        "es_ve": "Sopa de verduras"
       },
       "send_to": [
         "vanilla",
@@ -2089,7 +2416,12 @@
         "ca_es": "Estofat de peix",
         "cs_cz": "Rybí guláš",
         "da_dk": "Fiskegryderet",
-        "en_pt": "Fisherman's Grub"
+        "en_pt": "Fisherman's Grub",
+        "es_ar": "Estofado de pescado",
+        "es_cl": "Cazuela de pescado",
+        "es_ec": "Estofado de pescado",
+        "es_uy": "Estofado de pescado",
+        "es_ve": "Estofado de pescado"
       },
       "send_to": [
         "vanilla",
@@ -2118,7 +2450,12 @@
         "ca_es": "Arròs fregit",
         "cs_cz": "Smažená rýže",
         "da_dk": "Stegte ris",
-        "en_pt": "Rice n' Veggie Chops"
+        "en_pt": "Rice n' Veggie Chops",
+        "es_ar": "Arroz frito",
+        "es_cl": "Arroz frito",
+        "es_ec": "Arroz frito",
+        "es_uy": "Arroz frito",
+        "es_ve": "Arroz frito"
       },
       "send_to": [
         "vanilla",
@@ -2147,7 +2484,12 @@
         "ca_es": "Sopa de carbassa",
         "cs_cz": "Dýňová polévka",
         "da_dk": "Græskarsuppe",
-        "en_pt": "Cream o' Gourd"
+        "en_pt": "Cream o' Gourd",
+        "es_ar": "Sopa de zapallo",
+        "es_cl": "Sopa de calabaza",
+        "es_ec": "Sopa de calabaza",
+        "es_uy": "Sopa de calabaza",
+        "es_ve": "Sopa de calabaza"
       },
       "send_to": [
         "vanilla",
@@ -2176,7 +2518,12 @@
         "ca_es": "Estofat de bacallà al forn",
         "cs_cz": "Guláš z pečené tresky",
         "da_dk": "Bagt torskegryderet",
-        "en_pt": "Fisherman's Feast"
+        "en_pt": "Fisherman's Feast",
+        "es_ar": "Estofado de bacalao al horno",
+        "es_cl": "Cazuela de bacalao al horno",
+        "es_ec": "Estofado de bacalao al horno",
+        "es_uy": "Estofado de bacalao al horno",
+        "es_ve": "Estofado de bacalao al horno"
       },
       "send_to": [
         "vanilla",
@@ -2205,7 +2552,12 @@
         "ca_es": "Sopa de fideus",
         "cs_cz": "Polévka s nudlemi",
         "da_dk": "Nuddel suppe",
-        "en_pt": "Kelpy Soup wit' Noodles"
+        "en_pt": "Kelpy Soup wit' Noodles",
+        "es_ar": "Sopa de fideos",
+        "es_cl": "Sopa de fideos",
+        "es_ec": "Sopa de fideos",
+        "es_uy": "Sopa de fideos",
+        "es_ve": "Sopa de fideos"
       },
       "send_to": [
         "vanilla",
@@ -2227,7 +2579,8 @@
         "ko_kr": "양파 수프",
         "bg_bg": "Лучена супа",
         "cs_cz": "Cibulová polévka",
-        "en_pt": "Boiled Stink Bulbs"
+        "en_pt": "Boiled Stink Bulbs",
+        "es_ar": "Sopa de cebolla"
       },
       "send_to": [
         "vanilla",
@@ -2256,7 +2609,9 @@
         "ca_es": "Brou d'os",
         "cs_cz": "Kostní vývar",
         "da_dk": "Bone Bouillon",
-        "en_pt": "Brine o' Bone"
+        "en_pt": "Brine o' Bone",
+        "es_ar": "Caldo de huesos",
+        "es_cl": "Caldo de hueso"
       },
       "send_to": [
         "vanilla",
@@ -2285,7 +2640,9 @@
         "ca_es": "Ous amb cansalada",
         "cs_cz": "Vajíčka se slaninou",
         "da_dk": "Bacon og æg",
-        "en_pt": "Hog n' Egg"
+        "en_pt": "Hog n' Egg",
+        "es_ar": "Panceta y huevos",
+        "es_cl": "Huevos con tocino"
       },
       "send_to": [
         "vanilla",
@@ -2314,7 +2671,12 @@
         "ca_es": "Pasta amb mandonguilles",
         "cs_cz": "Těstoviny s masovými kuličkami",
         "da_dk": "Pasta med frikadeller",
-        "en_pt": "Meatwads n' Noodles"
+        "en_pt": "Meatwads n' Noodles",
+        "es_ar": "Fideos con albondigas",
+        "es_cl": "Pasta con albóndigas",
+        "es_ec": "Pasta con albóndigas",
+        "es_uy": "Pasta con albóndigas",
+        "es_ve": "Pasta con albóndigas"
       },
       "send_to": [
         "vanilla",
@@ -2343,7 +2705,12 @@
         "ca_es": "Pasta amb costelles de xai",
         "cs_cz": "Těstoviny s jehněčí kotletou",
         "da_dk": "Pasta med fårekotelet",
-        "en_pt": "Mutton n' Noodles"
+        "en_pt": "Mutton n' Noodles",
+        "es_ar": "Fideos con costillas de cordero",
+        "es_cl": "Pasta con chuleta de cordero",
+        "es_ec": "Pasta con chuleta de cordero",
+        "es_uy": "Pasta con chuleta de cordero",
+        "es_ve": "Pasta con chuleta de cordero"
       },
       "send_to": [
         "vanilla",
@@ -2372,7 +2739,12 @@
         "ca_es": "Costelles de xai a la brasa",
         "cs_cz": "Pečené jehněčí kotlety",
         "da_dk": "Ristede fårekoteletter",
-        "en_pt": "Lamb wit' Bloody Potatoes"
+        "en_pt": "Lamb wit' Bloody Potatoes",
+        "es_ar": "Costillas de cordero asadas",
+        "es_cl": "Chuletas de cordero asadas",
+        "es_ec": "Chuletas de cordero asadas",
+        "es_uy": "Chuletas de cordero asadas",
+        "es_ve": "Chuletas de cordero asadas"
       },
       "send_to": [
         "vanilla",
@@ -2401,7 +2773,12 @@
         "ca_es": "Bistec i patates",
         "cs_cz": "Steak s bramborami",
         "da_dk": "Bøf og kartofler",
-        "en_pt": "Steak wit' Taters"
+        "en_pt": "Steak wit' Taters",
+        "es_ar": "Bife con puré",
+        "es_cl": "Bistec y papas",
+        "es_ec": "Bistec y patatas",
+        "es_uy": "Bistec y patatas",
+        "es_ve": "Bistec y patatas"
       },
       "send_to": [
         "vanilla",
@@ -2430,7 +2807,12 @@
         "ca_es": "Fideus de verdures",
         "cs_cz": "Nudle se zeleninou",
         "da_dk": "Grøntsagsnudler",
-        "en_pt": "Veggies n' Noodles"
+        "en_pt": "Veggies n' Noodles",
+        "es_ar": "Fideos de verduras",
+        "es_cl": "Fideos de verduras",
+        "es_ec": "Fideos de verduras",
+        "es_uy": "Fideos de verduras",
+        "es_ve": "Fideos de verduras"
       },
       "send_to": [
         "vanilla",
@@ -2459,7 +2841,12 @@
         "ca_es": "Ratatouille",
         "cs_cz": "Ratatouille",
         "da_dk": "Ratatouille",
-        "en_pt": "Chopp'd Veggie Platter"
+        "en_pt": "Chopp'd Veggie Platter",
+        "es_ar": "Ratatouille",
+        "es_cl": "Ratatouille",
+        "es_ec": "Ratatouille",
+        "es_uy": "Ratatouille",
+        "es_ve": "Ratatouille"
       },
       "send_to": [
         "vanilla",
@@ -2488,7 +2875,12 @@
         "ca_es": "Pasta amb tinta de calamar",
         "cs_cz": "Těstoviny s inkoustem z olihně",
         "da_dk": "Pasta med blæksprutteblæk",
-        "en_pt": "Kraken's Briny Noodles"
+        "en_pt": "Kraken's Briny Noodles",
+        "es_ar": "Fideos con tinta de calamar",
+        "es_cl": "Pasta con tinta de calamar",
+        "es_ec": "Pasta con tinta de calamar",
+        "es_uy": "Pasta con tinta de calamar",
+        "es_ve": "Pasta con tinta de calamar"
       },
       "send_to": [
         "vanilla",
@@ -2517,7 +2909,12 @@
         "ca_es": "Salmó a la graella",
         "cs_cz": "Grilovaný losos",
         "da_dk": "Grillet laks",
-        "en_pt": "Captain's Salmon Platter"
+        "en_pt": "Captain's Salmon Platter",
+        "es_ar": "Salmón a la parrilla",
+        "es_cl": "Salmón a la parrilla",
+        "es_ec": "Salmón a la parrilla",
+        "es_uy": "Salmón a la parrilla",
+        "es_ve": "Salmón a la parrilla"
       },
       "send_to": [
         "vanilla",
@@ -2546,7 +2943,9 @@
         "ca_es": "Arròs amb bolets",
         "cs_cz": "Rýže s houbami",
         "da_dk": "Svampe Ris",
-        "en_pt": "Shroom n' Rice"
+        "en_pt": "Shroom n' Rice",
+        "es_ar": "Arroz con champiñones",
+        "es_cl": "Arroz con callampas"
       },
       "send_to": [
         "vanilla",
@@ -2575,7 +2974,12 @@
         "ca_es": "Plat de pollastre rostit",
         "cs_cz": "Talíř pečeného kuřete",
         "da_dk": "Tallerken med stegt kylling",
-        "en_pt": "Stuff'd Fowl Roast Platter"
+        "en_pt": "Stuff'd Fowl Roast Platter",
+        "es_ar": "Plato de pollo asado",
+        "es_cl": "Plato de pollo asado",
+        "es_ec": "Plato de pollo asado",
+        "es_uy": "Plato de pollo asado",
+        "es_ve": "Plato de pollo asado"
       },
       "send_to": [
         "vanilla",
@@ -2604,7 +3008,12 @@
         "ca_es": "Bol de carbassa farcida",
         "cs_cz": "Mísa plněné dýně",
         "da_dk": "Skål med fyldt græskar",
-        "en_pt": "Stuff'd Gourd Platter"
+        "en_pt": "Stuff'd Gourd Platter",
+        "es_ar": "Cuenco de zapallo relleno",
+        "es_cl": "Tazón de zapallo relleno",
+        "es_ec": "Tazón de calabaza rellena",
+        "es_uy": "Tazón de calabaza rellena",
+        "es_ve": "Tazón de calabaza rellena"
       },
       "send_to": [
         "vanilla",
@@ -2633,7 +3042,12 @@
         "ca_es": "Plat de pernil glassejat amb mel",
         "cs_cz": "Talíř šunky v medové polevě",
         "da_dk": "Tallerken honningglaseret skinke",
-        "en_pt": "Hog's Leg Roast Platter"
+        "en_pt": "Hog's Leg Roast Platter",
+        "es_ar": "Plato de jamón glaseado en miel",
+        "es_cl": "Plato de jamón glaseado con miel",
+        "es_ec": "Plato de jamón glaseado con miel",
+        "es_uy": "Plato de jamón glaseado con miel",
+        "es_ve": "Plato de jamón glaseado con miel"
       },
       "send_to": [
         "vanilla",
@@ -2662,7 +3076,12 @@
         "ca_es": "Plat de pastís de carn",
         "cs_cz": "Talíř pastýřského koláče",
         "da_dk": "Tallerken med Hyrdekage",
-        "en_pt": "Sheep Herder's Specialty Platter"
+        "en_pt": "Sheep Herder's Specialty Platter",
+        "es_ar": "Plato de pastel de papa",
+        "es_cl": "Plato de pastel de papa",
+        "es_ec": "Plato de Pastel de Pastor",
+        "es_uy": "Plato de Pastel de Pastor",
+        "es_ve": "Plato de Pastel de Pastor"
       },
       "send_to": [
         "vanilla",
@@ -2684,7 +3103,8 @@
         "ko_kr": "그릇에 담긴 빛나는 샐러드",
         "bg_bg": "Купа със сияйна салата",
         "cs_cz": "Mísa zářivého salátu",
-        "en_pt": "Shinin' Platter o' Veggies"
+        "en_pt": "Shinin' Platter o' Veggies",
+        "es_ar": "Cuenco de ensalada brillante"
       },
       "send_to": [
         "vanilla",
@@ -2713,7 +3133,12 @@
         "ca_es": "Menjar per gossos",
         "cs_cz": "Psí krmivo",
         "da_dk": "Hunde mad",
-        "en_pt": "Hound's Chow"
+        "en_pt": "Hound's Chow",
+        "es_ar": "Comida de perro",
+        "es_cl": "Comida para perros",
+        "es_ec": "Comida para perros",
+        "es_uy": "Comida para perros",
+        "es_ve": "Comida para perros"
       },
       "send_to": [
         "vanilla",
@@ -2742,7 +3167,12 @@
         "ca_es": "Menjar per caballs",
         "cs_cz": "Koňské krmivo",
         "da_dk": "Hestefoder",
-        "en_pt": "Land Beast's Hay"
+        "en_pt": "Land Beast's Hay",
+        "es_ar": "Alimento para caballos",
+        "es_cl": "Comida para caballos",
+        "es_ec": "Comida para caballos",
+        "es_uy": "Comida para caballos",
+        "es_ve": "Comida para caballos"
       },
       "send_to": [
         "vanilla",
@@ -2773,7 +3203,12 @@
         "ca_es": "Graella",
         "cs_cz": "Sporák",
         "da_dk": "Komfur",
-        "en_pt": "Grille"
+        "en_pt": "Grille",
+        "es_ar": "Parrilla",
+        "es_cl": "Parrilla",
+        "es_ec": "Parrilla",
+        "es_uy": "Parrilla",
+        "es_ve": "Parrilla"
       },
       "send_to": [
         "vanilla",
@@ -2802,7 +3237,12 @@
         "ca_es": "Olla",
         "cs_cz": "Hrnec na vaření",
         "da_dk": "Gryde",
-        "en_pt": "Pot o' Grub"
+        "en_pt": "Pot o' Grub",
+        "es_ar": "Olla",
+        "es_cl": "Olla",
+        "es_ec": "Olla",
+        "es_uy": "Olla",
+        "es_ve": "Olla"
       },
       "send_to": [
         "vanilla",
@@ -2831,7 +3271,12 @@
         "ca_es": "Taula per tallar",
         "cs_cz": "Krájecí prkénko",
         "da_dk": "Skærebræt",
-        "en_pt": "Choppin' Block"
+        "en_pt": "Choppin' Block",
+        "es_ar": "Tabla de picar",
+        "es_cl": "Tabla de picar",
+        "es_ec": "Tabla de picar",
+        "es_uy": "Tabla de picar",
+        "es_ve": "Tabla de picar"
       },
       "send_to": [
         "vanilla",
@@ -2860,7 +3305,9 @@
         "ca_es": "Paella",
         "cs_cz": "Pánev",
         "da_dk": "Stegegryde",
-        "en_pt": "Skillet"
+        "en_pt": "Skillet",
+        "es_ar": "Sartén",
+        "es_cl": "Sartén"
       },
       "send_to": [
         "vanilla",
@@ -2887,7 +3334,12 @@
         "ca_es": "Cistella",
         "cs_cz": "Košík",
         "da_dk": "Kurv",
-        "en_pt": "Basket"
+        "en_pt": "Basket",
+        "es_ar": "Canasta",
+        "es_cl": "Cesta",
+        "es_ec": "Cesta",
+        "es_uy": "Cesta",
+        "es_ve": "Cesta"
       },
       "send_to": [
         "vanilla",
@@ -2909,7 +3361,8 @@
         "ko_kr": "대나무 바구니",
         "bg_bg": "Бамбуков кош",
         "cs_cz": "Bambusový košík",
-        "en_pt": "Basket o' Bamboo"
+        "en_pt": "Basket o' Bamboo",
+        "es_ar": "Canasta de bambú"
       },
       "send_to": [
         "vanilla",
@@ -2938,7 +3391,12 @@
         "ca_es": "Armari de pomer",
         "cs_cz": "Dubová skříň",
         "da_dk": "Eget Kabinet",
-        "en_pt": "Cabinet o' oak"
+        "en_pt": "Cabinet o' oak",
+        "es_ar": "Alacena de roble",
+        "es_cl": "Despensa de roble",
+        "es_ec": "Despensa de roble",
+        "es_uy": "Despensa de roble",
+        "es_ve": "Despensa de roble"
       },
       "send_to": [
         "vanilla",
@@ -2967,7 +3425,12 @@
         "ca_es": "Armari de bedoll",
         "cs_cz": "Březová skříň",
         "da_dk": "Birke Kabinet",
-        "en_pt": "Cabinet o' birch"
+        "en_pt": "Cabinet o' birch",
+        "es_ar": "Alacena de abedul",
+        "es_cl": "Despensa de abedul",
+        "es_ec": "Despensa de abedul",
+        "es_uy": "Despensa de abedul",
+        "es_ve": "Despensa de abedul"
       },
       "send_to": [
         "vanilla",
@@ -2996,7 +3459,12 @@
         "ca_es": "Armari de pi",
         "cs_cz": "Smrkový kabinet",
         "da_dk": "Kabinet af gran",
-        "en_pt": "Cabinet o' spruce"
+        "en_pt": "Cabinet o' spruce",
+        "es_ar": "Alacena de abeto",
+        "es_cl": "Despensa de abeto",
+        "es_ec": "Despensa de abeto",
+        "es_uy": "Despensa de abeto",
+        "es_ve": "Despensa de abeto"
       },
       "send_to": [
         "vanilla",
@@ -3025,7 +3493,12 @@
         "ca_es": "Armari de jungla",
         "cs_cz": "Skříň džungle",
         "da_dk": "Jungleskab",
-        "en_pt": "Cabinet o' jungle"
+        "en_pt": "Cabinet o' jungle",
+        "es_ar": "Alacena de jungla",
+        "es_cl": "Despensa de jungla",
+        "es_ec": "Despensa de jungla",
+        "es_uy": "Despensa de jungla",
+        "es_ve": "Despensa de jungla"
       },
       "send_to": [
         "vanilla",
@@ -3054,7 +3527,12 @@
         "ca_es": "Armari de acàcia",
         "cs_cz": "Akátová skříň",
         "da_dk": "Acacia Kabinet",
-        "en_pt": "Cabinet o' acacia"
+        "en_pt": "Cabinet o' acacia",
+        "es_ar": "Alacena de acacia",
+        "es_cl": "Despensa de acacia",
+        "es_ec": "Despensa de acacia",
+        "es_uy": "Despensa de acacia",
+        "es_ve": "Despensa de acacia"
       },
       "send_to": [
         "vanilla",
@@ -3083,7 +3561,12 @@
         "ca_es": "Armari de pomer fosc",
         "cs_cz": "Skříň z tmavého dubu",
         "da_dk": "Mørk Kabinet",
-        "en_pt": "Cabinet o' dusky oak"
+        "en_pt": "Cabinet o' dusky oak",
+        "es_ar": "Alacena de roble oscuro",
+        "es_cl": "Despensa de roble oscuro",
+        "es_ec": "Despensa de roble oscuro",
+        "es_uy": "Despensa de roble oscuro",
+        "es_ve": "Despensa de roble oscuro"
       },
       "send_to": [
         "vanilla",
@@ -3111,7 +3594,9 @@
         "bg_bg": "Мангров шкаф",
         "cs_cz": "Mangrovový kabinet",
         "da_dk": "Mangrove Kabinet",
-        "en_pt": "Cabinet o' mangrove"
+        "en_pt": "Cabinet o' mangrove",
+        "es_ar": "Alacena de mangle",
+        "es_cl": "Despensa de mangle"
       },
       "send_to": [
         "vanilla",
@@ -3139,7 +3624,9 @@
         "bg_bg": "Черешов шкаф",
         "cs_cz": "Třešňová skříň",
         "da_dk": "Kirsebær Kabinet",
-        "en_pt": "Cabinet o' cherry"
+        "en_pt": "Cabinet o' cherry",
+        "es_ar": "Alacena de cerezo",
+        "es_cl": "Despensa de cerezo"
       },
       "send_to": [
         "vanilla",
@@ -3198,7 +3685,9 @@
         "bg_bg": "Бамбуков шкаф",
         "cs_cz": "Bambusová skříň",
         "da_dk": "Bambus Kabinet",
-        "en_pt": "Cabinet o' bambarr"
+        "en_pt": "Cabinet o' bambarr",
+        "es_ar": "Alacena de bambú",
+        "es_cl": "Despensa de bambú"
       },
       "send_to": [
         "vanilla",
@@ -3227,7 +3716,12 @@
         "ca_es": "Armari carmesina",
         "cs_cz": "Crimson Cabinet",
         "da_dk": "Crimson Kabinet",
-        "en_pt": "Cabinet o' Ichor"
+        "en_pt": "Cabinet o' Ichor",
+        "es_ar": "Alacena carmesí",
+        "es_cl": "Despensa carmesí",
+        "es_ec": "Despensa carmesí",
+        "es_uy": "Despensa carmesí",
+        "es_ve": "Despensa carmesí"
       },
       "send_to": [
         "vanilla",
@@ -3256,7 +3750,12 @@
         "ca_es": "Armari guerxa",
         "cs_cz": "Pokřivená skříň",
         "da_dk": "Skævt Kabinet",
-        "en_pt": "Cabinet o' Sorrow"
+        "en_pt": "Cabinet o' Sorrow",
+        "es_ar": "Alacena distorcionada",
+        "es_cl": "Despensa distorsionada",
+        "es_ec": "Despensa deformada",
+        "es_uy": "Despensa deformada",
+        "es_ve": "Despensa deformada"
       },
       "send_to": [
         "vanilla",
@@ -3285,7 +3784,12 @@
         "ca_es": "Corda",
         "cs_cz": "Lano",
         "da_dk": "Reb",
-        "en_pt": "Sail Rope"
+        "en_pt": "Sail Rope",
+        "es_ar": "Cuerda",
+        "es_cl": "Cuerda",
+        "es_ec": "Cuerda",
+        "es_uy": "Cuerda",
+        "es_ve": "Cuerda"
       },
       "send_to": [
         "vanilla",
@@ -3307,7 +3811,8 @@
         "ko_kr": "밧줄 울타리",
         "bg_bg": "Въжена ограда",
         "cs_cz": "Provazový plot",
-        "en_pt": "Riggin' Mast"
+        "en_pt": "Riggin' Mast",
+        "es_ar": "Valla de cuerda"
       },
       "send_to": [
         "vanilla",
@@ -3329,7 +3834,8 @@
         "ko_kr": "밧줄 울타리 문",
         "bg_bg": "Порта на въжена ограда",
         "cs_cz": "Brána lanového plotu",
-        "en_pt": "Riggin' Hitch"
+        "en_pt": "Riggin' Hitch",
+        "es_ar": "Puerta de valla de cuerda"
       },
       "send_to": [
         "vanilla",
@@ -3358,7 +3864,12 @@
         "ca_es": "Xarxa de seguretat",
         "cs_cz": "Ochranná síť",
         "da_dk": "Sikkerhedsnet",
-        "en_pt": "Rigging"
+        "en_pt": "Rigging",
+        "es_ar": "Red de seguridad",
+        "es_cl": "Red de seguridad",
+        "es_ec": "Red de seguridad",
+        "es_uy": "Red de seguridad",
+        "es_ve": "Red de seguridad"
       },
       "send_to": [
         "vanilla",
@@ -3387,7 +3898,9 @@
         "ca_es": "Lona",
         "cs_cz": "Plátěná rohož",
         "da_dk": "Kanvas tæppe",
-        "en_pt": "Sail Rug"
+        "en_pt": "Sail Rug",
+        "es_ar": "Alfombra de lienzo",
+        "es_cl": "Alfombra de lienzo"
       },
       "send_to": [
         "vanilla",
@@ -3416,7 +3929,12 @@
         "ca_es": "Bloc de tatami",
         "cs_cz": "Blok tatami",
         "da_dk": "Tatami blok",
-        "en_pt": "Block o' Padded Sails"
+        "en_pt": "Block o' Padded Sails",
+        "es_ar": "Bloque de tatami",
+        "es_cl": "Tatami",
+        "es_ec": "Tatami",
+        "es_uy": "Tatami",
+        "es_ve": "Tatami"
       },
       "send_to": [
         "vanilla",
@@ -3445,7 +3963,12 @@
         "ca_es": "Tatami",
         "cs_cz": "Celá rohož tatami",
         "da_dk": "Fuld Tatami måtte",
-        "en_pt": "Tarp o' Padded Sails"
+        "en_pt": "Tarp o' Padded Sails",
+        "es_ar": "Esterilla de tatami completa",
+        "es_cl": "Tatami completo",
+        "es_ec": "Tatami completo",
+        "es_uy": "Tatami completo",
+        "es_ve": "Tatami completo"
       },
       "send_to": [
         "vanilla",
@@ -3474,7 +3997,12 @@
         "ca_es": "Mig tatami",
         "cs_cz": "Poloviční rohož tatami",
         "da_dk": "Halv Tatami måtte",
-        "en_pt": "Wee Tarp o' Padded Sails"
+        "en_pt": "Wee Tarp o' Padded Sails",
+        "es_ar": "Esterilla de tatami mediana",
+        "es_cl": "Medio tatami",
+        "es_ec": "Medio tatami",
+        "es_uy": "Medio tatami",
+        "es_ve": "Medio tatami"
       },
       "send_to": [
         "vanilla",
@@ -3503,7 +4031,12 @@
         "ca_es": "Compost orgànic",
         "cs_cz": "Organický kompost",
         "da_dk": "Økologisk kompost",
-        "en_pt": "Pile o' Garbage"
+        "en_pt": "Pile o' Garbage",
+        "es_ar": "Abono orgánico",
+        "es_cl": "Abono orgánico",
+        "es_ec": "Abono orgánico",
+        "es_uy": "Abono orgánico",
+        "es_ve": "Abono orgánico"
       },
       "send_to": [
         "vanilla",
@@ -3532,7 +4065,12 @@
         "ca_es": "Sòl ric",
         "cs_cz": "Úrodná půda",
         "da_dk": "Rig Jord",
-        "en_pt": "Rich Filth"
+        "en_pt": "Rich Filth",
+        "es_ar": "Suelo fértil",
+        "es_cl": "Suelo rico",
+        "es_ec": "Suelo rico",
+        "es_uy": "Suelo rico",
+        "es_ve": "Suelo rico"
       },
       "send_to": [
         "vanilla",
@@ -3561,7 +4099,12 @@
         "ca_es": "Terres de cultiu de sòl ric",
         "cs_cz": "Zoraná úrodná půda",
         "da_dk": "Rig Jord landbrugsjord",
-        "en_pt": "Rich Trodden Filth"
+        "en_pt": "Rich Trodden Filth",
+        "es_ar": "Tierra de suelo fértil",
+        "es_cl": "Tierras de cultivo de suelo rico",
+        "es_ec": "Tierras de cultivo de suelo rico",
+        "es_uy": "Tierras de cultivo de suelo rico",
+        "es_ve": "Tierras de cultivo de suelo rico"
       },
       "send_to": [
         "vanilla",
@@ -3590,7 +4133,12 @@
         "ca_es": "Caixa de pastanagues",
         "cs_cz": "Bedna mrkve",
         "da_dk": "Gulerodskasse",
-        "en_pt": "Crate o' Orange Veggies"
+        "en_pt": "Crate o' Orange Veggies",
+        "es_ar": "Cajón de zanahorias",
+        "es_cl": "Cajón de zanahorias",
+        "es_ec": "Cajón de zanahorias",
+        "es_uy": "Cajón de zanahorias",
+        "es_ve": "Cajón de zanahorias"
       },
       "send_to": [
         "vanilla",
@@ -3619,7 +4167,12 @@
         "ca_es": "Caixa de patates",
         "cs_cz": "Bedna brambor",
         "da_dk": "Kartoffelkasse",
-        "en_pt": "Crate o' Taters"
+        "en_pt": "Crate o' Taters",
+        "es_ar": "Cajón de papas",
+        "es_cl": "Cajón de papas",
+        "es_ec": "Cajón de patatas",
+        "es_uy": "Cajón de patatas",
+        "es_ve": "Cajón de patatas"
       },
       "send_to": [
         "vanilla",
@@ -3648,7 +4201,12 @@
         "ca_es": "Caixa de remolatxa",
         "cs_cz": "Bedna červené řepy",
         "da_dk": "Rødbedekasse",
-        "en_pt": "Crate o' Bloody Potatoes"
+        "en_pt": "Crate o' Bloody Potatoes",
+        "es_ar": "Cajón de remolachas",
+        "es_cl": "Cajón de betarraga",
+        "es_ec": "Cajón de remolacha",
+        "es_uy": "Cajón de remolacha",
+        "es_ve": "Cajón de remolacha"
       },
       "send_to": [
         "vanilla",
@@ -3677,7 +4235,12 @@
         "ca_es": "Caixa de cols",
         "cs_cz": "Bedna zelí",
         "da_dk": "Kålkasse",
-        "en_pt": "Crate o' Leafers"
+        "en_pt": "Crate o' Leafers",
+        "es_ar": "Cajón de repollos",
+        "es_cl": "Cajón de repollos",
+        "es_ec": "Cajón de coles",
+        "es_uy": "Cajón de coles",
+        "es_ve": "Cajón de coles"
       },
       "send_to": [
         "vanilla",
@@ -3706,7 +4269,12 @@
         "ca_es": "Caixa de tomàquets",
         "cs_cz": "Bedna rajčat",
         "da_dk": "Tomatkasse",
-        "en_pt": "Crate o' Tomatoes"
+        "en_pt": "Crate o' Tomatoes",
+        "es_ar": "Cajón de tomates",
+        "es_cl": "Cajón de tomates",
+        "es_ec": "Cajón de tomates",
+        "es_uy": "Cajón de tomates",
+        "es_ve": "Cajón de tomates"
       },
       "send_to": [
         "vanilla",
@@ -3735,7 +4303,12 @@
         "ca_es": "Caixa de cebes",
         "cs_cz": "Bedna cibule",
         "da_dk": "Løgkasse",
-        "en_pt": "Crate o' Stink Bulbs"
+        "en_pt": "Crate o' Stink Bulbs",
+        "es_ar": "Cajón de cebollas",
+        "es_cl": "Cajón de cebollas",
+        "es_ec": "Cajón de cebollas",
+        "es_uy": "Cajón de cebollas",
+        "es_ve": "Cajón de cebollas"
       },
       "send_to": [
         "vanilla",
@@ -3764,7 +4337,12 @@
         "ca_es": "Bala d'arròs",
         "cs_cz": "Balík rýže",
         "da_dk": "Risballe",
-        "en_pt": "Bale o' Rice"
+        "en_pt": "Bale o' Rice",
+        "es_ar": "Fardo de arroz",
+        "es_cl": "Paca de arroz",
+        "es_ec": "Paca de arroz",
+        "es_uy": "Paca de arroz",
+        "es_ve": "Paca de arroz"
       },
       "send_to": [
         "vanilla",
@@ -3793,7 +4371,12 @@
         "ca_es": "Bossa d'arròs",
         "cs_cz": "Pytel rýže",
         "da_dk": "Pose ris",
-        "en_pt": "Sack o' Rice"
+        "en_pt": "Sack o' Rice",
+        "es_ar": "Bolsa de arroz",
+        "es_cl": "Bolsa de arroz",
+        "es_ec": "Bolsa de arroz",
+        "es_uy": "Bolsa de arroz",
+        "es_ve": "Bolsa de arroz"
       },
       "send_to": [
         "vanilla",
@@ -3822,7 +4405,12 @@
         "ca_es": "Bala de palla",
         "cs_cz": "Balík slámy",
         "da_dk": "Halmballe",
-        "en_pt": "Bale o' Fiber"
+        "en_pt": "Bale o' Fiber",
+        "es_ar": "Fardo de paja",
+        "es_cl": "Paca de paja",
+        "es_ec": "Paca de paja",
+        "es_uy": "Paca de paja",
+        "es_ve": "Paca de paja"
       },
       "send_to": [
         "vanilla",
@@ -3851,7 +4439,9 @@
         "ca_es": "Senyal de tela",
         "cs_cz": "Plátěná cedule",
         "da_dk": "Lærredsskilt",
-        "en_pt": "Seal o' sails"
+        "en_pt": "Seal o' sails",
+        "es_ar": "Cartel de lienzo",
+        "es_cl": "Letrero de lienzo"
       },
       "send_to": [
         "vanilla",
@@ -3880,7 +4470,9 @@
         "ca_es": "Senyal de tela blanca",
         "cs_cz": "Bílá plátěná cedule",
         "da_dk": "Hvidt lærredsskilt",
-        "en_pt": "Seal o' white sails"
+        "en_pt": "Seal o' white sails",
+        "es_ar": "Cartel de lienzo blanco",
+        "es_cl": "Letrero de lienzo blanco"
       },
       "send_to": [
         "vanilla",
@@ -3909,7 +4501,9 @@
         "ca_es": "Senyal de tela taronja",
         "cs_cz": "Oranžová plátěná cedule",
         "da_dk": "Orange lærredsskilt",
-        "en_pt": "Seal o' orange sails"
+        "en_pt": "Seal o' orange sails",
+        "es_ar": "Cartel de lienzo naranja",
+        "es_cl": "Letrero de lienzo naranja"
       },
       "send_to": [
         "vanilla",
@@ -3938,7 +4532,9 @@
         "ca_es": "Senyal de tela magenta",
         "cs_cz": "Purpurová plátěná cedule",
         "da_dk": "Magenta lærredsskilt",
-        "en_pt": "Seal o' magenta sails"
+        "en_pt": "Seal o' magenta sails",
+        "es_ar": "Cartel de lienzo magenta",
+        "es_cl": "Letrero de lienzo magenta"
       },
       "send_to": [
         "vanilla",
@@ -3967,7 +4563,9 @@
         "ca_es": "Senyal de tela blau cel",
         "cs_cz": "Světle modrá plátěná cedule",
         "da_dk": "Lyseblåt lærredsskilt",
-        "en_pt": "Seal o' light blue sails"
+        "en_pt": "Seal o' light blue sails",
+        "es_ar": "Cartel de lienzo celeste",
+        "es_cl": "Letrero de lienzo celeste"
       },
       "send_to": [
         "vanilla",
@@ -3996,7 +4594,9 @@
         "ca_es": "Senyal de tela groga",
         "cs_cz": "Žlutá plátěná cedule",
         "da_dk": "Gult lærredsskilt",
-        "en_pt": "Seal o' yellow sails"
+        "en_pt": "Seal o' yellow sails",
+        "es_ar": "Cartel de lienzo amarillo",
+        "es_cl": "Letrero de lienzo amarillo"
       },
       "send_to": [
         "vanilla",
@@ -4025,7 +4625,9 @@
         "ca_es": "Senyal de tela llima",
         "cs_cz": "Limetková plátěná cedule",
         "da_dk": "Lime lærredsskilt",
-        "en_pt": "Seal o' lime sails"
+        "en_pt": "Seal o' lime sails",
+        "es_ar": "Cartel de lienzo lima",
+        "es_cl": "Letrero de lienzo verde lima"
       },
       "send_to": [
         "vanilla",
@@ -4054,7 +4656,9 @@
         "ca_es": "Senyal de tela rosa",
         "cs_cz": "Růžová plátěná cedule",
         "da_dk": "Lyserødt lærredsskilt",
-        "en_pt": "Seal o' pink sails"
+        "en_pt": "Seal o' pink sails",
+        "es_ar": "Cartel de lienzo rosa",
+        "es_cl": "Letrero de lienzo rosa"
       },
       "send_to": [
         "vanilla",
@@ -4084,7 +4688,9 @@
         "cs_cz": "Šedá plátěná cedule",
         "da_dk": "Grå lærredsskilt",
         "en_nz": "Grey Canvas Sign",
-        "en_pt": "Seal o' gray sails"
+        "en_pt": "Seal o' gray sails",
+        "es_ar": "Cartel de lienzo gris",
+        "es_cl": "Letrero de lienzo gris"
       },
       "send_to": [
         "vanilla",
@@ -4114,7 +4720,9 @@
         "cs_cz": "Světle šedá plátěná cedule",
         "da_dk": "Lysegrå lærredsskilt",
         "en_nz": "Light Grey Canvas Sign",
-        "en_pt": "Seal o' light gray sails"
+        "en_pt": "Seal o' light gray sails",
+        "es_ar": "Cartel de lienzo gris claro",
+        "es_cl": "Letrero de lienzo gris claro"
       },
       "send_to": [
         "vanilla",
@@ -4143,7 +4751,9 @@
         "ca_es": "Senyal de tela cian",
         "cs_cz": "Azurová plátěná cedule",
         "da_dk": "Cyan lærredsskilt",
-        "en_pt": "Seal o' cyan sails"
+        "en_pt": "Seal o' cyan sails",
+        "es_ar": "Cartel de lienzo cian",
+        "es_cl": "Letrero de lienzo cian"
       },
       "send_to": [
         "vanilla",
@@ -4172,7 +4782,9 @@
         "ca_es": "Senyal de tela lila",
         "cs_cz": "Fialová plátěná cedule",
         "da_dk": "Lilla lærredsskilt",
-        "en_pt": "Seal o' purple sails"
+        "en_pt": "Seal o' purple sails",
+        "es_ar": "Cartel de lienzo purpura",
+        "es_cl": "Letrero de lienzo morado"
       },
       "send_to": [
         "vanilla",
@@ -4201,7 +4813,9 @@
         "ca_es": "Senyal de tela blava",
         "cs_cz": "Modrá plátěná cedule",
         "da_dk": "Blåt lærredsskilt",
-        "en_pt": "Seal o' blue sails"
+        "en_pt": "Seal o' blue sails",
+        "es_ar": "Cartel de lienzo azul",
+        "es_cl": "Letrero de lienzo azul"
       },
       "send_to": [
         "vanilla",
@@ -4230,7 +4844,9 @@
         "ca_es": "Senyal de tela marró",
         "cs_cz": "Hnědá plátěná cedule",
         "da_dk": "Brunt lærredsskilt",
-        "en_pt": "Seal o' brown sails"
+        "en_pt": "Seal o' brown sails",
+        "es_ar": "Cartel de lienzo marron",
+        "es_cl": "Letrero de lienzo café"
       },
       "send_to": [
         "vanilla",
@@ -4259,7 +4875,9 @@
         "ca_es": "Senyal de tela verda",
         "cs_cz": "Zelená plátěná cedule",
         "da_dk": "Grønt lærredsskilt",
-        "en_pt": "Seal o' green sails"
+        "en_pt": "Seal o' green sails",
+        "es_ar": "Cartel de lienzo verde",
+        "es_cl": "Letrero de lienzo verde"
       },
       "send_to": [
         "vanilla",
@@ -4288,7 +4906,9 @@
         "ca_es": "Senyal de tela vermella",
         "cs_cz": "Červená plátěná cedule",
         "da_dk": "Rødt lærredsskilt",
-        "en_pt": "Seal o' red sails"
+        "en_pt": "Seal o' red sails",
+        "es_ar": "Cartel de lienzo rojo",
+        "es_cl": "Letrero de lienzo rojo"
       },
       "send_to": [
         "vanilla",
@@ -4317,7 +4937,9 @@
         "ca_es": "Senyal de tela negra",
         "cs_cz": "Černá plátěná cedule",
         "da_dk": "Sort lærredsskilt",
-        "en_pt": "Seal o' black sails"
+        "en_pt": "Seal o' black sails",
+        "es_ar": "Cartel de lienzo negro",
+        "es_cl": "Letrero de lienzo negro"
       },
       "send_to": [
         "vanilla",
@@ -4339,7 +4961,8 @@
         "ko_kr": "벽 천 표지판",
         "bg_bg": "Платнена табела на стена",
         "cs_cz": "Plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' sails"
+        "en_pt": "Wall seal o' sails",
+        "es_ar": "Cartel de pared de lienzo"
       },
       "send_to": [
         "vanilla",
@@ -4361,7 +4984,8 @@
         "ko_kr": "하얀색 벽 천 표지판",
         "bg_bg": "Бяла платнена табела на стена",
         "cs_cz": "Bílá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' white sails"
+        "en_pt": "Wall seal o' white sails",
+        "es_ar": "Cartel de pared de lienzo blanco"
       },
       "send_to": [
         "vanilla",
@@ -4383,7 +5007,8 @@
         "ko_kr": "주황색 벽 천 표지판",
         "bg_bg": "Оранжева платнена табела на стена",
         "cs_cz": "Oranžová plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' orange sails"
+        "en_pt": "Wall seal o' orange sails",
+        "es_ar": "Cartel de pared de lienzo naranja"
       },
       "send_to": [
         "vanilla",
@@ -4405,7 +5030,8 @@
         "ko_kr": "자홍색 벽 천 표지판",
         "bg_bg": "Пурпурна платнена табела на стена",
         "cs_cz": "Purpurová plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' magenta sails"
+        "en_pt": "Wall seal o' magenta sails",
+        "es_ar": "Cartel de pared de lienzo magenta"
       },
       "send_to": [
         "vanilla",
@@ -4427,7 +5053,8 @@
         "ko_kr": "하늘색 벽 천 표지판",
         "bg_bg": "Светлосиня платнена табела на стена",
         "cs_cz": "Světle modrá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' light blue sails"
+        "en_pt": "Wall seal o' light blue sails",
+        "es_ar": "Cartel de pared de lienzo celeste"
       },
       "send_to": [
         "vanilla",
@@ -4449,7 +5076,8 @@
         "ko_kr": "노란색 벽 천 표지판",
         "bg_bg": "Жълта платнена табела на стена",
         "cs_cz": "Žlutá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' yellow sails"
+        "en_pt": "Wall seal o' yellow sails",
+        "es_ar": "Cartel de pared de lienzo amarillo"
       },
       "send_to": [
         "vanilla",
@@ -4471,7 +5099,8 @@
         "ko_kr": "연두색 벽 천 표지판",
         "bg_bg": "Жълто-зелена платнена табела на стена",
         "cs_cz": "Limetková plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' lime sails"
+        "en_pt": "Wall seal o' lime sails",
+        "es_ar": "Cartel de pared de lienzo lima"
       },
       "send_to": [
         "vanilla",
@@ -4493,7 +5122,8 @@
         "ko_kr": "분홍색 벽 천 표지판",
         "bg_bg": "Розова платнена табела на стена",
         "cs_cz": "Růžová plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' pink sails"
+        "en_pt": "Wall seal o' pink sails",
+        "es_ar": "Cartel de pared de lienzo rosa"
       },
       "send_to": [
         "vanilla",
@@ -4515,7 +5145,8 @@
         "ko_kr": "회색 벽 천 표지판",
         "bg_bg": "Сива платнена табела на стена",
         "cs_cz": "Šedá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' gray sails"
+        "en_pt": "Wall seal o' gray sails",
+        "es_ar": "Cartel de pared de lienzo gris"
       },
       "send_to": [
         "vanilla",
@@ -4537,7 +5168,8 @@
         "ko_kr": "회백색 벽 천 표지판",
         "bg_bg": "Светлосива платнена табела на стена",
         "cs_cz": "Světle šedá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' light gray sails"
+        "en_pt": "Wall seal o' light gray sails",
+        "es_ar": "Cartel de pared de lienzo gris claro"
       },
       "send_to": [
         "vanilla",
@@ -4559,7 +5191,8 @@
         "ko_kr": "청록색 벽 천 표지판",
         "bg_bg": "Синьо-зелена платнена табела на стена",
         "cs_cz": "Azurová plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' cyan sails"
+        "en_pt": "Wall seal o' cyan sails",
+        "es_ar": "Cartel de pared de lienzo cian"
       },
       "send_to": [
         "vanilla",
@@ -4581,7 +5214,8 @@
         "ko_kr": "보라색 벽 천 표지판",
         "bg_bg": "Лилава платнена табела на стена",
         "cs_cz": "Fialová plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' purple sails"
+        "en_pt": "Wall seal o' purple sails",
+        "es_ar": "Cartel de pared de lienzo morado"
       },
       "send_to": [
         "vanilla",
@@ -4603,7 +5237,8 @@
         "ko_kr": "파란색 벽 천 표지판",
         "bg_bg": "Синя платнена табела на стена",
         "cs_cz": "Modrá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' blue sails"
+        "en_pt": "Wall seal o' blue sails",
+        "es_ar": "Cartel de pared de lienzo azul"
       },
       "send_to": [
         "vanilla",
@@ -4625,7 +5260,8 @@
         "ko_kr": "갈색 벽 천 표지판",
         "bg_bg": "Кафява платнена табела на стена",
         "cs_cz": "Hnědá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' brown sails"
+        "en_pt": "Wall seal o' brown sails",
+        "es_ar": "Cartel de pared de lienzo marron"
       },
       "send_to": [
         "vanilla",
@@ -4647,7 +5283,8 @@
         "ko_kr": "초록색 벽 천 표지판",
         "bg_bg": "Зелена платнена табела на стена",
         "cs_cz": "Zelená plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' green sails"
+        "en_pt": "Wall seal o' green sails",
+        "es_ar": "Cartel de pared de lienzo verde"
       },
       "send_to": [
         "vanilla",
@@ -4669,7 +5306,8 @@
         "ko_kr": "빨간색 벽 천 표지판",
         "bg_bg": "Червена платнена табела на стена",
         "cs_cz": "Červená plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' red sails"
+        "en_pt": "Wall seal o' red sails",
+        "es_ar": "Cartel de pared de lienzo rojo"
       },
       "send_to": [
         "vanilla",
@@ -4691,7 +5329,8 @@
         "ko_kr": "검은색 벽 천 표지판",
         "bg_bg": "Черна платнена табела на стена",
         "cs_cz": "Černá plátěná nástěnná cedule",
-        "en_pt": "Wall seal o' black sails"
+        "en_pt": "Wall seal o' black sails",
+        "es_ar": "Cartel de pared de lienzo negro"
       },
       "send_to": [
         "vanilla",
@@ -4719,7 +5358,9 @@
         "bg_bg": "Висяща платнена табела",
         "cs_cz": "Závěsná plátěná cedule",
         "da_dk": "Hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' sails"
+        "en_pt": "Danglin' seal o' sails",
+        "es_ar": "Cartel colgante de lienzo",
+        "es_cl": "Letrero colgante de lienzo"
       },
       "send_to": [
         "vanilla",
@@ -4747,7 +5388,9 @@
         "bg_bg": "Бяла висяща платнена табела",
         "cs_cz": "Bílá závěsná plátěná cedule",
         "da_dk": "Hvidt hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' white sails"
+        "en_pt": "Danglin' seal o' white sails",
+        "es_ar": "Cartel colgante de lienzo blanco",
+        "es_cl": "Letrero colgante de lienzo blanco"
       },
       "send_to": [
         "vanilla",
@@ -4775,7 +5418,9 @@
         "bg_bg": "Оранжева висяща платнена табела",
         "cs_cz": "Oranžová závěsná plátěná cedule",
         "da_dk": "Orange hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' orange sails"
+        "en_pt": "Danglin' seal o' orange sails",
+        "es_ar": "Cartel colgante de lienzo naranja",
+        "es_cl": "Letrero colgante de lienzo naranja"
       },
       "send_to": [
         "vanilla",
@@ -4803,7 +5448,9 @@
         "bg_bg": "Пурпурна висяща платнена табела",
         "cs_cz": "Purpurová závěsná plátěná cedule",
         "da_dk": "Magenta hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' magenta sails"
+        "en_pt": "Danglin' seal o' magenta sails",
+        "es_ar": "Cartel colgante de lienzo magenta",
+        "es_cl": "Letrero colgante de lienzo magenta"
       },
       "send_to": [
         "vanilla",
@@ -4831,7 +5478,9 @@
         "bg_bg": "Светлосиня висяща платнена табела",
         "cs_cz": "Světle modrá závěsná plátěná cedule",
         "da_dk": "Lyseblåt hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' light blue sails"
+        "en_pt": "Danglin' seal o' light blue sails",
+        "es_ar": "Cartel colgante de lienzo celeste",
+        "es_cl": "Letrero colgante de lienzo celeste"
       },
       "send_to": [
         "vanilla",
@@ -4859,7 +5508,9 @@
         "bg_bg": "Жълта висяща платнена табела",
         "cs_cz": "Žlutá závěsná plátěná cedule",
         "da_dk": "Gult hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' yellow sails"
+        "en_pt": "Danglin' seal o' yellow sails",
+        "es_ar": "Cartel colgante de lienzo amarillo",
+        "es_cl": "Letrero colgante de lienzo amarillo"
       },
       "send_to": [
         "vanilla",
@@ -4887,7 +5538,9 @@
         "bg_bg": "Жълто-зелена висяща платнена табела",
         "cs_cz": "Limetková závěsná plátěná cedule",
         "da_dk": "Lime hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' lime sails"
+        "en_pt": "Danglin' seal o' lime sails",
+        "es_ar": "Cartel colgante de lienzo lima",
+        "es_cl": "Letrero colgante de lienzo verde lima"
       },
       "send_to": [
         "vanilla",
@@ -4915,7 +5568,9 @@
         "bg_bg": "Розова висяща платнена табела",
         "cs_cz": "Růžová závěsná plátěná cedule",
         "da_dk": "Pink hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' pink sails"
+        "en_pt": "Danglin' seal o' pink sails",
+        "es_ar": "Cartel colgante de lienzo rosa",
+        "es_cl": "Letrero colgante de lienzo rosa"
       },
       "send_to": [
         "vanilla",
@@ -4944,7 +5599,9 @@
         "cs_cz": "Šedá závěsná plátěná cedule",
         "da_dk": "Grå hængende lærredsskilt",
         "en_nz": "Grey Hanging Canvas Sign",
-        "en_pt": "Danglin' seal o' gray sails"
+        "en_pt": "Danglin' seal o' gray sails",
+        "es_ar": "Cartel colgante de lienzo gris",
+        "es_cl": "Letrero colgante de lienzo gris"
       },
       "send_to": [
         "vanilla",
@@ -4973,7 +5630,9 @@
         "cs_cz": "Světle šedá závěsná plátěná cedule",
         "da_dk": "Lysegrå hængende lærredsskilt",
         "en_nz": "Light Grey Hanging Canvas Sign",
-        "en_pt": "Danglin' seal o' light gray sails"
+        "en_pt": "Danglin' seal o' light gray sails",
+        "es_ar": "Cartel colgante de lienzo gris claro",
+        "es_cl": "Letrero colgante de lienzo gris claro"
       },
       "send_to": [
         "vanilla",
@@ -5001,7 +5660,9 @@
         "bg_bg": "Синьо-зелена висяща платнена табела",
         "cs_cz": "Azurová závěsná plátěná cedule",
         "da_dk": "Cyan hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' cyan sails"
+        "en_pt": "Danglin' seal o' cyan sails",
+        "es_ar": "Cartel colgante de lienzo cian",
+        "es_cl": "Letrero colgante de lienzo cian"
       },
       "send_to": [
         "vanilla",
@@ -5029,7 +5690,9 @@
         "bg_bg": "Лилава висяща платнена табела",
         "cs_cz": "Fialová závěsná plátěná cedule",
         "da_dk": "Lilla hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' purple sails"
+        "en_pt": "Danglin' seal o' purple sails",
+        "es_ar": "Cartel colgante de lienzo morado",
+        "es_cl": "Letrero colgante de lienzo morado"
       },
       "send_to": [
         "vanilla",
@@ -5057,7 +5720,9 @@
         "bg_bg": "Синя висяща платнена табела",
         "cs_cz": "Modrá závěsná plátěná cedule",
         "da_dk": "Blåt hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' blue sails"
+        "en_pt": "Danglin' seal o' blue sails",
+        "es_ar": "Cartel colgante de lienzo azul",
+        "es_cl": "Letrero colgante de lienzo azul"
       },
       "send_to": [
         "vanilla",
@@ -5085,7 +5750,9 @@
         "bg_bg": "Кафява висяща платнена табела",
         "cs_cz": "Hnědá závěsná plátěná cedule",
         "da_dk": "Brunt hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' brown sails"
+        "en_pt": "Danglin' seal o' brown sails",
+        "es_ar": "Cartel colgante de lienzo marron",
+        "es_cl": "Letrero colgante de lienzo café"
       },
       "send_to": [
         "vanilla",
@@ -5113,7 +5780,9 @@
         "bg_bg": "Зелена висяща платнена табела",
         "cs_cz": "Zelená závěsná plátěná cedule",
         "da_dk": "Grønt hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' green sails"
+        "en_pt": "Danglin' seal o' green sails",
+        "es_ar": "Cartel colgante de lienzo verde",
+        "es_cl": "Letrero colgante de lienzo verde"
       },
       "send_to": [
         "vanilla",
@@ -5141,7 +5810,9 @@
         "bg_bg": "Червена висяща платнена табела",
         "cs_cz": "Červená závěsná plátěná cedule",
         "da_dk": "Rødt hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' red sails"
+        "en_pt": "Danglin' seal o' red sails",
+        "es_ar": "Cartel colgante de lienzo rojo",
+        "es_cl": "Letrero colgante de lienzo rojo"
       },
       "send_to": [
         "vanilla",
@@ -5169,7 +5840,9 @@
         "bg_bg": "Черна висяща платнена табела",
         "cs_cz": "Černá závěsná plátěná cedule",
         "da_dk": "Sort hængende lærredsskilt",
-        "en_pt": "Danglin' seal o' black sails"
+        "en_pt": "Danglin' seal o' black sails",
+        "es_ar": "Cartel colgante de lienzo negro",
+        "es_cl": "Letrero colgante de lienzo negro"
       },
       "send_to": [
         "vanilla",
@@ -5191,7 +5864,8 @@
         "ko_kr": "벽 매다는 천 표지판",
         "bg_bg": "Висяща платнена табела на стена",
         "cs_cz": "Nástěnná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' sails"
+        "en_pt": "Wall danglin' seal o' sails",
+        "es_ar": "Cartel de pared colgante de lienzo"
       },
       "send_to": [
         "vanilla",
@@ -5213,7 +5887,8 @@
         "ko_kr": "하얀색 벽 매다는 천 표지판",
         "bg_bg": "Бяла висяща платнена табела на стена",
         "cs_cz": "Bílá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' white sails"
+        "en_pt": "Wall danglin' seal o' white sails",
+        "es_ar": "Cartel de pared colgante de lienzo blanco"
       },
       "send_to": [
         "vanilla",
@@ -5235,7 +5910,8 @@
         "ko_kr": "주황색 벽 매다는 천 표지판",
         "bg_bg": "Оранжева висяща платнена табела на стена",
         "cs_cz": "Oranžová závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' orange sails"
+        "en_pt": "Wall danglin' seal o' orange sails",
+        "es_ar": "Cartel de pared colgante de lienzo naranja"
       },
       "send_to": [
         "vanilla",
@@ -5257,7 +5933,8 @@
         "ko_kr": "자홍색 벽 매다는 천 표지판",
         "bg_bg": "Пурпурна висяща платнена табела на стена",
         "cs_cz": "Purpurová závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' magenta sails"
+        "en_pt": "Wall danglin' seal o' magenta sails",
+        "es_ar": "Cartel de pared colgante de lienzo magenta"
       },
       "send_to": [
         "vanilla",
@@ -5279,7 +5956,8 @@
         "ko_kr": "하늘색 벽 매다는 천 표지판",
         "bg_bg": "Светлосиня висяща платнена табела на стена",
         "cs_cz": "Světle modrá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' light blue sails"
+        "en_pt": "Wall danglin' seal o' light blue sails",
+        "es_ar": "Cartel de pared colgante de lienzo celeste"
       },
       "send_to": [
         "vanilla",
@@ -5301,7 +5979,8 @@
         "ko_kr": "노란색 벽 매다는 천 표지판",
         "bg_bg": "Жълта висяща платнена табела на стена",
         "cs_cz": "Žlutá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' yellow sails"
+        "en_pt": "Wall danglin' seal o' yellow sails",
+        "es_ar": "Cartel de pared colgante de lienzo amarillo"
       },
       "send_to": [
         "vanilla",
@@ -5323,7 +6002,8 @@
         "ko_kr": "연두색 벽 매다는 천 표지판",
         "bg_bg": "Жълто-зелена висяща платнена табела на стена",
         "cs_cz": "Limetková závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' lime sails"
+        "en_pt": "Wall danglin' seal o' lime sails",
+        "es_ar": "Cartel de pared colgante de lienzo lima"
       },
       "send_to": [
         "vanilla",
@@ -5345,7 +6025,8 @@
         "ko_kr": "분홍색 벽 매다는 천 표지판",
         "bg_bg": "Розова висяща платнена табела на стена",
         "cs_cz": "Růžová závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' pink sails"
+        "en_pt": "Wall danglin' seal o' pink sails",
+        "es_ar": "Cartel de pared colgante de lienzo rosa"
       },
       "send_to": [
         "vanilla",
@@ -5367,7 +6048,8 @@
         "ko_kr": "회색 벽 매다는 천 표지판",
         "bg_bg": "Сива висяща платнена табела на стена",
         "cs_cz": "Šedá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' gray sails"
+        "en_pt": "Wall danglin' seal o' gray sails",
+        "es_ar": "Cartel de pared colgante de lienzo gris"
       },
       "send_to": [
         "vanilla",
@@ -5389,7 +6071,8 @@
         "ko_kr": "회백색 벽 매다는 천 표지판",
         "bg_bg": "Светлосива висяща платнена табела на стена",
         "cs_cz": "Světle šedá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' light gray sails"
+        "en_pt": "Wall danglin' seal o' light gray sails",
+        "es_ar": "Cartel de pared colgante de lienzo gris claro"
       },
       "send_to": [
         "vanilla",
@@ -5411,7 +6094,8 @@
         "ko_kr": "청록색 벽 매다는 천 표지판",
         "bg_bg": "Синьо-зелена висяща платнена табела на стена",
         "cs_cz": "Azurová závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' cyan sails"
+        "en_pt": "Wall danglin' seal o' cyan sails",
+        "es_ar": "Cartel de pared colgante de lienzo cian"
       },
       "send_to": [
         "vanilla",
@@ -5433,7 +6117,8 @@
         "ko_kr": "보라색 벽 매다는 천 표지판",
         "bg_bg": "Лилава висяща платнена табела на стена",
         "cs_cz": "Fialová závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' purple sails"
+        "en_pt": "Wall danglin' seal o' purple sails",
+        "es_ar": "Cartel de pared colgante de lienzo purpura"
       },
       "send_to": [
         "vanilla",
@@ -5455,7 +6140,8 @@
         "ko_kr": "파란색 벽 매다는 천 표지판",
         "bg_bg": "Синя висяща платнена табела на стена",
         "cs_cz": "Modrá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' blue sails"
+        "en_pt": "Wall danglin' seal o' blue sails",
+        "es_ar": "Cartel de pared colgante de lienzo azul"
       },
       "send_to": [
         "vanilla",
@@ -5477,7 +6163,8 @@
         "ko_kr": "갈색 벽 매다는 천 표지판",
         "bg_bg": "Кафява висяща платнена табела на стена",
         "cs_cz": "Hnědá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' brown sails"
+        "en_pt": "Wall danglin' seal o' brown sails",
+        "es_ar": "Cartel de pared colgante de lienzo marron"
       },
       "send_to": [
         "vanilla",
@@ -5499,7 +6186,8 @@
         "ko_kr": "초록색 벽 매다는 천 표지판",
         "bg_bg": "Зелена висяща платнена табела на стена",
         "cs_cz": "Zelená závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' green sails"
+        "en_pt": "Wall danglin' seal o' green sails",
+        "es_ar": "Cartel de pared colgante de lienzo verde"
       },
       "send_to": [
         "vanilla",
@@ -5521,7 +6209,8 @@
         "ko_kr": "빨간색 벽 매다는 천 표지판",
         "bg_bg": "Червена висяща платнена табела на стена",
         "cs_cz": "Červená závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' red sails"
+        "en_pt": "Wall danglin' seal o' red sails",
+        "es_ar": "Cartel de pared colgante de lienzo rojo"
       },
       "send_to": [
         "vanilla",
@@ -5543,7 +6232,8 @@
         "ko_kr": "검은색 벽 매다는 천 표지판",
         "bg_bg": "Черна висяща платнена табела на стена",
         "cs_cz": "Černá závěsná plátěná cedule",
-        "en_pt": "Wall danglin' seal o' black sails"
+        "en_pt": "Wall danglin' seal o' black sails",
+        "es_ar": "Cartel de pared colgante de lienzo negro"
       },
       "send_to": [
         "vanilla",
@@ -5572,7 +6262,9 @@
         "ca_es": "Cep de tomàquets creixent",
         "cs_cz": "Rajče s poupaty",
         "da_dk": "Spirende tomatvinstokke",
-        "en_pt": "Buddin' Tomato Vine"
+        "en_pt": "Buddin' Tomato Vine",
+        "es_ar": "Brote de tomates",
+        "es_cl": "Planta de tomate en brote"
       },
       "send_to": [
         "vanilla",
@@ -5601,7 +6293,12 @@
         "ca_es": "Tomàquets",
         "cs_cz": "Rajče",
         "da_dk": "Tomatvinstokke",
-        "en_pt": "Tomato Vine"
+        "en_pt": "Tomato Vine",
+        "es_ar": "Enredadera de tomates",
+        "es_cl": "Planta de tomate",
+        "es_ec": "Tomates",
+        "es_uy": "Tomates",
+        "es_ve": "Tomates"
       },
       "send_to": [
         "vanilla",
@@ -5623,7 +6320,8 @@
         "ko_kr": "줄에 매달린 토마토 덩굴",
         "bg_bg": "Доматена лоза на въже",
         "cs_cz": "Rajče na provaze",
-        "en_pt": "Tomato Vine Tied to Rigging"
+        "en_pt": "Tomato Vine Tied to Rigging",
+        "es_ar": "Enredadera de tomates colgada"
       },
       "send_to": [
         "vanilla",
@@ -5652,7 +6350,12 @@
         "ca_es": "Cols",
         "cs_cz": "Zelí",
         "da_dk": "Kål",
-        "en_pt": "Leafer Harvest"
+        "en_pt": "Leafer Harvest",
+        "es_ar": "Repollos",
+        "es_cl": "Repollo",
+        "es_ec": "Coles",
+        "es_uy": "Coles",
+        "es_ve": "Coles"
       },
       "send_to": [
         "vanilla",
@@ -5681,7 +6384,12 @@
         "ca_es": "Cebes",
         "cs_cz": "Cibule",
         "da_dk": "Løg",
-        "en_pt": "Stink Bulbs"
+        "en_pt": "Stink Bulbs",
+        "es_ar": "Cebollas",
+        "es_cl": "Cebollas",
+        "es_ec": "Cebollas",
+        "es_uy": "Cebollas",
+        "es_ve": "Cebollas"
       },
       "send_to": [
         "vanilla",
@@ -5710,7 +6418,12 @@
         "ca_es": "Cultius d'arròs",
         "cs_cz": "Rýže",
         "da_dk": "Risafgrøder",
-        "en_pt": "Rice Harvest"
+        "en_pt": "Rice Harvest",
+        "es_ar": "Cultivos de arroz",
+        "es_cl": "Cultivo de arroz",
+        "es_ec": "Cultivos de arroz",
+        "es_uy": "Cultivos de arroz",
+        "es_ve": "Cultivos de arroz"
       },
       "send_to": [
         "vanilla",
@@ -5739,7 +6452,12 @@
         "ca_es": "Beina d'arròs",
         "cs_cz": "Rýžové klasy",
         "da_dk": "Risafgrøder",
-        "en_pt": "Rice Harvest"
+        "en_pt": "Rice Harvest",
+        "es_ar": "Espigas de arroz",
+        "es_cl": "Cultivo de arroz alto",
+        "es_ec": "Cultivos de arroz superiores",
+        "es_uy": "Cultivos de arroz superiores",
+        "es_ve": "Cultivos de arroz superiores"
       },
       "send_to": [
         "vanilla",
@@ -5768,7 +6486,12 @@
         "ca_es": "Colònia de bolets marrons",
         "cs_cz": "Kolonie hnědých hub",
         "da_dk": "Brun svampekoloni",
-        "en_pt": "Infestation o' Tarnished Shrooms"
+        "en_pt": "Infestation o' Tarnished Shrooms",
+        "es_ar": "Colonia de hongos marrones",
+        "es_cl": "Colonia de callampas cafés",
+        "es_ec": "Colonia de hongos marrones",
+        "es_uy": "Colonia de hongos marrones",
+        "es_ve": "Colonia de hongos marrones"
       },
       "send_to": [
         "vanilla",
@@ -5797,7 +6520,12 @@
         "ca_es": "Colònia de bolets vermells ",
         "cs_cz": "Kolonie červených hub",
         "da_dk": "Rød svampekoloni",
-        "en_pt": "Infestation o' Scarlet Shrooms"
+        "en_pt": "Infestation o' Scarlet Shrooms",
+        "es_ar": "Colonia de hongos rojos",
+        "es_cl": "Colonia de callampas rojos",
+        "es_ec": "Colonia de hongos rojos",
+        "es_uy": "Colonia de hongos rojos",
+        "es_ve": "Colonia de hongos rojos"
       },
       "send_to": [
         "vanilla",
@@ -5826,7 +6554,9 @@
         "ca_es": "Arbust sorrenc",
         "cs_cz": "Písečný keř",
         "da_dk": "Sandet busk",
-        "en_pt": "Shrub o' the Beach"
+        "en_pt": "Shrub o' the Beach",
+        "es_ar": "Arbusto arenoso",
+        "es_cl": "Arbusto arenoso"
       },
       "send_to": [
         "vanilla",
@@ -5855,7 +6585,12 @@
         "ca_es": "Cols silvestres",
         "cs_cz": "Divoké zelí",
         "da_dk": "Vildkål",
-        "en_pt": "Bush o' Green Leafs"
+        "en_pt": "Bush o' Green Leafs",
+        "es_ar": "Repollo silvestre",
+        "es_cl": "Repollo silvestre",
+        "es_ec": "Col silvestre",
+        "es_uy": "Col silvestre",
+        "es_ve": "Col silvestre"
       },
       "send_to": [
         "vanilla",
@@ -5884,7 +6619,12 @@
         "ca_es": "Tomaqueres",
         "cs_cz": "Divoké rajče",
         "da_dk": "Tomatbusk",
-        "en_pt": "Tomato Bramble"
+        "en_pt": "Tomato Bramble",
+        "es_ar": "Arbusto de tomate",
+        "es_cl": "Planta de tomate silvestre",
+        "es_ec": "Vides de tomate silvestre",
+        "es_uy": "Vides de tomate silvestre",
+        "es_ve": "Vides de tomate silvestre"
       },
       "send_to": [
         "vanilla",
@@ -5913,7 +6653,12 @@
         "ca_es": "Cebes silvestres",
         "cs_cz": "Divoká cibule",
         "da_dk": "Vilde Løg",
-        "en_pt": "Bush o' Pink Stinkers"
+        "en_pt": "Bush o' Pink Stinkers",
+        "es_ar": "Cebolla Silvestre",
+        "es_cl": "Cebolla silvestre",
+        "es_ec": "Cebolla silvestre",
+        "es_uy": "Cebolla silvestre",
+        "es_ve": "Cebolla silvestre"
       },
       "send_to": [
         "vanilla",
@@ -5942,7 +6687,12 @@
         "ca_es": "Pastanagues silvestres",
         "cs_cz": "Divoká mrkev",
         "da_dk": "Vild gulerod",
-        "en_pt": "Bush o' Orange Weed"
+        "en_pt": "Bush o' Orange Weed",
+        "es_ar": "Zanahoria silvestre",
+        "es_cl": "Zanahoria silvestre",
+        "es_ec": "Zanahoria silvestre",
+        "es_uy": "Zanahoria silvestre",
+        "es_ve": "Zanahoria silvestre"
       },
       "send_to": [
         "vanilla",
@@ -5971,7 +6721,12 @@
         "ca_es": "Patates silvestres",
         "cs_cz": "Divoká brambora",
         "da_dk": "Vild kartoffel",
-        "en_pt": "Bush o' Flowering Tater"
+        "en_pt": "Bush o' Flowering Tater",
+        "es_ar": "Papa silvestre",
+        "es_cl": "Papa silvestre",
+        "es_ec": "Patata silvestre",
+        "es_uy": "Patata silvestre",
+        "es_ve": "Patata silvestre"
       },
       "send_to": [
         "vanilla",
@@ -6000,7 +6755,12 @@
         "ca_es": "Remolatxes de mar silvestres",
         "cs_cz": "Divoká řepa",
         "da_dk": "Havroe",
-        "en_pt": "Buried Bloody Potato"
+        "en_pt": "Buried Bloody Potato",
+        "es_ar": "Remolacha marina",
+        "es_cl": "Betarraga silvestre",
+        "es_ec": "Remolacha de mar silvestre",
+        "es_uy": "Remolacha de mar silvestre",
+        "es_ve": "Remolacha de mar silvestre"
       },
       "send_to": [
         "vanilla",
@@ -6029,7 +6789,12 @@
         "ca_es": "Arròs silvestre",
         "cs_cz": "Divoká rýže",
         "da_dk": "Vilde ris",
-        "en_pt": "Soggy Weed o' Rice"
+        "en_pt": "Soggy Weed o' Rice",
+        "es_ar": "Arroz silvestre",
+        "es_cl": "Arroz silvestre",
+        "es_ec": "Arroz silvestre",
+        "es_uy": "Arroz silvestre",
+        "es_ve": "Arroz silvestre"
       },
       "send_to": [
         "vanilla",
@@ -6058,7 +6823,12 @@
         "ca_es": "Pastís de poma",
         "cs_cz": "Jablečný koláč",
         "da_dk": "Æbletærte",
-        "en_pt": "Tart o' Apple Mash"
+        "en_pt": "Tart o' Apple Mash",
+        "es_ar": "Tarta de manzana",
+        "es_cl": "Kuchen de manzana",
+        "es_ec": "Tarta de manzana",
+        "es_uy": "Tarta de manzana",
+        "es_ve": "Tarta de manzana"
       },
       "send_to": [
         "vanilla",
@@ -6087,7 +6857,12 @@
         "ca_es": "Pastís de formatge amb fruites del bosc",
         "cs_cz": "Cheesecake s lesními plody",
         "da_dk": "Sød bærostkage",
-        "en_pt": "Cheesy Tart o' Land Capers"
+        "en_pt": "Cheesy Tart o' Land Capers",
+        "es_ar": "Cheesecake de bayas dulces",
+        "es_cl": "Cheesecake de bayas dulces",
+        "es_ec": "Cheesecake con bayas dulces",
+        "es_uy": "Cheesecake con bayas dulces",
+        "es_ve": "Cheesecake con bayas dulces"
       },
       "send_to": [
         "vanilla",
@@ -6116,7 +6891,12 @@
         "ca_es": "Pastís de xocolata",
         "cs_cz": "Čokoládový koláč",
         "da_dk": "Chokolade tærte",
-        "en_pt": "Tart o' Cacao"
+        "en_pt": "Tart o' Cacao",
+        "es_ar": "Tarta de chocolate",
+        "es_cl": "Torta de chocolate",
+        "es_ec": "Pastel de chocolate",
+        "es_uy": "Pastel de chocolate",
+        "es_ve": "Pastel de chocolate"
       },
       "send_to": [
         "vanilla",
@@ -6138,7 +6918,8 @@
         "ko_kr": "호박 파이",
         "bg_bg": "Тиквен пай",
         "cs_cz": "Dýňový koláč",
-        "en_pt": "Tart o' Gourd"
+        "en_pt": "Tart o' Gourd",
+        "es_ar": "Tarta de zapallo"
       },
       "send_to": [
         "vanilla",
@@ -6182,7 +6963,12 @@
         "ca_es": "Pollastre rostit",
         "cs_cz": "Pečené kuře",
         "da_dk": "Stegt kylling",
-        "en_pt": "Stuff'd Fowl Roast"
+        "en_pt": "Stuff'd Fowl Roast",
+        "es_ar": "Pollo asado",
+        "es_cl": "Pollo asado",
+        "es_ec": "Pollo asado",
+        "es_uy": "Pollo asado",
+        "es_ve": "Pollo asado"
       },
       "send_to": [
         "vanilla",
@@ -6211,7 +6997,12 @@
         "ca_es": "Carbassa farcida",
         "cs_cz": "Plněná dýně",
         "da_dk": "Fyldt græskar",
-        "en_pt": "Stuff'd Gourd"
+        "en_pt": "Stuff'd Gourd",
+        "es_ar": "Zapallo relleno",
+        "es_cl": "Zapallo relleno",
+        "es_ec": "Calabaza rellena",
+        "es_uy": "Calabaza rellena",
+        "es_ve": "Calabaza rellena"
       },
       "send_to": [
         "vanilla",
@@ -6240,7 +7031,12 @@
         "ca_es": "Pernil glassejat amb mel",
         "cs_cz": "Šunka v medové polevě",
         "da_dk": "Honningglaseret skinke",
-        "en_pt": "Hog's Leg Roast"
+        "en_pt": "Hog's Leg Roast",
+        "es_ar": "Jamón glaseado en miel",
+        "es_cl": "Jamón glaseado con miel",
+        "es_ec": "Jamón glaseado con miel",
+        "es_uy": "Jamón glaseado con miel",
+        "es_ve": "Jamón glaseado con miel"
       },
       "send_to": [
         "vanilla",
@@ -6269,7 +7065,12 @@
         "ca_es": "Pastís de carn",
         "cs_cz": "Pastýřský koláč",
         "da_dk": "Hyrdekage",
-        "en_pt": "Sheep Herder's Specialty"
+        "en_pt": "Sheep Herder's Specialty",
+        "es_ar": "Pastel de papa",
+        "es_cl": "Pastel de papa",
+        "es_ec": "Pastel de pastor",
+        "es_uy": "Pastel de pastor",
+        "es_ve": "Pastel de pastor"
       },
       "send_to": [
         "vanilla",
@@ -6291,7 +7092,8 @@
         "ko_kr": "빛나는 샐러드",
         "bg_bg": "Сияйна салата",
         "cs_cz": "Zářivý salát",
-        "en_pt": "Shinin' Bowl o' Veggies"
+        "en_pt": "Shinin' Bowl o' Veggies",
+        "es_ar": "Ensalada brillante"
       },
       "send_to": [
         "vanilla",
@@ -6319,7 +7121,9 @@
         "bg_bg": "Микс от оризови ролца",
         "cs_cz": "Směs rýžových závitků",
         "da_dk": "Risrulle-medley",
-        "en_pt": "All Kinds o' Ricey Rolls"
+        "en_pt": "All Kinds o' Ricey Rolls",
+        "es_ar": "Bandeja de rollos de arroz",
+        "es_cl": "Mezcla de rollos de arroz"
       },
       "send_to": [
         "vanilla",
@@ -6350,7 +7154,9 @@
         "ca_es": "Tomàquet podrit",
         "cs_cz": "Zkažené rajče",
         "da_dk": "Rådne Tomater",
-        "en_pt": "Rottin' Tomato"
+        "en_pt": "Rottin' Tomato",
+        "es_ar": "Tomate podrido",
+        "es_cl": "Tomate podrido"
       },
       "send_to": [
         "vanilla",
@@ -6429,7 +7235,12 @@
           "ca_es": "Farmer's Delight",
           "cs_cz": "Farmer's Delight",
           "da_dk": "Landmandsglæde",
-          "en_pt": "Farmer's Delight"
+          "en_pt": "Farmer's Delight",
+          "es_ar": "Farmer's Delight",
+          "es_cl": "Farmer's Delight",
+          "es_ec": "Farmer's Delight",
+          "es_uy": "Farmer's Delight",
+          "es_ve": "Farmer's Delight"
         },
         "send_to": [
           "vanilla",
@@ -6459,7 +7270,12 @@
           "cs_cz": "Čeká na tebe svět plný chutí!",
           "da_dk": "En verden af smag venter på dig!",
           "en_nz": "A world of flavour awaits you!",
-          "en_pt": "A great sea o' flavor awaits ye!"
+          "en_pt": "A great sea o' flavor awaits ye!",
+          "es_ar": "¡Un mundo de sabores te espera!",
+          "es_cl": "¡Un mundo de sabores te espera!",
+          "es_ec": "Un mundo de sabor le espera!",
+          "es_uy": "Un mundo de sabor le espera!",
+          "es_ve": "Un mundo de sabor le espera!"
         },
         "send_to": [
           "vanilla",
@@ -6490,7 +7306,12 @@
           "ca_es": "Caça i recol·lecció",
           "cs_cz": "Lov a sběr",
           "da_dk": "Jagt og Saml",
-          "en_pt": "Plunder n' Pillage"
+          "en_pt": "Plunder n' Pillage",
+          "es_ar": "Cazar y recolectar",
+          "es_cl": "Caza y recolección",
+          "es_ec": "Caza y recolección",
+          "es_uy": "Caza y recolección",
+          "es_ve": "Caza y recolección"
         },
         "send_to": [
           "vanilla",
@@ -6519,7 +7340,12 @@
           "ca_es": "Crea un ganivet per obtenir més bens de les plantes i els animals.",
           "cs_cz": "Vyrob si nůž a získej z rostlin i zvířat více surovin",
           "da_dk": "Lav en kniv for at fjerne ekstra gods fra planter og dyr",
-          "en_pt": "Make yerself a Dagger ta plunder more bounty from plant an' animal alike"
+          "en_pt": "Make yerself a Dagger ta plunder more bounty from plant an' animal alike",
+          "es_ar": "Fabricá un cuchillo para recolectar objetos adicionales de plantas y animales.",
+          "es_cl": "Crea un Cuchillo para obtener más bienes de las plantas y los animales",
+          "es_ec": "Crea un Cuchillo para obtener más bienes de las plantas y los animales",
+          "es_uy": "Crea un Cuchillo para obtener más bienes de las plantas y los animales",
+          "es_ve": "Crea un Cuchillo para obtener más bienes de las plantas y los animales"
         },
         "send_to": [
           "vanilla",
@@ -6550,7 +7376,12 @@
           "ca_es": "Bon cop de falç",
           "cs_cz": "Stébla všude kolem",
           "da_dk": "Griber efter halmstrå",
-          "en_pt": "Weavin' Rigging"
+          "en_pt": "Weavin' Rigging",
+          "es_ar": "Aferrándose a un clavo ardiendo",
+          "es_cl": "Agarrándose a las pajas",
+          "es_ec": "Agarrándose a las pajas",
+          "es_uy": "Agarrándose a las pajas",
+          "es_ve": "Agarrándose a las pajas"
         },
         "send_to": [
           "vanilla",
@@ -6579,7 +7410,12 @@
           "ca_es": "Collir plantes i cultius d'herba amb un ganivet per a obtenir palla.",
           "cs_cz": "Sklízej trávu, pšenici nebo rýži pomocí nože a získej slámu",
           "da_dk": "Høst græs, hvede eller ris med en kniv for at samle halm",
-          "en_pt": "Stab them grasses, wheats or rices, ta gather fiber fer yer sail rig"
+          "en_pt": "Stab them grasses, wheats or rices, ta gather fiber fer yer sail rig",
+          "es_ar": "Cosechá pasto, trigo o arroz con un cuchillo para recolectar paja.",
+          "es_cl": "Cosechar plantas y cultivos de hierba con un cuchillo para obtener paja",
+          "es_ec": "Cosechar plantas y cultivos de hierba con un cuchillo para obtener paja",
+          "es_uy": "Cosechar plantas y cultivos de hierba con un cuchillo para obtener paja",
+          "es_ve": "Cosechar plantas y cultivos de hierba con un cuchillo para obtener paja"
         },
         "send_to": [
           "vanilla",
@@ -6610,7 +7446,9 @@
           "ca_es": "Compostatge avançat",
           "cs_cz": "Pokročilé kompostování",
           "da_dk": "Avanceret kompostering",
-          "en_pt": "Stinkin' ol' Landlubbin'!"
+          "en_pt": "Stinkin' ol' Landlubbin'!",
+          "es_ar": "Compostaje avanzado",
+          "es_cl": "Composta avanzada"
         },
         "send_to": [
           "vanilla",
@@ -6639,7 +7477,9 @@
           "ca_es": "Col·loca compost orgànic. Es composta millor amb sol, aigua i bolets!",
           "cs_cz": "Umísti organický kompost. Na slunci, s vodou a houbami se rozkládá mnohem lépe!",
           "da_dk": "Læg lidt organisk kompost ned. Den komposterer bedre med sol, vand og svampe!",
-          "en_pt": "Put down sum Piles o' Garbage. Ward off the stench quicker wit' sun, bilgewater an' shrooms!"
+          "en_pt": "Put down sum Piles o' Garbage. Ward off the stench quicker wit' sun, bilgewater an' shrooms!",
+          "es_ar": "Colocá un poco de abono orgánico. Se composta mejor con sol, agua y hongos!",
+          "es_cl": "Coloca un par de bloques de composta orgánica. Es mejor cuando está bajo el sol, con algo de agua y callampas!"
         },
         "send_to": [
           "vanilla",
@@ -6670,7 +7510,12 @@
           "ca_es": "Menjar per les plantes",
           "cs_cz": "Výživa pro rostliny",
           "da_dk": "Planteføde",
-          "en_pt": "Plant Grub"
+          "en_pt": "Plant Grub",
+          "es_ar": "Plantando comida",
+          "es_cl": "Alimentos para plantas",
+          "es_ec": "Alimentos para plantas",
+          "es_uy": "Alimentos para plantas",
+          "es_ve": "Alimentos para plantas"
         },
         "send_to": [
           "vanilla",
@@ -6699,7 +7544,12 @@
           "ca_es": "El compost orgànic lentament es converteix en sòl ric, una millora per la teva granja!",
           "cs_cz": "Organický kompost se postupně mění na úrodnou půdu – skvělé vylepšení pro tvá pole!",
           "da_dk": "Økologisk kompost henfalder langsomt til Rich Soil, en opgradering til dine gårde!",
-          "en_pt": "Piles o' Garbage turn inta Rich Filth, eh? Hmph! Ain't no pirate gon' need ta improve no farm!"
+          "en_pt": "Piles o' Garbage turn inta Rich Filth, eh? Hmph! Ain't no pirate gon' need ta improve no farm!",
+          "es_ar": "¡El abono orgánico se degrada lentamente en suelo fértil, una mejora para tus granjas!",
+          "es_cl": "Deja un poco de compost orgánico para que se descomponga hasta que se convierta en un suelo rico. ¡Las callampas podrían ayudar!",
+          "es_ec": "Deja un poco de compost orgánico para que se descomponga hasta que se convierta en un suelo rico. ¡Los hongos podrían ayudar!",
+          "es_uy": "Deja un poco de compost orgánico para que se descomponga hasta que se convierta en un suelo rico. ¡Los hongos podrían ayudar!",
+          "es_ve": "Deja un poco de compost orgánico para que se descomponga hasta que se convierta en un suelo rico. ¡Los hongos podrían ayudar!"
         },
         "send_to": [
           "vanilla",
@@ -6730,7 +7580,12 @@
           "ca_es": "Carnicer salvatge",
           "cs_cz": "Divoký řezník",
           "da_dk": "Vild Slagter",
-          "en_pt": "Ye Old Chop Chop"
+          "en_pt": "Ye Old Chop Chop",
+          "es_ar": "Carnicero loco",
+          "es_cl": "Carnicero salvaje",
+          "es_ec": "Carnicero salvaje",
+          "es_uy": "Carnicero salvaje",
+          "es_ve": "Carnicero salvaje"
         },
         "send_to": [
           "vanilla",
@@ -6759,7 +7614,12 @@
           "ca_es": "Els ganivets poden recollir els materials dels animals amb més cura. Alguns poden inclús produir trossos de carn més grans!",
           "cs_cz": "Použij nůž a získej šunku z prasat nebo hoglinů",
           "da_dk": "Brug en kniv til at udtrække skinke fra grise eller hoglins",
-          "en_pt": "Slay them hogs or hoglins wit' yer dagger ta get a juicy cut o' Hog's Leg!"
+          "en_pt": "Slay them hogs or hoglins wit' yer dagger ta get a juicy cut o' Hog's Leg!",
+          "es_ar": "Usá un cuchillo para extraer el jamón de los chanchos o hoglins.",
+          "es_cl": "Los cuchillos pueden recoger los despojos de los animales con más cuidado. ¡Algunos de ellos pueden incluso producir cortes de carne más grandes!",
+          "es_ec": "Los cuchillos pueden recoger los despojos de los animales con más cuidado. ¡Algunos de ellos pueden incluso producir cortes de carne más grandes!",
+          "es_uy": "Los cuchillos pueden recoger los despojos de los animales con más cuidado. ¡Algunos de ellos pueden incluso producir cortes de carne más grandes!",
+          "es_ve": "Los cuchillos pueden recoger los despojos de los animales con más cuidado. ¡Algunos de ellos pueden incluso producir cortes de carne más grandes!"
         },
         "send_to": [
           "vanilla",
@@ -6790,7 +7650,12 @@
           "ca_es": "Compte amb els dits",
           "cs_cz": "Pozor na prsty!",
           "da_dk": "Pas på dine fingre",
-          "en_pt": "Keep Yer Gaff Steady"
+          "en_pt": "Keep Yer Gaff Steady",
+          "es_ar": "Cuidado con los dedos",
+          "es_cl": "¡Cuidado con los dedos!",
+          "es_ec": "Cuida tus dedos",
+          "es_uy": "Cuida tus dedos",
+          "es_ve": "Cuida tus dedos"
         },
         "send_to": [
           "vanilla",
@@ -6819,7 +7684,12 @@
           "ca_es": "Amb una eina a la mà, utilitza-la en una taula per tallar per dividir alguns elements.",
           "cs_cz": "Vezmi nástroj, polož jej na krájecí prkénko a zpracuj suroviny",
           "da_dk": "Med et værktøj i hånden, brug et skærebræt til at nedbryde en genstand",
-          "en_pt": "Wield yer tool o' choice, an' chop up a thing in the Choppin' Block"
+          "en_pt": "Wield yer tool o' choice, an' chop up a thing in the Choppin' Block",
+          "es_ar": "Con una herramienta en mano, usá una tabla de picar para procesar un objeto.",
+          "es_cl": "Con una herramienta en la mano, utilízala en una tabla de picar para obtener otros objetos",
+          "es_ec": "Con una herramienta en la mano, utilízala en una tabla de picar para dividir algunos elementos",
+          "es_uy": "Con una herramienta en la mano, utilízala en una tabla de picar para dividir algunos elementos",
+          "es_ve": "Con una herramienta en la mano, utilízala en una tabla de picar para dividir algunos elementos"
         },
         "send_to": [
           "vanilla",
@@ -6850,7 +7720,12 @@
           "ca_es": "Si no pots aguantar la calor...",
           "cs_cz": "Kdo se bojí, nesmí do kuchyně...",
           "da_dk": "Hvis du ikke kan tage varmen...",
-          "en_pt": "If Ye Dive Too Deep..."
+          "en_pt": "If Ye Dive Too Deep...",
+          "es_ar": "Si no soportás el calor...",
+          "es_cl": "Si no puedes soportar el calor...",
+          "es_ec": "Si no puedes soportar el calor...",
+          "es_uy": "Si no puedes soportar el calor...",
+          "es_ve": "Si no puedes soportar el calor..."
         },
         "send_to": [
           "vanilla",
@@ -6879,7 +7754,12 @@
           "ca_es": "Gasta un lingot de netherita per millorar el teu ganivet! O surt de la cuina.",
           "cs_cz": "Obětuj celý netheritový ingot a vylepši svůj nůž! Jinak raději opusť kuchyni.",
           "da_dk": "Brug en hel Netherite barre for at opgradere din kniv! Eller kom ud af køkkenet.",
-          "en_pt": "Ye might just get yer dagger decked in Blackbeard's Alloy! But beware, lest ye incur his wrath..."
+          "en_pt": "Ye might just get yer dagger decked in Blackbeard's Alloy! But beware, lest ye incur his wrath...",
+          "es_ar": "¡Gastá un lingote de netherita entero para mejorar tu cuchillo! O salí de la cocina.",
+          "es_cl": "Gasta un lingote de netherita entero para mejorar tu cuchillo. Eso o sal de la cocina.",
+          "es_ec": "Gasta un lingote de netherita entero para mejorar tu cuchillo. O sal de la cocina.",
+          "es_uy": "Gasta un lingote de netherita entero para mejorar tu cuchillo. O sal de la cocina.",
+          "es_ve": "Gasta un lingote de netherita entero para mejorar tu cuchillo. O sal de la cocina."
         },
         "send_to": [
           "vanilla",
@@ -6910,7 +7790,9 @@
           "ca_es": "Cultiu silvestre",
           "cs_cz": "Plodiny z divočiny",
           "da_dk": "Vildmarkens afgrøder",
-          "en_pt": "Crops o' the Wild"
+          "en_pt": "Crops o' the Wild",
+          "es_ar": "Frutos de la naturaleza",
+          "es_cl": "Cultivos de lo salvaje"
         },
         "send_to": [
           "vanilla",
@@ -6939,7 +7821,9 @@
           "ca_es": "Es poden trobar quatre cultius nous a la naturalesa, entre els diferents climes... o potser en algun cofre amagat.",
           "cs_cz": "V divočině, napříč různými klimatickými pásmy, lze najít čtyři nové plodiny... nebo možná někde v truhle.",
           "da_dk": "Fire nye afgrøder kan findes i naturen, på tværs af mange klimaer... eller måske i en kiste et eller andet sted.",
-          "en_pt": "Rumours sing o' four veggies growin' wild in many lands... but ye bet they got 'em in booty somewhere!"
+          "en_pt": "Rumours sing o' four veggies growin' wild in many lands... but ye bet they got 'em in booty somewhere!",
+          "es_ar": "Cuatro nuevos cultivos pueden ser encontrados en la naturaleza, a travez de muchos climas... o tal vez en un cofre por ahí.",
+          "es_cl": "Se pueden encontrar cuatro cultivos nuevos en la naturaleza, en diversos climas... o tal vez en un cofre en algún lugar."
         },
         "send_to": [
           "vanilla",
@@ -6970,7 +7854,12 @@
           "ca_es": "Mullar-se els peus",
           "cs_cz": "Zapustit kořeny do vody",
           "da_dk": "Dyp dine rødder",
-          "en_pt": "Soggy Weeds"
+          "en_pt": "Soggy Weeds",
+          "es_ar": "Sumergiendo las raices",
+          "es_cl": "Sumergir las raíces",
+          "es_ec": "Sumergir las raíces",
+          "es_uy": "Sumergir las raíces",
+          "es_ve": "Sumergir las raíces"
         },
         "send_to": [
           "vanilla",
@@ -6999,7 +7888,12 @@
           "ca_es": "Planta grans d'arròs en un basal poc profund.",
           "cs_cz": "Zasaďte zrnka rýže do mělké vodní tůňky.",
           "da_dk": "Plant riskorn i en vandpyt med lavt vand",
-          "en_pt": "Plant a buncha Rice grains in a puddle o' bilgewater"
+          "en_pt": "Plant a buncha Rice grains in a puddle o' bilgewater",
+          "es_ar": "Plantá granos de arroz en agua poco profunda.",
+          "es_cl": "Planta granos de arroz en un charco poco profundo",
+          "es_ec": "Planta granos de arroz en un charco poco profundo",
+          "es_uy": "Planta granos de arroz en un charco poco profundo",
+          "es_ve": "Planta granos de arroz en un charco poco profundo"
         },
         "send_to": [
           "vanilla",
@@ -7029,7 +7923,9 @@
           "bg_bg": "Високи домати",
           "cs_cz": "Vysoká rajčata",
           "da_dk": "Høj-mato",
-          "en_pt": "To tha Crow's Nest!"
+          "en_pt": "To tha Crow's Nest!",
+          "es_ar": "Alto-mate",
+          "es_cl": "Alto-mate"
         },
         "send_to": [
           "vanilla",
@@ -7057,7 +7953,9 @@
           "bg_bg": "Окачи въже над насаждение на домат, за да го накараш да расте по-висока",
           "cs_cz": "Pověste nad rajčata provaz, aby vyrostla do větší výšky.",
           "da_dk": "Hæng noget reb over en tomatafgrøde for at få den til at vokse sig højere",
-          "en_pt": "Yer tomato vines be mighty skilled at climbin' rope o'er them, so get ta hangin'!"
+          "en_pt": "Yer tomato vines be mighty skilled at climbin' rope o'er them, so get ta hangin'!",
+          "es_ar": "Colgá un poco de cuerda encima de un cultivo de tomates para que crezca más alto.",
+          "es_cl": "Coloca algunas cuerdas sobre una planta de tomate para hacerla crecer más alta."
         },
         "send_to": [
           "vanilla",
@@ -7088,7 +7986,9 @@
           "ca_es": "Boo! Foraaaa!",
           "cs_cz": "Fuj! Hanba!",
           "da_dk": "Bøh! Hvisle!",
-          "en_pt": "To tha plank wit' ye!"
+          "en_pt": "To tha plank wit' ye!",
+          "es_ar": "¡Buuh! ¡Afuera!",
+          "es_cl": "¡Buuuuuuh!"
         },
         "send_to": [
           "vanilla",
@@ -7117,7 +8017,9 @@
           "ca_es": "Llança un tomàquet podrit a un d'aquets apestosos assaltants!",
           "cs_cz": "Hoď shnilé rajče po jednom z těch otravných nájezdníků!",
           "da_dk": "Kast en rådden tomat efter en af disse irriterende raiders!",
-          "en_pt": "Show them raiders yer mettle... with a rottin' tomato?"
+          "en_pt": "Show them raiders yer mettle... with a rottin' tomato?",
+          "es_ar": "¡Lanzá un tomate podrido a uno de estos molestos saqueadores!",
+          "es_cl": "¡Lanza un tomate podrido a uno de esos molestos saqueadores!"
         },
         "send_to": [
           "vanilla",
@@ -7148,7 +8050,12 @@
           "ca_es": "Tallar o arrancar",
           "cs_cz": "Houbová kolonie",
           "da_dk": "Svamp blandt os",
-          "en_pt": "Not Mushroom Left!"
+          "en_pt": "Not Mushroom Left!",
+          "es_ar": "Hay un hongo entre nosotros...",
+          "es_cl": "Callampas entre nosotros...",
+          "es_ec": "Hongos entre nosotros",
+          "es_uy": "Hongos entre nosotros",
+          "es_ve": "Hongos entre nosotros"
         },
         "send_to": [
           "vanilla",
@@ -7177,7 +8084,12 @@
           "ca_es": "Planta els bolets en un sòl ric a la foscor, observa com es converteix en una colonia i despres talla'ls.",
           "cs_cz": "Odstřihni nůžkami plně vyvinutou houbovou kolonii. Aby takhle vyrostla, potřebuješ velmi úrodnou půdu...",
           "da_dk": "Klip en fuldt moden svampekoloni. For at dyrke dem på denne måde, har du brug for en meget rig jord...",
-          "en_pt": "Shear up a shroom infestation. Harr, they only grow this crazy in some real rich filth..."
+          "en_pt": "Shear up a shroom infestation. Harr, they only grow this crazy in some real rich filth...",
+          "es_ar": "Esquilá una colonia de hongos completamente madura. Para cultivarlos de esta manera, necesitarás un suelo muy fértil...",
+          "es_cl": "Planta las callampas en un suelo rico bajo la oscuridad, observa cómo se forma una colonia y luego córtalos.",
+          "es_ec": "Planta los hongos en un suelo rico bajo la oscuridad, observa cómo se forma una colonia y luego córtalos.",
+          "es_uy": "Planta los hongos en un suelo rico bajo la oscuridad, observa cómo se forma una colonia y luego córtalos.",
+          "es_ve": "Planta los hongos en un suelo rico bajo la oscuridad, observa cómo se forma una colonia y luego córtalos."
         },
         "send_to": [
           "vanilla",
@@ -7208,7 +8120,12 @@
           "ca_es": "Rotació de cultius",
           "cs_cz": "Střídání plodin",
           "da_dk": "Sædeskifte",
-          "en_pt": "Landlubber's Bounty"
+          "en_pt": "Landlubber's Bounty",
+          "es_ar": "Rotación de cultivos",
+          "es_cl": "Rotación de cultivos",
+          "es_ec": "Rotación de cultivos",
+          "es_uy": "Rotación de cultivos",
+          "es_ve": "Rotación de cultivos"
         },
         "send_to": [
           "vanilla",
@@ -7237,7 +8154,12 @@
           "ca_es": "Cultiva totes les plantes comestibles que puguis trobar, com fruita, verdura, bolets o arrels.",
           "cs_cz": "Vypěstuj všechny jedlé plodiny, které najdeš – zeleninu, ovoce, houby i kořenové plodiny!",
           "da_dk": "Dyrk enhver fødevarerelaterede plante, du kan finde, såsom grøntsager, frugter, svampe eller rødder!",
-          "en_pt": "Sow them foodie plants o' all kinds: veggies, 'shrooms, tubers an' fruits!"
+          "en_pt": "Sow them foodie plants o' all kinds: veggies, 'shrooms, tubers an' fruits!",
+          "es_ar": "¡Cultivá todas las plantas relacionadas con la alimentación que encuentres, como verduras, frutas, hongos o raíces!",
+          "es_cl": "Cultiva cada planta comestible que te encuentres, como vegetales, frutas, callampas o raices.",
+          "es_ec": "Cultiva cualquier fruta, verdura, hongo o raíz que encuentres.",
+          "es_uy": "Cultiva cualquier fruta, verdura, hongo o raíz que encuentres.",
+          "es_ve": "Cultiva cualquier fruta, verdura, hongo o raíz que encuentres."
         },
         "send_to": [
           "vanilla",
@@ -7268,7 +8190,12 @@
           "ca_es": "Foguera encesa",
           "cs_cz": "Rozdělaný oheň",
           "da_dk": "Bål tændt",
-          "en_pt": "Bonfire Lit"
+          "en_pt": "Bonfire Lit",
+          "es_ar": "¡Fogata lista!",
+          "es_cl": "Hoguera encendida",
+          "es_ec": "Hoguera encendida",
+          "es_uy": "Hoguera encendida",
+          "es_ve": "Hoguera encendida"
         },
         "send_to": [
           "vanilla",
@@ -7297,7 +8224,12 @@
           "ca_es": "Crea una foguera per mantenir-te calent per la nit.",
           "cs_cz": "Postav táborák a připrav si na něm jídlo",
           "da_dk": "Sæt et bål ned for at lave mad",
-          "en_pt": "Warm yerself an' yer food around a Campfire"
+          "en_pt": "Warm yerself an' yer food around a Campfire",
+          "es_ar": "Colocá una fogata para cocinar algo de comida.",
+          "es_cl": "Coloca una hoguera para mantenerte caliente por la noche",
+          "es_ec": "Coloca una hoguera para mantenerte caliente por la noche",
+          "es_uy": "Coloca una hoguera para mantenerte caliente por la noche",
+          "es_ve": "Coloca una hoguera para mantenerte caliente por la noche"
         },
         "send_to": [
           "vanilla",
@@ -7328,7 +8260,9 @@
           "ca_es": "Cuina portàtil",
           "cs_cz": "Vaření na cestách",
           "da_dk": "Bærbar madlavning",
-          "en_pt": "Fryin' Over Yonder"
+          "en_pt": "Fryin' Over Yonder",
+          "es_ar": "Cocina móvil",
+          "es_cl": "Cocina portátil"
         },
         "send_to": [
           "vanilla",
@@ -7357,7 +8291,9 @@
           "ca_es": "Les paelles et permeten cuinar quan viatges. Posat aprop d'una font de calor, i tingues menjar en l'altre mà!",
           "cs_cz": "S pánví můžeš vařit i na cestách. Postav se blízko zdroje tepla a do druhé ruky vezmi suroviny!",
           "da_dk": "Skillets lader dig lave mad på farten. Stå i nærheden af varme, og hold derefter maden i din anden hånd!",
-          "en_pt": "Bring ye ol' Skillet ta cook in long trips. Wield yer grub an' heat 'em up!"
+          "en_pt": "Bring ye ol' Skillet ta cook in long trips. Wield yer grub an' heat 'em up!",
+          "es_ar": "Las sartenes te permiten cocinar sobre la marcha. ¡Ponete cerca del fuego y sujetá la comida con la otra mano!",
+          "es_cl": "El sartén te permite cocinar en la marcha. Parate cerca de una fuente de calor, y luego ¡Sostén la comida en la otra mano!"
         },
         "send_to": [
           "vanilla",
@@ -7388,7 +8324,8 @@
           "ca_es": "Espurnes!",
           "cs_cz": "Žhavá pánev!",
           "da_dk": "Varmt varmt!",
-          "en_pt": "Scaldin' Irons!"
+          "en_pt": "Scaldin' Irons!",
+          "es_ar": "¡Cómo arde!"
         },
         "send_to": [
           "vanilla",
@@ -7417,7 +8354,8 @@
           "ca_es": "Deixa caura la teva paella com un bloc quan t'amaguis.",
           "cs_cz": "Podřepni a umísti pánev jako blok",
           "da_dk": "Snig for at placere din stegepande som en blok",
-          "en_pt": "Tired o' wieldin' yer skillet? Crouch an' plop it down!"
+          "en_pt": "Tired o' wieldin' yer skillet? Crouch an' plop it down!",
+          "es_ar": "Agachate para colocar tu sartén como un bloque."
         },
         "send_to": [
           "vanilla",
@@ -7447,7 +8385,12 @@
           "ca_es": "El sopar es a taula!",
           "cs_cz": "Večeře je na stole!",
           "da_dk": "Middagen serveres!",
-          "en_pt": "Come Eat, Ye Scallywags!"
+          "en_pt": "Come Eat, Ye Scallywags!",
+          "es_ar": "¡La cena está servida!",
+          "es_cl": "¡La cena está servida!",
+          "es_ec": "¡La cena está servida!",
+          "es_uy": "¡La cena está servida!",
+          "es_ve": "¡La cena está servida!"
         },
         "send_to": [
           "vanilla",
@@ -7475,7 +8418,12 @@
           "ca_es": "Posa l'olla al foc i comença a preparar el menjar!",
           "cs_cz": "Postav hrnec na vaření a pusť se do přípravy pokrmů!",
           "da_dk": "Læg en gryde fra dig og begynd at tilberede måltider!",
-          "en_pt": "Heat up a pot and get ta cookin' up some grub!"
+          "en_pt": "Heat up a pot and get ta cookin' up some grub!",
+          "es_ar": "¡Colocá la olla y comenzá a preparar comidas!",
+          "es_cl": "Deje la olla y empieza a preparar las comidas!",
+          "es_ec": "Deje la olla y empieza a preparar las comidas!",
+          "es_uy": "Deje la olla y empieza a preparar las comidas!",
+          "es_ve": "Deje la olla y empieza a preparar las comidas!"
         },
         "send_to": [
           "vanilla",
@@ -7506,7 +8454,12 @@
           "ca_es": "Atipat",
           "cs_cz": "Pořádná porce živin!",
           "da_dk": "Nærende!",
-          "en_pt": "Hearty an' Full!"
+          "en_pt": "Hearty an' Full!",
+          "es_ar": "¡Nutrición!",
+          "es_cl": "Bien servido",
+          "es_ec": "Bien servido",
+          "es_uy": "Bien servido",
+          "es_ve": "Bien servido"
         },
         "send_to": [
           "vanilla",
@@ -7535,7 +8488,12 @@
           "ca_es": "Un bon plat de menjar et mantindrà alimentat per molt de temps!",
           "cs_cz": "Vyvážené a pestré jídlo tě zasytí a udrží ve zdraví na dlouhou dobu!",
           "da_dk": "Belagte måltider vil forhindre dig i at blive udmattet eller sulten i et stykke tid!",
-          "en_pt": "If ye cook up yer ingredients into a hearty meal, ye will be fed an' healthy fer a good while!"
+          "en_pt": "If ye cook up yer ingredients into a hearty meal, ye will be fed an' healthy fer a good while!",
+          "es_ar": "¡Un plato diverso y balanceado te mantendrá lleno y saludable durante un rato largo!",
+          "es_cl": "Un buen plato de comida te mantendrá alimentado durante mucho tiempo!",
+          "es_ec": "Un buen plato de comida te mantendrá alimentado durante mucho tiempo!",
+          "es_uy": "Un buen plato de comida te mantendrá alimentado durante mucho tiempo!",
+          "es_ve": "Un buen plato de comida te mantendrá alimentado durante mucho tiempo!"
         },
         "send_to": [
           "vanilla",
@@ -7566,7 +8524,12 @@
           "ca_es": "Quin banquet",
           "cs_cz": "Velkolepá hostina",
           "da_dk": "En herlig fest",
-          "en_pt": "Captain's Treat"
+          "en_pt": "Captain's Treat",
+          "es_ar": "Un festín glorioso",
+          "es_cl": "Un festín glorioso",
+          "es_ec": "Un festín glorioso",
+          "es_uy": "Un festín glorioso",
+          "es_ve": "Un festín glorioso"
         },
         "send_to": [
           "vanilla",
@@ -7595,7 +8558,12 @@
           "ca_es": "Alguns menjars es serveixen millor en una taula, per compartir-la amb els amics. Prepara el teu plat!",
           "cs_cz": "Některá jídla jsou tak velká, že je lze položit na stůl a podělit se o ně s přáteli!",
           "da_dk": "Nogle måltider er store nok til at blive lagt ned og deles med venner!",
-          "en_pt": "Aye, some grubs be big enough ta put down an' serve a whole crew!"
+          "en_pt": "Aye, some grubs be big enough ta put down an' serve a whole crew!",
+          "es_ar": "¡Algunas comidas son lo suficientemente grandes como para servirlas y compartirlas con amigos!",
+          "es_cl": "Algunas comidas se sirven mejor en una mesa, para compartirlas con los amigos. ¡Prepara tus cuencos!",
+          "es_ec": "Algunas comidas se sirven mejor en una mesa, para compartirlas con los amigos. ¡Prepara tus cuencos!",
+          "es_uy": "Algunas comidas se sirven mejor en una mesa, para compartirlas con los amigos. ¡Prepara tus cuencos!",
+          "es_ve": "Algunas comidas se sirven mejor en una mesa, para compartirlas con los amigos. ¡Prepara tus cuencos!"
         },
         "send_to": [
           "vanilla",
@@ -7626,7 +8594,12 @@
           "ca_es": "Crític culinari",
           "cs_cz": "Mistr kuchař",
           "da_dk": "Mesterkok",
-          "en_pt": "Grand Frigate's Cook"
+          "en_pt": "Grand Frigate's Cook",
+          "es_ar": "Cocinero maestro",
+          "es_cl": "Master Chef",
+          "es_ec": "Master Chef",
+          "es_uy": "Master Chef",
+          "es_ve": "Master Chef"
         },
         "send_to": [
           "vanilla",
@@ -7655,7 +8628,12 @@
           "ca_es": "Menja un plat de cada menjar disponible!",
           "cs_cz": "Ochutnej každé jídlo, které je k dispozici!",
           "da_dk": "Spis en ret af hvert tilgængeligt måltid!",
-          "en_pt": "Have a taste o' every grub ye can get yer hook on!"
+          "en_pt": "Have a taste o' every grub ye can get yer hook on!",
+          "es_ar": "¡Comé un plato de cada comida disponible!",
+          "es_cl": "¡Coma un plato de cada comida disponible!",
+          "es_ec": "¡Coma un plato de cada comida disponible!",
+          "es_uy": "¡Coma un plato de cada comida disponible!",
+          "es_ve": "¡Coma un plato de cada comida disponible!"
         },
         "send_to": [
           "vanilla",
