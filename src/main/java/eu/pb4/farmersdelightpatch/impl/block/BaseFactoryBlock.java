@@ -53,7 +53,10 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-        if (profile == VisualProfile.NATIVE) {
+        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(context) && !state.hasBlockEntity()) {
+            return state;
+        }
+        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
             return vanillaState.withPropertiesOf(state);
         }
 
