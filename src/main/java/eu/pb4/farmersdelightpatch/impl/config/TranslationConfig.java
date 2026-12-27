@@ -467,6 +467,9 @@ public final class TranslationConfig {
         }
         String defaultLocale = normalizeLocale(root.has("default_locale")
                 ? root.get("default_locale").getAsString() : "en_us");
+        if (!defaultLocale.matches("[a-z]{2,3}(_[a-z0-9]{2,4})?")) {
+            throw new IllegalArgumentException("Invalid default_locale: " + defaultLocale);
+        }
         return new Snapshot(
                 readCategory(root, "items"),
                 readCategory(root, "blocks"),
@@ -557,6 +560,9 @@ public final class TranslationConfig {
             JsonObject localeObject = optionalObject(object, "locales");
             for (Map.Entry<String, JsonElement> entry : localeObject.entrySet()) {
                 String locale = normalizeLocale(entry.getKey());
+                if (!locale.matches("[a-z]{2,3}(_[a-z0-9]{2,4})?")) {
+                    throw new IllegalArgumentException(location + ".locales has an invalid locale: " + entry.getKey());
+                }
                 if (!entry.getValue().isJsonPrimitive() || !entry.getValue().getAsJsonPrimitive().isString()) {
                     throw new IllegalArgumentException(location + ".locales." + locale + " must be a string");
                 }
@@ -568,7 +574,9 @@ public final class TranslationConfig {
             }
         }
 
-        Set<Target> targets = EnumSet.allOf(Target.class);
+        Set<Target> targets = location.startsWith("entities.") || location.startsWith("particles.")
+                ? EnumSet.of(Target.POLYMER_PACK, Target.NATIVE, Target.LOCAL_ASSETS)
+                : EnumSet.allOf(Target.class);
         if (object.has("send_to")) {
             JsonElement element = object.get("send_to");
             if (!element.isJsonArray() || element.getAsJsonArray().isEmpty()) {
