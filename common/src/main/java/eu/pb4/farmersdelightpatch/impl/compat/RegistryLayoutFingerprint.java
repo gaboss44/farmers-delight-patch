@@ -2,6 +2,7 @@ package eu.pb4.farmersdelightpatch.impl.compat;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -10,39 +11,53 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
 /**
- * Fingerprints registry numeric IDs that are required for safe native item and
- * block packets. A single global registry hash is too strict: unrelated
- * server-only registries must not disable native Farmer's Delight rendering.
+ * Fingerprints only the registry entries whose numeric IDs are required by
+ * native Farmer's Delight packets.
  *
- * Each fingerprint still includes the complete selected registry, including
- * its size, entry identifiers, and numeric IDs. A mismatch therefore keeps
- * that category on the vanilla-safe Polymer representation.
+ * Server-only entries belonging to unrelated mods may legitimately exist in
+ * the server registry without affecting the numeric IDs used by Farmer's
+ * Delight. Including the complete registry would reject otherwise compatible
+ * clients for those irrelevant entries. Instead, compare all Farmer's Delight
+ * item/block IDs and all vanilla data-component IDs. Polymer marks Farmer's
+ * Delight custom data components as server-only, so those are not sent.
  */
 public final class RegistryLayoutFingerprint {
     private RegistryLayoutFingerprint() {
     }
 
     public static String calculateBlocks() {
-        return calculate(BuiltInRegistries.BLOCK);
+        return calculate(BuiltInRegistries.BLOCK, "farmersdelight");
     }
 
     public static String calculateItems() {
-        return calculate(BuiltInRegistries.ITEM);
+        return calculate(BuiltInRegistries.ITEM, "farmersdelight");
     }
 
     public static String calculateDataComponents() {
-        return calculate(BuiltInRegistries.DATA_COMPONENT_TYPE);
+        return calculate(BuiltInRegistries.DATA_COMPONENT_TYPE, "minecraft");
     }
 
-    private static <T> String calculate(Registry<T> registry) {
+    private static <T> String calculate(Registry<T> registry, String namespace) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             append(digest, registry.key().identifier().toString());
-            append(digest, Integer.toString(registry.size()));
+
+            int entryCount = 0;
+            for (T entry : registry) {
+                Identifier identifier = registry.getKey(entry);
+                if (identifier != null && identifier.getNamespace().equals(namespace)) {
+                    entryCount++;
+                }
+            }
+            append(digest, Integer.toString(entryCount));
 
             for (T entry : registry) {
-                var identifier = registry.getKey(entry);
-                append(digest, identifier == null ? "<unregistered>" : identifier.toString());
+                Identifier identifier = registry.getKey(entry);
+                if (identifier == null || !identifier.getNamespace().equals(namespace)) {
+                    continue;
+                }
+
+                append(digest, identifier.toString());
                 append(digest, Integer.toString(registry.getId(entry)));
             }
 
