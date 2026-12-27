@@ -315,6 +315,13 @@ public final class TranslationConfig {
         int separator = locale.indexOf('_');
         String language = separator < 0 ? locale : locale.substring(0, separator);
         if (!language.isBlank()) {
+            String configuredFallback = active.languageFallbacks.get(language);
+            if (configuredFallback != null) {
+                String languageValue = entry.locales.get(configuredFallback);
+                if (languageValue != null) {
+                    return languageValue;
+                }
+            }
             if (defaultLocale.startsWith(language + "_")) {
                 String languageDefault = entry.locales.get(defaultLocale);
                 if (languageDefault != null) {
@@ -378,7 +385,8 @@ public final class TranslationConfig {
             Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(entity);
             if (isFarmerDelightId(id) && !entities.has(id.toString())) {
                 entities.add(id.toString(), defaultTextEntry(
-                        "entity." + id.getNamespace() + "." + id.getPath(), defaultDisplayName(id)));
+                        "entity." + id.getNamespace() + "." + id.getPath(), defaultDisplayName(id),
+                        "polymer_pack", "native", "local_assets"));
             }
         });
 
@@ -387,7 +395,8 @@ public final class TranslationConfig {
             Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(particle);
             if (isFarmerDelightId(id) && !particles.has(id.toString())) {
                 particles.add(id.toString(), defaultTextEntry(
-                        "particle." + id.getNamespace() + "." + id.getPath(), defaultDisplayName(id)));
+                        "particle." + id.getNamespace() + "." + id.getPath(), defaultDisplayName(id),
+                        "polymer_pack", "native", "local_assets"));
             }
         });
     }
@@ -402,7 +411,7 @@ public final class TranslationConfig {
         return existing.getAsJsonObject();
     }
 
-    private static JsonObject defaultTextEntry(String key, String value) {
+    private static JsonObject defaultTextEntry(String key, String value, String... targets) {
         JsonObject entry = new JsonObject();
         entry.addProperty("key", key);
         entry.addProperty("default", value);
@@ -410,10 +419,12 @@ public final class TranslationConfig {
         locales.addProperty("en_us", value);
         entry.add("locales", locales);
         JsonArray sendTo = new JsonArray();
-        sendTo.add("vanilla");
-        sendTo.add("polymer_pack");
-        sendTo.add("native");
-        sendTo.add("local_assets");
+        String[] selected = targets.length == 0
+                ? new String[]{"vanilla", "polymer_pack", "native", "local_assets"}
+                : targets;
+        for (String target : selected) {
+            sendTo.add(target);
+        }
         entry.add("send_to", sendTo);
         return entry;
     }
@@ -462,8 +473,29 @@ public final class TranslationConfig {
                 readCategory(root, "entities"),
                 readCategory(root, "particles"),
                 readAdvancements(root),
-                defaultLocale
+                defaultLocale,
+                readLanguageFallbacks(root)
         );
+    }
+
+    private static Map<String, String> readLanguageFallbacks(JsonObject root) {
+        JsonObject object = optionalObject(root, "language_fallbacks");
+        Map<String, String> result = new HashMap<>();
+        for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
+            String language = entry.getKey().toLowerCase(Locale.ROOT);
+            if (!language.matches("[a-z]{2,3}")) {
+                throw new IllegalArgumentException("language_fallbacks keys must be ISO-style language codes: " + entry.getKey());
+            }
+            if (!entry.getValue().isJsonPrimitive() || !entry.getValue().getAsJsonPrimitive().isString()) {
+                throw new IllegalArgumentException("language_fallbacks." + language + " must be a locale string");
+            }
+            String locale = normalizeLocale(entry.getValue().getAsString());
+            if (!locale.matches("[a-z]{2,3}(_[a-z0-9]{2,4})?")) {
+                throw new IllegalArgumentException("Invalid language fallback locale for " + language + ": " + locale);
+            }
+            result.put(language, locale);
+        }
+        return Map.copyOf(result);
     }
 
     private static Map<String, TextEntry> readCategory(JsonObject root, String category) {
@@ -479,6 +511,11 @@ public final class TranslationConfig {
             }
             TextEntry value = readText(item.getValue().getAsJsonObject(), category + "." + item.getKey());
             validateComponentKey(category, value.key);
+            if ((category.equals("entities") || category.equals("particles"))
+                    && value.targets.contains(Target.VANILLA)) {
+                throw new IllegalArgumentException(category + "." + item.getKey()
+                        + " cannot target vanilla: the vanilla protocol has no language-dictionary channel for these resources");
+            }
             out.put(id.toString(), value);
         }
         return Map.copyOf(out);
@@ -555,8 +592,17 @@ public final class TranslationConfig {
     }
 
     private static void validateComponentKey(String category, String key) {
-        if (key.startsWith("item.minecraft.") || key.startsWith("block.minecraft.")) {
-            throw new IllegalArgumentException("Refusing to override a vanilla item/block component translation key: " + key);
+        String prefix = switch (category) {
+            case "items" -> "item.farmersdelight.";
+            case "blocks" -> "block.farmersdelight.";
+            case "entities" -> "entity.farmersdelight.";
+            case "particles" -> "particle.farmersdelight.";
+            case "advancement title", "advancement description" -> "advancements.farmersdelight.";
+            default -> throw new IllegalArgumentException("Unknown translation category: " + category);
+        };
+        if (!key.startsWith(prefix)) {
+            throw new IllegalArgumentException("Translation key for " + category
+                    + " must start with '" + prefix + "'. Vanilla component keys are never overridden: " + key);
         }
     }
 
@@ -587,9 +633,10 @@ public final class TranslationConfig {
 
     private record Snapshot(Map<String, TextEntry> items, Map<String, TextEntry> blocks,
                             Map<String, TextEntry> entities, Map<String, TextEntry> particles,
-                            Map<String, AdvancementText> advancements, String defaultLocale) {
+                            Map<String, AdvancementText> advancements, String defaultLocale,
+                            Map<String, String> languageFallbacks) {
         private static Snapshot empty() {
-            return new Snapshot(Map.of(), Map.of(), Map.of(), Map.of(), Map.of(), "en_us");
+            return new Snapshot(Map.of(), Map.of(), Map.of(), Map.of(), Map.of(), "en_us", Map.of());
         }
     }
 }
