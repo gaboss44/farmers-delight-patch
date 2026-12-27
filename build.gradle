@@ -9,3 +9,10 @@ tasks.named('build') {
 tasks.named('clean') {
     dependsOn(':server:clean', ':client:clean')
 }
+
+// Keep the legacy release command useful while publishing only the server artifact.
+tasks.register('publish') {
+    group = 'publishing'
+    description = 'Publishes the server-side Polymer mod.'
+    dependsOn(':server:publish')
+}
