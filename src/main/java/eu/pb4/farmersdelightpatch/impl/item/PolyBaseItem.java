@@ -1,14 +1,15 @@
 package eu.pb4.farmersdelightpatch.impl.item;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
-import eu.pb4.polymer.common.api.PolymerCommonUtils;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -25,47 +26,55 @@ import vectorwing.farmersdelight.common.item.RottenTomatoItem;
 public record PolyBaseItem(Item item) implements PolymerItem {
     @Override
     public Item getPolymerItem(ItemStack itemStack, PacketContext packetContext) {
-        if (usesPolymerPack(packetContext)) {
-            return Items.TRIAL_KEY;
-        }
-
-        return getVanillaFallback(itemStack);
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
+        Item fallback = switch (profile) {
+            case POLYMER_PACK -> Items.TRIAL_KEY;
+            case NATIVE -> item;
+            case VANILLA -> getVanillaFallback(itemStack);
+        };
+        return VisualResourceConfig.itemReplacement(BuiltInRegistries.ITEM.getKey(item), profile, fallback);
     }
 
     /**
-     * A vanilla fallback must not retain a Farmer's Delight item-model
-     * identifier. Otherwise the fallback item ID is vanilla but the client
-     * still attempts to resolve an unavailable modded model.
+     * A packless fallback must never retain a Farmer's Delight model identifier.
      */
     @Override
     public Identifier getPolymerItemModel(ItemStack stack, PacketContext context, HolderLookup.Provider lookup) {
-        return usesPolymerPack(context) ? PolymerItem.super.getPolymerItemModel(stack, context, lookup) : null;
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        if (profile == VisualProfile.VANILLA) {
+            return null;
+        }
+
+        Identifier configuredModel = VisualResourceConfig.itemModel(BuiltInRegistries.ITEM.getKey(item), profile);
+        return configuredModel != null ? configuredModel : PolymerItem.super.getPolymerItemModel(stack, context, lookup);
     }
 
     @Override
     public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context,
                                          HolderLookup.Provider lookup) {
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
-        if (!usesPolymerPack(context) && !out.has(DataComponents.CUSTOM_NAME)) {
-            out.set(DataComponents.ITEM_NAME, Component.literal(getFallbackName()));
+        if (!out.has(DataComponents.CUSTOM_NAME)) {
+            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+            String configuredName = VisualResourceConfig.itemDisplayName(BuiltInRegistries.ITEM.getKey(item), profile);
+            if (configuredName != null) {
+                out.set(DataComponents.ITEM_NAME, Component.literal(configuredName));
+            } else if (profile == VisualProfile.VANILLA) {
+                out.set(DataComponents.ITEM_NAME, Component.literal(getFallbackName()));
+            }
         }
         return out;
     }
 
-    private boolean usesPolymerPack(PacketContext context) {
-        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
-        return player != null
-                && ClientVisualProfileProvider.getVisualProfile(player)
-                == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK;
-    }
-
     private Item getVanillaFallback(ItemStack stack) {
+        String path = BuiltInRegistries.ITEM.getKey(item).getPath();
+        if (path.equals("wild_tomatoes")) {
+            return Items.AZURE_BLUET;
+        }
         if (item instanceof RottenTomatoItem) {
             return Items.SNOWBALL;
         }
 
         if (item instanceof BlockItem) {
-            String path = BuiltInRegistries.ITEM.getKey(item).getPath();
             return switch (path) {
                 case "stove", "feast", "apple_pie", "sweet_berry_cheesecake",
                      "chocolate_pie", "shepherds_pie" -> Items.CAMPFIRE;

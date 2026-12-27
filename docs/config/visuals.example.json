@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "items": {
+    "farmersdelight:wild_tomatoes": {
+      "vanilla": {
+        "replacement": "minecraft:azure_bluet",
+        "display_name": "Wild Tomatoes"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:trial_key"
+      }
+    }
+  },
+  "blocks": {
+    "farmersdelight:wild_tomatoes": {
+      "vanilla": {
+        "replacement": "minecraft:azure_bluet",
+        "model_enabled": false
+      },
+      "polymer_pack": {
+        "model_enabled": true
+      }
+    }
+  },
+  "entities": {},
+  "particles": {
+    "farmersdelight:star": {
+      "vanilla": {
+        "replacement": "minecraft:firework"
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:firework"
+      }
+    }
+  }
+}

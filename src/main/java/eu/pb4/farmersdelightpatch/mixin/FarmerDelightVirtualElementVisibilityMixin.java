@@ -2,6 +2,8 @@ package eu.pb4.farmersdelightpatch.mixin;
 
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,12 +14,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * FactoryTools block models use virtual item-display entities for their
- * resource-pack-backed appearance. Do not spawn those elements for players
- * who have not successfully loaded this patch's main resource pack.
- *
- * The actual block state is sent separately through PolymerBlock and uses
- * the matching vanilla fallback for these players.
+ * Per-viewer gate for FactoryTools' virtual block models. The config may elect
+ * to show or suppress these display entities independently for each resource
+ * and visual profile.
  */
 @Mixin(ElementHolder.class)
 public abstract class FarmerDelightVirtualElementVisibilityMixin {
@@ -26,7 +25,7 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void farmersdelightpatch$hideModelsWithoutPack(
+    private void farmersdelightpatch$filterModelsByVisualProfile(
             ServerGamePacketListenerImpl listener,
             CallbackInfoReturnable<Boolean> cir
     ) {
@@ -44,8 +43,9 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
             return;
         }
 
-        if (ClientVisualProfileProvider.getVisualProfile(listener.getPlayer())
-                != ClientVisualProfileProvider.VisualProfile.POLYMER_PACK) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(listener.getPlayer());
+        boolean defaultValue = profile == VisualProfile.POLYMER_PACK;
+        if (!VisualResourceConfig.isBlockModelEnabled(key, profile, defaultValue)) {
             cir.setReturnValue(false);
         }
     }

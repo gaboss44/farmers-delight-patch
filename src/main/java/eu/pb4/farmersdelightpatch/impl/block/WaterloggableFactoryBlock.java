@@ -5,6 +5,8 @@ import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
@@ -14,6 +16,8 @@ import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.BarrierBlock;
@@ -62,11 +66,28 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        boolean waterlogged = state.getFluidState().is(FluidTags.WATER);
-        if (ClientVisualProfileProvider.usesPolymerPack(context)) {
-            return waterlogged ? waterloggedClientState : clientState;
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        if (profile == VisualProfile.NATIVE) {
+            return state;
         }
-        return waterlogged ? waterloggedVanillaState : vanillaState;
+
+        Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        boolean waterlogged = state.getFluidState().is(FluidTags.WATER);
+        boolean pack = profile == VisualProfile.POLYMER_PACK;
+        boolean modelEnabled = VisualResourceConfig.isBlockModelEnabled(id, profile, pack);
+
+        BlockState base;
+        if (pack && modelEnabled) {
+            base = waterlogged ? waterloggedClientState : clientState;
+        } else {
+            base = waterlogged ? waterloggedVanillaState : vanillaState;
+        }
+        return VisualResourceConfig.blockReplacement(id, profile, state, base);
+    }
+
+    @Override
+    public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
+        return getPolymerBlockState(state, context);
     }
 
     @Override

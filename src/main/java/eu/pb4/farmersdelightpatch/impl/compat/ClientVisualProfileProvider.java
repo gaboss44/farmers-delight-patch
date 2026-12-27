@@ -186,6 +186,7 @@ public final class ClientVisualProfileProvider {
 
     public enum VisualProfile {
         VANILLA,
-        POLYMER_PACK
+        POLYMER_PACK,
+        NATIVE
     }
 }

@@ -1,6 +1,8 @@
 package eu.pb4.farmersdelightpatch.impl;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.config.VisualConfigCommand;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
@@ -14,6 +16,7 @@ import eu.pb4.polymer.resourcepack.extras.api.format.item.model.ItemModel;
 import eu.pb4.polymer.resourcepack.extras.api.format.item.property.bool.BooleanProperty;
 import eu.pb4.polymer.resourcepack.extras.api.format.item.special.SpecialModel;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -27,6 +30,14 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        VisualResourceConfig.initialize();
+        VisualConfigCommand.register();
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
+            if (success && !VisualConfigCommand.reloadAndRefresh(server)) {
+                LOGGER.warn("The data pack reload succeeded, but the visual config was invalid; previous visual rules remain active.");
+            }
+        });
+
         ClientVisualProfileProvider.register();
 
         PolymerNetworking.registerCommonVersioned(

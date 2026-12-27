@@ -1,0 +1,375 @@
+package eu.pb4.farmersdelightpatch.impl.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Server-owned, per-resource visual delivery rules.
+ *
+ * The live snapshot is immutable and replaced only after the whole file has
+ * parsed and validated successfully. Packet callbacks can therefore read it
+ * without locks while an administrator reloads the file.
+ */
+public final class VisualResourceConfig {
+    private static final Logger LOGGER = LoggerFactory.getLogger("farmers-delight-polymer-patch");
+    private static final Path CONFIG_FILE = FabricLoader.getInstance().getConfigDir()
+            .resolve("farmers-delight-polymer-patch.json");
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final Object RELOAD_LOCK = new Object();
+
+    private static final String DEFAULT_CONFIG = """
+            {
+              "schema_version": 1,
+              "items": {
+                "farmersdelight:wild_tomatoes": {
+                  "vanilla": {
+                    "replacement": "minecraft:azure_bluet",
+                    "display_name": "Wild Tomatoes"
+                  },
+                  "polymer_pack": {
+                    "replacement": "minecraft:trial_key"
+                  }
+                }
+              },
+              "blocks": {
+                "farmersdelight:wild_tomatoes": {
+                  "vanilla": {
+                    "replacement": "minecraft:azure_bluet",
+                    "model_enabled": false
+                  },
+                  "polymer_pack": {
+                    "model_enabled": true
+                  }
+                }
+              },
+              "entities": {},
+              "particles": {
+                "farmersdelight:star": {
+                  "vanilla": {
+                    "replacement": "minecraft:firework"
+                  },
+                  "polymer_pack": {
+                    "replacement": "minecraft:firework"
+                  }
+                }
+              }
+            }
+            """;
+
+    private static volatile Snapshot active = Snapshot.empty();
+
+    private VisualResourceConfig() {
+    }
+
+    /** Creates the first config file and loads its initial snapshot. */
+    public static boolean initialize() {
+        return reload();
+    }
+
+    /**
+     * Loads and validates the complete config. A bad edit never replaces the
+     * currently active snapshot.
+     */
+    public static boolean reload() {
+        synchronized (RELOAD_LOCK) {
+            try {
+                Files.createDirectories(CONFIG_FILE.getParent());
+                if (Files.notExists(CONFIG_FILE)) {
+                    Files.writeString(CONFIG_FILE, DEFAULT_CONFIG, StandardCharsets.UTF_8);
+                    LOGGER.info("Created visual delivery config at {}", CONFIG_FILE);
+                }
+
+                JsonElement parsed;
+                try (Reader reader = Files.newBufferedReader(CONFIG_FILE, StandardCharsets.UTF_8)) {
+                    parsed = JsonParser.parseReader(reader);
+                }
+
+                if (parsed == null || !parsed.isJsonObject()) {
+                    throw new IllegalArgumentException("The config root must be a JSON object");
+                }
+
+                Snapshot candidate = parse(parsed.getAsJsonObject());
+                active = candidate;
+                LOGGER.info("Loaded visual delivery config: {} item, {} block, {} entity and {} particle rules from {}",
+                        candidate.items().size(), candidate.blocks().size(), candidate.entities().size(),
+                        candidate.particles().size(), CONFIG_FILE);
+                return true;
+            } catch (Exception exception) {
+                LOGGER.error("Could not reload visual delivery config at {}. The previous settings remain active.",
+                        CONFIG_FILE, exception);
+                return false;
+            }
+        }
+    }
+
+    public static Path getConfigFile() {
+        return CONFIG_FILE;
+    }
+
+    public static int getRuleCount() {
+        Snapshot snapshot = active;
+        return snapshot.items().size() + snapshot.blocks().size()
+                + snapshot.entities().size() + snapshot.particles().size();
+    }
+
+    public static Item itemReplacement(Identifier resourceId, VisualProfile profile, Item fallback) {
+        String targetId = replacement(Kind.ITEM, resourceId, profile);
+        if (targetId == null) {
+            return fallback;
+        }
+
+        Item target = BuiltInRegistries.ITEM.getValue(Identifier.parse(targetId));
+        return target == null || target == Items.AIR ? fallback : target;
+    }
+
+    public static Identifier itemModel(Identifier resourceId, VisualProfile profile) {
+        String model = value(Kind.ITEM, resourceId, profile, Field.MODEL);
+        return model == null ? null : Identifier.tryParse(model);
+    }
+
+    public static String itemDisplayName(Identifier resourceId, VisualProfile profile) {
+        return value(Kind.ITEM, resourceId, profile, Field.DISPLAY_NAME);
+    }
+
+    public static BlockState blockReplacement(Identifier resourceId, VisualProfile profile,
+                                              BlockState originalState, BlockState fallbackState) {
+        String targetId = replacement(Kind.BLOCK, resourceId, profile);
+        if (targetId == null) {
+            return fallbackState;
+        }
+
+        Block target = BuiltInRegistries.BLOCK.getValue(Identifier.parse(targetId));
+        if (target == null) {
+            return fallbackState;
+        }
+
+        return target.defaultBlockState().withPropertiesOf(originalState);
+    }
+
+    public static boolean isBlockModelEnabled(Identifier resourceId, VisualProfile profile, boolean defaultValue) {
+        ProfileRule rule = findRule(Kind.BLOCK, resourceId, profile);
+        return rule == null || rule.modelEnabled() == null ? defaultValue : rule.modelEnabled();
+    }
+
+    public static EntityType<?> entityReplacement(Identifier resourceId, VisualProfile profile,
+                                                  EntityType<?> fallback) {
+        String targetId = replacement(Kind.ENTITY, resourceId, profile);
+        if (targetId == null) {
+            return fallback;
+        }
+
+        EntityType<?> target = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(targetId));
+        return target == null ? fallback : target;
+    }
+
+    public static ParticleOptions particleReplacement(Identifier resourceId, VisualProfile profile,
+                                                       ParticleOptions fallback) {
+        String targetId = replacement(Kind.PARTICLE, resourceId, profile);
+        if (targetId == null) {
+            return fallback;
+        }
+
+        ParticleType<?> target = BuiltInRegistries.PARTICLE_TYPE.getValue(Identifier.parse(targetId));
+        return target instanceof ParticleOptions options ? options : fallback;
+    }
+
+    private static String replacement(Kind kind, Identifier resourceId, VisualProfile profile) {
+        return value(kind, resourceId, profile, Field.REPLACEMENT);
+    }
+
+    private static String value(Kind kind, Identifier resourceId, VisualProfile profile, Field field) {
+        ProfileRule rule = findRule(kind, resourceId, profile);
+        if (rule == null) {
+            return null;
+        }
+
+        return switch (field) {
+            case REPLACEMENT -> rule.replacement();
+            case MODEL -> rule.model();
+            case DISPLAY_NAME -> rule.displayName();
+        };
+    }
+
+    private static ProfileRule findRule(Kind kind, Identifier resourceId, VisualProfile profile) {
+        if (resourceId == null || profile == null) {
+            return null;
+        }
+
+        Snapshot snapshot = active;
+        Map<String, ResourceRule> category = switch (kind) {
+            case ITEM -> snapshot.items();
+            case BLOCK -> snapshot.blocks();
+            case ENTITY -> snapshot.entities();
+            case PARTICLE -> snapshot.particles();
+        };
+
+        ResourceRule rule = category.get(resourceId.toString());
+        return rule == null ? null : rule.profiles().get(profile);
+    }
+
+    private static Snapshot parse(JsonObject root) {
+        JsonElement versionElement = root.get("schema_version");
+        if (versionElement == null || !versionElement.isJsonPrimitive()
+                || !versionElement.getAsJsonPrimitive().isNumber()) {
+            throw new IllegalArgumentException("Missing numeric schema_version");
+        }
+
+        int version = versionElement.getAsInt();
+        if (version != 1) {
+            throw new IllegalArgumentException("Unsupported schema_version " + version + "; expected 1");
+        }
+
+        return new Snapshot(
+                readCategory(root, "items"),
+                readCategory(root, "blocks"),
+                readCategory(root, "entities"),
+                readCategory(root, "particles")
+        );
+    }
+
+    private static Map<String, ResourceRule> readCategory(JsonObject root, String categoryName) {
+        JsonElement categoryElement = root.get(categoryName);
+        if (categoryElement == null) {
+            return Map.of();
+        }
+        if (!categoryElement.isJsonObject()) {
+            throw new IllegalArgumentException("'" + categoryName + "' must be a JSON object");
+        }
+
+        Map<String, ResourceRule> rules = new HashMap<>();
+        for (Map.Entry<String, JsonElement> entry : categoryElement.getAsJsonObject().entrySet()) {
+            Identifier resourceId = Identifier.tryParse(entry.getKey());
+            if (resourceId == null) {
+                throw new IllegalArgumentException("Invalid resource identifier in " + categoryName + ": " + entry.getKey());
+            }
+            if (!entry.getValue().isJsonObject()) {
+                throw new IllegalArgumentException("Rule for " + entry.getKey() + " must be a JSON object");
+            }
+
+            Map<VisualProfile, ProfileRule> profiles = new EnumMap<>(VisualProfile.class);
+            for (Map.Entry<String, JsonElement> profileEntry : entry.getValue().getAsJsonObject().entrySet()) {
+                VisualProfile profile = parseProfile(profileEntry.getKey());
+                if (!profileEntry.getValue().isJsonObject()) {
+                    throw new IllegalArgumentException("Profile '" + profileEntry.getKey() + "' for "
+                            + entry.getKey() + " must be a JSON object");
+                }
+
+                JsonObject profileJson = profileEntry.getValue().getAsJsonObject();
+                String replacement = optionalString(profileJson, "replacement");
+                String model = optionalString(profileJson, "model");
+                String displayName = optionalString(profileJson, "display_name");
+                Boolean modelEnabled = optionalBoolean(profileJson, "model_enabled");
+
+                validateIdentifier(replacement, "replacement", entry.getKey());
+                validateIdentifier(model, "model", entry.getKey());
+                if (replacement != null && profile != VisualProfile.NATIVE
+                        && !"minecraft".equals(Identifier.parse(replacement).getNamespace())) {
+                    throw new IllegalArgumentException("Profile '" + profileEntry.getKey()
+                            + "' must use a minecraft: replacement for " + entry.getKey()
+                            + "; only the reserved native profile may target modded registry entries");
+                }
+                if (displayName != null && (displayName.isBlank() || displayName.length() > 256)) {
+                    throw new IllegalArgumentException("display_name for " + entry.getKey()
+                            + " must contain between 1 and 256 characters");
+                }
+
+                profiles.put(profile, new ProfileRule(replacement, model, displayName, modelEnabled));
+            }
+
+            rules.put(entry.getKey(), new ResourceRule(Map.copyOf(profiles)));
+        }
+
+        return Map.copyOf(rules);
+    }
+
+    private static VisualProfile parseProfile(String name) {
+        return switch (name) {
+            case "vanilla" -> VisualProfile.VANILLA;
+            case "polymer_pack" -> VisualProfile.POLYMER_PACK;
+            case "native" -> VisualProfile.NATIVE;
+            default -> throw new IllegalArgumentException("Unknown visual profile '" + name
+                    + "'; use vanilla, polymer_pack or native");
+        };
+    }
+
+    private static void validateIdentifier(String value, String field, String resourceId) {
+        if (value != null && Identifier.tryParse(value) == null) {
+            throw new IllegalArgumentException("Invalid " + field + " identifier '" + value
+                    + "' in rule " + resourceId);
+        }
+    }
+
+    private static String optionalString(JsonObject object, String key) {
+        JsonElement element = object.get(key);
+        if (element == null || element.isJsonNull()) {
+            return null;
+        }
+        if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
+            throw new IllegalArgumentException("'" + key + "' must be a string");
+        }
+        return element.getAsString();
+    }
+
+    private static Boolean optionalBoolean(JsonObject object, String key) {
+        JsonElement element = object.get(key);
+        if (element == null || element.isJsonNull()) {
+            return null;
+        }
+        if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isBoolean()) {
+            throw new IllegalArgumentException("'" + key + "' must be a boolean");
+        }
+        return element.getAsBoolean();
+    }
+
+    private enum Kind {
+        ITEM,
+        BLOCK,
+        ENTITY,
+        PARTICLE
+    }
+
+    private enum Field {
+        REPLACEMENT,
+        MODEL,
+        DISPLAY_NAME
+    }
+
+    private record ProfileRule(String replacement, String model, String displayName, Boolean modelEnabled) {
+    }
+
+    private record ResourceRule(Map<VisualProfile, ProfileRule> profiles) {
+    }
+
+    private record Snapshot(Map<String, ResourceRule> items,
+                            Map<String, ResourceRule> blocks,
+                            Map<String, ResourceRule> entities,
+                            Map<String, ResourceRule> particles) {
+        private static Snapshot empty() {
+            return new Snapshot(Map.of(), Map.of(), Map.of(), Map.of());
+        }
+    }
+}

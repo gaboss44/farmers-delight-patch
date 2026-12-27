@@ -1,16 +1,20 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -30,16 +34,15 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
     public static MapPolymerBlock ofPaneBlock(Block block) {
         var map = new IdentityHashMap<BlockState, BlockState>();
 
-
         for (var state : block.getStateDefinition().getPossibleStates()) {
             map.put(state, PolymerBlockResourceUtils.requestEmpty(BlockModelType.getBars(state.getValue(CrossCollisionBlock.WATERLOGGED), state.getValue(CrossCollisionBlock.NORTH), state.getValue(CrossCollisionBlock.SOUTH), state.getValue(CrossCollisionBlock.WEST), state.getValue(CrossCollisionBlock.EAST))));
         }
 
         return new MapPolymerBlock(map, BlockStateModel::longRange);
     }
+
     public static MapPolymerBlock ofFenceLike(Block block) {
         var map = new IdentityHashMap<BlockState, BlockState>();
-
 
         for (var state : block.getStateDefinition().getPossibleStates()) {
             var waterlogged = state.getValue(CrossCollisionBlock.WATERLOGGED);
@@ -67,10 +70,23 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
 
     @Override
     public BlockState getPolymerBlockState(BlockState blockState, PacketContext packetContext) {
-        if (!ClientVisualProfileProvider.usesPolymerPack(packetContext)) {
-            return Blocks.OAK_FENCE.defaultBlockState().withPropertiesOf(blockState);
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
+        if (profile == VisualProfile.NATIVE) {
+            return blockState;
         }
-        return map.get(blockState);
+
+        Identifier id = BuiltInRegistries.BLOCK.getKey(blockState.getBlock());
+        boolean pack = profile == VisualProfile.POLYMER_PACK;
+        BlockState fallback = Blocks.OAK_FENCE.defaultBlockState().withPropertiesOf(blockState);
+        BlockState selected = pack && VisualResourceConfig.isBlockModelEnabled(id, profile, true)
+                ? map.getOrDefault(blockState, fallback)
+                : fallback;
+        return VisualResourceConfig.blockReplacement(id, profile, blockState, selected);
+    }
+
+    @Override
+    public BlockState getPolymerBreakEventBlockState(BlockState blockState, PacketContext packetContext) {
+        return getPolymerBlockState(blockState, packetContext);
     }
 
     @Override

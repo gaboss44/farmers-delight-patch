@@ -5,6 +5,7 @@ import eu.pb4.factorytools.api.block.model.SignModel;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.farmersdelightpatch.impl.block.*;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.farmersdelightpatch.impl.compat.VanillaSoundFallbacks;
 import eu.pb4.farmersdelightpatch.impl.item.PolyBaseItem;
 import eu.pb4.farmersdelightpatch.impl.item.PolySkilletItem;
@@ -24,9 +25,11 @@ import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
 import eu.pb4.polymer.virtualentity.api.BlockWithElementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
@@ -35,12 +38,13 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.consume_effects.ConsumeEffect;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -80,6 +84,8 @@ public class RegUtilsMixin {
 
         if (name.equals("canvas_rug")) {
             polymerBlock = BaseFactoryBlock.BOTTOM_TRAPDOOR;
+        } else if (name.equals("wild_tomatoes")) {
+            polymerBlock = BaseFactoryBlock.SAPLING.withVanillaState(Blocks.AZURE_BLUET.defaultBlockState());
         } else if (block instanceof CuttingBoardBlock) {
             polymerBlock = BaseFactoryBlock.BOTTOM_TRAPDOOR.withModel(CuttingBoardModel::new);
         } else if (block instanceof SkilletBlock) {
@@ -89,7 +95,7 @@ public class RegUtilsMixin {
                     .withModel(StoveModel::new).withTick(true);
         } else if (block instanceof RopeBlock) {
             polymerBlock = BaseFactoryBlock.VINE;
-        }else if (block instanceof FenceGateBlock) {
+        } else if (block instanceof FenceGateBlock) {
             polymerBlock = PolymerFenceGateBlock.INSTANCE;
         } else if (block instanceof CrossCollisionBlock) {
             polymerBlock = MapPolymerBlock.ofFenceLike(block);
@@ -124,12 +130,15 @@ public class RegUtilsMixin {
         PolymerBlock.registerOverlay(block, polymerBlock);
         BlockWithElementHolder.registerOverlay(block, polymerBlock);
         BlockStateModelManager.addBlock(FarmersDelight.id(name), block);
-
     }
 
     @Inject(method = "regEntity", at = @At("RETURN"))
     private static void onEntityTypeRegistered(ResourceKey<EntityType<?>> key, Supplier<?> supplier, CallbackInfoReturnable<Supplier<EntityType<?>>> cir) {
-        PolymerEntityUtils.registerOverlay(cir.getReturnValue().get(), (e) -> (context) -> EntityTypes.SNOWBALL);
+        EntityType<?> entityType = cir.getReturnValue().get();
+        Identifier resourceId = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
+        PolymerEntityUtils.registerOverlay(entityType,
+                entity -> context -> VisualResourceConfig.entityReplacement(
+                        resourceId, ClientVisualProfileProvider.getVisualProfile(context), EntityTypes.SNOWBALL));
     }
 
     @Inject(method = "regEffect", at = @At("RETURN"))
@@ -167,16 +176,18 @@ public class RegUtilsMixin {
     }
 
     @Inject(method = "regConsumeEffectType", at = @At("RETURN"))
-    private static void onConsumeEffectRegistered(String name, Supplier<ConsumeEffect.Type<?>> supplier, CallbackInfoReturnable<Supplier<ConsumeEffect.Type<?>>> cir) {
+    private static void onConsumeEffectTypeRegistered(String name, Supplier<ConsumeEffect.Type<?>> supplier, CallbackInfoReturnable<Supplier<ConsumeEffect.Type<?>>> cir) {
         PolymerConsumeEffect.registerConsumeEffect(cir.getReturnValue().get());
     }
 
     @Inject(method = "regParticle", at = @At("RETURN"))
     private static void onParticleRegistered(String name, Supplier<ParticleType<?>> supplier, CallbackInfoReturnable<Supplier<ParticleType<?>>> cir) {
-        PolymerParticleType.setOverlay(cir.getReturnValue().get(), switch (name) {
-            case "star" -> (_, _) -> ParticleTypes.FIREWORK;
-            case null, default -> (_, _) -> ParticleTypes.POOF;
-        });
+        ParticleType<?> particleType = cir.getReturnValue().get();
+        Identifier resourceId = BuiltInRegistries.PARTICLE_TYPE.getKey(particleType);
+        ParticleOptions fallback = name.equals("star") ? ParticleTypes.FIREWORK : ParticleTypes.POOF;
+        PolymerParticleType.setOverlay(particleType, (options, context) ->
+                VisualResourceConfig.particleReplacement(
+                        resourceId, ClientVisualProfileProvider.getVisualProfile(context), fallback));
     }
 
     @Inject(method = "regTab", at = @At("HEAD"), cancellable = true)

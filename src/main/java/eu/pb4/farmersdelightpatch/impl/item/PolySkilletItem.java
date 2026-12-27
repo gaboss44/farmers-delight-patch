@@ -1,34 +1,37 @@
 package eu.pb4.farmersdelightpatch.impl.item;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import it.unimi.dsi.fastutil.booleans.BooleanList;
 import net.minecraft.core.HolderLookup;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
-import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
-
-import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomModelData;
+import vectorwing.farmersdelight.common.registry.ModDataComponents;
+
+import java.util.List;
 
 public record PolySkilletItem() implements PolymerItem {
+    private static final Identifier ID = Identifier.fromNamespaceAndPath("farmersdelight", "skillet");
 
-    private boolean usesPolymerPack(PacketContext context) {
+    private boolean usesPolymerPack(net.fabricmc.fabric.api.networking.v1.context.PacketContext context) {
         ServerPlayer player = PolymerCommonUtils.getPlayer(context);
         return player != null
-                && ClientVisualProfileProvider.getVisualProfile(player)
-                == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK;
+                && ClientVisualProfileProvider.getVisualProfile(player) == VisualProfile.POLYMER_PACK;
     }
 
     @Override
-    public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack, PacketContext context,
+    public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack,
+                                           net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
                                            HolderLookup.Provider lookup) {
         if (!usesPolymerPack(context)) {
             return;
@@ -45,17 +48,43 @@ public record PolySkilletItem() implements PolymerItem {
     }
 
     @Override
-    public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context,
-                                         HolderLookup.Provider lookup) {
-        ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
-        if (!usesPolymerPack(context) && !out.has(DataComponents.CUSTOM_NAME)) {
-            out.set(DataComponents.ITEM_NAME, Component.literal("Skillet"));
-        }
-        return out;
+    public Item getPolymerItem(ItemStack itemStack,
+                               net.fabricmc.fabric.api.networking.v1.context.PacketContext packetContext) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
+        Item fallback = switch (profile) {
+            case POLYMER_PACK -> Items.TRIAL_KEY;
+            case NATIVE -> Items.IRON_INGOT;
+            case VANILLA -> Items.IRON_INGOT;
+        };
+        return VisualResourceConfig.itemReplacement(ID, profile, fallback);
     }
 
     @Override
-    public Item getPolymerItem(ItemStack itemStack, PacketContext packetContext) {
-        return usesPolymerPack(packetContext) ? Items.TRIAL_KEY : Items.IRON_INGOT;
+    public Identifier getPolymerItemModel(ItemStack stack,
+                                          net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
+                                          HolderLookup.Provider lookup) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        if (profile == VisualProfile.VANILLA) {
+            return null;
+        }
+        Identifier configuredModel = VisualResourceConfig.itemModel(ID, profile);
+        return configuredModel != null ? configuredModel : PolymerItem.super.getPolymerItemModel(stack, context, lookup);
+    }
+
+    @Override
+    public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType,
+                                         net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
+                                         HolderLookup.Provider lookup) {
+        ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
+        if (!out.has(DataComponents.CUSTOM_NAME)) {
+            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+            String configuredName = VisualResourceConfig.itemDisplayName(ID, profile);
+            if (configuredName != null) {
+                out.set(DataComponents.ITEM_NAME, Component.literal(configuredName));
+            } else if (profile == VisualProfile.VANILLA) {
+                out.set(DataComponents.ITEM_NAME, Component.literal("Skillet"));
+            }
+        }
+        return out;
     }
 }

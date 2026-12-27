@@ -5,6 +5,8 @@ import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
@@ -14,6 +16,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,7 +52,22 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        return ClientVisualProfileProvider.usesPolymerPack(context) ? clientState : vanillaState;
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        if (profile == VisualProfile.NATIVE) {
+            return state;
+        }
+
+        Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        boolean pack = profile == VisualProfile.POLYMER_PACK;
+        boolean modelEnabled = VisualResourceConfig.isBlockModelEnabled(id, profile, pack);
+        BlockState base = pack && modelEnabled ? clientState : vanillaState;
+        return VisualResourceConfig.blockReplacement(id, profile, state, base);
+    }
+
+    @Override
+    public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
+        // Break particles must use the same client-safe state as the visible block.
+        return getPolymerBlockState(state, context);
     }
 
     @Override
