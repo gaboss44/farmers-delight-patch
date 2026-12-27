@@ -7,6 +7,7 @@ import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import it.unimi.dsi.fastutil.booleans.BooleanList;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -50,12 +51,21 @@ public record PolySkilletItem() implements PolymerItem {
     @Override
     public Item getPolymerItem(ItemStack itemStack,
                                net.fabricmc.fabric.api.networking.v1.context.PacketContext packetContext) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(packetContext)) {
+            Item nativeItem = BuiltInRegistries.ITEM.getValue(ID);
+            return nativeItem != null ? nativeItem : Items.TRIAL_KEY;
+        }
+
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
         Item fallback = switch (profile) {
-            case POLYMER_PACK, NATIVE -> Items.TRIAL_KEY;
+            case POLYMER_PACK, LOCAL_ASSETS -> Items.TRIAL_KEY;
+            case NATIVE -> {
+                Item nativeItem = BuiltInRegistries.ITEM.getValue(ID);
+                yield nativeItem != null ? nativeItem : Items.TRIAL_KEY;
+            }
             case VANILLA -> Items.IRON_INGOT;
         };
-        if (profile == VisualProfile.NATIVE) {
+        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
             return fallback;
         }
         return VisualResourceConfig.itemReplacement(ID, profile, fallback);
@@ -66,10 +76,11 @@ public record PolySkilletItem() implements PolymerItem {
                                           net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
                                           HolderLookup.Provider lookup) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-        if (profile == VisualProfile.VANILLA) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
+                || profile == VisualProfile.VANILLA || profile == VisualProfile.NATIVE) {
             return null;
         }
-        if (profile == VisualProfile.NATIVE) {
+        if (profile == VisualProfile.LOCAL_ASSETS) {
             Identifier nativeModel = stack.get(DataComponents.ITEM_MODEL);
             return nativeModel != null ? nativeModel : ID;
         }
@@ -83,7 +94,8 @@ public record PolySkilletItem() implements PolymerItem {
                                          HolderLookup.Provider lookup) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
-        if (profile == VisualProfile.NATIVE) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
+                || profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
             return out;
         }
         if (!out.has(DataComponents.CUSTOM_NAME)) {
