@@ -19,6 +19,7 @@ sourceSets {
         }
         resources {
             setSrcDirs(['src/main/resources'])
+            srcDir(layout.buildDirectory.dir('generated/nativeModelBridges'))
         }
     }
 }
@@ -36,6 +37,73 @@ dependencies {
     implementation('maven.modrinth:farmers-delight-refabricated:26.4-3.6.32') {
         exclude(group: 'net.fabricmc')
     }
+}
+
+// The server patch uses Polymer's ResourcePackExtras bridge for block models:
+ // farmersdelight:-/block/<model> -> assets/farmersdelight/items/-/block/<model>.json.
+ // Ship the same tiny vanilla item-model wrappers in the optional companion so
+ // ItemDisplay entities can render Farmer's Delight block models from the local mod
+ // assets without requiring the server resource pack or Polymer on the client.
+tasks.register('generateNativeModelBridges') {
+    group = 'build'
+    description = 'Generates local item-model bridges for Farmer\'s Delight block models.'
+    def outputDir = layout.buildDirectory.dir('generated/nativeModelBridges')
+    outputs.dir(outputDir)
+    inputs.files(configurations.runtimeClasspath)
+
+    doLast {
+        def fdArtifact = configurations.runtimeClasspath.resolvedConfiguration.resolvedArtifacts.find {
+            it.moduleVersion.id.name.toLowerCase().contains('farmers-delight-refabricated')
+        }?.file
+
+        if (fdArtifact == null || !fdArtifact.isFile()) {
+            throw new GradleException('Could not locate the Farmer\'s Delight Refabricated client dependency to generate native model bridges.')
+        }
+
+        def destination = outputDir.get().asFile
+        project.delete(destination)
+        destination.mkdirs()
+
+        def bridgeCount = 0
+        def zip = new java.util.zip.ZipFile(fdArtifact)
+        try {
+            def entries = zip.entries()
+            while (entries.hasMoreElements()) {
+                def entry = entries.nextElement()
+                def prefix = 'assets/farmersdelight/models/block/'
+                if (entry.isDirectory() || !entry.name.startsWith(prefix) || !entry.name.endsWith('.json')) {
+                    continue
+                }
+
+                def modelPath = entry.name.substring(prefix.length(), entry.name.length() - '.json'.length())
+                def target = new File(destination, "assets/farmersdelight/items/-/block/${modelPath}.json")
+                target.parentFile.mkdirs()
+                target.setText(
+                        """{
+  "model": {
+    "type": "minecraft:model",
+    "model": "farmersdelight:block/${modelPath}"
+  }
+}
+""",
+                        'UTF-8'
+                )
+                bridgeCount++
+            }
+        } finally {
+            zip.close()
+        }
+
+        if (bridgeCount == 0) {
+            throw new GradleException('No Farmer\'s Delight block models were found; native model bridges were not generated.')
+        }
+
+        logger.lifecycle("Generated ${bridgeCount} local Farmer's Delight block-model bridges.")
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn(tasks.named('generateNativeModelBridges'))
 }
 
 // This module must stay Polymer-free. Compilation itself catches accidental
