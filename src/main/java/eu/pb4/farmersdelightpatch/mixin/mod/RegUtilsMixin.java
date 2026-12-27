@@ -5,6 +5,7 @@ import eu.pb4.factorytools.api.block.model.SignModel;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.farmersdelightpatch.impl.block.*;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.farmersdelightpatch.impl.compat.VanillaSoundFallbacks;
 import eu.pb4.farmersdelightpatch.impl.item.PolyBaseItem;
@@ -136,8 +137,15 @@ public class RegUtilsMixin {
         EntityType<?> entityType = cir.getReturnValue().get();
         Identifier resourceId = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
         PolymerEntityUtils.registerOverlay(entityType,
-                entity -> context -> VisualResourceConfig.entityReplacement(
-                        resourceId, ClientVisualProfileProvider.getVisualProfile(context), EntityTypes.SNOWBALL));
+                entity -> context -> {
+                    VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+                    if (profile == VisualProfile.NATIVE) {
+                        // Keep entity packet IDs vanilla-safe. The native-assets
+                        // profile does not attempt raw entity-registry passthrough.
+                        return EntityTypes.SNOWBALL;
+                    }
+                    return VisualResourceConfig.entityReplacement(resourceId, profile, EntityTypes.SNOWBALL);
+                });
     }
 
     @Inject(method = "regEffect", at = @At("RETURN"))
@@ -154,7 +162,7 @@ public class RegUtilsMixin {
     private static void onSoundEventRegistered(String name, Supplier<SoundEvent> supplier, CallbackInfoReturnable<Supplier<SoundEvent>> cir) {
         var sound = cir.getReturnValue().get();
         PolymerSyncedObject.setSyncedObject(BuiltInRegistries.SOUND_EVENT, sound,
-                (original, context) -> ClientVisualProfileProvider.usesPolymerPack(context)
+                (original, context) -> ClientVisualProfileProvider.getVisualProfile(context) == VisualProfile.POLYMER_PACK
                         ? original
                         : VanillaSoundFallbacks.get(name));
     }
@@ -184,9 +192,14 @@ public class RegUtilsMixin {
         ParticleType<?> particleType = cir.getReturnValue().get();
         Identifier resourceId = BuiltInRegistries.PARTICLE_TYPE.getKey(particleType);
         ParticleOptions fallback = name.equals("star") ? ParticleTypes.FIREWORK : ParticleTypes.POOF;
-        PolymerParticleType.setOverlay(particleType, (options, context) ->
-                VisualResourceConfig.particleReplacement(
-                        resourceId, ClientVisualProfileProvider.getVisualProfile(context), fallback));
+        PolymerParticleType.setOverlay(particleType, (options, context) -> {
+            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+            if (profile == VisualProfile.NATIVE) {
+                // Particles are registry-backed too; keep this packet vanilla-safe.
+                return fallback;
+            }
+            return VisualResourceConfig.particleReplacement(resourceId, profile, fallback);
+        });
     }
 
     @Inject(method = "regTab", at = @At("HEAD"), cancellable = true)
