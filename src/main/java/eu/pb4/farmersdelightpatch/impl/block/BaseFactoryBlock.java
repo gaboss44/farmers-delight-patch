@@ -54,7 +54,7 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         if (profile == VisualProfile.NATIVE) {
-            return state;
+            return vanillaState.withPropertiesOf(state);
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
