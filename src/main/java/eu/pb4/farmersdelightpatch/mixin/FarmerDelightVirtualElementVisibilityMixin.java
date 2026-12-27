@@ -44,6 +44,13 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
         }
 
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(listener.getPlayer());
+        if (profile == VisualProfile.NATIVE) {
+            // The companion ships item-model bridges for Farmer's Delight block
+            // models. Always show these virtual models and never let the server
+            // visual config suppress or replace the native-assets presentation.
+            return;
+        }
+
         boolean defaultValue = profile == VisualProfile.POLYMER_PACK;
         if (!VisualResourceConfig.isBlockModelEnabled(key, profile, defaultValue)) {
             cir.setReturnValue(false);
