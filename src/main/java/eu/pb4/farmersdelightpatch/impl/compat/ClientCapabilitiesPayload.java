@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
  * client artifact has no compile-time or runtime dependency on Polymer.
  */
 public record ClientCapabilitiesPayload(
+        int protocolVersion,
         String farmersDelightVersion,
         String patchVersion,
         String registryFingerprint
@@ -24,11 +25,13 @@ public record ClientCapabilitiesPayload(
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientCapabilitiesPayload> CODEC =
             StreamCodec.of(
                     (buffer, payload) -> {
+                        buffer.writeVarInt(payload.protocolVersion());
                         buffer.writeUtf(payload.farmersDelightVersion(), 64);
                         buffer.writeUtf(payload.patchVersion(), 64);
                         buffer.writeUtf(payload.registryFingerprint(), 128);
                     },
                     buffer -> new ClientCapabilitiesPayload(
+                            buffer.readVarInt(),
                             buffer.readUtf(64),
                             buffer.readUtf(64),
                             buffer.readUtf(128)
