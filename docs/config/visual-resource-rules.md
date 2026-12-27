@@ -30,7 +30,7 @@ Each resource can contain profile rules:
 
 The `native` profile is a **native-assets visual profile**, not raw registry passthrough. For safety, the server still sends vanilla registry entries: item stacks use a vanilla carrier item with the original Farmer's Delight `ITEM_MODEL`, and placed blocks use vanilla-safe block states plus virtual item displays. The companion bundles the small item-model bridge assets needed to render Farmer's Delight block models. The server does not send modded item, block, entity, sound, or particle registry IDs to this profile.
 
-The visual config is deliberately ignored for `native`. A compatible client always uses the assets from its installed Farmer's Delight version; entries under a `native` config key do not override that presentation.
+The visual replacement fields (`replacement`, `model`, `display_name` and `model_enabled`) are deliberately ignored for `native`. A compatible client always uses the assets from its installed Farmer's Delight version. The `properties` object is still read for server-side interaction policy; for example, `blocks.<id>.native.properties.mining` selects how mining is handled for a native client. `LOCAL_ASSETS` clients use the same interaction properties as `native`.
 
 The `replacement` identifier for `vanilla` and `polymer_pack` must use the `minecraft:` namespace. This prevents the server from accidentally sending a Farmer's Delight registry identifier to a vanilla client.
 
