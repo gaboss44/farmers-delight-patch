@@ -3,7 +3,7 @@
   "id": "farmers-delight-patch-client",
   "version": "${version}",
   "name": "Farmer's Delight Patch (Client Companion)",
-  "description": "Optional client-side capability reporter for Farmer's Delight Polymer Patch. Does not depend on Polymer.",
+  "description": "Optional capability reporter and local model bridges for Farmer's Delight Polymer Patch. Does not depend on Polymer.",
   "authors": ["Patbox", "GalaxyCraft contributors"],
   "license": "LGPLv3",
   "environment": "client",
