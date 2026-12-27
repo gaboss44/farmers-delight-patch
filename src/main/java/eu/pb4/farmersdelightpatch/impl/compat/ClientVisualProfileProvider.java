@@ -17,11 +17,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /**
- * Tracks the detailed response to Polymer's main server resource pack.
- *
- * Polymer's public hasMainPack API intentionally exposes a boolean. That boolean
- * becomes true for ACCEPTED and DOWNLOADED as well as SUCCESSFULLY_LOADED, so it
- * cannot alone be used to decide whether custom assets are available to a player.
+ * Resolves visual delivery per player and checks registry compatibility at the
+ * granularity required by item stacks and placed blocks.
  */
 public final class ClientVisualProfileProvider {
     private static final ConcurrentMap<UUID, ResourcePackState> RESOURCE_PACK_STATES = new ConcurrentHashMap<>();
@@ -30,10 +27,6 @@ public final class ClientVisualProfileProvider {
     private ClientVisualProfileProvider() {
     }
 
-    /**
-     * Installs lifecycle cleanup for per-player profile state.
-     * Call once from the mod initializer.
-     */
     public static void register() {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             UUID playerId = handler.player.getUUID();
@@ -42,10 +35,6 @@ public final class ClientVisualProfileProvider {
         });
     }
 
-    /**
-     * Records a resource-pack response. This is called by ResourcePackStatusMixin
-     * after Polymer has processed the same packet.
-     */
     public static void onResourcePackResponse(ServerCommonPacketListenerImpl listener,
                                               ServerboundResourcePackPacket packet) {
         if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())) {
@@ -74,18 +63,15 @@ public final class ClientVisualProfileProvider {
             RESOURCE_PACK_STATES.put(playerId, next);
         }
 
-        // A matching client companion takes precedence over pack acceptance.
-        // Compare resolved profiles so a resource-pack transition cannot override
-        // the modded-assets profile.
         if (previousProfile != getVisualProfile(player)) {
             PolymerUtils.reloadLevel(player);
         }
     }
 
     /**
-     * Stores the optional client's claimed mod versions. Exact version matches
-     * enable mod-local asset rendering through vanilla-safe item/block proxies;
-     * raw registry passthrough remains disabled.
+     * Stores the optional client's claimed versions and independent registry
+     * fingerprints. A registry mismatch disables only the corresponding raw
+     * representation; it does not discard the client's local mod assets.
      */
     public static void onClientCapabilities(ServerPlayer player, ClientCapabilitiesPayload payload) {
         if (payload.protocolVersion() != ClientCapabilitiesPayload.PROTOCOL_VERSION) {
@@ -105,32 +91,47 @@ public final class ClientVisualProfileProvider {
                 && !serverPatchVersion.equals("unknown")
                 && serverFarmersDelightVersion.equals(payload.farmersDelightVersion())
                 && serverPatchVersion.equals(payload.patchVersion());
-        String serverRegistryFingerprint = RegistryLayoutFingerprint.calculate();
-        boolean registryLayoutMatches = serverRegistryFingerprint.equals(payload.registryFingerprint());
+
+        boolean blockRegistryMatches = RegistryLayoutFingerprint.calculateBlocks()
+                .equals(payload.blockRegistryFingerprint());
+        boolean itemRegistryMatches = RegistryLayoutFingerprint.calculateItems()
+                .equals(payload.itemRegistryFingerprint());
+        boolean dataComponentRegistryMatches = RegistryLayoutFingerprint.calculateDataComponents()
+                .equals(payload.dataComponentRegistryFingerprint());
 
         VisualProfile previousProfile = getVisualProfile(player);
-        CLIENT_CAPABILITIES.put(player.getUUID(), new ClientCapabilityReport(
+        ClientCapabilityReport report = new ClientCapabilityReport(
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
-                payload.registryFingerprint(),
+                payload.blockRegistryFingerprint(),
+                payload.itemRegistryFingerprint(),
+                payload.dataComponentRegistryFingerprint(),
                 versionsMatch,
-                registryLayoutMatches
-        ));
+                blockRegistryMatches,
+                itemRegistryMatches,
+                dataComponentRegistryMatches
+        );
+        CLIENT_CAPABILITIES.put(player.getUUID(), report);
 
         VisualProfile selectedProfile = getVisualProfile(player);
         FarmersDelightPolymerPatch.LOGGER.info(
-                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, registry layout matches: {}, visual profile: {} (modded registry passthrough disabled)",
+                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, block registry matches: {}, item registry matches: {}, data component registry matches: {}, visual profile: {}",
                 player.getGameProfile().name(),
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
                 versionsMatch,
-                registryLayoutMatches,
+                blockRegistryMatches,
+                itemRegistryMatches,
+                dataComponentRegistryMatches,
                 selectedProfile
         );
 
         if (previousProfile != selectedProfile) {
-            // Resend existing chunks using virtual mod assets now that the
-            // optional companion has identified a compatible client.
+            PolymerUtils.reloadLevel(player);
+        } else if (report.hasAnyNativeRegistryCompatibility()) {
+            // A profile can remain LOCAL_ASSETS while one registry category is
+            // native-compatible. Refresh chunks/inventory so that category
+            // switches to its original registry entries immediately.
             PolymerUtils.reloadLevel(player);
         }
     }
@@ -139,19 +140,36 @@ public final class ClientVisualProfileProvider {
         return CLIENT_CAPABILITIES.get(player.getUUID());
     }
 
-    /**
-     * Returns whether the player has the exact Farmer's Delight and companion
-     * versions required by this patch.
-     *
-     * This enables the native-assets visual profile, not raw registry
-     * passthrough. Items and placed-block models are still transmitted using
-     * vanilla registry entries, so the Registry Sync Manipulator's server-only
-     * ordering does not need to match the client. The registry fingerprint is
-     * retained as a diagnostic for any future raw-registry integration.
-     */
     public static boolean hasMatchingNativeClientCandidate(ServerPlayer player) {
         ClientCapabilityReport report = getClientCapabilityReport(player);
+        return report != null && report.versionsMatchServer() && report.registryLayoutMatchesServer();
+    }
+
+    public static boolean hasMatchingLocalAssetsClientCandidate(ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
         return report != null && report.versionsMatchServer();
+    }
+
+    public static boolean hasNativeBlockCompatibility(ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
+        return report != null && report.versionsMatchServer() && report.blockRegistryMatchesServer();
+    }
+
+    public static boolean hasNativeBlockCompatibility(PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && hasNativeBlockCompatibility(player);
+    }
+
+    public static boolean hasNativeItemCompatibility(ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
+        return report != null && report.versionsMatchServer()
+                && report.itemRegistryMatchesServer()
+                && report.dataComponentRegistryMatchesServer();
+    }
+
+    public static boolean hasNativeItemCompatibility(PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && hasNativeItemCompatibility(player);
     }
 
     private static String getLocalModVersion(String modId) {
@@ -164,27 +182,16 @@ public final class ClientVisualProfileProvider {
         return RESOURCE_PACK_STATES.getOrDefault(player.getUUID(), ResourcePackState.NOT_REQUESTED);
     }
 
-    /**
-     * Resolve profiles in strict priority order:
-     * 1. Exact companion versions: use local Farmer's Delight assets with
-     *    vanilla-safe Polymer representations.
-     * 2. No compatible companion, but Polymer's pack fully loaded: use the
-     *    server-generated Polymer assets.
-     * 3. Otherwise: use the configured vanilla representation.
-     *
-     * The native-assets profile never sends modded registry IDs.
-     */
     public static VisualProfile getVisualProfile(ServerPlayer player) {
         if (hasMatchingNativeClientCandidate(player)) {
             return VisualProfile.NATIVE;
         }
+        if (hasMatchingLocalAssetsClientCandidate(player)) {
+            return VisualProfile.LOCAL_ASSETS;
+        }
         return toVisualProfile(getResourcePackState(player));
     }
 
-    /**
-     * Resolves the profile for a Polymer packet callback. Missing packet/player
-     * context always resolves to the vanilla-safe representation.
-     */
     public static VisualProfile getVisualProfile(PacketContext context) {
         ServerPlayer player = PolymerCommonUtils.getPlayer(context);
         return player == null ? VisualProfile.VANILLA : getVisualProfile(player);
@@ -201,10 +208,25 @@ public final class ClientVisualProfileProvider {
     public record ClientCapabilityReport(
             String farmersDelightVersion,
             String patchVersion,
-            String registryFingerprint,
+            String blockRegistryFingerprint,
+            String itemRegistryFingerprint,
+            String dataComponentRegistryFingerprint,
             boolean versionsMatchServer,
-            boolean registryLayoutMatchesServer
+            boolean blockRegistryMatchesServer,
+            boolean itemRegistryMatchesServer,
+            boolean dataComponentRegistryMatchesServer
     ) {
+        public boolean registryLayoutMatchesServer() {
+            return blockRegistryMatchesServer
+                    && itemRegistryMatchesServer
+                    && dataComponentRegistryMatchesServer;
+        }
+
+        public boolean hasAnyNativeRegistryCompatibility() {
+            return versionsMatchServer
+                    && (blockRegistryMatchesServer
+                    || (itemRegistryMatchesServer && dataComponentRegistryMatchesServer));
+        }
     }
 
     public enum ResourcePackState {
@@ -219,6 +241,7 @@ public final class ClientVisualProfileProvider {
     public enum VisualProfile {
         VANILLA,
         POLYMER_PACK,
+        LOCAL_ASSETS,
         NATIVE
     }
 }
