@@ -64,7 +64,7 @@ The inspected Polymer implementation stores resource-pack state as a boolean per
 
 Consequently `hasMainPack` can become true before the pack has been applied. It is not sufficient evidence for a profile that depends on custom textures/models being available.
 
-**Implemented approach:** `ClientVisualProfileProvider` tracks the exact `ServerboundResourcePackPacket.Action` for Polymer's main pack UUID. The Polymer-pack profile is usable only after `SUCCESSFULLY_LOADED`; `ACCEPTED` and `DOWNLOADED` remain pending. Decline/failure/discard returns non-companion clients to the configured vanilla fallback. A version-matched companion profile has priority over every pack status.
+**Implemented approach:** the patch tracks the exact `ServerboundResourcePackPacket.Action` for Polymer's main pack UUID in both login phases. `ResourcePackConfigurationStatusMixin` captures AutoHost's configuration-phase response using `ServerConfigurationPacketListenerImpl.playerProfile().id()` because no `ServerPlayer` exists yet; `ResourcePackStatusMixin` continues to handle packs re-sent during play. The state is keyed by player UUID and retained through the transition into play. The Polymer-pack profile is usable only after `SUCCESSFULLY_LOADED`; `ACCEPTED` and `DOWNLOADED` remain pending. Decline/failure/discard selects VANILLA. A version-matched companion profile has priority over every pack status.
 
 Relevant Polymer source:
 - `PolymerResourcePackUtils.java`
@@ -110,7 +110,7 @@ Relevant patch source:
 ## Current implementation status
 
 1. A per-player resolver uses exact Farmer's Delight and companion versions plus independent block, item, and data-component registry fingerprints. The profile is NATIVE only when all required registries match; a version-matched but partially incompatible client uses LOCAL_ASSETS for the proxy categories.
-2. The resource-pack handler tracks exact response actions and refreshes a player's world when their effective profile changes.
+2. Resource-pack actions are tracked during both AutoHost's configuration-phase delivery and later play-phase re-sends. The state is stored by profile UUID, survives configuration-to-play transition, and refreshes the initial world when the player joins with a successfully loaded pack.
 3. Items use the original mod item when both item and data-component registry IDs match. Otherwise, LOCAL_ASSETS uses a vanilla carrier with the local Farmer's Delight `ITEM_MODEL`; POLYMER_PACK uses the generated server pack and its config rules; VANILLA uses configured fallback items.
 4. Placed blocks use original mod states when block registry IDs match and the block has no block entity. Other blocks use vanilla-safe states plus viewer-gated virtual models.
 5. Sounds, particles, and entity types use vanilla registry replacements outside the Polymer-pack profile. Modded registry passthrough remains disabled.
@@ -125,7 +125,7 @@ The patch registers a Fabric versioned payload (without adding Polymer to the cl
 - Fields: exact Farmer's Delight version, exact client companion version, and independent SHA-256 fingerprints for the block, item, and data-component registries. Each fingerprint includes the selected namespace's entry identifiers and numeric registry IDs; unrelated namespaces are ignored unless they shift a relevant ID.
 - The client sends only when the server advertises support for the payload channel through Fabric networking.
 - The server compares both versions with its own loaded mod versions and compares each registry independently. `ClientCapabilityReport` stores the per-category results so an item-registry mismatch does not unnecessarily disable native block states.
-- The server emits an INFO diagnostic showing version equality, registry-layout equality, and the selected visual profile.
+- The server emits INFO diagnostics for configuration/play resource-pack responses, the retained main-pack state at join, and the selected visual profile.
 - The report is removed on disconnect.
 
 This is an explicit report from the optional companion; it is not an attempt to infer mod presence from a generic client connection. It does not send a full mod list. The companion remains Polymer-free and generates 425 local item-model bridge assets from the Farmer's Delight dependency during its build.
