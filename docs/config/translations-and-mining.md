@@ -49,17 +49,17 @@ Each item, block, entity or particle entry has this structure:
 }
 ```
 
-The top-level `default_locale` is used when the player's locale is not present. Resolution order is: exact player locale, another configured locale with the same language (for example `es_es` for `es_pe`), `default_locale`, then the entry's `default`. For the shared Polymer resource pack, the generator creates a complete dictionary for every locale configured anywhere in the file and writes the default value for any missing entry in those locales.
+The top-level `default_locale` is used when the player's locale is not present. The optional `language_fallbacks` map selects the preferred regional locale for each language (for example `"es": "es_es"` for `es_pe`, or `"pt": "pt_br"` for `pt_pt`). Resolution order is: exact player locale, configured language fallback, matching `default_locale`, another available locale with the same language, then the entry's `default`. The bundled dictionary contains the locale files published by Farmer's Delight 26.4; newly added locales are automatically merged into the server config. The shared Polymer resource pack generates a complete dictionary for every locale configured anywhere in the file and fills missing entries with the resolved fallback.
 
 The same text-entry structure is used for achievement `title` and `description` under an advancement identifier such as `farmersdelight:main/root`.
 
 Supported `send_to` values:
-- `vanilla`: literal per-stack item names and literal title/description components in advancement packets.
+- `vanilla`: literal per-stack item names (including block-item names) and literal title/description components in advancement packets. Entity and particle dictionary entries cannot target this transport; vanilla has no generic language-dictionary packet for them.
 - `polymer_pack`: generated language JSON inside the Polymer resource pack.
 - `native`: the optional companion when registry compatibility is exact.
 - `local_assets`: the companion when its local assets are available but raw registry passthrough is not safe.
 
-The bundled translation file includes all 96 upstream item-name keys, 135 active block-name keys (the obsolete `hay_bed` language key is excluded), the registered rotten-tomato entity key, the three registered Farmer's Delight particle identifiers, and title/description pairs for all 21 visible Farmer's Delight advancements. It includes upstream values for 11 locales: English, Spanish (Spain and Mexico), German, French, Japanese, Portuguese (Brazil), Russian, Simplified Chinese, Italian and Korean. Entries missing from a particular locale fall back to the configured default. Other locales can be added directly to each `locales` object.
+The bundled translation file includes all 96 upstream item-name keys, 135 active block-name keys (the obsolete `hay_bed` language key is excluded), the registered rotten-tomato entity key, all three registered Farmer's Delight particle identifiers, and title/description pairs for all 21 visible Farmer's Delight advancements. Locale values are copied from the original 26.4 language JSON files wherever those keys exist; missing source translations are left to the configured fallback rather than invented. New entries and locale keys are merged additively when the server creates or reloads the translation config.
 
 ## Protocol limits and vanilla names
 
@@ -67,7 +67,7 @@ A vanilla client cannot receive an arbitrary server-side language dictionary. Co
 - Vanilla clients can display localized Farmer's Delight item names because the server writes a literal `ITEM_NAME` data component into the placeholder stack.
 - Vanilla clients can display localized Farmer's Delight advancement titles and descriptions because the server sends literal components for those advancements.
 - Block, entity and particle language entries are applied through the Polymer pack or client companion. A packless vanilla client has no general protocol field for those original mod-resource names.
-- Original `minecraft:` item and block registry entries are not translation resources for this patch. Translation resource IDs must use the `farmersdelight` namespace, and vanilla component translation keys are reserved. Placeholder states keep their ordinary vanilla names instead of receiving Farmer's Delight overrides.
+- Original `minecraft:` item and block registry entries are not translation resources for this patch. Translation resource IDs must use the `farmersdelight` namespace, and the key validator accepts only `item.farmersdelight.*`, `block.farmersdelight.*`, `entity.farmersdelight.*`, `particle.farmersdelight.*` and `advancements.farmersdelight.*` for their matching categories. Vanilla component keys cannot be configured or replaced. Placeholder states keep their ordinary vanilla names unless an explicit Farmer's Delight item/block-item translation is sent as a literal item name.
 
 ## Reload behavior
 
