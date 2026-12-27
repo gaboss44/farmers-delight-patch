@@ -11,11 +11,11 @@ The existing Polymer implementation remains under `src/main/java` and its resour
 
 Both artifacts register the same Fabric custom payload identifier using `PayloadTypeRegistry.serverboundPlay()` (the Minecraft 26.4 API name; 1.21.x used `playC2S()`). The client sends only when the connected server advertises that channel (`ClientPlayNetworking.canSend`). The payload includes a protocol version, Farmer's Delight version, client companion version and a strict built-in registry fingerprint.
 
-The server validates the protocol before recording capability reports. A match remains diagnostic only: it does not bypass Polymer or activate native client passthrough.
+The server validates the protocol and exact Farmer's Delight/companion versions before selecting a profile. A version match selects the native-assets profile even when the full registry fingerprint differs: this profile uses vanilla carrier items, vanilla-safe block states, and local item-model assets rather than sending modded registry IDs. The registry fingerprint remains diagnostic; raw modded registry passthrough stays disabled. Without a compatible report, a successfully loaded Polymer pack selects `POLYMER_PACK`; otherwise the player receives the configured `VANILLA` profile.
 
 ## Why the client does not need Polymer
 
-Polymer is responsible for server-side representation and resource-pack machinery. The client companion only reports client capability information over Fabric's standard networking API. Its Gradle verification task rejects Polymer artifacts in compile/runtime configurations, and because its source set is limited to the three protocol/client classes it cannot accidentally compile server Polymer integration classes.
+Polymer is responsible for server-side representation and resource-pack machinery. The client companion reports client capability information over Fabric's standard networking API and bundles generated item-model bridge JSON for Farmer's Delight block models. Those bridges let vanilla `ItemDisplay` entities render the locally installed block models for compatible clients without a server resource pack. Its Gradle verification task rejects Polymer artifacts in compile/runtime configurations, and its source set remains limited to the protocol/client classes; Polymer is still not a client dependency.
 
 ## Farmer's Delight cooking-pot menu crash
 
