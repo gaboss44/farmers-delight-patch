@@ -16,9 +16,11 @@ A reload is atomic. If the JSON is malformed, a resource identifier is invalid, 
 Each registry object is configured separately under one of four maps:
 
 - `items`: item replacement, item model identifier and display name.
-- `blocks`: fallback block state and whether the FactoryTools/Polymer virtual model is sent.
+- `blocks`: fallback block state, whether the FactoryTools/Polymer virtual model is sent, and interaction properties such as mining authority.
 - `entities`: client-side entity type used by Polymer for that server entity.
 - `particles`: client-side particle type used by Polymer. Particle fallbacks must be simple built-in particle options such as `minecraft:poof` or `minecraft:firework`.
+
+Every profile rule may contain a `properties` object. It is namespaced by resource category and is the extension point for additional per-object behavior. The server validates known properties when loading the complete file; unknown category-specific properties remain available to other patch modules through the typed properties accessor. For blocks, `properties.mining` is currently supported.
 
 Each resource can contain profile rules:
 
@@ -71,6 +73,33 @@ The following is the same profile strategy in a minimal form. Omit `model` for P
   "particles": {}
 }
 ```
+
+## Block mining properties
+
+A block profile may define:
+
+```json
+{
+  "replacement": "minecraft:oak_planks",
+  "properties": {
+    "mining": {
+      "mode": "auto",
+      "progress_tolerance": 0.000001
+    }
+  }
+}
+```
+
+- `auto` (default): compare `BlockState#getDestroyProgress` for the authoritative server block and the exact state mapped to that player by Polymer's active `BlockMapper`. The comparison uses the current player, held tool, attributes, effects, water and airborne state. If the per-tick progress is equivalent, vanilla client mining is allowed. Otherwise Polymer keeps server-authoritative mining.
+- `server`: always use Polymer's server-authoritative mining path. This is appropriate for virtual models, special tools or representations whose hardness/tool rules differ.
+- `client`: always allow the vanilla client's local mining clock. Use only when the configured representation intentionally has the desired mining behavior. The server still validates the final break, but a mismatched proxy can make its displayed progress faster or slower than the authoritative block.
+- `progress_tolerance`: optional absolute tolerance for comparing the two per-tick progress values; defaults to `0.000001` and is limited to `0..0.01`.
+
+This uses the native Minecraft mining formula rather than transmitting a custom hardness value. A normal block update packet sends a block-state identifier, not a per-position destroy-time field. A vanilla client calculates break time from the local definition of the block it receives, its held tool and player attributes. Therefore an arbitrary numeric break duration cannot be injected into a vanilla client's block state. To choose a vanilla break time, use a replacement whose native hardness/tool rules provide it; `auto` verifies the resulting progress against the server and falls back safely when it differs.
+
+The automatic mode also restores WTHIT's ordinary breaking-progress display whenever client-side mining is safe. WTHIT obtains that display from the local `MultiPlayerGameMode.destroyProgress`; Polymer's server mining deliberately suppresses local prediction, so WTHIT has no local progress to show during that path. Server-authoritative mining remains available for proxies that cannot safely use client prediction.
+
+The `native` profile's visual replacement remains ignored as before, but its `properties` are used for interaction policy. The same `native` mining settings apply to the companion's `LOCAL_ASSETS` profile.
 
 ## Fields
 

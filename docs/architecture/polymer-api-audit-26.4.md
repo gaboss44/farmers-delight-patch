@@ -129,6 +129,25 @@ This is deliberately separate from `PolymerBlock#getPolymerBreakEventBlockState`
 
 The pack build logs whether all ten source textures were found and all stage models were prepared. A successful build still needs a live `POLYMER_PACK` client test to confirm the overlays render correctly through all ten stages.
 
+### Native vs. server-authoritative mining and WTHIT
+
+Polymer's `PolymerBlock#handleMiningOnServer` defaults to `true`. For every overlay block this makes Polymer enforce server-side mining: it temporarily applies a negative `BLOCK_BREAK_SPEED` to suppress the client's local `MultiPlayerGameMode.destroyProgress`, calculates progress on the server, and publishes `BREAKING_PROGRESS_UPDATE` events. FactoryTools listens to that event to render its virtual `VirtualDestroyStage` overlay.
+
+That behavior explains three symptoms from one cause:
+- The client can show a brief predicted crack stage before the server's mining-prevention attribute arrives.
+- The native local crack stage then stops; if FactoryTools' virtual stage model/texture fails, the overlay changes to the missing-model/texture appearance.
+- WTHIT's vanilla breaking-progress provider reads the client-side `MultiPlayerGameMode.destroyProgress`, so it reports zero while Polymer has disabled local prediction.
+
+The patch's `PolymerSafeBreakParticles#handleMiningOnServer` now supports per-resource/per-profile policies. The default `auto` mode asks the player's active `BlockMapper` for the exact state sent to that client, then compares the server and client states' `getDestroyProgress(player, level, pos)` values using the current tool, attributes and environment. If the values match within tolerance, it leaves mining to vanilla client/server flow. If they differ, it preserves Polymer's server-authoritative path. `server` and explicit `client` modes are also configurable. This avoids replacing all mining with client prediction and avoids relying on the virtual crack texture for simple, behavior-equivalent proxies.
+
+The native protocol does not carry an arbitrary per-position destroy-time value. It carries the block state; each vanilla client calculates break progress from its local block definition and current player/tool state. A chosen vanilla replacement therefore determines the client-side break behavior. `auto` validates whether that behavior agrees with the server rather than assuming a configured block name is sufficient.
+
+Relevant source:
+- Polymer `PolymerBlock#handleMiningOnServer` and `PolymerBlockUtils#shouldMineServerSide`
+- Polymer `ServerPlayerGameModeMixin`
+- WTHIT `MultiPlayerGameModeMixin` and `BreakProgressProvider`
+- Minecraft `BlockState#getDestroyProgress`
+
 ### Placement sound prediction
 
 Polymer's `isIgnoringBlockInteractionPlaySoundExceptedEntity` hook deliberately opts the actor back into the server's block-interaction sound. The old `PolyBaseItem` implementation returned true for every Farmer's Delight `BlockItem`, including profiles where the client receives a real placeable `BlockItem` and predicts the placement sound. It now checks the item Polymer actually gives that client: placeable block-item representations use the normal vanilla exclusion, while inert carriers such as `minecraft:trial_key` retain the server sound because the client cannot predict a placement sound from them. Fence-gate sounds use the same rule based on the block state actually sent to that player.

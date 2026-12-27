@@ -3,10 +3,14 @@ package eu.pb4.farmersdelightpatch.impl.block;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
+import eu.pb4.polymer.core.api.block.BlockMapper;
 import eu.pb4.polymer.core.api.block.PolymerBlock;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -18,6 +22,48 @@ import net.minecraft.world.level.block.state.BlockState;
  * viewers, including the player whose client already predicted the break.</p>
  */
 public interface PolymerSafeBreakParticles extends PolymerBlock {
+    /**
+     * Use vanilla's client-side mining clock only when the exact block state
+     * delivered through this player's current Polymer mapper produces the same
+     * per-tick destroy progress as the authoritative server block.
+     *
+     * <p>This restores the native crack overlay and WTHIT's progress reporting
+     * for safe proxy states (for example, Farmer's Delight crates represented
+     * by oak planks), while retaining server-side mining for mismatched proxies.
+     */
+    @Override
+    default boolean handleMiningOnServer(ItemStack tool, BlockState serverState, BlockPos pos, ServerPlayer player) {
+        Identifier id = BuiltInRegistries.BLOCK.getKey(serverState.getBlock());
+        VisualResourceConfig.MiningSettings settings = VisualResourceConfig.blockMiningSettings(
+                id, ClientVisualProfileProvider.getVisualProfile(player)
+        );
+
+        return switch (settings.mode()) {
+            case SERVER -> true;
+            case CLIENT -> false;
+            case AUTO -> !hasEquivalentClientMiningProgress(serverState, pos, player, settings.progressTolerance());
+        };
+    }
+
+    private boolean hasEquivalentClientMiningProgress(BlockState serverState, BlockPos pos,
+                                                       ServerPlayer player, float tolerance) {
+        try {
+            var context = player.connection.getPacketContext();
+            BlockState clientState = BlockMapper.getFrom(player).toClientSideState(serverState, context);
+            if (clientState == null) {
+                return false;
+            }
+
+            float serverProgress = serverState.getDestroyProgress(player, player.level(), pos);
+            float clientProgress = clientState.getDestroyProgress(player, player.level(), pos);
+            return Float.isFinite(serverProgress) && Float.isFinite(clientProgress)
+                    && Math.abs(serverProgress - clientProgress) <= tolerance;
+        } catch (Throwable exception) {
+            // A custom mapper or a resource with unusual state behavior must
+            // not disable Polymer's safe server-authoritative mining fallback.
+            return false;
+        }
+    }
     @Override
     default BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);

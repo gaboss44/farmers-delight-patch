@@ -83,6 +83,32 @@
       "polymer_pack": {
         "model_enabled": true
       }
+    },
+    "farmersdelight:beetroot_crate": {
+      "vanilla": {
+        "replacement": "minecraft:oak_planks",
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "polymer_pack": {
+        "replacement": "minecraft:oak_planks",
+        "model_enabled": false,
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      },
+      "native": {
+        "properties": {
+          "mining": {
+            "mode": "auto"
+          }
+        }
+      }
     }
   },
   "entities": {},

@@ -127,6 +127,32 @@ public final class VisualResourceConfig {
                   "polymer_pack": {
                     "model_enabled": true
                   }
+                },
+                "farmersdelight:beetroot_crate": {
+                  "vanilla": {
+                    "replacement": "minecraft:oak_planks",
+                    "properties": {
+                      "mining": {
+                        "mode": "auto"
+                      }
+                    }
+                  },
+                  "polymer_pack": {
+                    "replacement": "minecraft:oak_planks",
+                    "model_enabled": false,
+                    "properties": {
+                      "mining": {
+                        "mode": "auto"
+                      }
+                    }
+                  },
+                  "native": {
+                    "properties": {
+                      "mining": {
+                        "mode": "auto"
+                      }
+                    }
+                  }
                 }
               },
               "entities": {},
@@ -233,6 +259,36 @@ public final class VisualResourceConfig {
         return target.defaultBlockState().withPropertiesOf(originalState);
     }
 
+    /**
+     * Returns a defensive copy of the extensible, per-resource/per-profile
+     * properties object. Resource-specific consumers validate and interpret
+     * only the keys they own.
+     */
+    public static JsonObject properties(ResourceKind kind, Identifier resourceId, VisualProfile profile) {
+        ProfileRule rule = findRule(toKind(kind), resourceId, profile);
+        return rule == null ? new JsonObject() : rule.properties().deepCopy();
+    }
+
+    /**
+     * Controls whether a Polymer block delegates crack progression to vanilla
+     * client prediction or keeps Polymer's authoritative server-side mining.
+     */
+    public static MiningSettings blockMiningSettings(Identifier resourceId, VisualProfile profile) {
+        ProfileRule rule = findRule(Kind.BLOCK, resourceId, profile);
+        return rule == null || rule.miningSettings() == null
+                ? MiningSettings.DEFAULT
+                : rule.miningSettings();
+    }
+
+    private static Kind toKind(ResourceKind kind) {
+        return switch (kind) {
+            case ITEM -> Kind.ITEM;
+            case BLOCK -> Kind.BLOCK;
+            case ENTITY -> Kind.ENTITY;
+            case PARTICLE -> Kind.PARTICLE;
+        };
+    }
+
     public static boolean isBlockModelEnabled(Identifier resourceId, VisualProfile profile, boolean defaultValue) {
         ProfileRule rule = findRule(Kind.BLOCK, resourceId, profile);
         return rule == null || rule.modelEnabled() == null ? defaultValue : rule.modelEnabled();
@@ -281,6 +337,9 @@ public final class VisualResourceConfig {
         if (resourceId == null || profile == null) {
             return null;
         }
+        if (profile == VisualProfile.LOCAL_ASSETS) {
+            profile = VisualProfile.NATIVE;
+        }
 
         Snapshot snapshot = active;
         Map<String, ResourceRule> category = switch (kind) {
@@ -323,6 +382,13 @@ public final class VisualResourceConfig {
             throw new IllegalArgumentException("'" + categoryName + "' must be a JSON object");
         }
 
+        Kind kind = switch (categoryName) {
+            case "items" -> Kind.ITEM;
+            case "blocks" -> Kind.BLOCK;
+            case "entities" -> Kind.ENTITY;
+            case "particles" -> Kind.PARTICLE;
+            default -> throw new IllegalArgumentException("Unknown resource category: " + categoryName);
+        };
         Map<String, ResourceRule> rules = new HashMap<>();
         for (Map.Entry<String, JsonElement> entry : categoryElement.getAsJsonObject().entrySet()) {
             Identifier resourceId = Identifier.tryParse(entry.getKey());
@@ -346,6 +412,13 @@ public final class VisualResourceConfig {
                 String model = optionalString(profileJson, "model");
                 String displayName = optionalString(profileJson, "display_name");
                 Boolean modelEnabled = optionalBoolean(profileJson, "model_enabled");
+                JsonObject properties = optionalObject(profileJson, "properties", entry.getKey());
+                MiningSettings miningSettings = kind == Kind.BLOCK
+                        ? parseMiningSettings(properties, entry.getKey(), profileEntry.getKey())
+                        : null;
+                if (kind != Kind.BLOCK && properties.has("mining")) {
+                    throw new IllegalArgumentException("'properties.mining' is only valid for blocks: " + entry.getKey());
+                }
 
                 validateIdentifier(replacement, "replacement", entry.getKey());
                 validateIdentifier(model, "model", entry.getKey());
@@ -360,13 +433,59 @@ public final class VisualResourceConfig {
                             + " must contain between 1 and 256 characters");
                 }
 
-                profiles.put(profile, new ProfileRule(replacement, model, displayName, modelEnabled));
+                profiles.put(profile, new ProfileRule(replacement, model, displayName, modelEnabled,
+                        properties, miningSettings));
             }
 
             rules.put(entry.getKey(), new ResourceRule(Map.copyOf(profiles)));
         }
 
         return Map.copyOf(rules);
+    }
+
+    private static JsonObject optionalObject(JsonObject object, String key, String resourceId) {
+        JsonElement element = object.get(key);
+        if (element == null || element.isJsonNull()) {
+            return new JsonObject();
+        }
+        if (!element.isJsonObject()) {
+            throw new IllegalArgumentException("'" + key + "' for " + resourceId + " must be an object");
+        }
+        return element.getAsJsonObject().deepCopy();
+    }
+
+    private static MiningSettings parseMiningSettings(JsonObject properties, String resourceId, String profileName) {
+        JsonElement miningElement = properties.get("mining");
+        if (miningElement == null || miningElement.isJsonNull()) {
+            return MiningSettings.DEFAULT;
+        }
+        if (!miningElement.isJsonObject()) {
+            throw new IllegalArgumentException("'properties.mining' for " + resourceId + " must be an object");
+        }
+
+        JsonObject mining = miningElement.getAsJsonObject();
+        String modeName = optionalString(mining, "mode");
+        MiningMode mode = modeName == null ? MiningMode.AUTO : switch (modeName) {
+            case "auto" -> MiningMode.AUTO;
+            case "server" -> MiningMode.SERVER;
+            case "client" -> MiningMode.CLIENT;
+            default -> throw new IllegalArgumentException("Unknown mining mode '" + modeName
+                    + "' for " + resourceId + " (" + profileName + "); use auto, server or client");
+        };
+
+        float tolerance = 0.000001f;
+        JsonElement toleranceElement = mining.get("progress_tolerance");
+        if (toleranceElement != null && !toleranceElement.isJsonNull()) {
+            if (!toleranceElement.isJsonPrimitive() || !toleranceElement.getAsJsonPrimitive().isNumber()) {
+                throw new IllegalArgumentException("'progress_tolerance' for " + resourceId + " must be numeric");
+            }
+            tolerance = toleranceElement.getAsFloat();
+            if (!Float.isFinite(tolerance) || tolerance < 0.0f || tolerance > 0.01f) {
+                throw new IllegalArgumentException("'progress_tolerance' for " + resourceId
+                        + " must be between 0 and 0.01");
+            }
+        }
+        return new MiningSettings(mode, tolerance);
     }
 
     private static VisualProfile parseProfile(String name) {
@@ -406,6 +525,23 @@ public final class VisualResourceConfig {
             throw new IllegalArgumentException("'" + key + "' must be a boolean");
         }
         return element.getAsBoolean();
+    }
+
+    public enum ResourceKind {
+        ITEM,
+        BLOCK,
+        ENTITY,
+        PARTICLE
+    }
+
+    public enum MiningMode {
+        AUTO,
+        SERVER,
+        CLIENT
+    }
+
+    public record MiningSettings(MiningMode mode, float progressTolerance) {
+        private static final MiningSettings DEFAULT = new MiningSettings(MiningMode.AUTO, 0.000001f);
     }
 
     private enum Kind {

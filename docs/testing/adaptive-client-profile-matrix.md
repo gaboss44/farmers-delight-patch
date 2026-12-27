@@ -27,6 +27,16 @@ A pack user must not enter `POLYMER_PACK` based only on `ACCEPTED` or `DOWNLOADE
 
 ## Required checks
 
+### 0. Mining authority and native progress
+
+Use a Farmer's Delight beetroot crate whose client representation is configured as `minecraft:oak_planks`.
+
+- Verify the vanilla client keeps its ordinary local crack stages from the first tick; there must be no one-frame switch to a virtual failure-texture overlay.
+- Verify a matching-mod client with a compatible registry layout also uses local crack stages.
+- With WTHIT's breaking-progress option enabled, verify the percentage/progress bar advances while mining this block.
+- Repeat with a proxy whose computed destroy progress differs from the server block (for example, a barrier-like or slower vanilla carrier). The server-authoritative path must remain enabled and the client must not be allowed to break the block early.
+- Change the held tool, haste/mining-fatigue status, underwater state and whether the player is airborne. The automatic comparison must remain per-player/per-tick and never assume one global hardness match.
+
 ### 1. Profile transitions
 
 - Join with a client that declines the pack. The profile stays `VANILLA`.
