@@ -5,11 +5,11 @@ The build is split into two Loom subprojects:
 - `:server` produces `farmers-delight-polymer-patch`. It compiles the existing Polymer implementation, packages generated resource-pack assets, and installs its mixins only in a server environment.
 - `:client` produces `farmers-delight-patch-client`. It compiles only the client capability entrypoint and protocol/fingerprint classes. Its dependencies are Fabric Loader, Fabric API, Minecraft and Farmer's Delight; Polymer is intentionally absent.
 
-The existing server implementation remains under `src/main/java` and `src/main/resources` during this first extraction step. The server subproject explicitly consumes those legacy source roots while excluding the old monolithic Fabric descriptor and client entrypoint. This keeps the established server implementation stable while the client boundary is explicit. New client-only code belongs under `client/src/main/java`; new server-only code should progressively move under `server/src/main/java`.
+The existing Polymer implementation remains under `src/main/java` and its resource-pack assets under `src/main/resources` during this extraction step. The `server` project explicitly consumes those source roots. Shared protocol classes live under `common/src/main/java`; the server compiles them alongside its implementation, while the client compiles only those shared classes plus `client/src/main/java`. Fabric descriptors and mixin metadata are owned by their respective subprojects.
 
 ## Capability protocol
 
-Both artifacts register the same Fabric custom payload identifier using `PayloadTypeRegistry.playC2S()`. The client sends only when the connected server advertises that channel (`ClientPlayNetworking.canSend`). The payload includes a protocol version, Farmer's Delight version, client companion version and a strict built-in registry fingerprint.
+Both artifacts register the same Fabric custom payload identifier using `PayloadTypeRegistry.serverboundPlay()` (the Minecraft 26.4 API name; 1.21.x used `playC2S()`). The client sends only when the connected server advertises that channel (`ClientPlayNetworking.canSend`). The payload includes a protocol version, Farmer's Delight version, client companion version and a strict built-in registry fingerprint.
 
 The server validates the protocol before recording capability reports. A match remains diagnostic only: it does not bypass Polymer or activate native client passthrough.
 
