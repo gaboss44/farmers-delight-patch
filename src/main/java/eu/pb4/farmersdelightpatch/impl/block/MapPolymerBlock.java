@@ -72,7 +72,10 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
     public BlockState getPolymerBlockState(BlockState blockState, PacketContext packetContext) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
         BlockState fallback = Blocks.OAK_FENCE.defaultBlockState().withPropertiesOf(blockState);
-        if (profile == VisualProfile.NATIVE) {
+        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(packetContext) && !blockState.hasBlockEntity()) {
+            return blockState;
+        }
+        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
             return fallback;
         }
 
