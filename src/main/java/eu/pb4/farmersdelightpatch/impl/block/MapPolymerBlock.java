@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
@@ -30,7 +29,7 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
 
-public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockState, BlockPos, BlockModel> modelFunction) implements FactoryBlock, PolymerTexturedBlock, BSMMParticleBlock {
+public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockState, BlockPos, BlockModel> modelFunction) implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
     public static MapPolymerBlock ofPaneBlock(Block block) {
         var map = new IdentityHashMap<BlockState, BlockState>();
 

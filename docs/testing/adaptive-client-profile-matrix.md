@@ -76,6 +76,10 @@ Inspect at least:
 
 For packless clients, verify there are no invisible barrier substitutions and no floating virtual display elements. Check placement, breaking, collision, interaction, waterlogged states, chunk unload/reload, and player movement.
 
+#### Block-breaking particles
+
+With a vanilla client that has no Farmer's Delight or companion mods and declines the Polymer pack, break each representative Farmer's Delight block, including fence/pane and waterlogged variants. The breaking particles must use the same vanilla-safe block representation as the visible block; no missing-texture or missing-item-model particles should appear. Repeat with a successfully loaded Polymer pack and a compatible companion client to verify their profile-specific block appearance is retained.
+
 ### 5. Sounds
 
 Test stove, skillet, cutting board, cooking pot, cabinet, fence gate, food, and rotten tomato sounds. Packless clients should receive the mapped vanilla sound events; pack clients should retain Farmer's Delight sound events.

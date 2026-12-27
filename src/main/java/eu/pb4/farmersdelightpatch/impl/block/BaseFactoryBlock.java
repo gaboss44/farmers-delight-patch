@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
@@ -24,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, boolean tick,
                                BiFunction<BlockState, BlockPos, BlockModel> modelFunction)
-        implements FactoryBlock, PolymerTexturedBlock, BSMMParticleBlock {
+        implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
     public static final BaseFactoryBlock BARRIER = new BaseFactoryBlock(
             Blocks.BARRIER.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(),
             false, BlockStateModel::longRange);

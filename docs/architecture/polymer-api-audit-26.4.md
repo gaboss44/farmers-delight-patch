@@ -107,6 +107,10 @@ Relevant patch source:
 - `CookingPotUi.java`
 - `ResourcePackGenerator.java`
 
+### Profile-aware block-breaking particles
+
+FactoryTools' stock `BSMMParticleBlock` derives its break effect from the block model and emits an item particle. For Farmer's Delight models, that particle can reference a modded item model which a vanilla client without the Farmer's Delight assets cannot resolve. The patch now uses `BlockParticleOption(ParticleTypes.BLOCK, blockState)` instead. Polymer rewrites the embedded block state through its per-recipient block-state packet codec, so the break particle follows the same profile-specific fallback as the block itself: vanilla-safe state for `VANILLA`, generated state for `POLYMER_PACK`, and the appropriate local/native proxy for companion clients. The four FactoryTools block adapters retain the custom break-particle hook but no longer leak model-derived Farmer's Delight item stacks.
+
 ## Current implementation status
 
 1. A per-player resolver uses exact Farmer's Delight and companion versions plus independent block, item, and data-component registry fingerprints. The profile is NATIVE only when all required registries match; a version-matched but partially incompatible client uses LOCAL_ASSETS for the proxy categories.

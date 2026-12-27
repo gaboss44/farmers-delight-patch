@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
@@ -29,7 +28,7 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
                                         BlockState vanillaState, BlockState waterloggedVanillaState,
                                         boolean tick,
                                         BiFunction<BlockState, BlockPos, BlockModel> modelFunction)
-        implements FactoryBlock, PolymerTexturedBlock, BSMMParticleBlock {
+        implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
     private static final BlockState VANILLA_TRAPDOOR = Blocks.OAK_TRAPDOOR.defaultBlockState();
     private static final BlockState VANILLA_WATERLOGGED_TRAPDOOR =
             VANILLA_TRAPDOOR.setValue(TrapDoorBlock.WATERLOGGED, true);
