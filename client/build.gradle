@@ -38,6 +38,30 @@ dependencies {
     }
 }
 
+// This module must stay Polymer-free. Compilation itself catches accidental
+// references; this check also guards future runtime dependencies.
+tasks.register('verifyNoPolymerDependency') {
+    group = 'verification'
+    description = 'Fails if the client artifact acquires a Polymer dependency.'
+    doLast {
+        def polymerArtifacts = configurations
+                .findAll { it.canBeResolved && (it.name.toLowerCase().contains('compileclasspath') || it.name.toLowerCase().contains('runtimeclasspath')) }
+                .collectMany { configuration ->
+                    configuration.resolvedConfiguration.resolvedArtifacts.collect { it.moduleVersion.id.toString() }
+                }
+                .findAll { it.toLowerCase().contains('polymer') }
+                .unique()
+
+        if (!polymerArtifacts.isEmpty()) {
+            throw new GradleException("The client module must not depend on Polymer: ${polymerArtifacts}")
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn(tasks.named('verifyNoPolymerDependency'))
+}
+
 processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') {
