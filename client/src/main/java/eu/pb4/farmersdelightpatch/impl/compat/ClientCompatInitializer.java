@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
  * Client companion entrypoint.
@@ -33,12 +34,13 @@ public final class ClientCompatInitializer implements ClientModInitializer {
                 return;
             }
 
-            String registryFingerprint = RegistryLayoutFingerprint.calculate();
             ClientPlayNetworking.send(new ClientCapabilitiesPayload(
                     ClientCapabilitiesPayload.PROTOCOL_VERSION,
                     farmersDelightVersion,
                     patchVersion,
-                    registryFingerprint
+                    RegistryLayoutFingerprint.calculateBlocks(),
+                    RegistryLayoutFingerprint.calculateItems(),
+                    RegistryLayoutFingerprint.calculateDataComponents()
             ));
         });
     }
