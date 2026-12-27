@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "eu.pb4.farmersdelightpatch.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityMixin",
+    "ServerPlayerEntityMixin",
+    "ResourcePackStatusMixin",
+    "FarmerDelightVirtualElementVisibilityMixin",
+    "mod.CanvasSignBlockMixin",
+    "mod.CommonModBusEventsMixin",
+    "mod.ConfigurationMixin",
+    "mod.CookingPotBlockEntityMixin",
+    "mod.CookingPotBlockMixin",
+    "mod.CuttingBoardBlockEntityMixin",
+    "mod.FDRecipeMixin",
+    "mod.ModBlocksMixin",
+    "mod.RegUtilsMixin",
+    "mod.RottenTomatoItemMixin",
+    "mod.SafetyNetBlockMixin",
+    "mod.SkilledItemMixin",
+    "mod.SkilletBlockEntityMixin",
+    "mod.SkilletBlockMixin",
+    "mod.StoveBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
