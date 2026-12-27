@@ -34,3 +34,8 @@ jobs:
           MODRINTH: ${{ secrets.MODRINTH }}
           CHANGELOG: ${{ github.event.release.body }}
           RELEASE: true
+      - name: Upload Polymer-free client companion to GitHub release
+        if: ${{ github.event_name == 'release' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${GITHUB_REF_NAME}" client/build/libs/farmers-delight-patch-client-*.jar --clobber
