@@ -9,6 +9,7 @@ import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerPlayerConnection;
+import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -157,6 +158,8 @@ public final class ClientVisualProfileProvider {
 
         boolean blockRegistryMatches = RegistryLayoutFingerprint.calculateBlocks()
                 .equals(payload.blockRegistryFingerprint());
+        boolean blockEntityTypeRegistryMatches = RegistryLayoutFingerprint.calculateBlockEntityTypes()
+                .equals(payload.blockEntityTypeRegistryFingerprint());
         boolean itemRegistryMatches = RegistryLayoutFingerprint.calculateItems()
                 .equals(payload.itemRegistryFingerprint());
         boolean dataComponentRegistryMatches = RegistryLayoutFingerprint.calculateDataComponents()
@@ -167,10 +170,12 @@ public final class ClientVisualProfileProvider {
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
                 payload.blockRegistryFingerprint(),
+                payload.blockEntityTypeRegistryFingerprint(),
                 payload.itemRegistryFingerprint(),
                 payload.dataComponentRegistryFingerprint(),
                 versionsMatch,
                 blockRegistryMatches,
+                blockEntityTypeRegistryMatches,
                 itemRegistryMatches,
                 dataComponentRegistryMatches
         );
@@ -178,12 +183,13 @@ public final class ClientVisualProfileProvider {
 
         VisualProfile selectedProfile = getVisualProfile(player);
         FarmersDelightPolymerPatch.LOGGER.info(
-                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, block registry matches: {}, item registry matches: {}, data component registry matches: {}, visual profile: {}",
+                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, block registry matches: {}, block-entity type registry matches: {}, item registry matches: {}, data component registry matches: {}, visual profile: {}",
                 player.getGameProfile().name(),
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
                 versionsMatch,
                 blockRegistryMatches,
+                blockEntityTypeRegistryMatches,
                 itemRegistryMatches,
                 dataComponentRegistryMatches,
                 selectedProfile
@@ -218,6 +224,35 @@ public final class ClientVisualProfileProvider {
     public static boolean hasNativeBlockCompatibility(PacketContext context) {
         ServerPlayer player = PolymerCommonUtils.getPlayer(context);
         return player != null && hasNativeBlockCompatibility(player);
+    }
+
+    /**
+     * Native block-entity passthrough requires matching block, block-entity type,
+     * item and vanilla data-component layouts. Inventory stacks are part of BE packets.
+     */
+    public static boolean hasNativeBlockEntityCompatibility(ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
+        return report != null
+                && report.versionsMatchServer()
+                && report.registryLayoutMatchesServer()
+                && report.blockEntityTypeRegistryMatchesServer();
+    }
+
+    public static boolean hasNativeBlockEntityCompatibility(PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && hasNativeBlockEntityCompatibility(player);
+    }
+
+    /** Selects the native compatibility gate appropriate for this state. */
+    public static boolean hasNativeBlockCompatibility(BlockState state, ServerPlayer player) {
+        return state.hasBlockEntity()
+                ? hasNativeBlockEntityCompatibility(player)
+                : hasNativeBlockCompatibility(player);
+    }
+
+    public static boolean hasNativeBlockCompatibility(BlockState state, PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && hasNativeBlockCompatibility(state, player);
     }
 
     public static boolean hasNativeItemCompatibility(ServerPlayer player) {
@@ -269,10 +304,12 @@ public final class ClientVisualProfileProvider {
             String farmersDelightVersion,
             String patchVersion,
             String blockRegistryFingerprint,
+            String blockEntityTypeRegistryFingerprint,
             String itemRegistryFingerprint,
             String dataComponentRegistryFingerprint,
             boolean versionsMatchServer,
             boolean blockRegistryMatchesServer,
+            boolean blockEntityTypeRegistryMatchesServer,
             boolean itemRegistryMatchesServer,
             boolean dataComponentRegistryMatchesServer
     ) {

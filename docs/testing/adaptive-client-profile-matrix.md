@@ -21,7 +21,7 @@ Use a fresh test world or a copy. Do not use a production world for first packet
 | A | Vanilla 26.4.1 | Declined / absent | `VANILLA` |
 | B | Vanilla 26.4.1 | Accepted, downloading, or not yet successfully loaded | `VANILLA` |
 | C | Vanilla 26.4.1 | Successfully loaded | `POLYMER_PACK` |
-| D | Fabric + same Farmer's Delight and patch versions | Optional pack | Capability report is stored as a native candidate; visual mode still follows pack state |
+| D | Fabric + same Farmer's Delight and patch versions | Optional pack | `NATIVE` for compatible block/item categories; native BE rendering additionally requires matching BE-type, item and data-component fingerprints |
 
 A pack user must not enter `POLYMER_PACK` based only on `ACCEPTED` or `DOWNLOADED`.
 
@@ -96,16 +96,18 @@ For packless clients:
 
 For pack clients, the existing custom SGUI layout should remain unchanged.
 
-## Native-client milestone is separate
+## Native block and block-entity compatibility
 
-The client companion now reports its Farmer's Delight and patch versions through Polymer's negotiated versioned channel. The server stores whether those versions match, but this report does not enable native passthrough. On join, the server logs an INFO line with both reported versions, version equality, and built-in registry-layout fingerprint equality. Confirm that the active visual mode remains `VANILLA` or `POLYMER_PACK` even when both checks match.
+The companion reports exact mod versions and four independent registry fingerprints. Ordinary native block-state passthrough requires a matching Farmer's Delight block registry. Native block-entity passthrough additionally requires matching Farmer's Delight block-entity type IDs and matching item/data-component IDs, because the client renderer reads inventory items from the block-entity update payload. The server returns the original BE type only to a client that passes this stronger check; Polymer continues to suppress the payload for every other viewer.
 
-Do not add a client to a native allowlist until registry parity is tested with:
-- Same Minecraft patch version
-- Same Farmer's Delight Refabricated version
-- Same patch build
-- Same Polymer version
-- A matching client-side registry layout
+With the exact-version companion client, test stove, cutting board and skillet:
+- WTHIT must identify the real Farmer's Delight block, not a campfire or trapdoor proxy.
+- Outline and collision must match the native block shape immediately on placement and after the server block update.
+- Native client renderers must display the stove/grill model and its food items.
+- Insert/remove food, cooking progress, lit-state changes, breaking, chunk unload/reload and reconnect must update without duplicate virtual displays.
+- A client with a deliberately mismatched BE-type/item/component layout must stay on the proxy path and must not receive native BE packets.
+
+Do not treat a successful Gradle build as proof of this runtime path. Record live results separately after testing with a dedicated server and a matching client.
 
 ## Build
 

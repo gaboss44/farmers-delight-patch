@@ -91,7 +91,10 @@ public class RegUtilsMixin {
         } else if (block instanceof SkilletBlock) {
             polymerBlock = WaterloggableFactoryBlock.BOTTOM_TRAPDOOR.withModel(SkilletModel::new);
         } else if (block instanceof StoveBlock) {
-            polymerBlock = BaseFactoryBlock.BARRIER.withVanillaState(Blocks.CAMPFIRE.defaultBlockState())
+            // AbstractStoveBlock is a full-cube BaseEntityBlock. A campfire proxy
+            // has a shorter collision shape and causes client-side outline/movement
+            // corrections. Keep a full-cube carrier for non-native viewers.
+            polymerBlock = BaseFactoryBlock.BARRIER.withVanillaState(Blocks.STONE.defaultBlockState())
                     .withModel(StoveModel::new).withTick(true);
         } else if (block instanceof RopeBlock) {
             polymerBlock = BaseFactoryBlock.VINE;
@@ -155,7 +158,10 @@ public class RegUtilsMixin {
 
     @Inject(method = "regBlockEntity", at = @At("RETURN"))
     private static void onBlockEntityTypeRegistered(String name, Supplier<BlockEntityType<?>> supplier, CallbackInfoReturnable<Supplier<BlockEntityType<?>>> cir) {
-        PolymerBlockUtils.registerBlockEntity(cir.getReturnValue().get());
+        PolymerBlockUtils.registerBlockEntity(cir.getReturnValue().get(),
+                (original, context) -> ClientVisualProfileProvider.hasNativeBlockEntityCompatibility(context)
+                        ? original
+                        : null);
     }
 
     @Inject(method = "regSound", at = @At("RETURN"))

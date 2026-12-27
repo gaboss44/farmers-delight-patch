@@ -44,17 +44,18 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
         }
 
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(listener.getPlayer());
-        boolean nativeBlock = ClientVisualProfileProvider.hasNativeBlockCompatibility(listener.getPlayer())
-                && !blockAttachment.getBlockState().hasBlockEntity();
+        boolean nativeBlock = ClientVisualProfileProvider.hasNativeBlockCompatibility(
+                blockAttachment.getBlockState(), listener.getPlayer());
         if (nativeBlock) {
-            // The client has the original block registry entry and renders its
-            // own Farmer's Delight block model. A virtual overlay would duplicate it.
+            // The client has a verified native block state. For block entities,
+            // the stronger handshake also guarantees the native type and inventory
+            // registries, so its own block-entity renderer can replace this overlay.
             cir.setReturnValue(false);
             return;
         }
         if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
-            // Keep the virtual model for the safe proxy path, including blocks
-            // with block entities whose payload is intentionally not forwarded.
+            // Keep the virtual model whenever the native block or block-entity
+            // registry layout has not been verified for this viewer.
             return;
         }
 

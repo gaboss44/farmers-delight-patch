@@ -37,6 +37,10 @@ public final class RegistryLayoutFingerprint {
         return calculate(BuiltInRegistries.DATA_COMPONENT_TYPE, "minecraft");
     }
 
+    public static String calculateBlockEntityTypes() {
+        return calculate(BuiltInRegistries.BLOCK_ENTITY_TYPE, "farmersdelight");
+    }
+
     private static <T> String calculate(Registry<T> registry, String namespace) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");

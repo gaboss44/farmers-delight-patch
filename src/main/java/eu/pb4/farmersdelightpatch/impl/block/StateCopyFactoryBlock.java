@@ -34,7 +34,7 @@ public record StateCopyFactoryBlock(Block clientBlock, BiFunction<BlockState, Bl
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(context) && !state.hasBlockEntity()) {
+        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(state, context)) {
             return state;
         }
         if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {

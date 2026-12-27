@@ -40,7 +40,8 @@ public final class ClientCompatInitializer implements ClientModInitializer {
                     patchVersion,
                     RegistryLayoutFingerprint.calculateBlocks(),
                     RegistryLayoutFingerprint.calculateItems(),
-                    RegistryLayoutFingerprint.calculateDataComponents()
+                    RegistryLayoutFingerprint.calculateDataComponents(),
+                    RegistryLayoutFingerprint.calculateBlockEntityTypes()
             ));
         });
     }
