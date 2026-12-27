@@ -44,10 +44,17 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
         }
 
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(listener.getPlayer());
-        if (profile == VisualProfile.NATIVE) {
-            // The companion ships item-model bridges for Farmer's Delight block
-            // models. Always show these virtual models and never let the server
-            // visual config suppress or replace the native-assets presentation.
+        boolean nativeBlock = ClientVisualProfileProvider.hasNativeBlockCompatibility(listener.getPlayer())
+                && !blockAttachment.getBlockState().hasBlockEntity();
+        if (nativeBlock) {
+            // The client has the original block registry entry and renders its
+            // own Farmer's Delight block model. A virtual overlay would duplicate it.
+            cir.setReturnValue(false);
+            return;
+        }
+        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
+            // Keep the virtual model for the safe proxy path, including blocks
+            // with block entities whose payload is intentionally not forwarded.
             return;
         }
 
