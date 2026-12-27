@@ -19,7 +19,6 @@ sourceSets {
         }
         resources {
             setSrcDirs(['src/main/resources'])
-            srcDir(layout.buildDirectory.dir('generated/nativeModelBridges'))
         }
     }
 }
@@ -104,6 +103,7 @@ tasks.register('generateNativeModelBridges') {
 
 tasks.named('processResources') {
     dependsOn(tasks.named('generateNativeModelBridges'))
+    from(layout.buildDirectory.dir('generated/nativeModelBridges'))
 }
 
 // This module must stay Polymer-free. Compilation itself catches accidental
