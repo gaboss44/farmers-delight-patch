@@ -42,7 +42,7 @@ Therefore, a runtime branch in `getPolymerItem` or `getPolymerBlockState` is not
 
 **Native-client requirement for the first design:** a client must have Farmer's Delight and the same patch-side Polymer registration/layout available locally. The patch's current Fabric metadata uses a common `main` entrypoint and `environment: "*"`, but we still need a client launch test to confirm initialization and registry ordering on the exact 26.4.1 artifact combination. A client with Farmer's Delight alone must not be assumed compatible.
 
-If that client-side registration cannot be established reliably, ship the vanilla/pack profiles first and defer native passthrough rather than risk registry ID corruption.
+**Implemented resolution:** the active `NATIVE` visual profile is a native-assets profile, not raw registry passthrough. A matching companion report selects it based on exact Farmer's Delight and companion versions, even if this fingerprint differs. The server continues to send vanilla-safe registry objects: a vanilla carrier item with the local `ITEM_MODEL`, vanilla block-state proxies, and vanilla item-display stacks. The companion generates local item-model bridge assets for all Farmer's Delight block models so FactoryTools virtual displays can render them without Polymer or the server pack. The fingerprint remains diagnostic; raw modded registry passthrough stays disabled.
 
 Relevant Polymer source:
 - `PolymerSyncedObject.java`
@@ -92,13 +92,13 @@ Relevant Polymer source:
 
 ### 5. Specific gaps visible in the current patch
 
-- `PolyBaseItem#getPolymerItem` currently returns `Items.TRIAL_KEY` for every Farmer's Delight item. It is not profile-aware.
-- `BaseFactoryBlock#getPolymerBlockState` always returns its fixed `clientState`; it ignores the packet context.
-- Stove visuals use a barrier block plus display elements. A player without the expected pack may see an invisible/poor fallback if those elements are hidden or missing.
+- `PolyBaseItem` and `PolySkilletItem` now select between configured vanilla fallbacks, the generated Polymer-pack presentation, and a native-assets presentation. The native-assets presentation uses a vanilla `Items.TRIAL_KEY` carrier and an `ITEM_MODEL` identifier from the installed Farmer's Delight assets; the original server-side item remains stored in Polymer metadata.
+- `BaseFactoryBlock`, `WaterloggableFactoryBlock`, `StateCopyFactoryBlock`, `MapPolymerBlock`, and `PolymerFenceGateBlock` select vanilla-safe block states for native-assets clients, rather than sending the original modded block state.
+- Stove, cutting-board, skillet, and regular FactoryTools block models are rendered through virtual item displays. The companion bundles 425 local item-model bridge assets, letting those displays resolve Farmer's Delight block models without the server pack.
 - `RegUtilsMixin` registers all Farmer's Delight sound events through `PolymerSoundEvent.registerOverlay(event)`, which keeps the original sound event as the replacement. We need to audit each sound's resource-pack dependency and choose a vanilla fallback for packless clients where one exists.
 - Block-entity types are registered with `PolymerBlockUtils.registerBlockEntity(type)`, whose default replacement is null. Polymer's packet patcher suppresses block-entity data when that replacement is null. This is suitable for clients using a vanilla block substitute, but native-client passthrough would require a profile-aware block-entity replacement and matching client registry support.
 - Farmer's Delight data components are marked as Polymer/server-only by `PolymerComponent.registerDataComponent`. Any raw component pass-through must be capability-gated; otherwise convert or remove the component from the client stack.
-- The current entity overlay constructor always selects `EntityTypes.SNOWBALL`. `PolymerEntity#getPolymerEntityType(PacketContext)` permits a profile-aware choice, subject to the same native registry gate.
+- Mod entity types still use vanilla entity replacements (including `EntityTypes.SNOWBALL` for the generic overlays) in the native-assets profile. This deliberately avoids transmitting modded entity registry IDs.
 - The custom cooking-pot UI and generated SGUI textures need explicit testing without the server pack; do not assume a visually customized UI is automatically a vanilla UI.
 
 Relevant patch source:
@@ -128,18 +128,18 @@ Relevant patch source:
 - Native passthrough is disabled unless the client registry layout has been proven compatible.
 
 
-## Capability report now implemented
+## Capability report and profile selection
 
-The patch now registers a Polymer common, versioned payload:
+The patch registers a Fabric versioned payload (without adding Polymer to the client):
 
 - Identifier: `farmers-delight-polymer-patch:client_capabilities`
-- Protocol version: `2`
-- Fields: exact Farmer's Delight version, exact patch version, and a SHA-256 fingerprint of built-in registry identifiers in raw iteration order.
-- The client sends only when Polymer's negotiated supported version for this channel equals `1`.
-- The server compares both strings with its own loaded mod versions, recalculates the registry-layout fingerprint, and stores a per-player `ClientCapabilityReport`.
-- The server emits an INFO diagnostic showing version equality and registry-layout equality for the joining player.
+- Protocol version: `3`
+- Fields: exact Farmer's Delight version, exact client companion version, and a SHA-256 fingerprint of built-in registry identifiers in raw iteration order.
+- The client sends only when the server advertises support for the payload channel through Fabric networking.
+- The server compares both versions with its own loaded mod versions, recalculates the registry-layout fingerprint, stores a per-player `ClientCapabilityReport`, and selects the native-assets profile on exact version match.
+- The server emits an INFO diagnostic showing version equality, registry-layout equality, and the selected visual profile.
 - The report is removed on disconnect.
 
-This is an explicit report from the companion client component; it is not an attempt to infer mod presence from a generic client connection. It does not send a full mod list.
+This is an explicit report from the optional companion; it is not an attempt to infer mod presence from a generic client connection. It does not send a full mod list. The companion remains Polymer-free and generates 425 local item-model bridge assets from the Farmer's Delight dependency during its build.
 
-**Important:** even when both mod versions and the registry-layout fingerprint match, the report is diagnostic only. It does not enable `NATIVE_MOD`, does not alter the active visual profile, and does not bypass Registry Sync Manipulator. Native passthrough remains disabled pending a client/server packet-level parity test with matching FD, patch, Polymer, and Minecraft versions.
+**Important:** the exact version match selects native local assets, not raw registry passthrough. The registry fingerprint can remain different because the server uses Polymer's global server-only entry ordering and the companion does not load Polymer. The server avoids that mismatch by sending vanilla carrier items and block states. Configured vanilla and Polymer-pack routes remain reserved for clients without an exact capability match.
