@@ -40,7 +40,7 @@ Therefore, a runtime branch in `getPolymerItem` or `getPolymerBlockState` is not
 
 `canSyncRawToClient(PacketContext)` is useful but should not be mistaken for a per-player switch for the Registry Sync Manipulator. In the inspected code it is used by Polymer's registry-holder serialization path, tag filtering, and selected component transformations. The Registry Sync Manipulator's global server-entry filtering does not call it.
 
-**Native-client requirement for the first design:** a client must have Farmer's Delight and the same patch-side Polymer registration/layout available locally. The patch's current Fabric metadata uses a common `main` entrypoint and `environment: "*"`, but we still need a client launch test to confirm initialization and registry ordering on the exact 26.4.1 artifact combination. A client with Farmer's Delight alone must not be assumed compatible.
+**Registry safety boundary:** a client with Farmer's Delight must not receive original modded item/block IDs just because it has the mod. The server marks those registry entries server-only and Polymer RSM globally reorders them. The companion is intentionally Polymer-free, so its fingerprint can differ.
 
 **Implemented resolution:** the active `NATIVE` visual profile is a native-assets profile, not raw registry passthrough. A matching companion report selects it based on exact Farmer's Delight and companion versions, even if this fingerprint differs. The server continues to send vanilla-safe registry objects: a vanilla carrier item with the local `ITEM_MODEL`, vanilla block-state proxies, and vanilla item-display stacks. The companion generates local item-model bridge assets for all Farmer's Delight block models so FactoryTools virtual displays can render them without Polymer or the server pack. The fingerprint remains diagnostic; raw modded registry passthrough stays disabled.
 
@@ -64,7 +64,7 @@ The inspected Polymer implementation stores resource-pack state as a boolean per
 
 Consequently `hasMainPack` can become true before the pack has been applied. It is not sufficient evidence for a profile that depends on custom textures/models being available.
 
-**Required approach:** track the exact `ServerboundResourcePackPacket.Action` for Polymer's main pack UUID with a small, isolated mixin/event. Consider the pack profile usable only after `SUCCESSFULLY_LOADED`. Keep `ACCEPTED` and `DOWNLOADED` in a pending state; reset to fallback on decline/failure/discard. Use Polymer's public status event for refresh notifications, but not as the sole source of the detailed state.
+**Implemented approach:** `ClientVisualProfileProvider` tracks the exact `ServerboundResourcePackPacket.Action` for Polymer's main pack UUID. The Polymer-pack profile is usable only after `SUCCESSFULLY_LOADED`; `ACCEPTED` and `DOWNLOADED` remain pending. Decline/failure/discard returns non-companion clients to the configured vanilla fallback. A version-matched companion profile has priority over every pack status.
 
 Relevant Polymer source:
 - `PolymerResourcePackUtils.java`
@@ -76,13 +76,11 @@ Relevant Polymer source:
 
 The regular block-state replacement receives a `PacketContext`, but `BlockWithElementHolder#createElementHolder` does not receive a player. The resulting `ElementHolder` is associated with a block and maintains a set of watching players. It calls `VirtualElement.startWatching(ServerPlayer, ...)` separately for each watcher and supports predicate-filtered packet sends.
 
-Implications:
-- A profile-aware `getPolymerBlockState` can decide which real client block state is sent.
-- It does not automatically decide whether custom display entities from the block model should spawn.
-- A single element holder must not blindly spawn a custom model for vanilla clients that have no corresponding assets.
-- Item stacks inside display elements still pass through Polymer's item conversion when serialized, but element existence/visibility needs its own explicit policy.
-
-For cutting-board, skillet, and stove models, inspect FactoryTools' model/element implementation before choosing between a profile-aware element, a separate native/vanilla holder, or per-player holder visibility.
+Implications and implementation:
+- A profile-aware `getPolymerBlockState` selects a vanilla-safe state for VANILLA and NATIVE, and Polymer model states for POLYMER_PACK.
+- `FarmerDelightVirtualElementVisibilityMixin` gates display entities per viewer. VANILLA uses the config/default-off route; POLYMER_PACK uses the configured/default-on route; NATIVE always shows local mod models and ignores config.
+- The client companion generates 425 model bridge assets under `assets/farmersdelight/items/-/block/`. These wrappers point at Farmer's Delight's local `block/*.json` models.
+- Item stacks inside displays use `minecraft:trial_key` plus `ITEM_MODEL`, so the packet only references vanilla registry entries even though the rendered model comes from the local mod assets.
 
 Relevant Polymer source:
 - `BlockWithElementHolder.java`
@@ -95,9 +93,9 @@ Relevant Polymer source:
 - `PolyBaseItem` and `PolySkilletItem` now select between configured vanilla fallbacks, the generated Polymer-pack presentation, and a native-assets presentation. The native-assets presentation uses a vanilla `Items.TRIAL_KEY` carrier and an `ITEM_MODEL` identifier from the installed Farmer's Delight assets; the original server-side item remains stored in Polymer metadata.
 - `BaseFactoryBlock`, `WaterloggableFactoryBlock`, `StateCopyFactoryBlock`, `MapPolymerBlock`, and `PolymerFenceGateBlock` select vanilla-safe block states for native-assets clients, rather than sending the original modded block state.
 - Stove, cutting-board, skillet, and regular FactoryTools block models are rendered through virtual item displays. The companion bundles 425 local item-model bridge assets, letting those displays resolve Farmer's Delight block models without the server pack.
-- `RegUtilsMixin` registers all Farmer's Delight sound events through `PolymerSoundEvent.registerOverlay(event)`, which keeps the original sound event as the replacement. We need to audit each sound's resource-pack dependency and choose a vanilla fallback for packless clients where one exists.
-- Block-entity types are registered with `PolymerBlockUtils.registerBlockEntity(type)`, whose default replacement is null. Polymer's packet patcher suppresses block-entity data when that replacement is null. This is suitable for clients using a vanilla block substitute, but native-client passthrough would require a profile-aware block-entity replacement and matching client registry support.
-- Farmer's Delight data components are marked as Polymer/server-only by `PolymerComponent.registerDataComponent`. Any raw component pass-through must be capability-gated; otherwise convert or remove the component from the client stack.
+- `RegUtilsMixin` maps Farmer's Delight sound events to vanilla sound IDs for VANILLA and NATIVE; POLYMER_PACK clients may receive the original IDs when their server pack supplies the sound assets.
+- Block-entity types are registered with `PolymerBlockUtils.registerBlockEntity(type)`, whose default replacement is null. Polymer suppresses block-entity data packets for these types. The native-assets profile intentionally keeps that safe behavior and renders the block through vanilla states plus local virtual models; it is not block-entity passthrough.
+- Farmer's Delight data components are marked as Polymer/server-only by `PolymerComponent.registerDataComponent`. The native-assets profile uses Polymer's stack conversion and does not raw-sync those components. The original server stack is retained in Polymer metadata.
 - Mod entity types still use vanilla entity replacements (including `EntityTypes.SNOWBALL` for the generic overlays) in the native-assets profile. This deliberately avoids transmitting modded entity registry IDs.
 - The custom cooking-pot UI and generated SGUI textures need explicit testing without the server pack; do not assume a visually customized UI is automatically a vanilla UI.
 
@@ -109,24 +107,14 @@ Relevant patch source:
 - `CookingPotUi.java`
 - `ResourcePackGenerator.java`
 
-## Updated implementation order
+## Current implementation status
 
-1. **Keep the compiling upstream baseline.** No gameplay or registry behavior changes until the API assumptions above are tested.
-2. **Implement a per-player profile provider** with conservative states: `UNKNOWN`, `VANILLA`, `PACK_PENDING`, `POLYMER_PACK`, and (only after client registry validation) `NATIVE_MOD`.
-3. **Implement detailed main-pack response tracking** and test accept/download/load/failure/decline/reload transitions.
-4. **Implement packless item, sound, and interface fallbacks** while preserving server-side item identity and interactions.
-5. **Implement block fallbacks**, then separately gate/replace virtual block visuals for each viewer.
-6. **Enable native passthrough only after a client-side registry parity test** proves the patch's local registration/reordering is compatible.
-7. Add multi-client regression coverage: packless vanilla, vanilla with successfully loaded pack, patched Farmer's Delight client, and transition/reconnect cases.
-
-## Acceptance criteria
-
-- A player with no Farmer's Delight mod and no server pack can join and interact without unknown item/component/block-entity/sound IDs causing protocol or client errors.
-- A player with the server pack sees the custom presentation only after the server receives the exact successful-load response.
-- Players with different profiles can stand next to the same Farmer's Delight content without receiving representations intended for another profile.
-- Server-side Farmer's Delight logic, inventories, recipes, block interactions, and persistence remain authoritative and unchanged.
-- Native passthrough is disabled unless the client registry layout has been proven compatible.
-
+1. A per-player resolver uses the strict priority: exact Farmer's Delight and companion version match selects NATIVE; otherwise a successfully loaded Polymer pack selects POLYMER_PACK; all other states select configured VANILLA.
+2. The resource-pack handler tracks exact response actions and refreshes a player's world when their effective profile changes.
+3. Items use vanilla-safe carrier items for both custom-asset profiles. NATIVE uses the local Farmer's Delight `ITEM_MODEL` and bypasses visual config; POLYMER_PACK uses the generated server pack and its config rules; VANILLA uses configured fallback items.
+4. Placed blocks use vanilla-safe states plus viewer-gated virtual models. The NATIVE profile shows locally bridged models independently of visual config.
+5. Sounds, particles, and entity types use vanilla registry replacements outside the Polymer-pack profile. Modded registry passthrough remains disabled.
+6. A multi-client runtime test is still required for packless vanilla, vanilla with a successfully loaded pack, and the exact-version companion client, including item inventory/drop/place, block displays, pack rejection, and reconnect transitions.
 
 ## Capability report and profile selection
 
