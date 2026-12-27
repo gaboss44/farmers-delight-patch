@@ -2,17 +2,20 @@ package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
-import eu.pb4.factorytools.api.block.model.SignModel;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import org.jetbrains.annotations.Nullable;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 import java.util.function.BiFunction;
-import java.util.function.Function;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -31,7 +34,19 @@ public record StateCopyFactoryBlock(Block clientBlock, BiFunction<BlockState, Bl
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        return clientBlock.withPropertiesOf(state);
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        if (profile == VisualProfile.NATIVE) {
+            return state;
+        }
+
+        Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        BlockState fallback = clientBlock.withPropertiesOf(state);
+        return VisualResourceConfig.blockReplacement(id, profile, state, fallback);
+    }
+
+    @Override
+    public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
+        return getPolymerBlockState(state, context);
     }
 
     @Override
