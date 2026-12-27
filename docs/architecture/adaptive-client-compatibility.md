@@ -44,11 +44,13 @@ The exact meaning and lifecycle of Polymer's resource-pack status must be verifi
 
 Avoid scattering profile checks through every registration mixin. Keep registration declarations descriptive and route packet-time decisions through a small set of audited adapters wherever the APIs allow it.
 
-## Important technical gate: registry synchronization
+## Registry synchronization
 
-The existing patch registers Polymer overlays, and Polymer's synced-object/registry-sync machinery can mark objects as server-only. Therefore, simply choosing the original Farmer's Delight object for a client that reports the mod may not work: the object may already be excluded from raw registry synchronization or represented through a Polymer entry.
+The server patch marks every Farmer's Delight entry in a static built-in registry as server-only through Polymer's bundled Registry Sync Manipulator (RSM). The mixin runs at `MappedRegistry.register` and is restricted to registries that are the exact instances exposed by `BuiltInRegistries.REGISTRY`; dynamic world/data registries are deliberately excluded.
 
-Before implementing NATIVE_MOD, inspect the exact Polymer 0.19.1+26.4.1 registry-sync path and test whether a modded client can receive the original registry entries safely. If not, the design must use a supported per-client registry strategy or explicitly document that native clients are not yet supported. Do not bypass registry synchronization with ad-hoc packets.
+This closes gaps left by visual overlays: entries such as menu types, recipe serializers/types, triggers, loot serializers, placement modifiers, and other static registry entries are also excluded from Fabric's registry-sync map. Polymer RSM moves marked entries behind ordinary entries before registry freeze, while Fabric's client remapper assigns local-only entries to the tail when they are absent from the server map. A vanilla client therefore receives no unknown `farmersdelight:*` entries during initial registry synchronization.
+
+The native-assets profile still requires matching Farmer's Delight and companion versions plus the registry-layout fingerprint checks before raw modded packets can be considered safe. This registry-sync filter does not make dynamic data registries or arbitrary modded payloads safe for vanilla clients.
 
 ## Implementation milestones
 
