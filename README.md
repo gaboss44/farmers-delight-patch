@@ -39,3 +39,10 @@ The client build includes a dependency verification task that fails if Polymer b
 - Vanilla client: no patch mod is required.
 
 The client companion is optional. When the mod versions match, the server enables original Farmer's Delight block states only when the block registry IDs match, and original item stacks only when both item and data-component registry IDs match. Any incompatible category keeps the vanilla-safe local-assets proxy path; raw registry IDs are never sent on an unverified layout.
+
+## Resource-pack profiles
+
+- A client with the exact-version companion can use the native profile when its relevant registry IDs match.
+- A client without the companion receives the Polymer-pack presentation only after the Polymer main pack reports `SUCCESSFULLY_LOADED`.
+- A client that declines the pack, fails to load it, or never accepts it stays on the configured vanilla-safe presentation.
+- Polymer AutoHost sends the main pack during the login configuration phase. The server patch records that response by the login profile UUID and carries it into play, rather than requiring a `ServerPlayer` to exist when the response arrives.
