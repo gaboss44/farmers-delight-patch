@@ -52,10 +52,12 @@ public record PolySkilletItem() implements PolymerItem {
                                net.fabricmc.fabric.api.networking.v1.context.PacketContext packetContext) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
         Item fallback = switch (profile) {
-            case POLYMER_PACK -> Items.TRIAL_KEY;
-            case NATIVE -> Items.IRON_INGOT;
+            case POLYMER_PACK, NATIVE -> Items.TRIAL_KEY;
             case VANILLA -> Items.IRON_INGOT;
         };
+        if (profile == VisualProfile.NATIVE) {
+            return fallback;
+        }
         return VisualResourceConfig.itemReplacement(ID, profile, fallback);
     }
 
@@ -67,6 +69,10 @@ public record PolySkilletItem() implements PolymerItem {
         if (profile == VisualProfile.VANILLA) {
             return null;
         }
+        if (profile == VisualProfile.NATIVE) {
+            Identifier nativeModel = stack.get(DataComponents.ITEM_MODEL);
+            return nativeModel != null ? nativeModel : ID;
+        }
         Identifier configuredModel = VisualResourceConfig.itemModel(ID, profile);
         return configuredModel != null ? configuredModel : PolymerItem.super.getPolymerItemModel(stack, context, lookup);
     }
@@ -75,9 +81,12 @@ public record PolySkilletItem() implements PolymerItem {
     public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType,
                                          net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
                                          HolderLookup.Provider lookup) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
+        if (profile == VisualProfile.NATIVE) {
+            return out;
+        }
         if (!out.has(DataComponents.CUSTOM_NAME)) {
-            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
             String configuredName = VisualResourceConfig.itemDisplayName(ID, profile);
             if (configuredName != null) {
                 out.set(DataComponents.ITEM_NAME, Component.literal(configuredName));
