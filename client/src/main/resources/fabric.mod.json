@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "farmers-delight-patch-client",
+  "version": "${version}",
+  "name": "Farmer's Delight Patch (Client Companion)",
+  "description": "Optional client-side capability reporter for Farmer's Delight Polymer Patch. Does not depend on Polymer.",
+  "authors": ["Patbox", "GalaxyCraft contributors"],
+  "license": "LGPLv3",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "eu.pb4.farmersdelightpatch.impl.compat.ClientCompatInitializer"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "farmersdelight": "*",
+    "minecraft": ">=26.4-",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
