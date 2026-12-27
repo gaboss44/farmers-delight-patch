@@ -15,7 +15,6 @@ sourceSets {
     main {
         java {
             setSrcDirs(['../src/main/java', '../common/src/main/java'])
-            exclude 'eu/pb4/farmersdelightpatch/impl/compat/ClientCompatInitializer.java'
         }
         resources {
             setSrcDirs(['../src/main/resources'])
