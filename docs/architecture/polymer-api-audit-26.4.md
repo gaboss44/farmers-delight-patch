@@ -122,7 +122,7 @@ The patch registers a Fabric versioned payload (without adding Polymer to the cl
 
 - Identifier: `farmers-delight-polymer-patch:client_capabilities`
 - Protocol version: `3`
-- Fields: exact Farmer's Delight version, exact client companion version, and independent SHA-256 fingerprints for the block, item, and data-component registries. Each fingerprint includes entry identifiers and numeric registry IDs.
+- Fields: exact Farmer's Delight version, exact client companion version, and independent SHA-256 fingerprints for the block, item, and data-component registries. Each fingerprint includes the selected namespace's entry identifiers and numeric registry IDs; unrelated namespaces are ignored unless they shift a relevant ID.
 - The client sends only when the server advertises support for the payload channel through Fabric networking.
 - The server compares both versions with its own loaded mod versions and compares each registry independently. `ClientCapabilityReport` stores the per-category results so an item-registry mismatch does not unnecessarily disable native block states.
 - The server emits an INFO diagnostic showing version equality, registry-layout equality, and the selected visual profile.
