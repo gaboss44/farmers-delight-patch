@@ -149,6 +149,10 @@ public record PolyBaseItem(Item item) implements PolymerItem {
                                                                       InteractionHand hand, ItemStack stack,
                                                                       ServerLevel world,
                                                                       BlockHitResult blockHitResult) {
-        return item instanceof BlockItem;
+        // If the client sees a placeable block item, it predicts the placement
+        // sound. Let vanilla exclude the actor from the server sound packet.
+        // Inert carriers such as TRIAL_KEY cannot predict it, so Polymer must
+        // keep the server sound for that player.
+        return !(getPolymerItem(stack, player.connection.getPacketContext()) instanceof BlockItem);
     }
 }

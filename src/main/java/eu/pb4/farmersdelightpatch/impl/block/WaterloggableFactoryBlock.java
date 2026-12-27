@@ -89,11 +89,6 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
     }
 
     @Override
-    public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
-        return getPolymerBlockState(state, context);
-    }
-
-    @Override
     public @Nullable ElementHolder createElementHolder(ServerLevel world, BlockPos pos, BlockState initialBlockState) {
         return this.modelFunction.apply(initialBlockState, pos);
     }

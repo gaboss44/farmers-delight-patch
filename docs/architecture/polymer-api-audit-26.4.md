@@ -107,9 +107,19 @@ Relevant patch source:
 - `CookingPotUi.java`
 - `ResourcePackGenerator.java`
 
-### Profile-aware block-breaking particles
+### Source-aware block-break effects
 
-FactoryTools' normal model-derived particle is not safe for a client that lacks Farmer's Delight assets. The patch handles break particles per recipient. For `POLYMER_PACK`, it reserves a vanilla Polymer host state whose generated block model points to the original Farmer's Delight block model; Minecraft therefore reads the same `particle` texture that the visible model uses. For `VANILLA` and proxy clients, the particle carries the profile's Polymer block replacement. For clients with the exact companion, the server omits its particle packets so the client's own predicted particles remain the only effect (including proxy-backed LOCAL_ASSETS states). The server still emits the break sound once. This avoids unresolved particles on pack-only clients and duplicate particles on native clients.
+The previous patch opted every Farmer's Delight overlay into FactoryTools' `CustomBreakingParticleBlock` hook. FactoryTools intercepts `Block.spawnDestroyByEntityParticles` on the server, plays the break sound, and broadcasts custom particles to nearby viewers without excluding the breaker. The client also executes the normal local prediction, so the actor sees a second, delayed copy. The additional `ProfileAwareBlockBreakParticlesMixin` repeated that manual broadcast with profile-specific particles; it is no longer needed.
+
+The current adapter marker, `PolymerSafeBreakParticles`, extends only Polymer's `PolymerBlock` API and supplies `getPolymerBreakEventBlockState`. This lets vanilla keep its regular `PARTICLES_AND_SOUND_DESTROY_BLOCK` level event, whose source-aware delivery is already split between local prediction for the actor and server delivery to other viewers. Polymer's `ClientboundLevelEventPacketMixin` transforms the embedded block state per recipient. For `POLYMER_PACK`, the adapter may select a reserved vanilla host whose generated model points to the original Farmer's Delight block model, preserving its particle texture; other profiles use their normal Polymer block replacement. No custom server-wide particle or break-sound packet is emitted by this patch.
+
+### Placement sound prediction
+
+Polymer's `isIgnoringBlockInteractionPlaySoundExceptedEntity` hook deliberately opts the actor back into the server's block-interaction sound. The old `PolyBaseItem` implementation returned true for every Farmer's Delight `BlockItem`, including profiles where the client receives a real placeable `BlockItem` and predicts the placement sound. It now checks the item Polymer actually gives that client: placeable block-item representations use the normal vanilla exclusion, while inert carriers such as `minecraft:trial_key` retain the server sound because the client cannot predict a placement sound from them. Fence-gate sounds use the same rule based on the block state actually sent to that player.
+
+### Block-state update scope
+
+Polymer does not reload the world or resend the full chunk after each placement. Normal vanilla single-block or section-block update packets still carry the authoritative state; Polymer maps them to the viewer's representation and delays Polymer block updates until the relevant block-change acknowledgement/sequence. Separately, Polymer's `send_blocks_around_clicked` server option defaults to true and sends updates for the six face-adjacent positions around a click to refresh neighbor-dependent visuals. This is a small local correction, not a full synchronization.
 
 ### Placement/destruction swing echo
 

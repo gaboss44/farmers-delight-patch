@@ -59,11 +59,6 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
     }
 
     @Override
-    public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
-        return getPolymerBlockState(state, context);
-    }
-
-    @Override
     public @Nullable ElementHolder createElementHolder(ServerLevel world, BlockPos pos, BlockState initialBlockState) {
         return this.modelFunction.apply(initialBlockState, pos);
     }
@@ -83,6 +78,8 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
 
     @Override
     public boolean isIgnoringBlockInteractionPlaySoundExceptedEntity(BlockState state, ServerPlayer player, InteractionHand hand, ItemStack stack, ServerLevel world, BlockHitResult blockHitResult) {
-        return true;
+        // The client predicts gate sounds when it receives a real gate state.
+        // Keep the server echo only when a configured proxy is not a gate.
+        return !(getPolymerBlockState(state, player.connection.getPacketContext()).getBlock() instanceof FenceGateBlock);
     }
 }

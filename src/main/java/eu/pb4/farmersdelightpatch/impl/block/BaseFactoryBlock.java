@@ -67,12 +67,6 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
     }
 
     @Override
-    public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
-        // Break particles must use the same client-safe state as the visible block.
-        return getPolymerBlockState(state, context);
-    }
-
-    @Override
     public @Nullable ElementHolder createElementHolder(ServerLevel world, BlockPos pos, BlockState initialBlockState) {
         return this.modelFunction.apply(initialBlockState, pos);
     }

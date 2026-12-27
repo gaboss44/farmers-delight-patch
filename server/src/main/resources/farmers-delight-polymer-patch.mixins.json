@@ -9,7 +9,6 @@
     "ResourcePackStatusMixin",
     "ResourcePackConfigurationStatusMixin",
     "FarmerDelightVirtualElementVisibilityMixin",
-    "ProfileAwareBlockBreakParticlesMixin",
     "ServerPlayerGameModeSwingGuardMixin",
     "ServerGamePacketListenerSwingGuardMixin",
     "ServerCommonPacketListenerSwingGuardMixin",
