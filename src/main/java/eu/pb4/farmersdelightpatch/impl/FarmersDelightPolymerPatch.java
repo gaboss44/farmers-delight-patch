@@ -40,7 +40,7 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
 
         ClientVisualProfileProvider.register();
 
-        PayloadTypeRegistry.playC2S().register(
+        PayloadTypeRegistry.serverboundPlay().register(
                 eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
                 eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.CODEC
         );
