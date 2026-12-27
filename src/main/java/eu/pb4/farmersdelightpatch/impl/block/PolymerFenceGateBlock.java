@@ -45,7 +45,7 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         if (profile == VisualProfile.NATIVE) {
-            return state;
+            return Blocks.OAK_FENCE_GATE.defaultBlockState().withPropertiesOf(state);
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
