@@ -47,6 +47,17 @@ public interface PolymerSafeBreakParticles extends PolymerBlock {
 
     private boolean hasEquivalentClientMiningProgress(BlockState serverState, BlockPos pos,
                                                        ServerPlayer player, float tolerance) {
+        // A vanilla player receives the same vanilla tool stack. Farmer's
+        // Delight tools may be represented by inert carriers (for example a
+        // stick/trial key), so their client-side mining speed is not equivalent
+        // unless the optional companion has verified the relevant item and
+        // data-component registry layouts.
+        Identifier heldItemId = BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem());
+        if (!"minecraft".equals(heldItemId.getNamespace())
+                && !ClientVisualProfileProvider.hasNativeItemCompatibility(player)) {
+            return false;
+        }
+
         try {
             var context = player.connection.getPacketContext();
             BlockState clientState = BlockMapper.getFrom(player).toClientSideState(serverState, context);
