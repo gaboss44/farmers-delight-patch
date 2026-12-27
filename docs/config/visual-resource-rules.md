@@ -32,29 +32,32 @@ The `replacement` identifier for `vanilla` and `polymer_pack` must use the `mine
 
 ## Example
 
-The generated file includes a working override for the wild tomato shrub. This addresses the previous plank/sapling fallback: its item and block use the vanilla azure bluet representation when the client has no pack, while the Polymer profile retains the generated model.
+The generated file includes concrete rules for tomato seeds, tomato crops, wild tomatoes and the stove.
 
-Add more resources using the same shape:
+For `polymer_pack`, block items use `minecraft:trial_key` as a non-placeable carrier while keeping the original Farmer's Delight item model from the server stack. The model field is intentionally omitted: Polymer's loaded pack already contains the original `farmersdelight:item/...` assets, and the original item name is retained for translation. This avoids client-side placement prediction with an unrelated vanilla `BlockItem`. Placed blocks enable their generated Polymer models with `model_enabled: true`.
+
+The `vanilla` rules remain independent: tomato seeds use wheat seeds, tomato crops use wheat, wild tomatoes use azure bluet, and the stove uses a smoker. This addresses the previous plank/sapling fallback: its item and block use the vanilla azure bluet representation when the client has no pack, while the Polymer profile retains the generated model.
+
+The following is the same profile strategy in a minimal form. Omit `model` for Polymer-pack items when you want to inherit the item's model identifier from the original server stack.
 
 ```json
 {
   "schema_version": 1,
   "items": {
-    "farmersdelight:example_item": {
+    "farmersdelight:tomato_seeds": {
       "vanilla": {
-        "replacement": "minecraft:bread",
-        "display_name": "Example item"
+        "replacement": "minecraft:wheat_seeds",
+        "display_name": "Tomato Seeds"
       },
       "polymer_pack": {
-        "replacement": "minecraft:trial_key",
-        "model": "farmersdelight:item/example_item"
+        "replacement": "minecraft:trial_key"
       }
     }
   },
   "blocks": {
-    "farmersdelight:example_block": {
+    "farmersdelight:tomatoes": {
       "vanilla": {
-        "replacement": "minecraft:oak_planks",
+        "replacement": "minecraft:wheat",
         "model_enabled": false
       },
       "polymer_pack": {
@@ -62,30 +65,10 @@ Add more resources using the same shape:
       }
     }
   },
-  "entities": {
-    "farmersdelight:example_entity": {
-      "vanilla": {
-        "replacement": "minecraft:snowball"
-      },
-      "polymer_pack": {
-        "replacement": "minecraft:snowball"
-      }
-    }
-  },
-  "particles": {
-    "farmersdelight:example_particle": {
-      "vanilla": {
-        "replacement": "minecraft:poof"
-      },
-      "polymer_pack": {
-        "replacement": "minecraft:firework"
-      }
-    }
-  }
+  "entities": {},
+  "particles": {}
 }
 ```
-
-The example identifiers are placeholders; replace them with identifiers that actually exist in the running registries. Existing categories and resource entries can be omitted. The parser accepts partial profiles, so a profile only needs the fields you want to override.
 
 ## Fields
 

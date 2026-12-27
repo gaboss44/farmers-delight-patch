@@ -54,6 +54,12 @@ Inspect Farmer's Delight items in:
 - Cooking pot and cutting-board slots
 - Skillet usage
 
+For clients that successfully load the Polymer pack, verify that:
+- Block items such as tomato seeds, the stove, cutting board and skillet show their Farmer's Delight item models.
+- Their visible carrier is `minecraft:trial_key`, not a vanilla `BlockItem`; interacting with the world must be handled authoritatively by the server rather than predicted as an unrelated vanilla placement.
+- The item names resolve to Farmer's Delight translations supplied by the loaded pack.
+- Tomato crop and stove blocks use the generated Polymer models after the profile changes to `POLYMER_PACK`.
+
 For packless clients, verify that:
 - Every displayed item uses a vanilla item ID.
 - Food uses the vanilla food fallback; thrown tomatoes use a snowball fallback; block items use their configured vanilla equivalents.
