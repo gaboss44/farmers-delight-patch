@@ -54,7 +54,7 @@ The top-level `default_locale` is used when the player's locale is not present. 
 The same text-entry structure is used for achievement `title` and `description` under an advancement identifier such as `farmersdelight:main/root`.
 
 Supported `send_to` values:
-- `vanilla`: literal per-stack item names (including block-item names) and literal title/description components in advancement packets. Entity and particle dictionary entries cannot target this transport; vanilla has no generic language-dictionary packet for them.
+- `vanilla`: literal per-stack item names (including block-item names) and literal title/description components in advancement packets. Entity and particle dictionary entries cannot target this transport; vanilla has no generic language-dictionary packet for them. An old `send_to: ["vanilla"]` setting on those categories is ignored with a warning instead of invalidating the whole file.
 - `polymer_pack`: generated language JSON inside the Polymer resource pack.
 - `native`: the optional companion when registry compatibility is exact.
 - `local_assets`: the companion when its local assets are available but raw registry passthrough is not safe.
