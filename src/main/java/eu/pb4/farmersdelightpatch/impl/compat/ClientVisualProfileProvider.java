@@ -87,6 +87,16 @@ public final class ClientVisualProfileProvider {
      * only a native-client candidate; it does not enable native registry sync.
      */
     public static void onClientCapabilities(ServerPlayer player, ClientCapabilitiesPayload payload) {
+        if (payload.protocolVersion() != ClientCapabilitiesPayload.PROTOCOL_VERSION) {
+            FarmersDelightPolymerPatch.LOGGER.warn(
+                    "Ignoring incompatible client capability protocol {} from {} (expected {})",
+                    payload.protocolVersion(),
+                    player.getGameProfile().name(),
+                    ClientCapabilitiesPayload.PROTOCOL_VERSION
+            );
+            return;
+        }
+
         String serverFarmersDelightVersion = getLocalModVersion("farmersdelight");
         String serverPatchVersion = getLocalModVersion(FarmersDelightPolymerPatch.MOD_ID);
 
