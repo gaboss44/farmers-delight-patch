@@ -108,7 +108,7 @@ The `native` profile's visual replacement remains ignored as before, but its `pr
 | `replacement` | items, blocks, entities, particles | Vanilla registry object sent to that profile. For blocks, common properties are copied from the original state where supported. |
 | `model` | items | Explicit item-model asset identifier for the `polymer_pack` profile. When omitted, the server uses the original item model. Vanilla-profile items never receive a modded model; the native-assets profile always uses the local model from the installed mod and ignores this field. |
 | `display_name` | items | Plain-text name for the client-side stack when it has no custom name. |
-| `model_enabled` | blocks | Enables or suppresses the block's resource-pack/virtual model for `vanilla` or `polymer_pack`. Defaults to false for vanilla and true for Polymer-pack clients. Native-assets clients always see the locally bridged block model; this field is ignored. |
+| `model_enabled` | blocks | For `polymer_pack`, selects the adapter's prepared custom Polymer block state (`true`) or its vanilla-safe base state (`false`) before any explicit `replacement` is applied. It does not select mining authority and is not a general switch for FactoryTools element holders. The `vanilla` profile always uses its vanilla path; `native` ignores this field. |
 
 Block break-event states use the same profile-aware block mapping as visible block states. This keeps crack/break particles on a vanilla block texture instead of leaking the original Farmer's Delight state.
 
