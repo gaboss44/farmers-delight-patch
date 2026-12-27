@@ -2,6 +2,8 @@ package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
+import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.factorytools.api.block.model.generic.BSMMParticleBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
@@ -12,6 +14,8 @@ import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Util;
@@ -39,10 +43,22 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        if (!ClientVisualProfileProvider.usesPolymerPack(context)) {
-            return Blocks.OAK_FENCE_GATE.defaultBlockState().withPropertiesOf(state);
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        if (profile == VisualProfile.NATIVE) {
+            return state;
         }
-        return (state.getValue(FenceGateBlock.OPEN) ? open : closed).get(state.getValue(FenceGateBlock.FACING));
+
+        Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        boolean pack = profile == VisualProfile.POLYMER_PACK;
+        BlockState fallback = pack && VisualResourceConfig.isBlockModelEnabled(id, profile, true)
+                ? (state.getValue(FenceGateBlock.OPEN) ? open : closed).get(state.getValue(FenceGateBlock.FACING))
+                : Blocks.OAK_FENCE_GATE.defaultBlockState().withPropertiesOf(state);
+        return VisualResourceConfig.blockReplacement(id, profile, state, fallback);
+    }
+
+    @Override
+    public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
+        return getPolymerBlockState(state, context);
     }
 
     @Override
