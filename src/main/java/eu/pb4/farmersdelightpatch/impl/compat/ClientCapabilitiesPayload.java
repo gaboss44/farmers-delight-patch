@@ -1,26 +1,27 @@
 package eu.pb4.farmersdelightpatch.impl.compat;
 
-import eu.pb4.polymer.networking.api.ContextByteBuf;
-import eu.pb4.polymer.networking.api.PolymerNetworking;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 
 /**
- * Optional client capability announcement.
+ * Optional capability report sent by the Polymer-free client companion.
  *
- * The packet is registered through Polymer's versioned networking protocol,
- * so clients only send it to servers that explicitly advertise this channel.
+ * This protocol deliberately uses Fabric/Minecraft networking only so the
+ * client artifact has no compile-time or runtime dependency on Polymer.
  */
 public record ClientCapabilitiesPayload(
         String farmersDelightVersion,
         String patchVersion,
         String registryFingerprint
 ) implements CustomPacketPayload {
-    public static final int PROTOCOL_VERSION = 2;
-    public static final Type<ClientCapabilitiesPayload> TYPE =
-            PolymerNetworking.id("farmers-delight-polymer-patch", "client_capabilities");
+    public static final int PROTOCOL_VERSION = 3;
+    public static final Type<ClientCapabilitiesPayload> TYPE = new Type<>(
+            Identifier.fromNamespaceAndPath("farmers-delight-polymer-patch", "client_capabilities")
+    );
 
-    public static final StreamCodec<ContextByteBuf, ClientCapabilitiesPayload> CODEC =
+    public static final StreamCodec<RegistryFriendlyByteBuf, ClientCapabilitiesPayload> CODEC =
             StreamCodec.of(
                     (buffer, payload) -> {
                         buffer.writeUtf(payload.farmersDelightVersion(), 64);
