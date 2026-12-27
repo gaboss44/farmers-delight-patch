@@ -71,13 +71,13 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
     @Override
     public BlockState getPolymerBlockState(BlockState blockState, PacketContext packetContext) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
+        BlockState fallback = Blocks.OAK_FENCE.defaultBlockState().withPropertiesOf(blockState);
         if (profile == VisualProfile.NATIVE) {
-            return blockState;
+            return fallback;
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(blockState.getBlock());
         boolean pack = profile == VisualProfile.POLYMER_PACK;
-        BlockState fallback = Blocks.OAK_FENCE.defaultBlockState().withPropertiesOf(blockState);
         BlockState selected = pack && VisualResourceConfig.isBlockModelEnabled(id, profile, true)
                 ? map.getOrDefault(blockState, fallback)
                 : fallback;
