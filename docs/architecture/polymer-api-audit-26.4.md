@@ -77,9 +77,9 @@ Relevant Polymer source:
 The regular block-state replacement receives a `PacketContext`, but `BlockWithElementHolder#createElementHolder` does not receive a player. The resulting `ElementHolder` is associated with a block and maintains a set of watching players. It calls `VirtualElement.startWatching(ServerPlayer, ...)` separately for each watcher and supports predicate-filtered packet sends.
 
 Implications and implementation:
-- A profile-aware `getPolymerBlockState` selects a vanilla-safe state for VANILLA and NATIVE, and Polymer model states for POLYMER_PACK.
-- `FarmerDelightVirtualElementVisibilityMixin` gates display entities per viewer. VANILLA uses the config/default-off route; POLYMER_PACK uses the configured/default-on route; NATIVE always shows local mod models and ignores config.
-- The client companion generates 425 model bridge assets under `assets/farmersdelight/items/-/block/`. These wrappers point at Farmer's Delight's local `block/*.json` models.
+- A profile-aware `getPolymerBlockState` uses the original Farmer's Delight block state when the negotiated block registry IDs match. Otherwise, version-matched clients use vanilla-safe block states plus local virtual models; pack and vanilla clients keep their respective configured routes.
+- `FarmerDelightVirtualElementVisibilityMixin` suppresses a virtual display when the client receives the original block state, preventing a duplicate overlay. Displays remain enabled for proxy blocks, including block-entity blocks whose data packets remain suppressed.
+- The client companion generates 425 model bridge assets under `assets/farmersdelight/items/-/block/`. These wrappers point at Farmer's Delight's local `block/*.json` models and are used only when the block proxy path is necessary.
 - Item stacks inside displays use `minecraft:trial_key` plus `ITEM_MODEL`, so the packet only references vanilla registry entries even though the rendered model comes from the local mod assets.
 
 Relevant Polymer source:
@@ -90,8 +90,8 @@ Relevant Polymer source:
 
 ### 5. Specific gaps visible in the current patch
 
-- `PolyBaseItem` and `PolySkilletItem` now select between configured vanilla fallbacks, the generated Polymer-pack presentation, and a native-assets presentation. The native-assets presentation uses a vanilla `Items.TRIAL_KEY` carrier and an `ITEM_MODEL` identifier from the installed Farmer's Delight assets; the original server-side item remains stored in Polymer metadata.
-- `BaseFactoryBlock`, `WaterloggableFactoryBlock`, `StateCopyFactoryBlock`, `MapPolymerBlock`, and `PolymerFenceGateBlock` select vanilla-safe block states for native-assets clients, rather than sending the original modded block state.
+- `PolyBaseItem` and `PolySkilletItem` send the original Farmer's Delight item when item and data-component registry IDs match. Otherwise, version-matched clients use a vanilla `Items.TRIAL_KEY` carrier plus the local `ITEM_MODEL`; the original server-side item remains authoritative.
+- `BaseFactoryBlock`, `WaterloggableFactoryBlock`, `StateCopyFactoryBlock`, `MapPolymerBlock`, and `PolymerFenceGateBlock` send original block states only when block registry IDs match. Blocks with block entities keep their proxy/display path because block-entity payload passthrough is intentionally unsupported.
 - Stove, cutting-board, skillet, and regular FactoryTools block models are rendered through virtual item displays. The companion bundles 425 local item-model bridge assets, letting those displays resolve Farmer's Delight block models without the server pack.
 - `RegUtilsMixin` maps Farmer's Delight sound events to vanilla sound IDs for VANILLA and NATIVE; POLYMER_PACK clients may receive the original IDs when their server pack supplies the sound assets.
 - Block-entity types are registered with `PolymerBlockUtils.registerBlockEntity(type)`, whose default replacement is null. Polymer suppresses block-entity data packets for these types. The native-assets profile intentionally keeps that safe behavior and renders the block through vanilla states plus local virtual models; it is not block-entity passthrough.
@@ -109,10 +109,10 @@ Relevant patch source:
 
 ## Current implementation status
 
-1. A per-player resolver uses the strict priority: exact Farmer's Delight and companion version match selects NATIVE; otherwise a successfully loaded Polymer pack selects POLYMER_PACK; all other states select configured VANILLA.
+1. A per-player resolver uses exact Farmer's Delight and companion versions plus independent block, item, and data-component registry fingerprints. The profile is NATIVE only when all required registries match; a version-matched but partially incompatible client uses LOCAL_ASSETS for the proxy categories.
 2. The resource-pack handler tracks exact response actions and refreshes a player's world when their effective profile changes.
-3. Items use vanilla-safe carrier items for both custom-asset profiles. NATIVE uses the local Farmer's Delight `ITEM_MODEL` and bypasses visual config; POLYMER_PACK uses the generated server pack and its config rules; VANILLA uses configured fallback items.
-4. Placed blocks use vanilla-safe states plus viewer-gated virtual models. The NATIVE profile shows locally bridged models independently of visual config.
+3. Items use the original mod item when both item and data-component registry IDs match. Otherwise, LOCAL_ASSETS uses a vanilla carrier with the local Farmer's Delight `ITEM_MODEL`; POLYMER_PACK uses the generated server pack and its config rules; VANILLA uses configured fallback items.
+4. Placed blocks use original mod states when block registry IDs match and the block has no block entity. Other blocks use vanilla-safe states plus viewer-gated virtual models.
 5. Sounds, particles, and entity types use vanilla registry replacements outside the Polymer-pack profile. Modded registry passthrough remains disabled.
 6. A multi-client runtime test is still required for packless vanilla, vanilla with a successfully loaded pack, and the exact-version companion client, including item inventory/drop/place, block displays, pack rejection, and reconnect transitions.
 
@@ -122,12 +122,12 @@ The patch registers a Fabric versioned payload (without adding Polymer to the cl
 
 - Identifier: `farmers-delight-polymer-patch:client_capabilities`
 - Protocol version: `3`
-- Fields: exact Farmer's Delight version, exact client companion version, and a SHA-256 fingerprint of built-in registry identifiers in raw iteration order.
+- Fields: exact Farmer's Delight version, exact client companion version, and independent SHA-256 fingerprints for the block, item, and data-component registries. Each fingerprint includes entry identifiers and numeric registry IDs.
 - The client sends only when the server advertises support for the payload channel through Fabric networking.
-- The server compares both versions with its own loaded mod versions, recalculates the registry-layout fingerprint, stores a per-player `ClientCapabilityReport`, and selects the native-assets profile on exact version match.
+- The server compares both versions with its own loaded mod versions and compares each registry independently. `ClientCapabilityReport` stores the per-category results so an item-registry mismatch does not unnecessarily disable native block states.
 - The server emits an INFO diagnostic showing version equality, registry-layout equality, and the selected visual profile.
 - The report is removed on disconnect.
 
 This is an explicit report from the optional companion; it is not an attempt to infer mod presence from a generic client connection. It does not send a full mod list. The companion remains Polymer-free and generates 425 local item-model bridge assets from the Farmer's Delight dependency during its build.
 
-**Important:** the exact version match selects native local assets, not raw registry passthrough. The registry fingerprint can remain different because the server uses Polymer's global server-only entry ordering and the companion does not load Polymer. The server avoids that mismatch by sending vanilla carrier items and block states. Configured vanilla and Polymer-pack routes remain reserved for clients without an exact capability match.
+**Important:** version equality alone does not authorize raw registry passthrough. Each item/block category is enabled only after the relevant numeric registry IDs match. The companion remains Polymer-free; if Polymer's server-only ordering changes a relevant ID, only that category falls back to a vanilla-safe carrier/proxy. Configured vanilla and Polymer-pack routes remain reserved for clients without exact mod-version capability.
