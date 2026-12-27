@@ -4,7 +4,10 @@
   "version": "${version}",
   "name": "Polymer Patch for Farmer's Delight (Server)",
   "description": "Server-side Polymer compatibility layer for Farmer's Delight: Refabricated.",
-  "authors": ["Patbox", "GalaxyCraft contributors"],
+  "authors": [
+    "Patbox",
+    "GalaxyCraft contributors"
+  ],
   "license": "LGPLv3",
   "environment": "server",
   "entrypoints": {
@@ -32,6 +35,10 @@
     "polymer-resource-pack": "*",
     "polymer-resource-pack-extras": "*",
     "polymer-autohost": "*",
-    "polymer-virtual-entity": "*"
+    "polymer-virtual-entity": "*",
+    "polymer-common": "*"
+  },
+  "suggests": {
+    "farmers-delight-patch-client": "*"
   }
 }
