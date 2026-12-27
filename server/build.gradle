@@ -11,8 +11,6 @@ base {
     archivesName = project.archives_base_name
 }
 
-// The server artifact deliberately compiles only the Polymer integration.
-// The optional client companion compiles the capability payload separately.
 sourceSets {
     main {
         java {
@@ -21,6 +19,8 @@ sourceSets {
         }
         resources {
             setSrcDirs(['../src/main/resources'])
+            exclude 'fabric.mod.json'
+            exclude 'farmers-delight-polymer-patch.mixins.json'
         }
     }
 }
@@ -74,6 +74,7 @@ dependencies {
 }
 
 processResources {
+    from('src/main/resources')
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') {
         expand 'version': project.version
