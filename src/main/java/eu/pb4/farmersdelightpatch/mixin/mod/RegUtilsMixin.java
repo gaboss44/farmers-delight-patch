@@ -35,7 +35,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -207,9 +206,4 @@ public class RegUtilsMixin {
         cir.setReturnValue(() -> null);
     }
 
-    @Inject(method = "regMenu", at = @At("HEAD"), cancellable = true)
-    private static void onMenuRegistered(String name, Supplier<MenuType<?>> supplier, CallbackInfoReturnable<Supplier<MenuType<?>>> cir) {
-        var val = supplier.get();
-        cir.setReturnValue(() -> val);
-    }
 }
