@@ -36,7 +36,7 @@ public record StateCopyFactoryBlock(Block clientBlock, BiFunction<BlockState, Bl
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         if (profile == VisualProfile.NATIVE) {
-            return state;
+            return clientBlock.defaultBlockState().withPropertiesOf(state);
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
