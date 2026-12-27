@@ -67,12 +67,13 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        boolean waterlogged = state.getFluidState().is(FluidTags.WATER);
         if (profile == VisualProfile.NATIVE) {
-            return state;
+            BlockState fallback = waterlogged ? waterloggedVanillaState : vanillaState;
+            return fallback.withPropertiesOf(state);
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        boolean waterlogged = state.getFluidState().is(FluidTags.WATER);
         boolean pack = profile == VisualProfile.POLYMER_PACK;
         boolean modelEnabled = VisualResourceConfig.isBlockModelEnabled(id, profile, pack);
 
