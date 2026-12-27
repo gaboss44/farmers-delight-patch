@@ -10,6 +10,7 @@ tasks.named('clean') {
     dependsOn(':server:clean', ':client:clean')
 }
 
+// Keep the root build as a simple aggregator; the server and client have independent Loom classpaths.
 // Keep the legacy release command useful while publishing only the server artifact.
 tasks.register('publish') {
     group = 'publishing'
