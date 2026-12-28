@@ -281,10 +281,18 @@ public final class ClientVisualProfileProvider {
         if (hasMatchingNativeClientCandidate(player)) {
             return VisualProfile.NATIVE;
         }
+
+        // An accepted Polymer pack carries the custom vanilla-blockstate model
+        // variants. Prefer that native rendering path over virtual local-asset
+        // models when the companion's registry layout is not fully compatible.
+        if (getResourcePackState(player) == ResourcePackState.LOADED) {
+            return VisualProfile.POLYMER_PACK;
+        }
+
         if (hasMatchingLocalAssetsClientCandidate(player)) {
             return VisualProfile.LOCAL_ASSETS;
         }
-        return toVisualProfile(getResourcePackState(player));
+        return VisualProfile.VANILLA;
     }
 
     public static VisualProfile getVisualProfile(PacketContext context) {
