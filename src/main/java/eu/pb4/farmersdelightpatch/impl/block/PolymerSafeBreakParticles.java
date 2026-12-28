@@ -47,10 +47,16 @@ public interface PolymerSafeBreakParticles extends PolymerBlock {
 
     @Override
     default boolean showCustomMiningStageMarker(BlockState state, BlockPos pos, ServerPlayer player) {
-        // Non-native clients now render the source model directly on a vanilla blockstate.
-        // Their cracking overlay must therefore remain the vanilla block's own overlay.
-        return ClientVisualProfileProvider.getVisualProfile(player) == VisualProfile.NATIVE
-                && !ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player);
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player);
+        if (profile == VisualProfile.NATIVE) {
+            return !ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player);
+        }
+
+        Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        // The normal client path is fully local. Keep the server crack marker
+        // only when an administrator explicitly selects server/auto mining.
+        return VisualResourceConfig.blockMiningSettings(id, profile).mode()
+                != VisualResourceConfig.MiningMode.CLIENT;
     }
 
     private boolean hasEquivalentClientMiningProgress(BlockState serverState, BlockPos pos,
