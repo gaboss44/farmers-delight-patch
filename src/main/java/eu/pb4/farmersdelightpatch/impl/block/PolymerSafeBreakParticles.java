@@ -45,6 +45,14 @@ public interface PolymerSafeBreakParticles extends PolymerBlock {
         };
     }
 
+    @Override
+    default boolean showCustomMiningStageMarker(BlockState state, BlockPos pos, ServerPlayer player) {
+        // Non-native clients now render the source model directly on a vanilla blockstate.
+        // Their cracking overlay must therefore remain the vanilla block's own overlay.
+        return ClientVisualProfileProvider.getVisualProfile(player) == VisualProfile.NATIVE
+                && !ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player);
+    }
+
     private boolean hasEquivalentClientMiningProgress(BlockState serverState, BlockPos pos,
                                                        ServerPlayer player, float tolerance) {
         // A vanilla player receives the same vanilla tool stack. Farmer's
@@ -82,11 +90,10 @@ public interface PolymerSafeBreakParticles extends PolymerBlock {
 
         if (profile == VisualProfile.POLYMER_PACK
                 && VisualResourceConfig.isBlockModelEnabled(id, profile, true)) {
-            BlockState particleHost = BreakParticleStateRegistry.get(state.getBlock());
-            if (particleHost != null) {
-                // Polymer serializes the level event for each recipient and then
-                // applies its normal block-state mapping to this vanilla host.
-                return VisualResourceConfig.blockReplacement(id, profile, state, particleHost);
+            BlockState modelState = ClientBlockModelCarrierRegistry.get(state);
+            if (modelState != null) {
+                // Use the exact same native blockstate model for the crack particles.
+                return modelState;
             }
         }
 
