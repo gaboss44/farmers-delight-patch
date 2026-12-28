@@ -76,16 +76,16 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        boolean pack = profile == VisualProfile.POLYMER_PACK;
-        boolean modelEnabled = VisualResourceConfig.isBlockModelEnabled(id, profile, pack);
-
-        BlockState base;
-        if (pack && modelEnabled) {
-            base = waterlogged ? waterloggedClientState : clientState;
-        } else {
-            base = waterlogged ? waterloggedVanillaState : vanillaState;
+        if (profile == VisualProfile.POLYMER_PACK
+                && VisualResourceConfig.isBlockModelEnabled(id, profile, true)) {
+            BlockState modelState = ClientBlockModelCarrierRegistry.get(state);
+            if (modelState != null) {
+                return modelState;
+            }
         }
-        return VisualResourceConfig.blockReplacement(id, profile, state, base);
+
+        BlockState fallback = waterlogged ? waterloggedVanillaState : vanillaState;
+        return VisualResourceConfig.blockReplacement(id, profile, state, fallback);
     }
 
     @Override
