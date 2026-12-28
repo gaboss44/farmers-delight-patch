@@ -9,14 +9,12 @@ import eu.pb4.polymer.blocks.api.MultiPolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
-import vectorwing.farmersdelightpatch.impl.block.PolymerModelStatePool;
 
 import java.util.*;
 
@@ -29,7 +27,6 @@ public final class ClientBlockModelCarrierRegistry {
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
-    private static final RandomSource MODEL_RANDOM = RandomSource.create(0x46445041544348L);
 
     private ClientBlockModelCarrierRegistry() {
     }
