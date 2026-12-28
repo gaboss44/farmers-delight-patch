@@ -177,13 +177,38 @@ public final class ClientBlockModelCarrierRegistry {
             if (path.startsWith("-/")) {
                 path = path.substring(2);
             }
-            Identifier model = Identifier.fromNamespaceAndPath(bridgedModel.getNamespace(), path);
 
-            Vector3f euler = data.quaternionfc().getEulerAnglesXYZ(new Vector3f());
-            int x = normalizeRotation(Math.round((float) Math.toDegrees(euler.x)));
-            int y = normalizeRotation(-Math.round((float) Math.toDegrees(euler.y)));
+            int x;
+            int y;
+            boolean uvLock = false;
+            int uvLockMarker = path.lastIndexOf("_uvlock_");
+            if (uvLockMarker >= 0) {
+                String[] rotation = path.substring(uvLockMarker + "_uvlock_".length()).split("_", 2);
+                if (rotation.length == 2) {
+                    try {
+                        x = normalizeRotation(Integer.parseInt(rotation[0]));
+                        y = normalizeRotation(Integer.parseInt(rotation[1]));
+                        path = path.substring(0, uvLockMarker);
+                        uvLock = true;
+                    } catch (NumberFormatException exception) {
+                        Vector3f euler = data.quaternionfc().getEulerAnglesXYZ(new Vector3f());
+                        x = normalizeRotation(Math.round((float) Math.toDegrees(euler.x)));
+                        y = normalizeRotation(-Math.round((float) Math.toDegrees(euler.y)));
+                    }
+                } else {
+                    Vector3f euler = data.quaternionfc().getEulerAnglesXYZ(new Vector3f());
+                    x = normalizeRotation(Math.round((float) Math.toDegrees(euler.x)));
+                    y = normalizeRotation(-Math.round((float) Math.toDegrees(euler.y)));
+                }
+            } else {
+                Vector3f euler = data.quaternionfc().getEulerAnglesXYZ(new Vector3f());
+                x = normalizeRotation(Math.round((float) Math.toDegrees(euler.x)));
+                y = normalizeRotation(-Math.round((float) Math.toDegrees(euler.y)));
+            }
+
+            Identifier model = Identifier.fromNamespaceAndPath(bridgedModel.getNamespace(), path);
             int weight = Math.max(1, data.weight());
-            result.add(new PolymerBlockModel[]{PolymerBlockModel.of(model, x, y, false, weight)});
+            result.add(new PolymerBlockModel[]{PolymerBlockModel.of(model, x, y, uvLock, weight)});
         }
         return result;
     }
