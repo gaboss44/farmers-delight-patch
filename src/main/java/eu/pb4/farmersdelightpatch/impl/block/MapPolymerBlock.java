@@ -34,7 +34,7 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
         var map = new IdentityHashMap<BlockState, BlockState>();
 
         for (var state : block.getStateDefinition().getPossibleStates()) {
-            map.put(state, PolymerBlockResourceUtils.requestEmpty(BlockModelType.getBars(state.getValue(CrossCollisionBlock.WATERLOGGED), state.getValue(CrossCollisionBlock.NORTH), state.getValue(CrossCollisionBlock.SOUTH), state.getValue(CrossCollisionBlock.WEST), state.getValue(CrossCollisionBlock.EAST))));
+            map.put(state, PolymerModelStatePool.requestEmpty(BlockModelType.getBars(state.getValue(CrossCollisionBlock.WATERLOGGED), state.getValue(CrossCollisionBlock.NORTH), state.getValue(CrossCollisionBlock.SOUTH), state.getValue(CrossCollisionBlock.WEST), state.getValue(CrossCollisionBlock.EAST))));
         }
 
         return new MapPolymerBlock(map, BlockStateModel::longRange);
@@ -61,7 +61,7 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
                 type = BlockModelType.getBars(waterlogged, north, south, west, east);
             }
 
-            map.put(state, PolymerBlockResourceUtils.requestEmpty(type));
+            map.put(state, PolymerModelStatePool.requestEmpty(type));
         }
 
         return new MapPolymerBlock(map, BlockStateModel::longRange);
