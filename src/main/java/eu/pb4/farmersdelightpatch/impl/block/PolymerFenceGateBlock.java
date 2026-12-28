@@ -51,10 +51,14 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        boolean pack = profile == VisualProfile.POLYMER_PACK;
-        BlockState fallback = pack && VisualResourceConfig.isBlockModelEnabled(id, profile, true)
-                ? (state.getValue(FenceGateBlock.OPEN) ? open : closed).get(state.getValue(FenceGateBlock.FACING))
-                : Blocks.OAK_FENCE_GATE.defaultBlockState().withPropertiesOf(state);
+        BlockState fallback = Blocks.OAK_FENCE_GATE.defaultBlockState().withPropertiesOf(state);
+        if (profile == VisualProfile.POLYMER_PACK
+                && VisualResourceConfig.isBlockModelEnabled(id, profile, true)) {
+            BlockState modelState = ClientBlockModelCarrierRegistry.get(state);
+            if (modelState != null) {
+                return modelState;
+            }
+        }
         return VisualResourceConfig.blockReplacement(id, profile, state, fallback);
     }
 
