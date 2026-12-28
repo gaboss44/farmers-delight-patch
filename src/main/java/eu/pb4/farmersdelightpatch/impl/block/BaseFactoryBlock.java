@@ -28,25 +28,25 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
             Blocks.BARRIER.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(),
             false, BlockStateModel::longRange);
     public static final BaseFactoryBlock TOP_TRAPDOOR = new BaseFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_TOP),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP),
             Blocks.OAK_TRAPDOOR.defaultBlockState(), false, BlockStateModel::longRange);
     public static final BaseFactoryBlock BOTTOM_TRAPDOOR = new BaseFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM),
             Blocks.OAK_TRAPDOOR.defaultBlockState(), false, BlockStateModel::longRange);
     public static final BaseFactoryBlock VINE = new BaseFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.VINES),
+            PolymerModelStatePool.requestEmpty(BlockModelType.VINES),
             Blocks.VINE.defaultBlockState(), false, BlockStateModel::midRange);
     public static final BaseFactoryBlock SAPLING = new BaseFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.PLANT),
+            PolymerModelStatePool.requestEmpty(BlockModelType.PLANT),
             Blocks.OAK_SAPLING.defaultBlockState(), false, BlockStateModel::midRange);
     public static final BaseFactoryBlock KELP = new BaseFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.KELP),
+            PolymerModelStatePool.requestEmpty(BlockModelType.KELP),
             Blocks.KELP.defaultBlockState(), false, BlockStateModel::midRange);
     public static final BaseFactoryBlock TRIPWIRE = new BaseFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRIPWIRE),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRIPWIRE),
             Blocks.TRIPWIRE.defaultBlockState(), false, BlockStateModel::midRange);
     public static final BaseFactoryBlock TRIPWIRE_FLAT = new BaseFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRIPWIRE_FLAT),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRIPWIRE_FLAT),
             Blocks.TRIPWIRE.defaultBlockState(), false, BlockStateModel::midRange);
 
     @Override
