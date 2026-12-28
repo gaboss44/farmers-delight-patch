@@ -28,7 +28,9 @@ public final class ClientBlockModelCarrierRegistry {
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
-    private static final Map<net.minecraft.world.level.block.Block, PendingRegistration> PENDING = new IdentityHashMap<>();
+    private static final List<PendingRegistration> PENDING = new ArrayList<>();
+    private static final Set<net.minecraft.world.level.block.Block> PENDING_BLOCKS =
+            Collections.newSetFromMap(new IdentityHashMap<>());
     private static boolean startupListenerRegistered;
     private static boolean registryComponentsBound;
 
@@ -42,7 +44,7 @@ public final class ClientBlockModelCarrierRegistry {
      */
     public static synchronized void register(net.minecraft.world.level.block.Block block, Identifier id,
                                               FactoryBlock adapter) {
-        if (STATES.containsKey(block) || PENDING.containsKey(block)) {
+        if (STATES.containsKey(block) || PENDING_BLOCKS.contains(block)) {
             return;
         }
 
@@ -52,7 +54,8 @@ public final class ClientBlockModelCarrierRegistry {
             return;
         }
 
-        PENDING.put(block, registration);
+        PENDING.add(registration);
+        PENDING_BLOCKS.add(block);
         if (!startupListenerRegistered) {
             startupListenerRegistered = true;
             ServerLifecycleEvents.SERVER_STARTING.register(server -> initializePending());
@@ -65,8 +68,9 @@ public final class ClientBlockModelCarrierRegistry {
             return;
         }
 
-        List<PendingRegistration> registrations = List.copyOf(PENDING.values());
+        List<PendingRegistration> registrations = List.copyOf(PENDING);
         PENDING.clear();
+        PENDING_BLOCKS.clear();
         for (PendingRegistration registration : registrations) {
             registerNow(registration);
         }
