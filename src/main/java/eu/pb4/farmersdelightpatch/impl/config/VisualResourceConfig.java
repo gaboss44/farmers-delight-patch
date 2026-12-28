@@ -140,10 +140,10 @@ public final class VisualResourceConfig {
                   },
                   "polymer_pack": {
                     "replacement": "minecraft:oak_planks",
-                    "model_enabled": false,
+                    "model_enabled": true,
                     "properties": {
                       "mining": {
-                        "mode": "auto"
+                        "mode": "client"
                       }
                     }
                   },
