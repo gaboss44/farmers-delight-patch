@@ -3,7 +3,6 @@ package eu.pb4.farmersdelightpatch.mixin;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
-import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Per-viewer gate for FactoryTools' virtual block models. The config may elect
- * to show or suppress these display entities independently for each resource
- * and visual profile.
+ * Prevents FactoryTools from sending the base block model as a second
+ * ItemDisplay-based entity to non-native viewers. Polymer-pack clients receive
+ * the model through a vanilla BlockState and its generated blockstates entry.
  */
 @Mixin(ElementHolder.class)
 public abstract class FarmerDelightVirtualElementVisibilityMixin {
