@@ -9,7 +9,7 @@ Bundled defaults are merged into existing files without replacing values that an
 
 ## Mining and visual proxies
 
-Every registered Farmer's Delight block receives a per-profile `properties.mining` rule. The default `auto` mode compares the server block's destroy progress with the exact state mapped to the current player. It lets the client use vanilla crack prediction only when the results match; otherwise Polymer keeps server-authoritative mining.
+Every registered Farmer's Delight block receives per-profile `properties.mining` settings. The default for `vanilla` and `polymer_pack` clients is `client`: Minecraft runs its normal local crack animation and predicts removal of the client-side block. The server still validates the received break request and sends an ordinary block-state correction if the client predicts a break too early. The native modded profile defaults to `auto`, which compares the server block with the exact state sent to that player.
 
 The complete default includes the block equivalents whose native properties match Farmer's Delight:
 
