@@ -40,26 +40,26 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
             false, BlockStateModel::midRange);
 
     public static final WaterloggableFactoryBlock TOP_TRAPDOOR = new WaterloggableFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_TOP),
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_TOP_WATERLOGGED),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP_WATERLOGGED),
             VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR,
             false, BlockStateModel::midRange);
 
     public static final WaterloggableFactoryBlock BOTTOM_TRAPDOOR = new WaterloggableFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM),
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM_WATERLOGGED),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM),
+            PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM_WATERLOGGED),
             VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR,
             false, BlockStateModel::midRange);
 
     public static final WaterloggableFactoryBlock PLANT = new WaterloggableFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.PLANT),
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.KELP),
+            PolymerModelStatePool.requestEmpty(BlockModelType.PLANT),
+            PolymerModelStatePool.requestEmpty(BlockModelType.KELP),
             Blocks.FERN.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(),
             false, BlockStateModel::midRange);
 
     public static final WaterloggableFactoryBlock CAMPFIRE = new WaterloggableFactoryBlock(
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE),
-            PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE_WATERLOGGED),
+            PolymerModelStatePool.requestEmpty(BlockModelType.CAMPFIRE),
+            PolymerModelStatePool.requestEmpty(BlockModelType.CAMPFIRE_WATERLOGGED),
             Blocks.CAMPFIRE.defaultBlockState(), Blocks.CAMPFIRE.defaultBlockState(),
             false, BlockStateModel::midRange);
 
