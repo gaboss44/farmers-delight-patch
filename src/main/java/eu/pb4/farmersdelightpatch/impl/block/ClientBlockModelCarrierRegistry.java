@@ -8,6 +8,7 @@ import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.MultiPolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -27,15 +28,58 @@ public final class ClientBlockModelCarrierRegistry {
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
+    private static final Map<net.minecraft.world.level.block.Block, PendingRegistration> PENDING = new IdentityHashMap<>();
+    private static boolean startupListenerRegistered;
+    private static boolean registryComponentsBound;
 
     private ClientBlockModelCarrierRegistry() {
     }
 
+    /**
+     * Defers model extraction until the server lifecycle has completed registry bootstrap.
+     * FactoryTools stores model references in LazyItemStacks, and materializing those stacks
+     * during Farmer's Delight's block registration touches Item components before they are bound.
+     */
     public static synchronized void register(net.minecraft.world.level.block.Block block, Identifier id,
-                                             FactoryBlock adapter) {
-        if (STATES.containsKey(block)) {
+                                              FactoryBlock adapter) {
+        if (STATES.containsKey(block) || PENDING.containsKey(block)) {
             return;
         }
+
+        PendingRegistration registration = new PendingRegistration(block, id, adapter);
+        if (registryComponentsBound) {
+            registerNow(registration);
+            return;
+        }
+
+        PENDING.put(block, registration);
+        if (!startupListenerRegistered) {
+            startupListenerRegistered = true;
+            ServerLifecycleEvents.SERVER_STARTING.register(server -> initializePending());
+        }
+    }
+
+    private static synchronized void initializePending() {
+        registryComponentsBound = true;
+        if (PENDING.isEmpty()) {
+            return;
+        }
+
+        List<PendingRegistration> registrations = List.copyOf(PENDING.values());
+        PENDING.clear();
+        for (PendingRegistration registration : registrations) {
+            registerNow(registration);
+        }
+
+        FarmersDelightPolymerPatch.LOGGER.info(
+                "Initialized vanilla block-model carriers for {} Farmer's Delight blocks after registry bootstrap",
+                registrations.size());
+    }
+
+    private static void registerNow(PendingRegistration registration) {
+        net.minecraft.world.level.block.Block block = registration.block();
+        Identifier id = registration.id();
+        FactoryBlock adapter = registration.adapter();
 
         Map<BlockState, BlockState> byState = new IdentityHashMap<>();
         BlockModelType preferredType = preferredType(adapter, block.defaultBlockState());
@@ -243,6 +287,8 @@ public final class ClientBlockModelCarrierRegistry {
         }
         return BlockModelType.FULL_BLOCK;
     }
+
+    private record PendingRegistration(net.minecraft.world.level.block.Block block, Identifier id, FactoryBlock adapter) {}
 
     private record ModelKey(BlockModelType type, List<PolymerBlockModel[]> layers) {
         private ModelKey {
