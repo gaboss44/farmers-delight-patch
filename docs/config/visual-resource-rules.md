@@ -16,7 +16,7 @@ A reload is atomic. If the JSON is malformed, a resource identifier is invalid, 
 Each registry object is configured separately under one of four maps:
 
 - `items`: item replacement, item model identifier and display name.
-- `blocks`: fallback block state, whether the FactoryTools/Polymer virtual model is sent, and interaction properties such as mining authority.
+- `blocks`: fallback block state, whether a direct Polymer vanilla-state model carrier is enabled for pack clients, and interaction properties such as mining authority.
 - `entities`: client-side entity type used by Polymer for that server entity.
 - `particles`: client-side particle type used by Polymer. Particle fallbacks must be simple built-in particle options such as `minecraft:poof` or `minecraft:firework`.
 
@@ -25,14 +25,26 @@ Every profile rule may contain a `properties` object. It is namespaced by resour
 Each resource can contain profile rules:
 
 - `vanilla`: no compatible client companion and no successfully loaded Polymer pack. The server uses the configured vanilla replacements.
-- `polymer_pack`: no compatible client companion, but Polymer's main resource pack has been successfully loaded. The server uses the generated Polymer item/block models and the configured `polymer_pack` rules.
+- `polymer_pack`: no fully compatible native client, but Polymer's main resource pack has been successfully loaded. For Farmer's Delight blocks, the server sends a reserved vanilla `BlockState`; Polymer adds a variant to that vanilla block's resource-pack `blockstates` file which points directly at the original Farmer's Delight block model.
 - `native`: the optional client companion reports exact Farmer's Delight and patch versions. The client uses its locally installed Farmer's Delight assets without requiring the server pack.
 
-The `native` profile is a **native-assets visual profile**, not raw registry passthrough. For safety, the server still sends vanilla registry entries: item stacks use a vanilla carrier item with the original Farmer's Delight `ITEM_MODEL`, and placed blocks use vanilla-safe block states plus virtual item displays. The companion bundles the small item-model bridge assets needed to render Farmer's Delight block models. The server does not send modded item, block, entity, sound, or particle registry IDs to this profile.
+The `native` profile is a **native-assets visual profile**, not raw registry passthrough. For safety, the server still sends vanilla registry entries: item stacks use a vanilla carrier item with the original Farmer's Delight `ITEM_MODEL`, and placed blocks use vanilla-safe block states. When the client has verified native block compatibility, it receives the original Farmer's Delight block state and renders it with the installed mod. The server does not send modded item, block, entity, sound, or particle registry IDs as part of the fallback path.
 
 The visual replacement fields (`replacement`, `model`, `display_name` and `model_enabled`) are deliberately ignored for `native`. A compatible client always uses the assets from its installed Farmer's Delight version. The `properties` object is still read for server-side interaction policy; for example, `blocks.<id>.native.properties.mining` selects how mining is handled for a native client. `LOCAL_ASSETS` clients use the same interaction properties as `native`.
 
 The `replacement` identifier for `vanilla` and `polymer_pack` must use the `minecraft:` namespace. This prevents the server from accidentally sending a Farmer's Delight registry identifier to a vanilla client.
+
+## Direct block models for pack clients
+
+A Polymer-pack client no longer receives the base Farmer's Delight block model as a FactoryTools `ItemDisplay`/virtual block entity. During block registration, the patch resolves the actual model for each Farmer's Delight `BlockState` and reserves a vanilla state from the corresponding `BlockModelType` pool using `PolymerBlockResourceUtils.requestBlock`. Polymer writes the model reference into the generated vanilla blockstate resource. The client therefore draws the custom geometry as the block's own native block model.
+
+The same reserved state is used for normal rendering and block-break particles. The ordinary client crack overlay is drawn over that state, and the client's local block removal removes the model with the block. No separate base-model entity has to be despawned.
+
+- `model_enabled: true` (default for `polymer_pack`) enables the direct vanilla-state model carrier.
+- `model_enabled: false` disables that carrier and uses the configured vanilla replacement instead.
+- If a model/state cannot be resolved or the corresponding Polymer state pool is exhausted, the server logs a warning and uses the configured vanilla fallback for that source state.
+
+Some block entity contents are inherently dynamic (for example, the items displayed on a cutting board, skillet or stove). A static vanilla blockstate model cannot encode that inventory/render data. Those dynamic item displays are intentionally not sent to non-native profiles under this no-overlay path; the underlying block model still renders. Fully native clients keep the original mod's client renderer.
 
 ## Example
 
@@ -108,7 +120,7 @@ The `native` profile's visual replacement remains ignored as before, but its `pr
 | `replacement` | items, blocks, entities, particles | Vanilla registry object sent to that profile. For blocks, common properties are copied from the original state where supported. |
 | `model` | items | Explicit item-model asset identifier for the `polymer_pack` profile. When omitted, the server uses the original item model. Vanilla-profile items never receive a modded model; the native-assets profile always uses the local model from the installed mod and ignores this field. |
 | `display_name` | items | Plain-text name for the client-side stack when it has no custom name. |
-| `model_enabled` | blocks | For `polymer_pack`, selects the adapter's prepared custom Polymer block state (`true`) or its vanilla-safe base state (`false`) before any explicit `replacement` is applied. It does not select mining authority and is not a general switch for FactoryTools element holders. The `vanilla` profile always uses its vanilla path; `native` ignores this field. |
+| `model_enabled` | blocks | For `polymer_pack`, selects the direct custom-model vanilla state (`true`) or the vanilla replacement (`false`). It no longer enables a separate FactoryTools model entity. The `vanilla` profile always uses its vanilla fallback; `native` ignores this field. |
 
 Block break-event states use the same profile-aware block mapping as visible block states. This keeps crack/break particles on a vanilla block texture instead of leaking the original Farmer's Delight state.
 
