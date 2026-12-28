@@ -466,7 +466,7 @@ public final class VisualResourceConfig {
         VisualProfile configProfile = profile == VisualProfile.LOCAL_ASSETS ? VisualProfile.NATIVE : profile;
         ProfileRule rule = findRule(Kind.BLOCK, resourceId, configProfile);
         return rule == null || rule.miningSettings() == null
-                ? MiningSettings.DEFAULT
+                ? defaultMiningSettings(configProfile)
                 : rule.miningSettings();
     }
 
@@ -642,9 +642,11 @@ public final class VisualResourceConfig {
     }
 
     private static MiningSettings parseMiningSettings(JsonObject properties, String resourceId, String profileName) {
+        MiningMode fallbackMode = profileName.equals("native") ? MiningMode.AUTO : MiningMode.CLIENT;
+        MiningSettings fallback = new MiningSettings(fallbackMode, 0.000001f);
         JsonElement miningElement = properties.get("mining");
         if (miningElement == null || miningElement.isJsonNull()) {
-            return MiningSettings.DEFAULT;
+            return fallback;
         }
         if (!miningElement.isJsonObject()) {
             throw new IllegalArgumentException("'properties.mining' for " + resourceId + " must be an object");
@@ -652,7 +654,7 @@ public final class VisualResourceConfig {
 
         JsonObject mining = miningElement.getAsJsonObject();
         String modeName = optionalString(mining, "mode");
-        MiningMode mode = modeName == null ? MiningMode.AUTO : switch (modeName) {
+        MiningMode mode = modeName == null ? fallbackMode : switch (modeName) {
             case "auto" -> MiningMode.AUTO;
             case "server" -> MiningMode.SERVER;
             case "client" -> MiningMode.CLIENT;
@@ -721,6 +723,13 @@ public final class VisualResourceConfig {
         PARTICLE
     }
 
+    private static MiningSettings defaultMiningSettings(VisualProfile profile) {
+        return new MiningSettings(
+                profile == VisualProfile.NATIVE ? MiningMode.AUTO : MiningMode.CLIENT,
+                0.000001f
+        );
+    }
+
     public enum MiningMode {
         AUTO,
         SERVER,
@@ -728,7 +737,6 @@ public final class VisualResourceConfig {
     }
 
     public record MiningSettings(MiningMode mode, float progressTolerance) {
-        private static final MiningSettings DEFAULT = new MiningSettings(MiningMode.AUTO, 0.000001f);
     }
 
     private enum Kind {
