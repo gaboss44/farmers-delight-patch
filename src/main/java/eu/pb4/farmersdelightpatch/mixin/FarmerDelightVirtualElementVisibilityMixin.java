@@ -53,14 +53,10 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
             cir.setReturnValue(false);
             return;
         }
-        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
-            // Keep the virtual model whenever the native block or block-entity
-            // registry layout has not been verified for this viewer.
-            return;
-        }
-
-        boolean defaultValue = profile == VisualProfile.POLYMER_PACK;
-        if (!VisualResourceConfig.isBlockModelEnabled(key, profile, defaultValue)) {
+        if (profile != VisualProfile.NATIVE) {
+            // Non-native players render the model directly from a vanilla BlockState
+            // selected by Polymer's resource-pack blockstate variants. Never send a
+            // second FactoryTools BlockModel entity over that real block.
             cir.setReturnValue(false);
         }
     }
