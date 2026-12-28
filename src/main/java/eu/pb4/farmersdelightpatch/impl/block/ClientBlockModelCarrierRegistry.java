@@ -1,0 +1,219 @@
+package eu.pb4.farmersdelightpatch.impl.block;
+
+import eu.pb4.factorytools.api.block.FactoryBlock;
+import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
+import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager.ModelData;
+import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
+import eu.pb4.polymer.blocks.api.BlockModelType;
+import eu.pb4.polymer.blocks.api.MultiPolymerBlockModel;
+import eu.pb4.polymer.blocks.api.PolymerBlockModel;
+import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.joml.Quaternionfc;
+import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
+import vectorwing.farmersdelightpatch.impl.block.PolymerModelStatePool;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Allocates actual vanilla BlockStates whose resource-pack blockstate variants
+ * point directly at Farmer's Delight block models. No ItemDisplay or other
+ * virtual entity is required for the static block model.
+ */
+public final class ClientBlockModelCarrierRegistry {
+    private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
+            new IdentityHashMap<>();
+    private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
+    private static final RandomSource MODEL_RANDOM = RandomSource.create(0x46445041544348L);
+
+    private ClientBlockModelCarrierRegistry() {
+    }
+
+    public static synchronized void register(net.minecraft.world.level.block.Block block, Identifier id,
+                                             FactoryBlock adapter) {
+        if (STATES.containsKey(block)) {
+            return;
+        }
+
+        Map<BlockState, BlockState> byState = new IdentityHashMap<>();
+        BlockModelType preferredType = preferredType(adapter, block.defaultBlockState());
+        int registered = 0;
+        int missing = 0;
+
+        for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
+            List<PolymerBlockModel[]> modelLayers = getModelLayers(sourceState);
+            if (modelLayers.isEmpty()) {
+                missing++;
+                continue;
+            }
+
+            BlockModelType type = preferredType(adapter, sourceState);
+            if (type == null) {
+                type = preferredType;
+            }
+            if (type == null) {
+                type = BlockModelType.FULL_BLOCK;
+            }
+
+            ModelKey key = new ModelKey(type, modelLayers);
+            BlockState clientState = ALLOCATED.get(key);
+            if (clientState == null) {
+                clientState = allocate(type, modelLayers);
+                if (clientState == null) {
+                    missing++;
+                    continue;
+                }
+                ALLOCATED.put(key, clientState);
+            }
+            byState.put(sourceState, clientState);
+            registered++;
+        }
+
+        STATES.put(block, Map.copyOf(byState));
+        if (registered == 0) {
+            FarmersDelightPolymerPatch.LOGGER.warn(
+                    "No native Polymer block-model states could be allocated for {}; clients will use their configured vanilla fallback",
+                    id);
+        } else if (missing > 0) {
+            FarmersDelightPolymerPatch.LOGGER.warn(
+                    "Allocated {}/{} native block-model states for {}; {} states have no carrier and will use their configured vanilla fallback",
+                    registered, block.getStateDefinition().getPossibleStates().size(), id, missing);
+        } else {
+            FarmersDelightPolymerPatch.LOGGER.debug(
+                    "Allocated {} native vanilla block-model states for {}", registered, id);
+        }
+    }
+
+    @Nullable
+    public static BlockState get(BlockState state) {
+        Map<BlockState, BlockState> byState = STATES.get(state.getBlock());
+        return byState == null ? null : byState.get(state);
+    }
+
+    @Nullable
+    private static BlockState allocate(BlockModelType type, List<PolymerBlockModel[]> modelLayers) {
+        try {
+            if (modelLayers.size() == 1) {
+                return PolymerBlockResourceUtils.requestBlock(type, modelLayers.getFirst());
+            }
+
+            MultiPolymerBlockModel multi = MultiPolymerBlockModel.of();
+            for (PolymerBlockModel[] models : modelLayers) {
+                multi.with(models);
+            }
+            return PolymerBlockResourceUtils.requestBlock(type, multi);
+        } catch (Throwable exception) {
+            FarmersDelightPolymerPatch.LOGGER.warn(
+                    "Could not allocate a Polymer model carrier from pool {}", type, exception);
+            return null;
+        }
+    }
+
+    private static List<PolymerBlockModel[]> getModelLayers(BlockState state) {
+        List<BlockStateModelManager.ModelGetter> getters = BlockStateModelManager.get(state);
+        if (getters.isEmpty()) {
+            return List.of();
+        }
+
+        List<PolymerBlockModel[]> result = new ArrayList<>(getters.size());
+        RandomSource random = RandomSource.create(state.getSeed(net.minecraft.core.BlockPos.ZERO));
+        for (BlockStateModelManager.ModelGetter getter : getters) {
+            ModelData data;
+            try {
+                data = getter.getModel(random);
+            } catch (Throwable exception) {
+                continue;
+            }
+
+            var stack = data.lazyStack().get();
+            Identifier bridgedModel = stack.get(DataComponents.ITEM_MODEL);
+            if (bridgedModel == null) {
+                continue;
+            }
+
+            String path = bridgedModel.getPath();
+            if (path.startsWith("-/")) {
+                path = path.substring(2);
+            }
+            Identifier model = Identifier.fromNamespaceAndPath(bridgedModel.getNamespace(), path);
+
+            Vector3f euler = data.quaternionfc().getEulerAnglesXYZ(new Vector3f());
+            int x = normalizeRotation(Math.round((float) Math.toDegrees(euler.x)));
+            int y = normalizeRotation(-Math.round((float) Math.toDegrees(euler.y)));
+            int weight = Math.max(1, data.weight());
+            result.add(new PolymerBlockModel[]{PolymerBlockModel.of(model, x, y, false, weight)});
+        }
+        return result;
+    }
+
+    private static int normalizeRotation(int value) {
+        int normalized = value % 360;
+        return normalized < 0 ? normalized + 360 : normalized;
+    }
+
+    private static BlockModelType preferredType(FactoryBlock adapter, BlockState sourceState) {
+        if (adapter instanceof BaseFactoryBlock base) {
+            return PolymerModelStatePool.typeOf(base.clientState(), BlockModelType.FULL_BLOCK);
+        }
+        if (adapter instanceof WaterloggableFactoryBlock waterloggable) {
+            BlockState host = sourceState.hasProperty(BlockStateProperties.WATERLOGGED)
+                    && sourceState.getValue(BlockStateProperties.WATERLOGGED)
+                    ? waterloggable.waterloggedClientState()
+                    : waterloggable.clientState();
+            return PolymerModelStatePool.typeOf(host, BlockModelType.FULL_BLOCK);
+        }
+        if (adapter instanceof MapPolymerBlock mapped) {
+            return PolymerModelStatePool.typeOf(mapped.map().get(sourceState), BlockModelType.FULL_BLOCK);
+        }
+        if (adapter instanceof PolymerFenceGateBlock gate) {
+            BlockState host = sourceState.getValue(net.minecraft.world.level.block.FenceGateBlock.OPEN)
+                    ? gate.open().get(sourceState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING))
+                    : gate.closed().get(sourceState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING));
+            return PolymerModelStatePool.typeOf(host, BlockModelType.FULL_BLOCK);
+        }
+        if (adapter instanceof StateCopyFactoryBlock) {
+            // Signs have no collision; the plant pool is the closest vanilla carrier.
+            return BlockModelType.PLANT;
+        }
+        return BlockModelType.FULL_BLOCK;
+    }
+
+    private record ModelKey(BlockModelType type, List<PolymerBlockModel[]> layers) {
+        private ModelKey {
+            List<PolymerBlockModel[]> copy = new ArrayList<>(layers.size());
+            for (PolymerBlockModel[] layer : layers) {
+                copy.add(layer.clone());
+            }
+            layers = List.copyOf(copy);
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            if (!(other instanceof ModelKey key) || type != key.type || layers.size() != key.layers.size()) {
+                return false;
+            }
+            for (int i = 0; i < layers.size(); i++) {
+                if (!Arrays.equals(layers.get(i), key.layers.get(i))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override
+        public int hashCode() {
+            int result = type.hashCode();
+            for (PolymerBlockModel[] layer : layers) {
+                result = 31 * result + Arrays.hashCode(layer);
+            }
+            return result;
+        }
+    }
+}
