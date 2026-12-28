@@ -32,11 +32,11 @@ import java.util.function.BiFunction;
 public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumMap<Direction, BlockState> open, boolean tick, BiFunction<BlockState, BlockPos, BlockModel> modelFunction) implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
     public static final PolymerFenceGateBlock INSTANCE = new PolymerFenceGateBlock(Util.make(new EnumMap<>(Direction.class), map -> {
         for (var dir : Direction.Plane.HORIZONTAL) {
-            map.put(dir, PolymerBlockResourceUtils.requestEmpty(BlockModelType.getGate(dir.getClockWise().getAxis(), false, false)));
+            map.put(dir, PolymerModelStatePool.requestEmpty(BlockModelType.getGate(dir.getClockWise().getAxis(), false, false)));
         }
     }), Util.make(new EnumMap<>(Direction.class), map -> {
         for (var dir : Direction.Plane.HORIZONTAL) {
-            map.put(dir, PolymerBlockResourceUtils.requestEmpty(BlockModelType.getGate(dir.getClockWise().getAxis(), false, true)));
+            map.put(dir, PolymerModelStatePool.requestEmpty(BlockModelType.getGate(dir.getClockWise().getAxis(), false, true)));
         }
     }), false, BlockStateModel::longRange);
 
