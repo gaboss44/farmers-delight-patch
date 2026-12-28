@@ -44,7 +44,7 @@ public final class VisualResourceConfig {
 
     private static final String DEFAULT_CONFIG = """
             {
-              "schema_version": 1,
+              "schema_version": 2,
               "items": {
                 "farmersdelight:tomato_seeds": {
                   "vanilla": {
@@ -188,7 +188,9 @@ public final class VisualResourceConfig {
                     throw new IllegalArgumentException("Visual config root must be an object");
                 }
                 JsonObject existing = parsed.getAsJsonObject();
-                if (mergeMissing(existing, defaults)) {
+                boolean changed = migrateVersionOne(existing);
+                changed |= mergeMissing(existing, defaults);
+                if (changed) {
                     Files.writeString(CONFIG_FILE, GSON.toJson(existing), StandardCharsets.UTF_8);
                 }
             }
@@ -197,6 +199,50 @@ public final class VisualResourceConfig {
             return false;
         }
         return reload();
+    }
+
+    /**
+     * Version 1 used a FactoryTools display entity for the Polymer-pack model.
+     * Version 2 renders the model directly through the vanilla BlockState.
+     * Upgrade generated v1 defaults so they select that direct state and allow
+     * the client to run its native mining clock. Explicit server/client modes
+     * other than the old "auto" value are preserved.
+     */
+    private static boolean migrateVersionOne(JsonObject root) {
+        JsonElement versionElement = root.get("schema_version");
+        int version = versionElement != null && versionElement.isJsonPrimitive()
+                ? versionElement.getAsInt() : 1;
+        if (version >= 2) {
+            return false;
+        }
+        if (version != 1) {
+            throw new IllegalArgumentException("Cannot migrate visual config schema_version " + version);
+        }
+
+        JsonObject blocks = categoryObject(root, "blocks");
+        for (Map.Entry<String, JsonElement> entry : blocks.entrySet()) {
+            if (!entry.getValue().isJsonObject()) {
+                continue;
+            }
+            JsonObject profiles = entry.getValue().getAsJsonObject();
+            JsonElement packElement = profiles.get("polymer_pack");
+            if (packElement == null || !packElement.isJsonObject()) {
+                continue;
+            }
+
+            JsonObject pack = packElement.getAsJsonObject();
+            pack.addProperty("model_enabled", true);
+            JsonObject properties = categoryObject(pack, "properties");
+            JsonObject mining = categoryObject(properties, "mining");
+            String mode = optionalString(mining, "mode");
+            if (mode == null || mode.equals("auto")) {
+                mining.addProperty("mode", "client");
+            }
+        }
+
+        root.addProperty("schema_version", 2);
+        LOGGER.info("Migrated visual config {} from schema v1 to v2: Polymer-pack blocks now use native blockstate models and client-predicted mining.", CONFIG_FILE);
+        return true;
     }
 
     private static JsonObject readBundledDefaults() throws Exception {
@@ -274,9 +320,10 @@ public final class VisualResourceConfig {
         JsonObject nativeProfile = new JsonObject();
 
         if (block) {
-            addDefaultMining(vanilla);
-            addDefaultMining(polymerPack);
-            addDefaultMining(nativeProfile);
+            addDefaultMining(vanilla, "auto");
+            addDefaultMining(polymerPack, "client");
+            addDefaultMining(nativeProfile, "auto");
+            polymerPack.addProperty("model_enabled", true);
         }
         if (item) {
             polymerPack.addProperty("replacement", "minecraft:trial_key");
@@ -288,10 +335,10 @@ public final class VisualResourceConfig {
         return result;
     }
 
-    private static void addDefaultMining(JsonObject profile) {
+    private static void addDefaultMining(JsonObject profile, String mode) {
         JsonObject properties = new JsonObject();
         JsonObject mining = new JsonObject();
-        mining.addProperty("mode", "auto");
+        mining.addProperty("mode", mode);
         properties.add("mining", mining);
         profile.add("properties", properties);
     }
@@ -491,8 +538,8 @@ public final class VisualResourceConfig {
         }
 
         int version = versionElement.getAsInt();
-        if (version != 1) {
-            throw new IllegalArgumentException("Unsupported schema_version " + version + "; expected 1");
+        if (version != 1 && version != 2) {
+            throw new IllegalArgumentException("Unsupported schema_version " + version + "; expected 1 or 2");
         }
 
         return new Snapshot(
