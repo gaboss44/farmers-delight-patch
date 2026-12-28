@@ -42,6 +42,14 @@ public record StateCopyFactoryBlock(Block clientBlock, BiFunction<BlockState, Bl
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if (profile == VisualProfile.POLYMER_PACK
+                && VisualResourceConfig.isBlockModelEnabled(id, profile, true)) {
+            BlockState modelState = ClientBlockModelCarrierRegistry.get(state);
+            if (modelState != null) {
+                return modelState;
+            }
+        }
+
         BlockState fallback = clientBlock.withPropertiesOf(state);
         return VisualResourceConfig.blockReplacement(id, profile, state, fallback);
     }
