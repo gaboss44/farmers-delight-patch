@@ -14,13 +14,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import org.joml.Quaternionfc;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 import vectorwing.farmersdelightpatch.impl.block.PolymerModelStatePool;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Allocates actual vanilla BlockStates whose resource-pack blockstate variants
@@ -62,15 +60,10 @@ public final class ClientBlockModelCarrierRegistry {
                 type = BlockModelType.FULL_BLOCK;
             }
 
-            ModelKey key = new ModelKey(type, modelLayers);
-            BlockState clientState = ALLOCATED.get(key);
+            BlockState clientState = allocateCompatible(type, modelLayers);
             if (clientState == null) {
-                clientState = allocate(type, modelLayers);
-                if (clientState == null) {
-                    missing++;
-                    continue;
-                }
-                ALLOCATED.put(key, clientState);
+                missing++;
+                continue;
             }
             byState.put(sourceState, clientState);
             registered++;
@@ -95,6 +88,51 @@ public final class ClientBlockModelCarrierRegistry {
     public static BlockState get(BlockState state) {
         Map<BlockState, BlockState> byState = STATES.get(state.getBlock());
         return byState == null ? null : byState.get(state);
+    }
+
+    @Nullable
+    private static BlockState allocateCompatible(BlockModelType preferred,
+                                                 List<PolymerBlockModel[]> modelLayers) {
+        for (BlockModelType candidate : compatiblePools(preferred)) {
+            ModelKey key = new ModelKey(candidate, modelLayers);
+            BlockState cached = ALLOCATED.get(key);
+            if (cached != null) {
+                return cached;
+            }
+
+            BlockState allocated = allocate(candidate, modelLayers);
+            if (allocated != null) {
+                ALLOCATED.put(key, allocated);
+                return allocated;
+            }
+        }
+        return null;
+    }
+
+    private static List<BlockModelType> compatiblePools(BlockModelType preferred) {
+        if (preferred == BlockModelType.FULL_BLOCK) {
+            // All these vanilla carriers have full-cube collision. The exact
+            // source model still comes from the resource-pack blockstate entry.
+            return List.of(BlockModelType.FULL_BLOCK, BlockModelType.LEAVES,
+                    BlockModelType.BIOME_COLORED_LEAVES, BlockModelType.SCULK_SENSOR,
+                    BlockModelType.SCULK_SENSOR_ACTIVE,
+                    BlockModelType.SCULK_SENSOR_WATERLOGGED,
+                    BlockModelType.SCULK_SENSOR_ACTIVE_WATERLOGGED);
+        }
+        if (preferred == BlockModelType.PLANT) {
+            return List.of(BlockModelType.PLANT, BlockModelType.BIOME_PLANT,
+                    BlockModelType.PROPAGULE, BlockModelType.PROPAGULE_WATERLOGGED,
+                    BlockModelType.VINES, BlockModelType.KELP);
+        }
+        if (preferred == BlockModelType.KELP) {
+            return List.of(BlockModelType.KELP, BlockModelType.PLANT,
+                    BlockModelType.BIOME_PLANT, BlockModelType.VINES);
+        }
+        if (preferred == BlockModelType.VINES) {
+            return List.of(BlockModelType.VINES, BlockModelType.BIOME_PLANT,
+                    BlockModelType.PLANT, BlockModelType.KELP);
+        }
+        return List.of(preferred);
     }
 
     @Nullable
