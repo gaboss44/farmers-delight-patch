@@ -58,7 +58,7 @@ public final class ClientBlockModelCarrierRegistry {
         PENDING_BLOCKS.add(block);
         if (!startupListenerRegistered) {
             startupListenerRegistered = true;
-            ServerLifecycleEvents.SERVER_STARTING.register(server -> initializePending());
+            ServerLifecycleEvents.SERVER_STARTED.register(server -> initializePending());
         }
     }
 
