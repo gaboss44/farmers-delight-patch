@@ -60,10 +60,16 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        boolean pack = profile == VisualProfile.POLYMER_PACK;
-        boolean modelEnabled = VisualResourceConfig.isBlockModelEnabled(id, profile, pack);
-        BlockState base = pack && modelEnabled ? clientState : vanillaState;
-        return VisualResourceConfig.blockReplacement(id, profile, state, base);
+        if (profile == VisualProfile.POLYMER_PACK
+                && VisualResourceConfig.isBlockModelEnabled(id, profile, true)) {
+            BlockState modelState = ClientBlockModelCarrierRegistry.get(state);
+            if (modelState != null) {
+                return modelState;
+            }
+        }
+
+        // Packless and non-native clients receive only a normal vanilla block state.
+        return VisualResourceConfig.blockReplacement(id, profile, state, vanillaState);
     }
 
     @Override
