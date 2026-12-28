@@ -111,7 +111,7 @@ This uses the native Minecraft mining formula rather than transmitting a custom 
 
 The automatic mode also restores WTHIT's ordinary breaking-progress display whenever client-side mining is safe. WTHIT obtains that display from the local `MultiPlayerGameMode.destroyProgress`; Polymer's server mining deliberately suppresses local prediction, so WTHIT has no local progress to show during that path. Server-authoritative mining remains available for proxies that cannot safely use client prediction.
 
-The `native` profile's visual replacement remains ignored as before, but its `properties` are used for interaction policy. The same `native` mining settings apply to the companion's `LOCAL_ASSETS` profile.
+The `native` profile's visual replacement remains ignored as before, but its `properties` are used for interaction policy. Mining is the exception: `LOCAL_ASSETS` clients without exact block compatibility use the `vanilla` mining settings because they receive a vanilla proxy state.
 
 ## Fields
 
