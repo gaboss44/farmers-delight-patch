@@ -4,7 +4,7 @@ import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.polymer.core.api.block.BlockMapper;
-import eu.pb4.polymer.core.api.block.PolymerBlock;
+import eu.pb4.factorytools.api.block.FactoryBlock;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * that hook broadcasts custom particles and a break sound from the server to all
  * viewers, including the player whose client already predicted the break.</p>
  */
-public interface PolymerSafeBreakParticles extends PolymerBlock {
+public interface PolymerSafeBreakParticles extends FactoryBlock {
     /**
      * Use vanilla's client-side mining clock only when the exact block state
      * delivered through this player's current Polymer mapper produces the same
