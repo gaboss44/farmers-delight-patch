@@ -622,7 +622,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:bricks"
@@ -648,7 +648,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -672,7 +672,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:oak_planks"
@@ -698,7 +698,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -722,7 +722,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -746,7 +746,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -770,7 +770,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -796,7 +796,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -822,7 +822,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -848,7 +848,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -874,7 +874,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -900,7 +900,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -926,7 +926,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -952,7 +952,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -978,7 +978,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -1004,7 +1004,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -1030,7 +1030,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -1056,7 +1056,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -1082,7 +1082,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:barrel"
@@ -1108,7 +1108,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -1132,7 +1132,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -1156,7 +1156,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -1180,7 +1180,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -1204,7 +1204,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -1228,7 +1228,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:white_wool"
@@ -1254,7 +1254,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:white_wool"
@@ -1280,7 +1280,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -1304,7 +1304,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -1328,7 +1328,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:dirt"
@@ -1354,7 +1354,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:farmland"
@@ -1380,7 +1380,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:oak_planks"
@@ -1406,7 +1406,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:oak_planks"
@@ -1432,7 +1432,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:oak_planks"
@@ -1458,7 +1458,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:oak_planks"
@@ -1484,7 +1484,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:oak_planks"
@@ -1510,7 +1510,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:oak_planks"
@@ -1536,7 +1536,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:hay_block"
@@ -1562,7 +1562,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:white_wool"
@@ -1588,7 +1588,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:hay_block"
@@ -1614,7 +1614,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1640,7 +1640,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1666,7 +1666,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1692,7 +1692,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1718,7 +1718,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1744,7 +1744,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1770,7 +1770,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1796,7 +1796,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1822,7 +1822,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1848,7 +1848,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1874,7 +1874,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1900,7 +1900,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1926,7 +1926,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1952,7 +1952,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -1978,7 +1978,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -2004,7 +2004,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -2030,7 +2030,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_sign"
@@ -2056,7 +2056,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2082,7 +2082,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2108,7 +2108,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2134,7 +2134,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2160,7 +2160,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2186,7 +2186,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2212,7 +2212,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2238,7 +2238,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2264,7 +2264,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2290,7 +2290,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2316,7 +2316,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2342,7 +2342,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2368,7 +2368,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2394,7 +2394,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2420,7 +2420,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2446,7 +2446,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2472,7 +2472,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_sign"
@@ -2498,7 +2498,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2524,7 +2524,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2550,7 +2550,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2576,7 +2576,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2602,7 +2602,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2628,7 +2628,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2654,7 +2654,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2680,7 +2680,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2706,7 +2706,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2732,7 +2732,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2758,7 +2758,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2784,7 +2784,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2810,7 +2810,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2836,7 +2836,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2862,7 +2862,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2888,7 +2888,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2914,7 +2914,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_hanging_sign"
@@ -2940,7 +2940,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -2966,7 +2966,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -2992,7 +2992,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3018,7 +3018,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3044,7 +3044,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3070,7 +3070,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3096,7 +3096,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3122,7 +3122,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3148,7 +3148,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3174,7 +3174,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3200,7 +3200,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3226,7 +3226,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3252,7 +3252,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3278,7 +3278,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3304,7 +3304,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3330,7 +3330,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3356,7 +3356,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:spruce_wall_hanging_sign"
@@ -3382,7 +3382,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:wheat"
@@ -3408,7 +3408,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:wheat"
@@ -3434,7 +3434,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:wheat"
@@ -3460,7 +3460,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:wheat"
@@ -3486,7 +3486,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:wheat"
@@ -3512,7 +3512,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -3536,7 +3536,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:wheat"
@@ -3562,7 +3562,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:brown_mushroom"
@@ -3588,7 +3588,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:red_mushroom"
@@ -3614,7 +3614,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3640,7 +3640,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3666,7 +3666,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3692,7 +3692,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3718,7 +3718,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3744,7 +3744,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3770,7 +3770,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3796,7 +3796,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:tall_grass"
@@ -3822,7 +3822,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -3848,7 +3848,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -3874,7 +3874,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -3900,7 +3900,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -3926,7 +3926,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         }
       },
@@ -3950,7 +3950,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -3976,7 +3976,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -4002,7 +4002,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -4028,7 +4028,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -4054,7 +4054,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
@@ -4080,7 +4080,7 @@
       "vanilla": {
         "properties": {
           "mining": {
-            "mode": "auto"
+            "mode": "client"
           }
         },
         "replacement": "minecraft:cake"
