@@ -463,7 +463,7 @@ public final class VisualResourceConfig {
      * client prediction or keeps Polymer's authoritative server-side mining.
      */
     public static MiningSettings blockMiningSettings(Identifier resourceId, VisualProfile profile) {
-        VisualProfile configProfile = profile == VisualProfile.LOCAL_ASSETS ? VisualProfile.NATIVE : profile;
+        VisualProfile configProfile = profile == VisualProfile.LOCAL_ASSETS ? VisualProfile.VANILLA : profile;
         ProfileRule rule = findRule(Kind.BLOCK, resourceId, configProfile);
         return rule == null || rule.miningSettings() == null
                 ? defaultMiningSettings(configProfile)
