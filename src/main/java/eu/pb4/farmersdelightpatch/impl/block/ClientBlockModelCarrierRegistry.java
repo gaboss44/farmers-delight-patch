@@ -9,6 +9,7 @@ import eu.pb4.polymer.blocks.api.MultiPolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -18,6 +19,7 @@ import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
+import java.util.concurrent.CountDownLatch;
 
 /**
  * Allocates actual vanilla BlockStates whose resource-pack blockstate variants
@@ -33,6 +35,7 @@ public final class ClientBlockModelCarrierRegistry {
             Collections.newSetFromMap(new IdentityHashMap<>());
     private static boolean startupListenerRegistered;
     private static boolean registryComponentsBound;
+    private static final CountDownLatch REGISTRY_READY = new CountDownLatch(1);
 
     private ClientBlockModelCarrierRegistry() {
     }
@@ -58,7 +61,20 @@ public final class ClientBlockModelCarrierRegistry {
         PENDING_BLOCKS.add(block);
         if (!startupListenerRegistered) {
             startupListenerRegistered = true;
-            ServerLifecycleEvents.SERVER_STARTED.register(server -> initializePending());
+
+            // The resource pack may be generated on Polymer's IO worker before the
+            // first server tick (including AutoHost's setup_early mode). Hold the
+            // resource-pack build at its initialization event until server registries
+            // and Item components are fully bound and all carrier states are reserved.
+            ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+                try {
+                    initializePending();
+                } finally {
+                    REGISTRY_READY.countDown();
+                }
+            });
+            PolymerResourcePackUtils.RESOURCE_PACK_INITIALIZED_EVENT.register(
+                    ClientBlockModelCarrierRegistry::awaitRegistryReady);
         }
     }
 
@@ -78,6 +94,21 @@ public final class ClientBlockModelCarrierRegistry {
         FarmersDelightPolymerPatch.LOGGER.info(
                 "Initialized vanilla block-model carriers for {} Farmer's Delight blocks after registry bootstrap",
                 registrations.size());
+    }
+
+    private static void awaitRegistryReady() {
+        if (REGISTRY_READY.getCount() == 0) {
+            return;
+        }
+
+        try {
+            REGISTRY_READY.await();
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(
+                    "Interrupted while waiting for Farmer's Delight block-model carriers to be registered",
+                    exception);
+        }
     }
 
     private static void registerNow(PendingRegistration registration) {
