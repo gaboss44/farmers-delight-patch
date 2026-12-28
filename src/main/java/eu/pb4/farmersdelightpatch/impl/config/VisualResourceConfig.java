@@ -232,17 +232,27 @@ public final class VisualResourceConfig {
 
             JsonObject pack = packElement.getAsJsonObject();
             pack.addProperty("model_enabled", true);
-            JsonObject properties = categoryObject(pack, "properties");
-            JsonObject mining = categoryObject(properties, "mining");
-            String mode = optionalString(mining, "mode");
-            if (mode == null || mode.equals("auto")) {
-                mining.addProperty("mode", "client");
-            }
+            migrateMiningMode(profiles, "vanilla");
+            migrateMiningMode(profiles, "polymer_pack");
         }
 
         root.addProperty("schema_version", 2);
         LOGGER.info("Migrated visual config {} from schema v1 to v2: Polymer-pack blocks now use native blockstate models and client-predicted mining.", CONFIG_FILE);
         return true;
+    }
+
+    private static void migrateMiningMode(JsonObject profiles, String profileName) {
+        JsonElement profileElement = profiles.get(profileName);
+        if (profileElement == null || !profileElement.isJsonObject()) {
+            return;
+        }
+        JsonObject profile = profileElement.getAsJsonObject();
+        JsonObject properties = categoryObject(profile, "properties");
+        JsonObject mining = categoryObject(properties, "mining");
+        String mode = optionalString(mining, "mode");
+        if (mode == null || mode.equals("auto")) {
+            mining.addProperty("mode", "client");
+        }
     }
 
     private static JsonObject readBundledDefaults() throws Exception {
@@ -320,7 +330,7 @@ public final class VisualResourceConfig {
         JsonObject nativeProfile = new JsonObject();
 
         if (block) {
-            addDefaultMining(vanilla, "auto");
+            addDefaultMining(vanilla, "client");
             addDefaultMining(polymerPack, "client");
             addDefaultMining(nativeProfile, "auto");
             polymerPack.addProperty("model_enabled", true);
