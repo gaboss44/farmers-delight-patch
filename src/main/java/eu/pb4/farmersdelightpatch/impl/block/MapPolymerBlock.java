@@ -79,11 +79,15 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map, BiFunction<BlockS
         }
 
         Identifier id = BuiltInRegistries.BLOCK.getKey(blockState.getBlock());
-        boolean pack = profile == VisualProfile.POLYMER_PACK;
-        BlockState selected = pack && VisualResourceConfig.isBlockModelEnabled(id, profile, true)
-                ? map.getOrDefault(blockState, fallback)
-                : fallback;
-        return VisualResourceConfig.blockReplacement(id, profile, blockState, selected);
+        if (profile == VisualProfile.POLYMER_PACK
+                && VisualResourceConfig.isBlockModelEnabled(id, profile, true)) {
+            BlockState modelState = ClientBlockModelCarrierRegistry.get(blockState);
+            if (modelState != null) {
+                return modelState;
+            }
+        }
+
+        return VisualResourceConfig.blockReplacement(id, profile, blockState, fallback);
     }
 
     @Override
