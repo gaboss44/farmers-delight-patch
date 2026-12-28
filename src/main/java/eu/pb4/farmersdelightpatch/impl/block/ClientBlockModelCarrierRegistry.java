@@ -135,10 +135,9 @@ public final class ClientBlockModelCarrierRegistry {
     @Nullable
     private static BlockState allocate(BlockModelType type, List<PolymerBlockModel[]> modelLayers) {
         try {
-            if (modelLayers.size() == 1) {
-                return PolymerBlockResourceUtils.requestBlock(type, modelLayers.getFirst());
-            }
-
+            // Always use multipart, even for one model. Polymer then preserves all
+            // existing vanilla variants for the carrier block and excludes only
+            // the specific reserved states we allocate for Farmer's Delight.
             MultiPolymerBlockModel multi = MultiPolymerBlockModel.of();
             for (PolymerBlockModel[] models : modelLayers) {
                 multi.with(models);
