@@ -200,10 +200,6 @@ public final class VanillaProxyFallbacks {
             return Blocks.BARREL;
         }
 
-        if (source.defaultBlockState().getCollisionShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,
-                net.minecraft.core.BlockPos.ZERO).isEmpty()) {
-            return Blocks.TALL_GRASS;
-        }
         return Blocks.OAK_PLANKS;
     }
 
