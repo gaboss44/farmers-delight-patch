@@ -138,9 +138,9 @@ public final class VanillaProxyFallbacks {
             return Blocks.DIRT;
         }
         if (path.equals("safety_net")) {
-            // A thin carpet-like carrier best matches the two-pixel horizontal
-            // collision plane; the server still applies the actual bounce.
-            return Blocks.WHITE_CARPET;
+            // Farmer's Delight copies the brown carpet's physical properties.
+            // The server still applies the actual fall/bounce behavior.
+            return Blocks.CARPET.brown();
         }
         if (path.equals("rice_bale") || path.equals("straw_bale")) {
             return Blocks.HAY_BLOCK;
