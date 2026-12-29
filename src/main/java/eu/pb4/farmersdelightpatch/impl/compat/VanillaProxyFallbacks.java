@@ -39,16 +39,18 @@ public final class VanillaProxyFallbacks {
         if (sourceItem instanceof RottenTomatoItem) {
             return Items.SNOWBALL;
         }
-        // Consumables keep the source stack's FoodProperties on the carrier,
-        // so choose a vanilla food carrier before considering block placement.
-        if (sourceStack.has(DataComponents.FOOD)) {
-            return nearestFood(sourceStack.get(DataComponents.FOOD));
-        }
+        // Placeable content must remain a vanilla BlockItem even when its
+        // source stack also carries food-related components (for example feasts).
         if (sourceItem instanceof BlockItem blockItem) {
             Item analog = block(blockItem.getBlock()).asItem();
             if (analog != Items.AIR) {
                 return analog;
             }
+        }
+        // Non-placeable consumables keep their source FoodProperties on the
+        // vanilla food carrier, including nutrition, saturation and effects.
+        if (sourceStack.has(DataComponents.FOOD)) {
+            return nearestFood(sourceStack.get(DataComponents.FOOD));
         }
 
         if (path.equals("skillet") || path.endsWith("_knife") || path.equals("barbecue_stick")) {
