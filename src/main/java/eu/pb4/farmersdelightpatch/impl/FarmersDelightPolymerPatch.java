@@ -1,9 +1,8 @@
 package eu.pb4.farmersdelightpatch.impl;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
-import eu.pb4.farmersdelightpatch.impl.config.VisualConfigCommand;
-import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
+import eu.pb4.farmersdelightpatch.impl.config.TranslationConfigCommand;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
@@ -31,12 +30,11 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        VisualResourceConfig.initialize();
         TranslationConfig.initialize();
-        VisualConfigCommand.register();
+        TranslationConfigCommand.register();
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
-            if (success && !VisualConfigCommand.reloadAndRefresh(server)) {
-                LOGGER.warn("The data pack reload succeeded, but the visual config was invalid; previous visual rules remain active.");
+            if (success && !TranslationConfigCommand.reloadAndRefresh(server)) {
+                LOGGER.warn("The data pack reload succeeded, but the translation config was invalid; previous translations remain active.");
             }
         });
 
@@ -60,7 +58,6 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
 
         PolymerResourcePackUtils.addModAssets("farmersdelight");
         PolymerResourcePackUtils.addModAssets(MOD_ID);
-        FactoryToolsMiningStageResourcePackCompat.register();
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmersdelight", "block"));
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmers-delight-patch", "sgui"), (id, b) -> {
             return new ItemAsset(new BasicItemModel(id), new ItemAsset.Properties(true, true));
