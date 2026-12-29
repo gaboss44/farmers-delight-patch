@@ -36,7 +36,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.CreativeModeTab;
@@ -54,6 +53,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.*;
+import vectorwing.farmersdelight.common.entity.RottenTomatoEntity;
 import vectorwing.farmersdelight.common.block.state.CanvasSign;
 import vectorwing.farmersdelight.refabricated.RegUtils;
 
@@ -156,10 +156,14 @@ public class RegUtilsMixin {
     private static void onEntityTypeRegistered(ResourceKey<EntityType<?>> key, Supplier<?> supplier, CallbackInfoReturnable<Supplier<EntityType<?>>> cir) {
         EntityType<?> entityType = cir.getReturnValue().get();
         Identifier resourceId = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
-        PolymerEntityUtils.registerOverlay(entityType,
-                (Entity entity) -> context -> ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
-                        ? entity.getType()
-                        : EntityTypes.SNOWBALL);
+        @SuppressWarnings("unchecked")
+        EntityType<RottenTomatoEntity> rottenTomatoType =
+                (EntityType<RottenTomatoEntity>) (EntityType<?>) entityType;
+        PolymerEntityUtils.registerOverlay(rottenTomatoType,
+                (RottenTomatoEntity entity) -> context ->
+                        ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
+                                ? entity.getType()
+                                : EntityTypes.SNOWBALL);
     }
 
     @Inject(method = "regEffect", at = @At("RETURN"))
