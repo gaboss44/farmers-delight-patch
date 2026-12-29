@@ -4,16 +4,27 @@ A Polymer compatibility layer for Farmer's Delight: Refabricated, with an option
 
 ## Separate artifacts
 
-The project now builds two independent Fabric mods:
+The project builds two independent Fabric mods:
 
 | Artifact | Install on | Polymer dependency |
 |---|---|---|
 | `farmers-delight-polymer-patch` | Dedicated server | Required |
 | `farmers-delight-patch-client` | Modded client | Not required |
 
-The client companion uses Fabric's standard custom-payload API to announce its Farmer's Delight version and independent fingerprints for Farmer's Delight block, block-entity type and item IDs, plus vanilla data-component IDs. It does not import Polymer classes or bundle Polymer libraries. A vanilla client does not need to install it.
+The client companion announces its Farmer's Delight and patch versions and independently fingerprints the block, block-entity, item, data-component, entity and particle registries. It does not import Polymer classes or bundle Polymer libraries. A vanilla client does not need to install it.
 
-The server module owns the Polymer conversion logic, resource-pack generation, visual profiles, configuration and commands. Its mixins are restricted to the server environment.
+## Fixed compatibility behavior
+
+Visual delivery is no longer configurable per resource or profile:
+
+- A client with matching native registries receives the original Farmer's Delight content for those resource categories, whether or not it accepted the server pack.
+- Other clients receive fixed vanilla analogues. Food stacks keep their food and consumable components; placeable items use analogous vanilla block items. A marker is added to `minecraft:custom_data` so analogue stacks do not merge with genuine vanilla stacks.
+- When the Polymer pack is loaded, those same vanilla item and block carriers use Farmer's Delight models. Static block geometry is selected through real vanilla `BlockState` carriers and generated blockstate variants, not a second display entity.
+- Mining is client-predicted for non-native viewers. The server validates the break and corrects state when necessary. Break particles use the same mapped block state.
+- FactoryTools display entities are reserved for decoration, such as food shown on cutting boards, skillets and stoves. They never provide the base block geometry.
+- Entity and particle registry compatibility is checked independently. Non-native entities use a vanilla projectile analogue; the pack can render the original item model on the projectile. Mod particles use vanilla particle analogues or item-model sprites from the pack.
+
+The only editable server configuration is `config/farmers-delight-patch-translations.json`. Its translation-key rules can provide locale values and choose the transports that receive those translations; they do not change item, block, entity or particle representations.
 
 ## Build
 
@@ -38,11 +49,8 @@ The client build includes a dependency verification task that fails if Polymer b
 - Modded client: install the client companion, Farmer's Delight: Refabricated and Fabric API. Polymer is not needed.
 - Vanilla client: no patch mod is required.
 
-The client companion is optional. When the mod versions match, the server enables original Farmer's Delight block states only when the relevant registry layout is verified. Ordinary blocks require matching block IDs; blocks with block entities additionally require matching block-entity type, item and data-component IDs so their native renderers can safely receive inventory updates. Original item stacks require matching item and data-component IDs. Any incompatible category keeps its vanilla-safe proxy path; unverified registry IDs are never sent.
+The companion's registry handshake is category-specific. Original block states require matching block IDs; blocks with block entities additionally require matching block-entity types, item and data-component IDs. Original item stacks, entities and particles each require their own compatible registries. An incompatible category stays on its safe analogue path; unverified registry IDs are never sent.
 
-## Resource-pack profiles
+## Resource-pack handling
 
-- A client with the exact-version companion can use the native profile when its relevant registry IDs match.
-- A client without the companion receives the Polymer-pack presentation only after the Polymer main pack reports `SUCCESSFULLY_LOADED`.
-- A client that declines the pack, fails to load it, or never accepts it stays on the configured vanilla-safe presentation.
-- Polymer AutoHost sends the main pack during the login configuration phase. The server patch records that response by the login profile UUID and carries it into play, rather than requiring a `ServerPlayer` to exist when the response arrives.
+The Polymer main pack is optional. A client that successfully loads it receives the same vanilla carriers with custom models; a client that declines or fails to load it receives the fixed vanilla analogues without custom models. The pack response is tracked during the login configuration phase, before a `ServerPlayer` exists, and carried into play.
