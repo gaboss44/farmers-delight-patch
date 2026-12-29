@@ -3,7 +3,7 @@ package eu.pb4.farmersdelightpatch.impl.compat;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.FoodProperties;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -123,7 +123,7 @@ public final class VanillaProxyFallbacks {
         }
         if (path.equals("canvas_rug") || path.equals("tatami")
                 || path.equals("full_tatami_mat") || path.equals("half_tatami_mat")) {
-            return Blocks.WHITE_CARPET;
+            return Blocks.CARPET.white();
         }
         if (path.equals("organic_compost")) {
             return Blocks.COMPOSTER;
