@@ -8,6 +8,7 @@ import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.compat.VanillaSoundFallbacks;
 import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
+import eu.pb4.farmersdelightpatch.impl.compat.ParticleProxyFallbacks;
 import eu.pb4.farmersdelightpatch.impl.item.PolyBaseItem;
 import eu.pb4.farmersdelightpatch.impl.item.PolySkilletItem;
 import eu.pb4.farmersdelightpatch.impl.model.CuttingBoardModel;
@@ -155,15 +156,9 @@ public class RegUtilsMixin {
         EntityType<?> entityType = cir.getReturnValue().get();
         Identifier resourceId = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
         PolymerEntityUtils.registerOverlay(entityType,
-                entity -> context -> {
-                    VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-                    if (profile == VisualProfile.NATIVE) {
-                        // Keep entity packet IDs vanilla-safe. The native-assets
-                        // profile does not attempt raw entity-registry passthrough.
-                        return EntityTypes.SNOWBALL;
-                    }
-                    return VisualResourceConfig.entityReplacement(resourceId, profile, EntityTypes.SNOWBALL);
-                });
+                entity -> context -> ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
+                        ? entity.getType()
+                        : EntityTypes.SNOWBALL);
     }
 
     @Inject(method = "regEffect", at = @At("RETURN"))
@@ -183,9 +178,14 @@ public class RegUtilsMixin {
     private static void onSoundEventRegistered(String name, Supplier<SoundEvent> supplier, CallbackInfoReturnable<Supplier<SoundEvent>> cir) {
         var sound = cir.getReturnValue().get();
         PolymerSyncedObject.setSyncedObject(BuiltInRegistries.SOUND_EVENT, sound,
-                (original, context) -> ClientVisualProfileProvider.getVisualProfile(context) == VisualProfile.POLYMER_PACK
-                        ? original
-                        : VanillaSoundFallbacks.get(name));
+                (original, context) -> {
+                    var player = PolymerCommonUtils.getPlayer(context);
+                    boolean nativeAssets = player != null
+                            && ClientVisualProfileProvider.hasMatchingLocalAssetsClientCandidate(player);
+                    return nativeAssets || ClientVisualProfileProvider.usesPolymerPack(context)
+                            ? original
+                            : VanillaSoundFallbacks.get(name);
+                });
     }
 
     @Inject(method = "regComponent(Ljava/lang/String;Ljava/util/function/Supplier;)Ljava/util/function/Supplier;", at = @At("RETURN"))
@@ -211,16 +211,10 @@ public class RegUtilsMixin {
     @Inject(method = "regParticle", at = @At("RETURN"))
     private static void onParticleRegistered(String name, Supplier<ParticleType<?>> supplier, CallbackInfoReturnable<Supplier<ParticleType<?>>> cir) {
         ParticleType<?> particleType = cir.getReturnValue().get();
-        Identifier resourceId = BuiltInRegistries.PARTICLE_TYPE.getKey(particleType);
-        ParticleOptions fallback = name.equals("star") ? ParticleTypes.FIREWORK : ParticleTypes.POOF;
-        PolymerParticleType.setOverlay(particleType, (options, context) -> {
-            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-            if (profile == VisualProfile.NATIVE) {
-                // Particles are registry-backed too; keep this packet vanilla-safe.
-                return fallback;
-            }
-            return VisualResourceConfig.particleReplacement(resourceId, profile, fallback);
-        });
+        PolymerParticleType.setOverlay(particleType, (options, context) ->
+                ClientVisualProfileProvider.hasNativeParticleCompatibility(context)
+                        ? options
+                        : ParticleProxyFallbacks.get(name, context));
     }
 
     @Inject(method = "regTab", at = @At("HEAD"), cancellable = true)
