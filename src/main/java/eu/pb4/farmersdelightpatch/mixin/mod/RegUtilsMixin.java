@@ -171,6 +171,7 @@ public class RegUtilsMixin {
                     @Override
                     public EntityType<?> getPolymerEntityType(PacketContext context) {
                         return ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
+                                && ClientVisualProfileProvider.hasNativeItemCompatibility(context)
                                 ? entity.getType()
                                 : EntityTypes.SNOWBALL;
                     }
@@ -179,7 +180,8 @@ public class RegUtilsMixin {
                     @SuppressWarnings({"rawtypes", "unchecked"})
                     public void modifyRawTrackedData(java.util.List<SynchedEntityData.DataValue<?>> data,
                                                      ServerPlayer player, boolean initial) {
-                        if (ClientVisualProfileProvider.hasNativeEntityCompatibility(player)) {
+                        if (ClientVisualProfileProvider.hasNativeEntityCompatibility(player)
+                                && ClientVisualProfileProvider.hasNativeItemCompatibility(player)) {
                             return;
                         }
 
