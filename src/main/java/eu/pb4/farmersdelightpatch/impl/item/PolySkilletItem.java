@@ -2,12 +2,12 @@ package eu.pb4.farmersdelightpatch.impl.item;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
-import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
+import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import it.unimi.dsi.fastutil.booleans.BooleanList;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -17,95 +17,71 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.item.component.CustomData;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 
 import java.util.List;
 
 public record PolySkilletItem() implements PolymerItem {
     private static final Identifier ID = Identifier.fromNamespaceAndPath("farmersdelight", "skillet");
+    private static final String PROXY_MARKER = "farmersdelight:proxy_item";
 
-    private boolean usesPolymerPack(net.fabricmc.fabric.api.networking.v1.context.PacketContext context) {
-        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
-        return player != null
-                && ClientVisualProfileProvider.getVisualProfile(player) == VisualProfile.POLYMER_PACK;
+    private boolean usesPolymerPack(PacketContext context) {
+        return ClientVisualProfileProvider.usesPolymerPack(context)
+                && !ClientVisualProfileProvider.hasNativeItemCompatibility(context);
     }
 
     @Override
-    public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack,
-                                           net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
+    public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack, PacketContext context,
                                            HolderLookup.Provider lookup) {
-        if (!usesPolymerPack(context)) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
+                || !(PolymerCommonUtils.getPlayer(context) instanceof ServerPlayer player)
+                || !stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
             return;
         }
 
-        if (stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())
-                && PolymerCommonUtils.getPlayer(context) instanceof ServerPlayer player) {
-            var max = stack.getUseDuration(player);
-            out.set(DataComponents.MAX_DAMAGE, max);
-            out.set(DataComponents.DAMAGE, max - player.getTicksUsingItem());
+        // The iron-sword analogue exposes the skillet's cooking progress using
+        // the familiar durability bar even without the resource pack.
+        int max = stack.getUseDuration(player);
+        out.set(DataComponents.MAX_DAMAGE, max);
+        out.set(DataComponents.DAMAGE, Math.max(0, max - player.getTicksUsingItem()));
+        if (usesPolymerPack(context)) {
             out.set(DataComponents.CUSTOM_MODEL_DATA,
                     new CustomModelData(List.of(), BooleanList.of(true), List.of(), List.of()));
         }
     }
 
     @Override
-    public Item getPolymerItem(ItemStack itemStack,
-                               net.fabricmc.fabric.api.networking.v1.context.PacketContext packetContext) {
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(packetContext)) {
-            Item nativeItem = BuiltInRegistries.ITEM.getValue(ID);
-            return nativeItem != null ? nativeItem : Items.TRIAL_KEY;
+    public Item getPolymerItem(ItemStack itemStack, PacketContext context) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
+            return itemStack.getItem();
         }
-
-        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(packetContext);
-        Item fallback = switch (profile) {
-            case POLYMER_PACK, LOCAL_ASSETS -> Items.TRIAL_KEY;
-            case NATIVE -> {
-                Item nativeItem = BuiltInRegistries.ITEM.getValue(ID);
-                yield nativeItem != null ? nativeItem : Items.TRIAL_KEY;
-            }
-            case VANILLA -> Items.IRON_INGOT;
-        };
-        if (profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
-            return fallback;
-        }
-        return VisualResourceConfig.itemReplacement(ID, profile, fallback);
+        return Items.IRON_SWORD;
     }
 
     @Override
-    public Identifier getPolymerItemModel(ItemStack stack,
-                                          net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
+    public Identifier getPolymerItemModel(ItemStack stack, PacketContext context,
                                           HolderLookup.Provider lookup) {
-        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
-                || profile == VisualProfile.VANILLA || profile == VisualProfile.NATIVE) {
-            return null;
-        }
-        if (profile == VisualProfile.LOCAL_ASSETS) {
-            Identifier nativeModel = stack.get(DataComponents.ITEM_MODEL);
-            return nativeModel != null ? nativeModel : ID;
-        }
-        Identifier configuredModel = VisualResourceConfig.itemModel(ID, profile);
-        return configuredModel != null ? configuredModel : PolymerItem.super.getPolymerItemModel(stack, context, lookup);
+        return usesPolymerPack(context) ? ID : null;
     }
 
     @Override
     public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType,
-                                         net.fabricmc.fabric.api.networking.v1.context.PacketContext context,
-                                         HolderLookup.Provider lookup) {
-        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+                                         PacketContext context, HolderLookup.Provider lookup) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
+            return itemStack;
+        }
+
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
-                || profile == VisualProfile.NATIVE || profile == VisualProfile.LOCAL_ASSETS) {
-            return out;
-        }
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        String configured = TranslationConfig.itemDisplayName(ID, player,
+                ClientVisualProfileProvider.getVisualProfile(context));
         if (!out.has(DataComponents.CUSTOM_NAME)) {
-            String configuredName = VisualResourceConfig.itemDisplayName(ID, profile);
-            if (configuredName != null) {
-                out.set(DataComponents.ITEM_NAME, Component.literal(configuredName));
-            } else if (profile == VisualProfile.VANILLA) {
-                out.set(DataComponents.ITEM_NAME, Component.literal("Skillet"));
-            }
+            out.set(DataComponents.ITEM_NAME,
+                    Component.literal(configured != null ? configured : "Skillet"));
         }
+        CustomData.update(DataComponents.CUSTOM_DATA, out,
+                tag -> tag.putString(PROXY_MARKER, ID.toString()));
         return out;
     }
 }
