@@ -28,7 +28,10 @@ public final class RegistryLayoutFingerprint {
     }
 
     public static String calculateDataComponents() {
-        return calculate(BuiltInRegistries.DATA_COMPONENT_TYPE, "minecraft");
+        // Include vanilla components and Farmer's Delight's custom components.
+        // The raw IDs are included below, so insertions from other mods that shift
+        // either namespace's indices also invalidate the native item passthrough.
+        return calculate(BuiltInRegistries.DATA_COMPONENT_TYPE, "minecraft", "farmersdelight");
     }
 
     public static String calculateBlockEntityTypes() {
@@ -43,7 +46,7 @@ public final class RegistryLayoutFingerprint {
         return calculate(BuiltInRegistries.PARTICLE_TYPE, "farmersdelight");
     }
 
-    private static <T> String calculate(Registry<T> registry, String namespace) {
+    private static <T> String calculate(Registry<T> registry, String... namespaces) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             append(digest, registry.key().identifier().toString());
@@ -51,7 +54,7 @@ public final class RegistryLayoutFingerprint {
             int entryCount = 0;
             for (T entry : registry) {
                 Identifier identifier = registry.getKey(entry);
-                if (identifier != null && identifier.getNamespace().equals(namespace)) {
+                if (matchesNamespace(identifier, namespaces)) {
                     entryCount++;
                 }
             }
@@ -59,7 +62,7 @@ public final class RegistryLayoutFingerprint {
 
             for (T entry : registry) {
                 Identifier identifier = registry.getKey(entry);
-                if (identifier == null || !identifier.getNamespace().equals(namespace)) {
+                if (!matchesNamespace(identifier, namespaces)) {
                     continue;
                 }
                 append(digest, identifier.toString());
@@ -69,6 +72,18 @@ public final class RegistryLayoutFingerprint {
         } catch (NoSuchAlgorithmException exception) {
             throw new IllegalStateException("SHA-256 is required by the Java runtime", exception);
         }
+    }
+
+    private static boolean matchesNamespace(Identifier identifier, String[] namespaces) {
+        if (identifier == null) {
+            return false;
+        }
+        for (String namespace : namespaces) {
+            if (identifier.getNamespace().equals(namespace)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void append(MessageDigest digest, String value) {
