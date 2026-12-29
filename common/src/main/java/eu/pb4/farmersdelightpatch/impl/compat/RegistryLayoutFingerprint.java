@@ -11,15 +11,9 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
 /**
- * Fingerprints only the registry entries whose numeric IDs are required by
- * native Farmer's Delight packets.
- *
- * Server-only entries belonging to unrelated mods may legitimately exist in
- * the server registry without affecting the numeric IDs used by Farmer's
- * Delight. Including the complete registry would reject otherwise compatible
- * clients for those irrelevant entries. Instead, compare all Farmer's Delight
- * item/block IDs and all vanilla data-component IDs. Polymer marks Farmer's
- * Delight custom data components as server-only, so those are not sent.
+ * Fingerprints the Farmer's Delight entries whose numeric IDs are sent to
+ * clients. Every registry is checked independently so one mismatch does not
+ * unnecessarily disable native rendering in another registry.
  */
 public final class RegistryLayoutFingerprint {
     private RegistryLayoutFingerprint() {
@@ -41,6 +35,14 @@ public final class RegistryLayoutFingerprint {
         return calculate(BuiltInRegistries.BLOCK_ENTITY_TYPE, "farmersdelight");
     }
 
+    public static String calculateEntityTypes() {
+        return calculate(BuiltInRegistries.ENTITY_TYPE, "farmersdelight");
+    }
+
+    public static String calculateParticles() {
+        return calculate(BuiltInRegistries.PARTICLE_TYPE, "farmersdelight");
+    }
+
     private static <T> String calculate(Registry<T> registry, String namespace) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
@@ -60,11 +62,9 @@ public final class RegistryLayoutFingerprint {
                 if (identifier == null || !identifier.getNamespace().equals(namespace)) {
                     continue;
                 }
-
                 append(digest, identifier.toString());
                 append(digest, Integer.toString(registry.getId(entry)));
             }
-
             return HexFormat.of().formatHex(digest.digest());
         } catch (NoSuchAlgorithmException exception) {
             throw new IllegalStateException("SHA-256 is required by the Java runtime", exception);
