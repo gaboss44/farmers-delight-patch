@@ -4,15 +4,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
- * Client companion entrypoint.
- *
- * This class intentionally references only Fabric API and Minecraft classes;
- * it must remain loadable without Polymer present on the client.
+ * Client companion entrypoint. It intentionally references only Fabric API
+ * and Minecraft classes, and remains loadable without Polymer on the client.
  */
 public final class ClientCompatInitializer implements ClientModInitializer {
     private static final String CLIENT_MOD_ID = "farmers-delight-patch-client";
@@ -20,13 +16,9 @@ public final class ClientCompatInitializer implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         PayloadTypeRegistry.serverboundPlay().register(
-                ClientCapabilitiesPayload.TYPE,
-                ClientCapabilitiesPayload.CODEC
-        );
+                ClientCapabilitiesPayload.TYPE, ClientCapabilitiesPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(
-                ClientTranslationsPayload.TYPE,
-                ClientTranslationsPayload.CODEC
-        );
+                ClientTranslationsPayload.TYPE, ClientTranslationsPayload.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(ClientTranslationsPayload.TYPE,
                 (payload, context) -> ClientTranslationStore.replace(payload.translations()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientTranslationStore.clear());
@@ -49,7 +41,9 @@ public final class ClientCompatInitializer implements ClientModInitializer {
                     RegistryLayoutFingerprint.calculateBlocks(),
                     RegistryLayoutFingerprint.calculateItems(),
                     RegistryLayoutFingerprint.calculateDataComponents(),
-                    RegistryLayoutFingerprint.calculateBlockEntityTypes()
+                    RegistryLayoutFingerprint.calculateBlockEntityTypes(),
+                    RegistryLayoutFingerprint.calculateEntityTypes(),
+                    RegistryLayoutFingerprint.calculateParticles()
             ));
         });
     }
