@@ -8,6 +8,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 
 /**
@@ -41,7 +42,7 @@ public final class ParticleProxyFallbacks {
         ItemStack carrier = new ItemStack(Items.PAPER);
         carrier.set(DataComponents.ITEM_MODEL,
                 Identifier.fromNamespaceAndPath(FarmersDelightPolymerPatch.MOD_ID, "particle/" + particlePath));
-        return new ItemParticleOption(ParticleTypes.ITEM, carrier);
+        return new ItemParticleOption(ParticleTypes.ITEM, new ItemStackTemplate(carrier.typeHolder(), carrier.getCount(), carrier.getComponentsPatch()));
     }
 
     public static ParticleOptions vanillaFallback(String particlePath) {
