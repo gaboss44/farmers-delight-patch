@@ -37,14 +37,17 @@ public final class CookingPotVanillaGui {
         gui.setTitle(Component.literal("Cooking Pot"));
 
         for (int i = 0; i < CookingPotBlockEntity.MEAL_DISPLAY_SLOT; i++) {
-            gui.setSlot(i, new ItemHandlerSlot(inventory, i, 0, 0));
+            gui.setSlot(i, new ItemHandlerSlot(inventory, i, 8 + i * 18, 18));
         }
         gui.setSlot(CookingPotBlockEntity.MEAL_DISPLAY_SLOT,
-                new CookingPotMealSlot(inventory, CookingPotBlockEntity.MEAL_DISPLAY_SLOT, 0, 0));
+                new CookingPotMealSlot(inventory, CookingPotBlockEntity.MEAL_DISPLAY_SLOT,
+                        8 + CookingPotBlockEntity.MEAL_DISPLAY_SLOT * 18, 18));
         gui.setSlot(CookingPotBlockEntity.CONTAINER_SLOT,
-                new ItemHandlerSlot(inventory, CookingPotBlockEntity.CONTAINER_SLOT, 0, 0));
+                new ItemHandlerSlot(inventory, CookingPotBlockEntity.CONTAINER_SLOT,
+                        8 + CookingPotBlockEntity.CONTAINER_SLOT * 18, 18));
         gui.setSlot(CookingPotBlockEntity.OUTPUT_SLOT,
-                new CookingPotResultSlot(player, pot, inventory, CookingPotBlockEntity.OUTPUT_SLOT, 0, 0));
+                new CookingPotResultSlot(player, pot, inventory, CookingPotBlockEntity.OUTPUT_SLOT,
+                        8 + CookingPotBlockEntity.OUTPUT_SLOT * 18, 18));
 
         return gui.open() ? OptionalInt.of(gui.getSyncId()) : OptionalInt.empty();
     }
