@@ -1,7 +1,9 @@
 package eu.pb4.farmersdelightpatch.impl.model;
 
-import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
+import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
+import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
+import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,39 +18,43 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
-import vectorwing.farmersdelight.common.block.StoveBlock;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 
-public class StoveModel extends BlockStateModel {
+public class StoveModel extends BlockModel {
     final float X_OFFSET = 0.3F;
     final float Y_OFFSET = 0.2F;
     final Vec2[] OFFSETS = {
-            new Vec2(X_OFFSET, Y_OFFSET),
-            new Vec2(0.0F, Y_OFFSET),
-            new Vec2(-X_OFFSET, Y_OFFSET),
-            new Vec2(X_OFFSET, -Y_OFFSET),
-            new Vec2(0.0F, -Y_OFFSET),
-            new Vec2(-X_OFFSET, -Y_OFFSET),
+            new Vec2(X_OFFSET, Y_OFFSET), new Vec2(0.0F, Y_OFFSET), new Vec2(-X_OFFSET, Y_OFFSET),
+            new Vec2(X_OFFSET, -Y_OFFSET), new Vec2(0.0F, -Y_OFFSET), new Vec2(-X_OFFSET, -Y_OFFSET),
     };
 
-    private final ItemDisplayElement[] item= new ItemDisplayElement[6];
+    private final ItemDisplayElement[] item = new ItemDisplayElement[6];
     private final RandomSource rand = RandomSource.create();
+
     public StoveModel(BlockState state, BlockPos pos) {
-        super(state, pos, 3);
-
-        for (int i = 0; i < 6; i++) {
-            var item = this.item[i] = ItemDisplayElementUtil.createSimple();
-            item.setScale(new Vector3f(0.6f));
-            item.setOffset(new Vec3(0, 8.5f / 16, 0));
+        for (int i = 0; i < item.length; i++) {
+            var element = this.item[i] = ItemDisplayElementUtil.createSimple();
+            element.setOffset(new Vec3(0, 8.5f / 16, 0));
             var offset = OFFSETS[i];
-            item.setTranslation(new Vector3f(-offset.x, offset.y, 0));
-            item.setScale(new Vector3f(0.375F));
-            item.setPitch(-90);
+            element.setTranslation(new Vector3f(-offset.x, offset.y, 0));
+            element.setScale(new Vector3f(0.375F));
+            element.setPitch(-90);
+            this.addElement(element);
         }
+        applyRotation(state);
+    }
 
-        this.applyUpdates(state, pos);
-        for (int i = 0; i < 6; i++) {
-            this.addElement(this.item[i]);
+    @Override
+    public void notifyUpdate(HolderAttachment.UpdateType updateType) {
+        super.notifyUpdate(updateType);
+        if (updateType == BlockAwareAttachment.BLOCK_STATE_UPDATE) {
+            applyRotation(blockState());
+        }
+    }
+
+    private void applyRotation(BlockState state) {
+        for (var element : this.item) {
+            element.setYaw(state.getValue(CuttingBoardBlock.FACING).toYRot());
         }
     }
 
@@ -57,38 +63,31 @@ public class StoveModel extends BlockStateModel {
         super.onTick();
         if (this.blockState().getValue(CampfireBlock.LIT) && rand.nextFloat() < 0.1f) {
             var pos = this.blockPos();
-            double x = (double) pos.getX() + 0.5D;
+            double x = pos.getX() + 0.5D;
             double y = pos.getY();
-            double z = (double) pos.getZ() + 0.5D;
+            double z = pos.getZ() + 0.5D;
             if (rand.nextInt(10) == 0) {
-                this.getAttachment().getWorld().playSeededSound(null, x, y, z, ModSounds.BLOCK_STOVE_CRACKLE.get(), SoundSource.BLOCKS, 1.0F, 1.0F, rand.nextLong());
+                this.getAttachment().getWorld().playSeededSound(null, x, y, z,
+                        ModSounds.BLOCK_STOVE_CRACKLE.get(), SoundSource.BLOCKS, 1.0F, 1.0F, rand.nextLong());
             }
-
             Direction direction = this.blockState().getValue(HorizontalDirectionalBlock.FACING);
-            Direction.Axis direction$axis = direction.getAxis();
+            Direction.Axis axis = direction.getAxis();
             double horizontalOffset = rand.nextDouble() * 0.6D - 0.3D;
-            double xOffset = direction$axis == Direction.Axis.X ? (double) direction.getStepX() * 0.52D : horizontalOffset;
+            double xOffset = axis == Direction.Axis.X ? direction.getStepX() * 0.52D : horizontalOffset;
             double yOffset = rand.nextDouble() * 6.0D / 16.0D;
-            double zOffset = direction$axis == Direction.Axis.Z ? (double) direction.getStepZ() * 0.52D : horizontalOffset;
-            this.getAttachment().getWorld().sendParticles(ParticleTypes.SMOKE, x + xOffset, y + yOffset, z + zOffset, 0, 0.0D, 0.0D, 0.0D,0);
-            this.getAttachment().getWorld().sendParticles(ParticleTypes.FLAME, x + xOffset, y + yOffset, z + zOffset, 0, 0.0D, 0.0D, 0.0D, 0);
+            double zOffset = axis == Direction.Axis.Z ? direction.getStepZ() * 0.52D : horizontalOffset;
+            this.getAttachment().getWorld().sendParticles(ParticleTypes.SMOKE,
+                    x + xOffset, y + yOffset, z + zOffset, 0, 0, 0, 0, 0);
+            this.getAttachment().getWorld().sendParticles(ParticleTypes.FLAME,
+                    x + xOffset, y + yOffset, z + zOffset, 0, 0, 0, 0, 0);
         }
     }
 
-
-    @Override
-    protected void applyUpdates(BlockState blockState, BlockPos pos) {
-        super.applyUpdates(blockState, pos);
-        for (var item : this.item) {
-            item.setYaw(blockState.getValue(CuttingBoardBlock.FACING).toYRot());
-        }
-    }
-
-    public void setItem(int i, ItemStack stack) {
-        if (ItemStack.isSameItemSameComponents(stack, this.item[i].getItem())) {
+    public void setItem(int slot, ItemStack stack) {
+        if (ItemStack.isSameItemSameComponents(stack, this.item[slot].getItem())) {
             return;
         }
-        this.item[i].setItem(stack.copyWithCount(1));
-        this.item[i].tick();
+        this.item[slot].setItem(stack.copyWithCount(1));
+        this.item[slot].tick();
     }
 }
