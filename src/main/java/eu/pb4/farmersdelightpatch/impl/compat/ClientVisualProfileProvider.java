@@ -164,6 +164,10 @@ public final class ClientVisualProfileProvider {
                 .equals(payload.itemRegistryFingerprint());
         boolean dataComponentRegistryMatches = RegistryLayoutFingerprint.calculateDataComponents()
                 .equals(payload.dataComponentRegistryFingerprint());
+        boolean entityTypeRegistryMatches = RegistryLayoutFingerprint.calculateEntityTypes()
+                .equals(payload.entityTypeRegistryFingerprint());
+        boolean particleRegistryMatches = RegistryLayoutFingerprint.calculateParticles()
+                .equals(payload.particleRegistryFingerprint());
 
         VisualProfile previousProfile = getVisualProfile(player);
         ClientCapabilityReport report = new ClientCapabilityReport(
@@ -173,17 +177,21 @@ public final class ClientVisualProfileProvider {
                 payload.blockEntityTypeRegistryFingerprint(),
                 payload.itemRegistryFingerprint(),
                 payload.dataComponentRegistryFingerprint(),
+                payload.entityTypeRegistryFingerprint(),
+                payload.particleRegistryFingerprint(),
                 versionsMatch,
                 blockRegistryMatches,
                 blockEntityTypeRegistryMatches,
                 itemRegistryMatches,
-                dataComponentRegistryMatches
+                dataComponentRegistryMatches,
+                entityTypeRegistryMatches,
+                particleRegistryMatches
         );
         CLIENT_CAPABILITIES.put(player.getUUID(), report);
 
         VisualProfile selectedProfile = getVisualProfile(player);
         FarmersDelightPolymerPatch.LOGGER.info(
-                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, block registry matches: {}, block-entity type registry matches: {}, item registry matches: {}, data component registry matches: {}, visual profile: {}",
+                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, blocks: {}, block entities: {}, items: {}, components: {}, entities: {}, particles: {}, profile: {}",
                 player.getGameProfile().name(),
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
@@ -192,6 +200,8 @@ public final class ClientVisualProfileProvider {
                 blockEntityTypeRegistryMatches,
                 itemRegistryMatches,
                 dataComponentRegistryMatches,
+                entityTypeRegistryMatches,
+                particleRegistryMatches,
                 selectedProfile
         );
 
@@ -267,6 +277,28 @@ public final class ClientVisualProfileProvider {
         return player != null && hasNativeItemCompatibility(player);
     }
 
+    public static boolean hasNativeEntityCompatibility(ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
+        return report != null && report.versionsMatchServer()
+                && report.entityTypeRegistryMatchesServer();
+    }
+
+    public static boolean hasNativeEntityCompatibility(PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && hasNativeEntityCompatibility(player);
+    }
+
+    public static boolean hasNativeParticleCompatibility(ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
+        return report != null && report.versionsMatchServer()
+                && report.particleRegistryMatchesServer();
+    }
+
+    public static boolean hasNativeParticleCompatibility(PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && hasNativeParticleCompatibility(player);
+    }
+
     private static String getLocalModVersion(String modId) {
         return FabricLoader.getInstance().getModContainer(modId)
                 .map(container -> container.getMetadata().getVersion().getFriendlyString())
@@ -300,8 +332,13 @@ public final class ClientVisualProfileProvider {
         return player == null ? VisualProfile.VANILLA : getVisualProfile(player);
     }
 
+    public static boolean usesPolymerPack(ServerPlayer player) {
+        return getResourcePackState(player) == ResourcePackState.LOADED;
+    }
+
     public static boolean usesPolymerPack(PacketContext context) {
-        return getVisualProfile(context) == VisualProfile.POLYMER_PACK;
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && usesPolymerPack(player);
     }
 
     private static VisualProfile toVisualProfile(ResourcePackState state) {
@@ -315,11 +352,15 @@ public final class ClientVisualProfileProvider {
             String blockEntityTypeRegistryFingerprint,
             String itemRegistryFingerprint,
             String dataComponentRegistryFingerprint,
+            String entityTypeRegistryFingerprint,
+            String particleRegistryFingerprint,
             boolean versionsMatchServer,
             boolean blockRegistryMatchesServer,
             boolean blockEntityTypeRegistryMatchesServer,
             boolean itemRegistryMatchesServer,
-            boolean dataComponentRegistryMatchesServer
+            boolean dataComponentRegistryMatchesServer,
+            boolean entityTypeRegistryMatchesServer,
+            boolean particleRegistryMatchesServer
     ) {
         public boolean registryLayoutMatchesServer() {
             return blockRegistryMatchesServer
