@@ -106,9 +106,25 @@ public class ResourcePackGenerator {
             }
         }*/
 
+        // Item models are used as a native vanilla particle carrier. The
+        // texture pixels come from Farmer's Delight's existing particle atlas.
+        addParticleItemModel(builder, "star", "farmersdelight:particle/star");
+        addParticleItemModel(builder, "steam", "farmersdelight:particle/steam_0");
+        addParticleItemModel(builder, "sparkle", "farmersdelight:particle/sparkle_0");
+
         var atlas = AtlasAsset.builder();
 
         builder.addData("assets/minecraft/atlases/blocks.json", atlas.build());
         TranslationConfig.addResourcePackTranslations(builder);
+    }
+
+    private static void addParticleItemModel(ResourcePackBuilder builder, String name, String texture) {
+        String namespace = "farmers-delight-polymer-patch";
+        String itemAsset = "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + namespace + ":item/particle/" + name + "\"}}";
+        String modelAsset = "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"" + texture + "\"}}";
+        builder.addData("assets/" + namespace + "/items/particle/" + name + ".json",
+                itemAsset.getBytes(StandardCharsets.UTF_8));
+        builder.addData("assets/" + namespace + "/models/item/particle/" + name + ".json",
+                modelAsset.getBytes(StandardCharsets.UTF_8));
     }
 }
