@@ -37,6 +37,11 @@ public final class VanillaProxyFallbacks {
         if (sourceItem instanceof RottenTomatoItem) {
             return Items.SNOWBALL;
         }
+        // Consumables keep the source stack's FoodProperties on the carrier,
+        // so choose a vanilla food carrier before considering block placement.
+        if (sourceStack.has(DataComponents.FOOD)) {
+            return nearestFood(sourceStack.get(DataComponents.FOOD));
+        }
         if (sourceItem instanceof BlockItem blockItem) {
             Item analog = block(blockItem.getBlock()).asItem();
             if (analog != Items.AIR) {
@@ -64,9 +69,6 @@ public final class VanillaProxyFallbacks {
         }
         if (path.equals("earthworm")) {
             return Items.WHEAT_SEEDS;
-        }
-        if (sourceStack.has(DataComponents.FOOD)) {
-            return nearestFood(sourceStack.get(DataComponents.FOOD));
         }
         if (path.equals("rotten_tomato")) {
             return Items.SNOWBALL;
@@ -129,7 +131,10 @@ public final class VanillaProxyFallbacks {
         if (path.equals("rich_soil")) {
             return Blocks.DIRT;
         }
-        if (path.equals("rice_bale") || path.equals("straw_bale") || path.equals("safety_net")) {
+        if (path.equals("safety_net")) {
+            return Blocks.SLIME_BLOCK;
+        }
+        if (path.equals("rice_bale") || path.equals("straw_bale")) {
             return Blocks.HAY_BLOCK;
         }
         if (path.endsWith("_crate") || path.equals("rice_bag")) {
