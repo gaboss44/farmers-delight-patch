@@ -18,6 +18,13 @@ import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.block.PolymerBlock;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.core.HolderLookup;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
+import eu.pb4.polymer.core.api.item.PolymerItemUtils;
+import eu.pb4.polymer.core.api.entity.PolymerEntity;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import eu.pb4.polymer.core.api.item.PolymerCreativeModeTabUtils;
 import eu.pb4.polymer.core.api.other.PolymerComponent;
@@ -160,10 +167,34 @@ public class RegUtilsMixin {
         EntityType<RottenTomatoEntity> rottenTomatoType =
                 (EntityType<RottenTomatoEntity>) (EntityType<?>) entityType;
         PolymerEntityUtils.registerOverlay(rottenTomatoType,
-                (RottenTomatoEntity entity) -> context ->
-                        ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
+                (RottenTomatoEntity entity) -> new PolymerEntity() {
+                    @Override
+                    public EntityType<?> getPolymerEntityType(PacketContext context) {
+                        return ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
                                 ? entity.getType()
-                                : EntityTypes.SNOWBALL);
+                                : EntityTypes.SNOWBALL;
+                    }
+
+                    @Override
+                    @SuppressWarnings({"rawtypes", "unchecked"})
+                    public void modifyRawTrackedData(java.util.List<SynchedEntityData.DataValue<?>> data,
+                                                     ServerPlayer player, boolean initial) {
+                        if (ClientVisualProfileProvider.hasNativeEntityCompatibility(player)) {
+                            return;
+                        }
+
+                        PacketContext context = player.connection.getPacketContext();
+                        HolderLookup.Provider lookup = player.registryAccess();
+                        for (int i = 0; i < data.size(); i++) {
+                            SynchedEntityData.DataValue<?> value = data.get(i);
+                            if (value.value() instanceof ItemStack stack && !stack.isEmpty()) {
+                                ItemStack clientStack = PolymerItemUtils.getPolymerItemStack(stack, context, lookup);
+                                data.set(i, new SynchedEntityData.DataValue(
+                                        value.id(), value.serializer(), clientStack));
+                            }
+                        }
+                    }
+                });
     }
 
     @Inject(method = "regEffect", at = @At("RETURN"))
