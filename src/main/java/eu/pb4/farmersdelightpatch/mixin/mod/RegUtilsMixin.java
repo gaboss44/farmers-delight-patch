@@ -36,6 +36,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.CreativeModeTab;
@@ -156,7 +157,7 @@ public class RegUtilsMixin {
         EntityType<?> entityType = cir.getReturnValue().get();
         Identifier resourceId = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
         PolymerEntityUtils.registerOverlay(entityType,
-                entity -> context -> ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
+                (Entity entity) -> context -> ClientVisualProfileProvider.hasNativeEntityCompatibility(context)
                         ? entity.getType()
                         : EntityTypes.SNOWBALL);
     }
