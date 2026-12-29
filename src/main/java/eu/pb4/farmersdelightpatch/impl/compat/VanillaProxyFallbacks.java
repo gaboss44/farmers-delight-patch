@@ -132,7 +132,9 @@ public final class VanillaProxyFallbacks {
             return Blocks.DIRT;
         }
         if (path.equals("safety_net")) {
-            return Blocks.SLIME_BLOCK;
+            // A thin carpet-like carrier best matches the two-pixel horizontal
+            // collision plane; the server still applies the actual bounce.
+            return Blocks.WHITE_CARPET;
         }
         if (path.equals("rice_bale") || path.equals("straw_bale")) {
             return Blocks.HAY_BLOCK;
@@ -146,10 +148,17 @@ public final class VanillaProxyFallbacks {
         if (path.equals("rice_panicles")) {
             return Blocks.WHEAT;
         }
-        if (path.equals("wild_tomatoes") || path.equals("sandy_shrub")
-                || path.equals("brown_mushroom_colony") || path.equals("red_mushroom_colony")) {
-            return path.startsWith("brown_") ? Blocks.BROWN_MUSHROOM
-                    : path.startsWith("red_") ? Blocks.RED_MUSHROOM : Blocks.AZURE_BLUET;
+        if (path.equals("wild_tomatoes")) {
+            return Blocks.SWEET_BERRY_BUSH;
+        }
+        if (path.equals("sandy_shrub")) {
+            return Blocks.DEAD_BUSH;
+        }
+        if (path.equals("brown_mushroom_colony")) {
+            return Blocks.BROWN_MUSHROOM;
+        }
+        if (path.equals("red_mushroom_colony")) {
+            return Blocks.RED_MUSHROOM;
         }
         if (path.equals("wild_cabbages") || path.equals("wild_onions")) {
             return path.equals("wild_onions") ? Blocks.ALLIUM : Blocks.FERN;
