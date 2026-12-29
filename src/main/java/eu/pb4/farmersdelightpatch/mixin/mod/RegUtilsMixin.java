@@ -6,8 +6,8 @@ import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.farmersdelightpatch.impl.block.*;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
-import eu.pb4.farmersdelightpatch.impl.config.VisualResourceConfig;
 import eu.pb4.farmersdelightpatch.impl.compat.VanillaSoundFallbacks;
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
 import eu.pb4.farmersdelightpatch.impl.item.PolyBaseItem;
 import eu.pb4.farmersdelightpatch.impl.item.PolySkilletItem;
 import eu.pb4.farmersdelightpatch.impl.model.CuttingBoardModel;
@@ -25,6 +25,7 @@ import eu.pb4.polymer.core.api.other.PolymerParticleType;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
 import eu.pb4.polymer.virtualentity.api.BlockWithElementHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -128,6 +129,19 @@ public class RegUtilsMixin {
             polymerBlock = BaseFactoryBlock.SAPLING;
         } else {
             polymerBlock = block instanceof SimpleWaterloggedBlock ? WaterloggableFactoryBlock.BARRIER : BaseFactoryBlock.BARRIER;
+        }
+
+        // The vanilla fallback and the item analogue share one fixed mapping.
+        // Prefer real interactive vanilla blocks (smoker/barrel/gate/sign) where
+        // a close counterpart exists; pack clients use the model carrier instead.
+        if (polymerBlock instanceof BaseFactoryBlock base) {
+            polymerBlock = base.withVanillaState(VanillaProxyFallbacks.state(block.defaultBlockState()));
+        } else if (polymerBlock instanceof WaterloggableFactoryBlock waterloggable) {
+            BlockState fallback = VanillaProxyFallbacks.state(block.defaultBlockState());
+            BlockState waterloggedFallback = fallback.hasProperty(BlockStateProperties.WATERLOGGED)
+                    ? fallback.setValue(BlockStateProperties.WATERLOGGED, true)
+                    : fallback;
+            polymerBlock = waterloggable.withVanillaStates(fallback, waterloggedFallback);
         }
 
         PolymerBlock.registerOverlay(block, polymerBlock);
