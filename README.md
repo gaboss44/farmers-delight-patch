@@ -21,6 +21,7 @@ Visual delivery is no longer configurable per resource or profile:
 - Other clients receive fixed vanilla analogues. Food stacks keep their food and consumable components; placeable items use analogous vanilla block items. A marker is added to `minecraft:custom_data` so analogue stacks do not merge with genuine vanilla stacks.
 - When the Polymer pack is loaded, those same vanilla item and block carriers use Farmer's Delight models. Static block geometry is selected through real vanilla `BlockState` carriers and generated blockstate variants, not a second display entity.
 - Mining is client-predicted for non-native viewers. The server validates the break and corrects state when necessary. Break particles use the same mapped block state.
+- The cooking pot opens a vanilla 9-slot chest-style screen for non-native viewers, backed by its real server inventory and result-slot logic. Cabinets already use a vanilla 27-slot chest menu. Native clients keep the original mod menu.
 - FactoryTools display entities are reserved for decoration, such as food shown on cutting boards, skillets and stoves. They never provide the base block geometry.
 - Entity and particle registry compatibility is checked independently. Non-native entities use a vanilla projectile analogue; the pack can render the original item model on the projectile. Mod particles use vanilla particle analogues or item-model sprites from the pack.
 
