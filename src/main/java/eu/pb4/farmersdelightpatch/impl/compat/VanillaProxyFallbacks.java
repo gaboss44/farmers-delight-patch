@@ -107,7 +107,10 @@ public final class VanillaProxyFallbacks {
     public static Block block(Block source) {
         String path = BuiltInRegistries.BLOCK.getKey(source).getPath();
 
-        if (path.equals("stove") || path.equals("cooking_pot")) {
+        if (path.equals("stove")) {
+            return Blocks.BRICKS;
+        }
+        if (path.equals("cooking_pot")) {
             return Blocks.SMOKER;
         }
         if (source instanceof FeastBlock || source instanceof PieBlock) {
