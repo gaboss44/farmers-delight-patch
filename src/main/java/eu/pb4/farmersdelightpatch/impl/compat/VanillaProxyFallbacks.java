@@ -56,7 +56,10 @@ public final class VanillaProxyFallbacks {
             return Items.MILK_BUCKET;
         }
         if (path.equals("hot_cocoa") || path.equals("apple_cider") || path.equals("melon_juice")) {
-            return Items.MUSHROOM_STEW;
+            return Items.HONEY_BOTTLE;
+        }
+        if (path.equals("rope")) {
+            return Blocks.VINE.asItem();
         }
         if (path.endsWith("_seeds")) {
             return Items.WHEAT_SEEDS;
