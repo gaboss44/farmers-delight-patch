@@ -1,40 +1,54 @@
-# Farmer's Delight Patch: visual and translation configuration
+# Farmer's Delight Patch: traducciones y representación
 
-The server creates two editable files in `config/` on first start:
+El parche tiene un único archivo de configuración editable:
 
-- `farmers-delight-polymer-patch.json`: visual fallbacks, block-state proxies and mining behavior.
-- `farmers-delight-patch-translations.json`: server-owned localized names and advancement text.
+`config/farmers-delight-patch-translations.json`
 
-Bundled defaults are merged into existing files without replacing values that an administrator has already edited. New resource rules are therefore added after updating the patch while existing customizations remain intact.
+No existe configuración por perfil para cambiar la representación de objetos, bloques, entidades o partículas. Esas decisiones son reglas fijas del código para evitar que un jugador reciba un identificador de registro que su cliente no tiene.
 
-## Mining and visual proxies
+## Representación de contenido
 
-Every registered Farmer's Delight block receives per-profile `properties.mining` settings. The default for `vanilla` and `polymer_pack` clients is `client`: Minecraft runs its normal local crack animation and predicts removal of the client-side block. The server still validates the received break request and sends an ordinary block-state correction if the client predicts a break too early. The native modded profile defaults to `auto`, which compares the server block with the exact state sent to that player.
+El parche elige el transporte por compatibilidad real de registros, no por una lista visual configurable.
 
-The complete default includes the block equivalents whose native properties match Farmer's Delight:
+| Cliente | Ítems | Bloques | Entidades y partículas |
+|---|---|---|---|
+| Farmer's Delight compatible | Ítems nativos | Estados de bloque y block entities nativos | Tipos nativos |
+| Sin compatibilidad nativa, sin pack | Ítems vanilla análogos | Estados vanilla análogos | Proyectil/partículas vanilla |
+| Sin compatibilidad nativa, con pack | Los mismos ítems vanilla con modelos FD | Estados vanilla con modelos FD | Proyectil vanilla con modelo de ítem FD y sprites del pack |
 
-- All 13 wood cabinets, including bamboo, use `minecraft:barrel`.
-- Crop crates use `minecraft:oak_planks`.
-- Stove uses `minecraft:bricks`; cutting board uses oak planks.
-- Rice and straw bales use `minecraft:hay_block`; rice bag uses white wool.
-- Rich soil and rich-soil farmland use dirt and farmland.
-- Mushroom colonies use their corresponding vanilla mushroom.
-- Pies use cake.
-- Canvas signs and hanging canvas signs use spruce sign variants.
-- Several wild crops use tall grass; crop blocks use wheat where that is a suitable visual proxy. Feast blocks use cake, and tatami blocks use white wool. Rice crop is deliberately left without a proxy because Farmer’s Delight overrides its strength.
+La compatibilidad se comprueba independientemente para bloques, block entities, ítems/componentes, entidades y partículas. Una incompatibilidad en una categoría no invalida automáticamente las demás. Las versiones de Farmer's Delight y del companion también deben coincidir para habilitar el passthrough nativo.
 
-For the Polymer-pack profile, the same 122 proxy replacements are assigned as for packless clients. Their `properties.mining.mode: "auto"` is the important part: it compares the per-player destroy progress and permits the vanilla crack overlay only when the proxy matches the server block. Otherwise the server-authoritative FactoryTools path remains in use. `model_enabled` selects the adapter's base Polymer state before an explicit replacement is applied; it is not the switch for mining authority or a general disable for FactoryTools element holders. The `native` profile still sends vanilla-safe states and uses the companion's local Farmer's Delight assets. The beetroot crate is the tested reference case; all 13 cabinets, including bamboo, now use `minecraft:barrel` in both fallback profiles.
+### Ítems
 
-Mining modes:
-- `auto`: recommended; use local crack prediction only when measured progress matches.
-- `server`: always use Polymer's server-authoritative progression.
-- `client`: always use local client prediction. Only use this when you accept that the shown progress/time may not exactly match server hardness or tool rules.
+Los ítems no nativos se serializan como portadores vanilla:
 
-Vanilla's block-state protocol does not carry a separate configurable break-time number. A correct hardness/tool proxy is the interoperable method.
+- Un alimento utiliza el alimento vanilla más parecido en nutrición y saturación. Se conservan los componentes de comida y consumo del stack original.
+- Un objeto colocable utiliza el `BlockItem` del bloque análogo.
+- Herramientas como cuchillos y sartén usan un portador de herramienta vanilla; líquidos y materiales usan equivalentes vanilla sencillos.
+- Cada stack análogo lleva `farmersdelight:proxy_item` dentro de `minecraft:custom_data`. Esto distingue el stack representado del stack vanilla real y evita que el cliente los apile visualmente como si fueran el mismo objeto.
+- Con el pack, el mismo portador vanilla recibe el modelo de Farmer's Delight. Sin el pack, conserva el modelo vanilla del portador.
 
-## Translation configuration format
+Los nombres visibles siguen pudiendo modificarse mediante las reglas de traducción.
 
-Each item, block, entity or particle entry has this structure:
+### Bloques y minería
+
+Los clientes sin compatibilidad nativa reciben bloques vanilla análogos escogidos en código. Se priorizan propiedades importantes como la forma, la colisión, la interacción o la posibilidad de abrir un contenedor. Por ejemplo, los gabinetes y cestas se representan como barriles, los fogones/ollas como ahumadores, las puertas de valla como puertas de valla y los carteles como carteles vanilla.
+
+Cuando el pack está cargado, Polymer reserva estados vanilla y genera variantes de blockstate que apuntan directamente a los modelos de Farmer's Delight. El cliente ve un bloque real, no una entidad que imita su geometría. Esto permite que el motor vanilla haga la predicción normal de colocación, rotura, desaparición y partículas; el servidor valida la acción y envía correcciones de estado si la predicción no coincide.
+
+El estado usado para el evento de rotura es el mismo que representa el bloque, para que las partículas de minado procedan de su textura/modelo. La minería de clientes no nativos usa predicción local; no se añaden marcadores de grietas mediante entidades virtuales.
+
+Las entidades virtuales de FactoryTools se reservan para decoración que no forma parte de la geometría del bloque, como los alimentos visibles encima de la tabla de cortar, la sartén o la estufa. Los clientes con block entities nativos usan sus propios renderizadores, para evitar una segunda representación de los contenidos.
+
+### Entidades y partículas
+
+El registro de entidades y el de partículas también se comprueban por separado. Los proyectiles de tomate podrido se presentan a clientes no nativos como proyectiles vanilla; con el pack, el stack del proyectil conserva el modelo del tomate. Las partículas registradas por Farmer's Delight usan equivalentes de partículas vanilla sin pack y sprites del pack cuando corresponde.
+
+## Configuración de traducciones
+
+Las entradas conservan una clave de traducción, un texto predeterminado, valores por locale y una lista `send_to`. La lista controla únicamente el transporte de traducciones; nunca selecciona modelos, estados, ítems ni partículas.
+
+Ejemplo:
 
 ```json
 {
@@ -49,26 +63,25 @@ Each item, block, entity or particle entry has this structure:
 }
 ```
 
-The top-level `default_locale` is used when the player's locale is not present. The optional `language_fallbacks` map selects the preferred regional locale for each language (for example `"es": "es_es"` for `es_pe`, or `"pt": "pt_br"` for `pt_pt`). Resolution order is: exact player locale, configured language fallback, matching `default_locale`, another available locale with the same language, then the entry's `default`. The bundled dictionary contains the locale files published by Farmer's Delight 26.4; newly added locales are automatically merged into the server config. The shared Polymer resource pack generates a complete dictionary for every locale configured anywhere in the file and fills missing entries with the resolved fallback.
+El archivo agrupa las entradas en `items`, `blocks`, `entities`, `particles` y `advancements`. Los avances aceptan `title` y `description`. Las claves deben pertenecer al namespace `farmersdelight`; el parche no permite reemplazar claves de traducción vanilla.
 
-The same text-entry structure is used for achievement `title` and `description` under an advancement identifier such as `farmersdelight:main/root`.
+Locales y fallback:
 
-Supported `send_to` values:
-- `vanilla`: literal per-stack item names (including block-item names) and literal title/description components in advancement packets. Entity and particle dictionary entries cannot target this transport; vanilla has no generic language-dictionary packet for them. An old `send_to: ["vanilla"]` setting on those categories is ignored with a warning instead of invalidating the whole file.
-- `polymer_pack`: generated language JSON inside the Polymer resource pack.
-- `native`: the optional companion when registry compatibility is exact.
-- `local_assets`: the companion when its local assets are available but raw registry passthrough is not safe.
+- `default_locale` define el locale predeterminado.
+- `language_fallbacks` permite asignar un fallback regional por idioma, por ejemplo `"es": "es_es"` para clientes `es_pe`.
+- Resolución: locale exacto, fallback configurado, locale predeterminado compatible, otro locale del mismo idioma y, finalmente, `default`.
 
-The bundled translation file includes all 96 upstream item-name keys, 135 active block-name keys (the obsolete `hay_bed` language key is excluded), the registered rotten-tomato entity key, all three registered Farmer's Delight particle identifiers, and title/description pairs for all 21 visible Farmer's Delight advancements. Locale values are copied from the original 26.4 language JSON files wherever those keys exist; missing source translations are left to the configured fallback rather than invented. New entries and locale keys are merged additively when the server creates or reloads the translation config.
+Destinos de traducción admitidos:
 
-## Protocol limits and vanilla names
+- `vanilla`: nombres literales para stacks análogos y componentes literales de título/descripción de avances. El protocolo vanilla no proporciona un diccionario general para nombres de entidades o partículas sin pack.
+- `polymer_pack`: entradas añadidas a los archivos `assets/farmersdelight/lang/*.json` del pack.
+- `native`: valores enviados al companion cuando el cliente puede recibir los datos nativos.
+- `local_assets`: valores enviados al companion cuando tiene los assets locales, aunque no pueda usar todos los registros nativos.
 
-A vanilla client cannot receive an arbitrary server-side language dictionary. Consequently:
-- Vanilla clients can display localized Farmer's Delight item names because the server writes a literal `ITEM_NAME` data component into the placeholder stack.
-- Vanilla clients can display localized Farmer's Delight advancement titles and descriptions because the server sends literal components for those advancements.
-- Block, entity and particle language entries are applied through the Polymer pack or client companion. A packless vanilla client has no general protocol field for those original mod-resource names.
-- Original `minecraft:` item and block registry entries are not translation resources for this patch. Translation resource IDs must use the `farmersdelight` namespace, and the key validator accepts only `item.farmersdelight.*`, `block.farmersdelight.*`, `entity.farmersdelight.*`, `particle.farmersdelight.*` and `advancements.farmersdelight.*` for their matching categories. Vanilla component keys cannot be configured or replaced. Placeholder states keep their ordinary vanilla names unless an explicit Farmer's Delight item/block-item translation is sent as a literal item name.
+La configuración se crea desde `fdpatch-default-translations.json`. Al actualizarla, los valores y locales predeterminados nuevos se agregan sin reemplazar las personalizaciones existentes.
 
-## Reload behavior
+## Comandos
 
-Use `/fdpatch reload` to reload both JSON files, refresh online player states, and resend companion dictionaries. The config merge is additive: new registered resources are added on updates without replacing existing custom values. Polymer resource-pack language files are generated when the pack is built; after changing entries that target `polymer_pack`, restart the server (or trigger a fresh pack build) so the generated pack contains those edits.
+`/fdpatch status` muestra la ubicación y cantidad de entradas del archivo de traducciones.
+
+`/fdpatch reload` recarga únicamente las traducciones, actualiza los jugadores conectados y vuelve a enviar las traducciones al companion. Los archivos de idioma que forman parte del pack de Polymer se regeneran al construir el pack; después de editar entradas dirigidas a `polymer_pack`, hay que volver a generar/servir el pack para que los clientes reciban esos cambios.
