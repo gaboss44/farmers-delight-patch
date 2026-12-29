@@ -106,11 +106,12 @@ public class ResourcePackGenerator {
             }
         }*/
 
-        // Item models are used as a native vanilla particle carrier. The
-        // texture pixels come from Farmer's Delight's existing particle atlas.
+        // Item models are used as a native vanilla particle carrier. Register
+        // the original sprites in the item atlas as well as the particle atlas.
         addParticleItemModel(builder, "star", "farmersdelight:particle/star");
         addParticleItemModel(builder, "steam", "farmersdelight:particle/steam_0");
         addParticleItemModel(builder, "sparkle", "farmersdelight:particle/sparkle_0");
+        addParticleSpritesToItemAtlas(builder);
 
         var atlas = AtlasAsset.builder();
 
@@ -126,5 +127,19 @@ public class ResourcePackGenerator {
                 itemAsset.getBytes(StandardCharsets.UTF_8));
         builder.addData("assets/" + namespace + "/models/item/particle/" + name + ".json",
                 modelAsset.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static void addParticleSpritesToItemAtlas(ResourcePackBuilder builder) {
+        String path = "assets/minecraft/atlases/items.json";
+        AtlasAsset.Builder atlas = AtlasAsset.builder();
+        byte[] existing = builder.getDataOrSource(path);
+        if (existing != null) {
+            AtlasAsset.fromJson(new String(existing, StandardCharsets.UTF_8)).sources()
+                    .forEach(atlas::add);
+        }
+        atlas.single(FarmersDelight.id("particle/star"));
+        atlas.single(FarmersDelight.id("particle/steam_0"));
+        atlas.single(FarmersDelight.id("particle/sparkle_0"));
+        builder.addData(path, atlas.build().toJson().getBytes(StandardCharsets.UTF_8));
     }
 }
