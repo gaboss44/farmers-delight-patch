@@ -121,9 +121,12 @@ public final class VanillaProxyFallbacks {
         if (path.equals("rope")) {
             return Blocks.VINE;
         }
-        if (path.equals("canvas_rug") || path.equals("tatami")
-                || path.equals("full_tatami_mat") || path.equals("half_tatami_mat")) {
+        if (path.equals("canvas_rug") || path.equals("full_tatami_mat")
+                || path.equals("half_tatami_mat")) {
             return Blocks.CARPET.white();
+        }
+        if (path.equals("tatami")) {
+            return Blocks.WOOL.white();
         }
         if (path.equals("organic_compost")) {
             return Blocks.COMPOSTER;
@@ -189,7 +192,7 @@ public final class VanillaProxyFallbacks {
             return Blocks.POTATOES;
         }
         if (path.equals("straw_bed")) {
-            return Blocks.RED_BED;
+            return Blocks.BED.red();
         }
         if (path.equals("apple_pie") || path.equals("sweet_berry_cheesecake")
                 || path.equals("chocolate_pie") || path.equals("pumpkin_pie")
