@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.item.RottenTomatoItem;
+import vectorwing.farmersdelight.common.block.FeastBlock;
+import vectorwing.farmersdelight.common.block.PieBlock;
 
 import java.util.List;
 
@@ -108,6 +110,9 @@ public final class VanillaProxyFallbacks {
         if (path.equals("stove") || path.equals("cooking_pot")) {
             return Blocks.SMOKER;
         }
+        if (source instanceof FeastBlock || source instanceof PieBlock) {
+            return Blocks.CAKE;
+        }
         if (path.equals("wooden_basket") || path.equals("bamboo_basket")
                 || path.endsWith("_cabinet")) {
             return Blocks.BARREL;
@@ -145,8 +150,11 @@ public final class VanillaProxyFallbacks {
         if (path.equals("rice_bale") || path.equals("straw_bale")) {
             return Blocks.HAY_BLOCK;
         }
-        if (path.endsWith("_crate") || path.equals("rice_bag")) {
-            return Blocks.BARREL;
+        if (path.endsWith("_crate")) {
+            return Blocks.OAK_PLANKS;
+        }
+        if (path.equals("rice_bag")) {
+            return Blocks.WOOL.white();
         }
         if (path.equals("rice")) {
             return Blocks.KELP;
@@ -166,30 +174,16 @@ public final class VanillaProxyFallbacks {
         if (path.equals("red_mushroom_colony")) {
             return Blocks.RED_MUSHROOM;
         }
-        if (path.equals("wild_cabbages") || path.equals("wild_onions")) {
-            return path.equals("wild_onions") ? Blocks.ALLIUM : Blocks.FERN;
-        }
-        if (path.equals("wild_carrots")) {
-            return Blocks.CARROTS;
-        }
-        if (path.equals("wild_potatoes")) {
-            return Blocks.POTATOES;
-        }
-        if (path.equals("wild_beetroots")) {
-            return Blocks.BEETROOTS;
-        }
-        if (path.equals("wild_rice")) {
-            return Blocks.SEAGRASS;
+        if (path.startsWith("wild_")) {
+            if (path.equals("wild_rice")) {
+                return Blocks.SEAGRASS;
+            }
+            return Blocks.TALL_GRASS;
         }
         if (path.equals("tomatoes") || path.equals("budding_tomatoes")
-                || path.equals("tomatoes_on_rope")) {
+                || path.equals("tomatoes_on_rope") || path.equals("cabbages")
+                || path.equals("onions")) {
             return Blocks.WHEAT;
-        }
-        if (path.equals("cabbages")) {
-            return Blocks.CARROTS;
-        }
-        if (path.equals("onions")) {
-            return Blocks.POTATOES;
         }
         if (path.equals("straw_bed")) {
             return Blocks.BED.red();
@@ -203,16 +197,16 @@ public final class VanillaProxyFallbacks {
             return Blocks.OAK_TRAPDOOR;
         }
         if (path.endsWith("wall_hanging_canvas_sign")) {
-            return Blocks.OAK_WALL_HANGING_SIGN;
+            return Blocks.SPRUCE_WALL_HANGING_SIGN;
         }
         if (path.endsWith("hanging_canvas_sign")) {
-            return Blocks.OAK_HANGING_SIGN;
+            return Blocks.SPRUCE_HANGING_SIGN;
         }
         if (path.endsWith("canvas_wall_sign")) {
-            return Blocks.OAK_WALL_SIGN;
+            return Blocks.SPRUCE_WALL_SIGN;
         }
         if (path.endsWith("canvas_sign")) {
-            return Blocks.OAK_SIGN;
+            return Blocks.SPRUCE_SIGN;
         }
         if (path.equals("carrot_crate") || path.equals("potato_crate")
                 || path.equals("beetroot_crate") || path.equals("cabbage_crate")
