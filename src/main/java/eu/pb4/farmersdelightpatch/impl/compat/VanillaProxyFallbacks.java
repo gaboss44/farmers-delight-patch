@@ -162,9 +162,6 @@ public final class VanillaProxyFallbacks {
         if (path.equals("rice_panicles")) {
             return Blocks.WHEAT;
         }
-        if (path.equals("wild_tomatoes")) {
-            return Blocks.SWEET_BERRY_BUSH;
-        }
         if (path.equals("sandy_shrub")) {
             return Blocks.DEAD_BUSH;
         }
