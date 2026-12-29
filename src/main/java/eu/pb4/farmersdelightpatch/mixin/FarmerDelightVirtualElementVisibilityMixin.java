@@ -1,8 +1,8 @@
 package eu.pb4.farmersdelightpatch.mixin;
 
+import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
-import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Prevents FactoryTools from sending the base block model as a second
- * ItemDisplay-based entity to non-native viewers. Polymer-pack clients receive
- * the model through a vanilla BlockState and its generated blockstates entry.
+ * FactoryTools virtual entities may decorate mod blocks (for example, items
+ * displayed on a cutting board), but must never be the block's base geometry.
+ * Static geometry is always delivered as a real mapped BlockState.
  */
 @Mixin(ElementHolder.class)
 public abstract class FarmerDelightVirtualElementVisibilityMixin {
@@ -24,7 +24,7 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void farmersdelightpatch$filterModelsByVisualProfile(
+    private void farmersdelightpatch$filterBaseModels(
             ServerGamePacketListenerImpl listener,
             CallbackInfoReturnable<Boolean> cir
     ) {
@@ -33,29 +33,26 @@ public abstract class FarmerDelightVirtualElementVisibilityMixin {
         }
 
         ElementHolder holder = (ElementHolder) (Object) this;
-        if (!(holder.getAttachment() instanceof BlockAwareAttachment blockAttachment)) {
+        if (!(holder.getAttachment() instanceof BlockAwareAttachment attachment)) {
+            return;
+        }
+        var id = BuiltInRegistries.BLOCK.getKey(attachment.getBlockState().getBlock());
+        if (id == null || !id.getNamespace().equals("farmersdelight")) {
             return;
         }
 
-        var key = BuiltInRegistries.BLOCK.getKey(blockAttachment.getBlockState().getBlock());
-        if (!key.getNamespace().equals("farmersdelight")) {
-            return;
-        }
-
-        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(listener.getPlayer());
-        boolean nativeBlock = ClientVisualProfileProvider.hasNativeBlockCompatibility(
-                blockAttachment.getBlockState(), listener.getPlayer());
-        if (nativeBlock) {
-            // The client has a verified native block state. For block entities,
-            // the stronger handshake also guarantees the native type and inventory
-            // registries, so its own block-entity renderer can replace this overlay.
+        // BlockStateModel renders the base block as ItemDisplays. It is always
+        // suppressed; polymer-pack clients already receive the model in a
+        // vanilla BlockState and packless clients receive a vanilla analogue.
+        if (holder instanceof BlockStateModel) {
             cir.setReturnValue(false);
             return;
         }
-        if (profile != VisualProfile.NATIVE) {
-            // Non-native players render the model directly from a vanilla BlockState
-            // selected by Polymer's resource-pack blockstate variants. Never send a
-            // second FactoryTools BlockModel entity over that real block.
+
+        // The remaining BlockModel holders are decoration only. Native block-
+        // entity clients render their own contents and must not receive duplicates.
+        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(
+                attachment.getBlockState(), listener.getPlayer())) {
             cir.setReturnValue(false);
         }
     }
