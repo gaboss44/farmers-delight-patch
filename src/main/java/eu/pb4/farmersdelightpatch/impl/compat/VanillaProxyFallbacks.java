@@ -205,12 +205,6 @@ public final class VanillaProxyFallbacks {
         if (path.endsWith("canvas_sign")) {
             return Blocks.SPRUCE_SIGN;
         }
-        if (path.equals("carrot_crate") || path.equals("potato_crate")
-                || path.equals("beetroot_crate") || path.equals("cabbage_crate")
-                || path.equals("tomato_crate") || path.equals("onion_crate")) {
-            return Blocks.BARREL;
-        }
-
         return Blocks.OAK_PLANKS;
     }
 
