@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfigCommand;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
@@ -16,7 +17,6 @@ import eu.pb4.polymer.resourcepack.extras.api.format.item.special.SpecialModel;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -40,20 +40,11 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
 
         ClientVisualProfileProvider.register();
 
-        PayloadTypeRegistry.serverboundPlay().register(
-                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
-                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.CODEC
-        );
+        // Translation overrides remain PLAY data, but capability discovery and
+        // profile selection are completed before the connection enters PLAY.
         PayloadTypeRegistry.clientboundPlay().register(
-                eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload.TYPE,
-                eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload.CODEC
-        );
-        ServerPlayNetworking.registerGlobalReceiver(
-                eu.pb4.farmersdelightpatch.impl.compat.ClientCapabilitiesPayload.TYPE,
-                (payload, context) -> {
-                    ClientVisualProfileProvider.onClientCapabilities(context.player(), payload);
-                    TranslationConfig.sendClientOverrides(context.player());
-                }
+                ClientTranslationsPayload.TYPE,
+                ClientTranslationsPayload.CODEC
         );
 
         PolymerResourcePackUtils.addModAssets("farmersdelight");
