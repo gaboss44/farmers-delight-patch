@@ -365,13 +365,14 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
         }
 
         Identifier resolvedModel = Identifier.fromNamespaceAndPath(model.getNamespace(), modelPath);
-        String texture = resolveParticleTexture(builder, resolvedModel, new HashSet<>(), 0);
+        String texture = resolveParticleTexture(builder, resolvedModel, new HashSet<>(), 0, new JsonObject());
         Identifier result = Identifier.tryParse(texture);
         return result != null ? result : Identifier.fromNamespaceAndPath("minecraft", "block/cake");
     }
 
     private static String resolveParticleTexture(ResourcePackBuilder builder, Identifier model,
-                                                  Set<Identifier> visited, int depth) {
+                                                  Set<Identifier> visited, int depth,
+                                                  JsonObject inheritedTextures) {
         if (depth > 16 || !visited.add(model)) {
             return "minecraft:block/cake";
         }
@@ -385,8 +386,15 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
 
         JsonObject json = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
         JsonObject textures = json.has("textures") && json.get("textures").isJsonObject()
-                ? json.getAsJsonObject("textures")
+                ? json.getAsJsonObject("textures").deepCopy()
                 : new JsonObject();
+
+        // Block-model texture variables inherit through parent models. Merge
+        // child definitions over the parent before resolving a parent's
+        // particle="#top" reference (used by Farmer's Delight cheesecake).
+        for (Map.Entry<String, JsonElement> entry : inheritedTextures.entrySet()) {
+            textures.add(entry.getKey(), entry.getValue().deepCopy());
+        }
 
         String particle = resolveTextureEntry(textures, "particle");
         if (particle == null) {
@@ -399,7 +407,7 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
         if (json.has("parent")) {
             Identifier parent = Identifier.tryParse(json.get("parent").getAsString());
             if (parent != null) {
-                return resolveParticleTexture(builder, parent, visited, depth + 1);
+                return resolveParticleTexture(builder, parent, visited, depth + 1, textures);
             }
         }
 
