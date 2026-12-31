@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.item.RottenTomatoItem;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
+import vectorwing.farmersdelight.common.block.state.CanvasSign;
 
 import java.util.List;
 
@@ -212,17 +213,20 @@ public final class VanillaProxyFallbacks {
         if (path.equals("cutting_board") || path.equals("skillet")) {
             return Blocks.OAK_TRAPDOOR;
         }
-        if (path.endsWith("wall_hanging_canvas_sign")) {
-            return Blocks.OAK_WALL_HANGING_SIGN;
-        }
-        if (path.endsWith("hanging_canvas_sign")) {
-            return Blocks.OAK_HANGING_SIGN;
-        }
-        if (path.endsWith("canvas_wall_sign")) {
-            return Blocks.OAK_WALL_SIGN;
-        }
-        if (path.endsWith("canvas_sign")) {
-            return Blocks.OAK_SIGN;
+        if (source instanceof CanvasSign canvasSign) {
+            boolean dark = canvasSign.isDarkBackground();
+            if (path.endsWith("wall_hanging_canvas_sign")) {
+                return dark ? Blocks.DARK_OAK_WALL_HANGING_SIGN : Blocks.OAK_WALL_HANGING_SIGN;
+            }
+            if (path.endsWith("hanging_canvas_sign")) {
+                return dark ? Blocks.DARK_OAK_HANGING_SIGN : Blocks.OAK_HANGING_SIGN;
+            }
+            if (path.endsWith("canvas_wall_sign")) {
+                return dark ? Blocks.DARK_OAK_WALL_SIGN : Blocks.OAK_WALL_SIGN;
+            }
+            if (path.endsWith("canvas_sign")) {
+                return dark ? Blocks.DARK_OAK_SIGN : Blocks.OAK_SIGN;
+            }
         }
         return Blocks.OAK_PLANKS;
     }
