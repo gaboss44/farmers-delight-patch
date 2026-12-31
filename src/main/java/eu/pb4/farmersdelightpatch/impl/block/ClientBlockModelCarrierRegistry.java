@@ -10,6 +10,7 @@ import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
+import vectorwing.farmersdelight.common.block.state.CanvasSign;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
@@ -58,6 +59,13 @@ public final class ClientBlockModelCarrierRegistry {
     public static synchronized void register(net.minecraft.world.level.block.Block block, Identifier id,
                                               FactoryBlock adapter) {
         if (STATES.containsKey(block) || PENDING_BLOCKS.contains(block)) {
+            return;
+        }
+
+        // CanvasSign uses real vanilla sign states plus a separate texture
+        // layer. It must not consume PLANT/VINES/TRIPWIRE model carriers.
+        if (block instanceof CanvasSign) {
+            STATES.put(block, Map.of());
             return;
         }
 

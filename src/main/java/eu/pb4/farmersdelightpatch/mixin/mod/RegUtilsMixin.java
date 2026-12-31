@@ -120,15 +120,17 @@ public class RegUtilsMixin {
             polymerBlock = MapPolymerBlock.ofFenceLike(block);
         } else if (name.equals("half_tatami_mat") || name.equals("full_tatami_mat")) {
             polymerBlock = BaseFactoryBlock.BOTTOM_TRAPDOOR;
-        } else if (block instanceof CanvasSign canvasSign) {
+        } else if (block instanceof CanvasSign) {
+            // Physical state is a matching vanilla spruce sign. The per-color
+            // canvas surface is a pack-only display layer, not a PLANT carrier.
             if (name.endsWith("wall_hanging_canvas_sign")) {
-                polymerBlock = canvasSign.isDarkBackground() ? StateCopyFactoryBlock.HANGING_WALL_SIGN_DARK : StateCopyFactoryBlock.HANGING_WALL_SIGN;
+                polymerBlock = CanvasSignFactoryBlock.HANGING_WALL_SIGN;
             } else if (name.endsWith("hanging_canvas_sign")) {
-                polymerBlock = canvasSign.isDarkBackground() ? StateCopyFactoryBlock.HANGING_SIGN_DARK : StateCopyFactoryBlock.HANGING_SIGN;
-            } else if (name.endsWith("canvas_sign")) {
-                polymerBlock = canvasSign.isDarkBackground() ? StateCopyFactoryBlock.SIGN_DARK : StateCopyFactoryBlock.SIGN;
+                polymerBlock = CanvasSignFactoryBlock.HANGING_SIGN;
             } else if (name.endsWith("canvas_wall_sign")) {
-                polymerBlock = canvasSign.isDarkBackground() ? StateCopyFactoryBlock.WALL_SIGN_DARK : StateCopyFactoryBlock.WALL_SIGN;
+                polymerBlock = CanvasSignFactoryBlock.WALL_SIGN;
+            } else if (name.endsWith("canvas_sign")) {
+                polymerBlock = CanvasSignFactoryBlock.SIGN;
             } else {
                 polymerBlock = BaseFactoryBlock.SAPLING;
             }
@@ -216,10 +218,23 @@ public class RegUtilsMixin {
 
     @Inject(method = "regBlockEntity", at = @At("RETURN"))
     private static void onBlockEntityTypeRegistered(String name, Supplier<BlockEntityType<?>> supplier, CallbackInfoReturnable<Supplier<BlockEntityType<?>>> cir) {
-        PolymerBlockUtils.registerBlockEntity(cir.getReturnValue().get(),
-                (original, context) -> ClientVisualProfileProvider.hasNativeBlockEntityCompatibility(context)
-                        ? original
-                        : null);
+        PolymerBlockUtils.registerBlockEntity(cir.getReturnValue().get(), (original, context) -> {
+            if (ClientVisualProfileProvider.hasNativeBlockEntityCompatibility(context)) {
+                return original;
+            }
+
+            // CanvasSign subclasses the vanilla sign BEs and serializes the same
+            // front/back SignText payload. Send the vanilla type after mapping
+            // the physical block state to a spruce sign, so unmodded clients can
+            // use native sign rendering/editing rather than an unknown modded BE.
+            if (name.equals("canvas_sign")) {
+                return BlockEntityType.SIGN;
+            }
+            if (name.equals("hanging_canvas_sign")) {
+                return BlockEntityType.HANGING_SIGN;
+            }
+            return null;
+        });
     }
 
     @Inject(method = "regSound", at = @At("RETURN"))

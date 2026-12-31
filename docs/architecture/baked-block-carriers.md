@@ -20,7 +20,7 @@ The carrier registry extracts model layers from FactoryTools' baked model regist
 | Stove | Full-cube family | Keeps the StoveModel / block-entity content path. A full-cube carrier preserves its outline/collision class. |
 | Cross-collision fence/pane-like blocks | Bars / gates / waterlogged partial families | Model state varies with connection bits; the server's state update remains authoritative for connected directions. |
 | Fence gates | Directional gate pool | Facing, open and in-wall values are not fixed into an item component. |
-| Canvas signs, wall signs and hanging variants | Sign-compatible / plant partial pools | Existing sign/block-entity and text behavior is retained. Carrier models cover baked appearance; runtime tests must verify sign text and outline interactions. |
+| Canvas signs, wall signs and hanging variants | Actual vanilla spruce sign states | No PLANT/VINES/TRIPWIRE carrier is reserved. Physical outline, collision and mining come from the corresponding vanilla spruce sign family. Non-native block entities map to vanilla sign/hanging-sign types; a pack-only CanvasSignModel display uses the original color-specific Farmer's Delight item model for the canvas face. |
 | Canvas rug and tatami mats | Bottom-trapdoor partial family | Model-only visual representation; their existing fallback remains outside pack profile. |
 | Safety net | Top-trapdoor / partial family | Shape and collision must remain partial rather than using an opaque carrier. |
 | Straw Bed | Dedicated vanilla bed pool | Reserved bed part and facing variants preserve the bed collision/outline class and native bed crack renderer. |
@@ -48,6 +48,16 @@ The per-source-state comparison is cached at startup and checks:
 Pack-client mining uses ordinary client-predicted break stages when these source/carrier properties match. Only cached mismatches enable FactoryTools' server-authoritative crack stage. No hardness calculation, tag scan or carrier search runs per player, packet or tick. Haste, fatigue, tool enchantments, underwater state and airborne modifiers remain handled by Minecraft's normal per-player mining formula; the cached comparison only describes state-dependent carrier differences.
 
 `StateCopyFactoryBlock` and `CookingPotFactoryBlock` use the same mismatch predicate rather than unconditionally switching every break to server mining. Straw Bed inherits the common predicate. Feast/pie needs separate runtime verification because its physical world carrier is a cake while its break-particle carrier is a separate baked model.
+
+## CanvasSign: physical sign states and texture layer
+
+CanvasSign blocks are not assigned a Polymer BlockModelType carrier. Their upstream classes extend vanilla StandingSignBlock, WallSignBlock, CeilingHangingSignBlock and WallHangingSignBlock, and their constructors copy the matching spruce sign properties. The patch therefore sends the matching minecraft:spruce_sign, spruce_wall_sign, spruce_hanging_sign or spruce_wall_hanging_sign state, preserving the actual vanilla sign outline, collision and destroy behavior rather than approximating it with sugar cane, weeping vines, tripwire or another partial pool state.
+
+The source CanvasSignBlockEntity and HangingCanvasSignBlockEntity extend vanilla SignBlockEntity and HangingSignBlockEntity. For non-native clients, Polymer maps their update type to minecraft:sign or minecraft:hanging_sign, retaining the standard front/back SignText payload and vanilla sign interaction. Exact native clients keep their original Farmer's Delight block entity types and native renderer.
+
+The pack/local-assets visual layer uses the existing Farmer's Delight item-model asset for each CanvasSign color. It is separate from the physical spruce sign state. CanvasSign items are sent as the matching vanilla spruce sign BlockItem and excluded from the generic fixed BLOCK_STATE placement-prediction path, so rotation, wall facing and hanging attachment remain calculated by vanilla placement logic. VANILLA clients see a standard spruce sign without Farmer's Delight item-model references.
+
+CanvasSign blocks are skipped by ClientBlockModelCarrierRegistry and no longer consume PLANT, VINES or TRIPWIRE states. Their break-event state is the same vanilla sign state as their normal world state, so the vanilla sign carrier supplies the mining/crack behavior. This renderer overlay is independent of Straw Bed; the Straw Bed implementation and pool allocation are unchanged.
 
 ## Face culling and neighboring blocks
 

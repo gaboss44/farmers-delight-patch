@@ -139,6 +139,18 @@ and chocolate pie), verify:
 - No global red-bed blockstate variant is replaced and no custom mining-stage
   or particle synchronization is sent.
 
+#### CanvasSign physical carrier and texture layer
+
+For every available CanvasSign background color, test standing, wall, hanging and wall-hanging blocks:
+
+- Confirm the transmitted world block is the matching vanilla spruce sign family, never sugar cane, weeping vines, tripwire, sapling or another generic pool state.
+- Verify vanilla sign outline, collision, rotation/facing, support behavior and destroy time.
+- Confirm non-native block-entity packets use vanilla sign / hanging-sign types and preserve front/back sign text.
+- With the Polymer pack loaded, verify the corresponding colored CanvasSign item model appears on the placed block; with the pack declined, verify a normal spruce sign appears without missing-model references.
+- Verify inventory items are transmitted as vanilla spruce sign items, with their original Farmer's Delight item models only in confirmed pack/local-assets profiles.
+- Test standing rotation, wall facing, hanging attachment, breaking particles, sign editing, chunk unload/reload and reconnect.
+- Test a matching NATIVE client separately; it must retain the original CanvasSign block and block-entity types and must not receive the virtual texture layer.
+
 ### 5. Sounds
 
 Test stove, skillet, cutting board, cooking pot, cabinet, fence gate, food, and rotten tomato sounds. Packless clients should receive the mapped vanilla sound events; pack clients should retain Farmer's Delight sound events.

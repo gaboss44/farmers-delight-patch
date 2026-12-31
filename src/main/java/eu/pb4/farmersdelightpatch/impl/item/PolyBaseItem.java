@@ -62,7 +62,8 @@ public record PolyBaseItem(Item item) implements PolymerItem {
         if (ClientVisualProfileProvider.getVisualProfile(context) != VisualProfile.POLYMER_PACK
                 || !(item instanceof BlockItem sourceItem)
                 || sourceItem.getBlock() instanceof vectorwing.farmersdelight.common.block.FeastBlock
-                || sourceItem.getBlock() instanceof vectorwing.farmersdelight.common.block.PieBlock) {
+                || sourceItem.getBlock() instanceof vectorwing.farmersdelight.common.block.PieBlock
+                || sourceItem.getBlock() instanceof vectorwing.farmersdelight.common.block.state.CanvasSign) {
             return null;
         }
 

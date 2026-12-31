@@ -238,19 +238,21 @@ public final class VanillaProxyFallbacks {
         if (path.equals("cutting_board") || path.equals("skillet")) {
             return Blocks.OAK_TRAPDOOR;
         }
-        if (source instanceof CanvasSign canvasSign) {
-            boolean dark = canvasSign.isDarkBackground();
+        if (source instanceof CanvasSign) {
+            // Farmer's Delight CanvasSign classes use WoodType.SPRUCE and copy
+            // the physical properties of their spruce sign counterparts.
+            // The pack display layer supplies the color-specific canvas artwork.
             if (path.endsWith("wall_hanging_canvas_sign")) {
-                return dark ? Blocks.DARK_OAK_WALL_HANGING_SIGN : Blocks.OAK_WALL_HANGING_SIGN;
+                return Blocks.SPRUCE_WALL_HANGING_SIGN;
             }
             if (path.endsWith("hanging_canvas_sign")) {
-                return dark ? Blocks.DARK_OAK_HANGING_SIGN : Blocks.OAK_HANGING_SIGN;
+                return Blocks.SPRUCE_HANGING_SIGN;
             }
             if (path.endsWith("canvas_wall_sign")) {
-                return dark ? Blocks.DARK_OAK_WALL_SIGN : Blocks.OAK_WALL_SIGN;
+                return Blocks.SPRUCE_WALL_SIGN;
             }
             if (path.endsWith("canvas_sign")) {
-                return dark ? Blocks.DARK_OAK_SIGN : Blocks.OAK_SIGN;
+                return Blocks.SPRUCE_SIGN;
             }
         }
         return Blocks.OAK_PLANKS;
