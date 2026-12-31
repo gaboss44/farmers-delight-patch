@@ -184,7 +184,9 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     public boolean isPolymerBlockInteraction(BlockState state, ServerPlayer player, InteractionHand hand,
                                              ItemStack stack, ServerLevel world, BlockHitResult hit,
                                              InteractionResult actionResult) {
-        return item instanceof BlockItem || item instanceof RottenTomatoItem;
+        return item instanceof BlockItem || item instanceof RottenTomatoItem
+                || item instanceof net.minecraft.world.item.SignItem
+                || item instanceof net.minecraft.world.item.HangingSignItem;
     }
 
     @Override

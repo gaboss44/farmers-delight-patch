@@ -67,6 +67,16 @@ public final class VanillaProxyFallbacks {
         }
         // Placeable content must remain a vanilla BlockItem even when its
         // source stack also carries food-related components (for example feasts).
+        // SignItem and HangingSignItem are not BlockItems. Map them explicitly
+        // so their vanilla counterparts still place real vanilla sign states.
+        // Check hanging first: its id also ends with "canvas_sign".
+        if (path.endsWith("hanging_canvas_sign")) {
+            return Blocks.SPRUCE_HANGING_SIGN.asItem();
+        }
+        if (path.endsWith("canvas_sign")) {
+            return Blocks.SPRUCE_SIGN.asItem();
+        }
+
         if (sourceItem instanceof BlockItem blockItem) {
             // Food that is placed as a block should look like a placeable food
             // analogue, never like an ordinary edible item.
