@@ -116,9 +116,12 @@ and chocolate pie), verify:
 - A packless client sees a vanilla cake whose bite count follows the source.
 - A normal vanilla cake retains its ordinary texture for both pack and packless
   clients.
-- Client-side crack stages and destruction timing are the ordinary vanilla
-  cake behavior. No virtual mining-stage overlay or custom progress packet is
-  used.
+- Client-side crack progress and destruction timing are calculated from
+  the ordinary vanilla cake state. No virtual mining-stage overlay or custom
+  progress packet is used.
+- Inspect whether the cake's native crack overlay remains visible over the
+  per-block Farmer's Delight display. The display is not itself a blockstate;
+  do not conceal a renderer limitation by adding server-driven crack stages.
 - The vanilla destruction event produces particles using the meal texture for
   pack clients, and ordinary cake particles for packless clients.
 

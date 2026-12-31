@@ -69,9 +69,14 @@ model:
   blockstate file is never rewritten, and ordinary red beds retain their
   vanilla model/particle textures.
 
-In both cases the model display is visual only. Vanilla clients calculate
-breaking progress from the actual cake/bed carrier and current player/tool
-state; no server-synchronized mining progress is introduced.
+For feast/pie blocks, the display is visual only: the client calculates
+crack stages and destruction from the real vanilla cake state and the current
+player/tool state. Vanilla's crack overlay is still associated with that cake
+carrier; this implementation does not synthesize a second crack overlay for
+the display model. Straw Bed is different: the pack profile receives the
+reserved bed state itself with the Straw Bed block model, so native bed crack
+stages render on the custom model. Neither path sends artificial mining
+progress or particle packets.
 
 ## Registry synchronization
 
