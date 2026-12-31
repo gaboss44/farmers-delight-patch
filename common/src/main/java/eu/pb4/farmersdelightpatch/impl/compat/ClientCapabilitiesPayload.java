@@ -1,11 +1,11 @@
 package eu.pb4.farmersdelightpatch.impl.compat;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
-/** Optional capability report sent by the Polymer-free client companion. */
+/** Optional client capability report exchanged during CONFIGURATION. */
 public record ClientCapabilitiesPayload(
         int protocolVersion,
         String farmersDelightVersion,
@@ -17,12 +17,14 @@ public record ClientCapabilitiesPayload(
         String entityTypeRegistryFingerprint,
         String particleRegistryFingerprint
 ) implements CustomPacketPayload {
-    public static final int PROTOCOL_VERSION = 6;
+    public static final int PROTOCOL_VERSION = 7;
     public static final Type<ClientCapabilitiesPayload> TYPE = new Type<>(
             Identifier.fromNamespaceAndPath("farmers-delight-polymer-patch", "client_capabilities")
     );
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, ClientCapabilitiesPayload> CODEC =
+    // Configuration payloads use FriendlyByteBuf rather than the registry-aware
+    // buffer reserved for PLAY payloads.
+    public static final StreamCodec<FriendlyByteBuf, ClientCapabilitiesPayload> CODEC =
             StreamCodec.of(
                     (buffer, payload) -> {
                         buffer.writeVarInt(payload.protocolVersion());
