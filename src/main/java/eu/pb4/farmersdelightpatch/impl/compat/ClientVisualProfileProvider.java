@@ -244,26 +244,26 @@ public final class ClientVisualProfileProvider {
     }
 
     private static ClientCapabilityReport fromTag(CompoundTag tag) {
-        if (tag == null || !tag.getBoolean("valid", false)) {
+        if (tag == null || !tag.getBooleanOr("valid", false)) {
             return null;
         }
 
         return new ClientCapabilityReport(
-                tag.getString("fd_version", ""),
-                tag.getString("patch_version", ""),
-                tag.getString("blocks_fingerprint", ""),
-                tag.getString("block_entities_fingerprint", ""),
-                tag.getString("items_fingerprint", ""),
-                tag.getString("components_fingerprint", ""),
-                tag.getString("entities_fingerprint", ""),
-                tag.getString("particles_fingerprint", ""),
-                tag.getBoolean("versions_match", false),
-                tag.getBoolean("blocks_match", false),
-                tag.getBoolean("block_entities_match", false),
-                tag.getBoolean("items_match", false),
-                tag.getBoolean("components_match", false),
-                tag.getBoolean("entities_match", false),
-                tag.getBoolean("particles_match", false)
+                tag.getStringOr("fd_version", ""),
+                tag.getStringOr("patch_version", ""),
+                tag.getStringOr("blocks_fingerprint", ""),
+                tag.getStringOr("block_entities_fingerprint", ""),
+                tag.getStringOr("items_fingerprint", ""),
+                tag.getStringOr("components_fingerprint", ""),
+                tag.getStringOr("entities_fingerprint", ""),
+                tag.getStringOr("particles_fingerprint", ""),
+                tag.getBooleanOr("versions_match", false),
+                tag.getBooleanOr("blocks_match", false),
+                tag.getBooleanOr("block_entities_match", false),
+                tag.getBooleanOr("items_match", false),
+                tag.getBooleanOr("components_match", false),
+                tag.getBooleanOr("entities_match", false),
+                tag.getBooleanOr("particles_match", false)
         );
     }
 
