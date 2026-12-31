@@ -178,13 +178,14 @@ public final class ClientBlockModelCarrierRegistry {
     private static BlockState allocateCompatible(BlockModelType preferred,
                                                  List<PolymerBlockModel[]> modelLayers) {
         for (BlockModelType candidate : compatiblePools(preferred)) {
-            ModelKey key = new ModelKey(candidate, modelLayers);
+            boolean redBedCarrier = isBedPool(candidate);
+            ModelKey key = new ModelKey(candidate, modelLayers, redBedCarrier);
             BlockState cached = ALLOCATED.get(key);
             if (cached != null) {
                 return cached;
             }
 
-            BlockState allocated = allocate(candidate, modelLayers);
+            BlockState allocated = allocate(candidate, modelLayers, redBedCarrier);
             if (allocated != null) {
                 ALLOCATED.put(key, allocated);
                 return allocated;
@@ -303,7 +304,8 @@ public final class ClientBlockModelCarrierRegistry {
     );
 
     @Nullable
-    private static BlockState allocate(BlockModelType type, List<PolymerBlockModel[]> modelLayers) {
+    private static BlockState allocate(BlockModelType type, List<PolymerBlockModel[]> modelLayers,
+                                       boolean redBedCarrier) {
         try {
             // Always use multipart, even for one model. Polymer then preserves all
             // existing vanilla variants for the carrier block and excludes only
@@ -312,7 +314,13 @@ public final class ClientBlockModelCarrierRegistry {
             for (PolymerBlockModel[] models : modelLayers) {
                 multi.with(models);
             }
-            return PolymerBlockResourceUtils.requestBlock(type, multi);
+
+            // Bed pools contain every vanilla bed color. Straw Bed must be sent
+            // as minecraft:red_bed, not whichever color happens to be first in
+            // Polymer's pool, so reserve the matching red-bed state explicitly.
+            return redBedCarrier
+                    ? PolymerBlockResourceUtils.requestBlock(type, state -> state.is(Blocks.RED_BED), multi)
+                    : PolymerBlockResourceUtils.requestBlock(type, multi);
         } catch (Throwable exception) {
             FarmersDelightPolymerPatch.LOGGER.warn(
                     "Could not allocate a Polymer model carrier from pool {}", type, exception);
@@ -388,6 +396,11 @@ public final class ClientBlockModelCarrierRegistry {
     }
 
     private static BlockModelType preferredType(FactoryBlock adapter, BlockState sourceState) {
+        if (hasBedProperties(sourceState)) {
+            return BlockModelType.getBed(
+                    sourceState.getValue(HorizontalDirectionalBlock.FACING),
+                    sourceState.getValue(BedBlock.PART));
+        }
         if (adapter instanceof CookingPotFactoryBlock) {
             // HEAD provides the same vanilla skull block-state family used by
             // PolymerTexturedHeadBlock. Its fake skull block entity supplies an
@@ -439,9 +452,7 @@ public final class ClientBlockModelCarrierRegistry {
      * orientation and head/foot collision profile.
      */
     private static BlockModelType shapeCompatibleType(BlockState sourceState) {
-        if (sourceState.getBlock() instanceof BedBlock
-                && sourceState.hasProperty(BedBlock.PART)
-                && sourceState.hasProperty(HorizontalDirectionalBlock.FACING)) {
+        if (hasBedProperties(sourceState)) {
             return BlockModelType.getBed(
                     sourceState.getValue(HorizontalDirectionalBlock.FACING),
                     sourceState.getValue(BedBlock.PART));
@@ -462,9 +473,21 @@ public final class ClientBlockModelCarrierRegistry {
         return waterlogged ? BlockModelType.CAMPFIRE_WATERLOGGED : BlockModelType.CAMPFIRE;
     }
 
+    private static boolean hasBedProperties(BlockState state) {
+        // StrawBedBlock is a vanilla block class with the same facing/part state
+        // contract as BedBlock. Test the properties rather than requiring a
+        // concrete BedBlock subclass so its state always gets a bed-shaped pool.
+        return state.hasProperty(BedBlock.PART)
+                && state.hasProperty(HorizontalDirectionalBlock.FACING);
+    }
+
+    private static boolean isBedPool(BlockModelType type) {
+        return type.name().startsWith("BED_");
+    }
+
     private record PendingRegistration(net.minecraft.world.level.block.Block block, Identifier id, FactoryBlock adapter) {}
 
-    private record ModelKey(BlockModelType type, List<PolymerBlockModel[]> layers) {
+    private record ModelKey(BlockModelType type, List<PolymerBlockModel[]> layers, boolean redBedCarrier) {
         private ModelKey {
             List<PolymerBlockModel[]> copy = new ArrayList<>(layers.size());
             for (PolymerBlockModel[] layer : layers) {
@@ -475,7 +498,8 @@ public final class ClientBlockModelCarrierRegistry {
 
         @Override
         public boolean equals(Object other) {
-            if (!(other instanceof ModelKey key) || type != key.type || layers.size() != key.layers.size()) {
+            if (!(other instanceof ModelKey key) || type != key.type
+                    || redBedCarrier != key.redBedCarrier || layers.size() != key.layers.size()) {
                 return false;
             }
             for (int i = 0; i < layers.size(); i++) {
@@ -488,7 +512,7 @@ public final class ClientBlockModelCarrierRegistry {
 
         @Override
         public int hashCode() {
-            int result = type.hashCode();
+            int result = 31 * type.hashCode() + Boolean.hashCode(redBedCarrier);
             for (PolymerBlockModel[] layer : layers) {
                 result = 31 * result + Arrays.hashCode(layer);
             }
