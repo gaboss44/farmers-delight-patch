@@ -326,20 +326,20 @@ public final class ClientBlockModelCarrierRegistry {
         if (type == BlockModelType.HEAD) return Blocks.PLAYER_HEAD.defaultBlockState();
         if (type == BlockModelType.DAYLIGHT_DETECTOR) return Blocks.DAYLIGHT_DETECTOR.defaultBlockState();
         if (name.startsWith("SCULK_SENSOR")) return Blocks.SCULK_SENSOR.defaultBlockState();
-        if (name.startsWith("SLAB_")) return Blocks.CUT_COPPER_SLAB.defaultBlockState();
+        if (name.startsWith("SLAB_")) return Blocks.CUT_COPPER_SLAB.weathering().unaffected().defaultBlockState();
         if (name.startsWith("CAMPFIRE")) return Blocks.CAMPFIRE.defaultBlockState();
         if (name.startsWith("TRAPDOOR_")) return Blocks.IRON_TRAPDOOR.defaultBlockState();
-        if (name.startsWith("LIGHTNING_ROD_")) return Blocks.LIGHTNING_ROD.defaultBlockState();
-        if (name.startsWith("CHAIN_")) return Blocks.CHAIN.defaultBlockState();
+        if (name.startsWith("LIGHTNING_ROD_")) return Blocks.LIGHTNING_ROD.weathering().unaffected().defaultBlockState();
+        if (name.startsWith("CHAIN_")) return Blocks.IRON_CHAIN.defaultBlockState();
         if (name.startsWith("LANTERN")) return Blocks.LANTERN.defaultBlockState();
         if (name.startsWith("DOOR_")) return Blocks.IRON_DOOR.defaultBlockState();
         if (name.startsWith("SHELF_")) return Blocks.OAK_SHELF.defaultBlockState();
         if (name.startsWith("SCAFFOLDING_")) return Blocks.SCAFFOLDING.defaultBlockState();
         if (name.startsWith("GATE_")) return Blocks.OAK_FENCE_GATE.defaultBlockState();
         if (name.startsWith("BED_")) return Blocks.BED.red().defaultBlockState();
-        if (name.startsWith("BARS_")) return Blocks.COPPER_BARS.defaultBlockState();
+        if (name.startsWith("BARS_")) return Blocks.COPPER_BARS.weathering().unaffected().defaultBlockState();
         if (name.startsWith("FIRE")) return Blocks.FIRE.defaultBlockState();
-        if (name.startsWith("STAIRS_")) return Blocks.CUT_COPPER_STAIRS.defaultBlockState();
+        if (name.startsWith("STAIRS_")) return Blocks.CUT_COPPER_STAIRS.weathering().unaffected().defaultBlockState();
         return null;
     }
 
