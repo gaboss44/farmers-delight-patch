@@ -1,5 +1,8 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager.ModelData;
@@ -24,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.CountDownLatch;
 
@@ -36,11 +40,13 @@ public final class ClientBlockModelCarrierRegistry {
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
+    private static final Map<String, JsonArray> RED_BED_VARIANTS = new TreeMap<>();
     private static final List<PendingRegistration> PENDING = new ArrayList<>();
     private static final Set<net.minecraft.world.level.block.Block> PENDING_BLOCKS =
             Collections.newSetFromMap(new IdentityHashMap<>());
     private static boolean startupListenerRegistered;
     private static boolean registryComponentsBound;
+    private static boolean redBedPackPatcherRegistered;
     private static final CountDownLatch REGISTRY_READY = new CountDownLatch(1);
 
     private ClientBlockModelCarrierRegistry() {
@@ -55,6 +61,10 @@ public final class ClientBlockModelCarrierRegistry {
                                               FactoryBlock adapter) {
         if (STATES.containsKey(block) || PENDING_BLOCKS.contains(block)) {
             return;
+        }
+
+        if (adapter instanceof StrawBedFactoryBlock) {
+            registerRedBedPackPatcher();
         }
 
         PendingRegistration registration = new PendingRegistration(block, id, adapter);
@@ -135,6 +145,25 @@ public final class ClientBlockModelCarrierRegistry {
                 continue;
             }
 
+            if (adapter instanceof StrawBedFactoryBlock) {
+                // The local client predicts BlockItem placement as the default red-bed
+                // state (occupied=false). We therefore attach the Straw Bed block model
+                // directly to red_bed states instead of allocating an arbitrary bed,
+                // trapdoor, or other Polymer carrier.
+                BlockState clientState = StrawBedFactoryBlock.packCarrierState(sourceState);
+                JsonArray model = serializeModels(modelLayers.getFirst());
+                String variant = generateStateName(clientState);
+                JsonArray previous = RED_BED_VARIANTS.putIfAbsent(variant, model);
+                if (previous != null && !previous.equals(model)) {
+                    FarmersDelightPolymerPatch.LOGGER.warn(
+                            "Conflicting Straw Bed models target red-bed state {}; keeping the first model",
+                            variant);
+                }
+                byState.put(sourceState, clientState);
+                registered++;
+                continue;
+            }
+
             BlockModelType type = preferredType(adapter, sourceState);
             if (type == null) {
                 type = preferredType;
@@ -174,18 +203,93 @@ public final class ClientBlockModelCarrierRegistry {
         return byState == null ? null : byState.get(state);
     }
 
+    private static void registerRedBedPackPatcher() {
+        if (redBedPackPatcherRegistered) {
+            return;
+        }
+        redBedPackPatcherRegistered = true;
+
+        PolymerResourcePackUtils.RESOURCE_PACK_CREATION_EVENT.register(builder ->
+                builder.addPreFinishTask(ClientBlockModelCarrierRegistry::patchRedBedBlockstate));
+    }
+
+    private static void patchRedBedBlockstate(
+            eu.pb4.polymer.resourcepack.api.ResourcePackBuilder builder) {
+        if (RED_BED_VARIANTS.isEmpty()) {
+            return;
+        }
+
+        Identifier redBedId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(Blocks.BED.red());
+        String path = "assets/" + redBedId.getNamespace()
+                + "/blockstates/" + redBedId.getPath() + ".json";
+        try {
+            byte[] original = builder.getDataOrSource(path);
+            if (original == null) {
+                FarmersDelightPolymerPatch.LOGGER.error(
+                        "Could not find vanilla red-bed blockstate resource {}; Straw Bed models cannot be merged",
+                        path);
+                return;
+            }
+
+            JsonObject blockstate = JsonParser.parseString(
+                    new String(original, StandardCharsets.UTF_8)).getAsJsonObject();
+            JsonObject variants = blockstate.has("variants")
+                    ? blockstate.getAsJsonObject("variants")
+                    : new JsonObject();
+
+            RED_BED_VARIANTS.forEach((state, model) -> variants.add(state, model.deepCopy()));
+            blockstate.add("variants", variants);
+            builder.addData(path, blockstate.toString().getBytes(StandardCharsets.UTF_8));
+
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Added {} Straw Bed model variants to vanilla red-bed blockstates",
+                    RED_BED_VARIANTS.size());
+        } catch (Throwable exception) {
+            FarmersDelightPolymerPatch.LOGGER.error(
+                    "Failed to merge Straw Bed models into vanilla red-bed blockstates", exception);
+        }
+    }
+
+    private static JsonArray serializeModels(PolymerBlockModel[] models) {
+        JsonArray array = new JsonArray();
+        for (PolymerBlockModel model : models) {
+            JsonObject value = new JsonObject();
+            value.addProperty("model", model.model().toString());
+            value.addProperty("x", model.x());
+            value.addProperty("y", model.y());
+            value.addProperty("uvlock", model.uvLock());
+            value.addProperty("weight", model.weight());
+            array.add(value);
+        }
+        return array;
+    }
+
+    private static String generateStateName(BlockState state) {
+        var entries = new ArrayList<>(state.getValues().toList());
+        entries.sort(Comparator.comparing(entry -> entry.property().getName()));
+        StringBuilder name = new StringBuilder();
+        for (var entry : entries) {
+            if (!name.isEmpty()) {
+                name.append(',');
+            }
+            name.append(entry.property().getName())
+                    .append('=')
+                    .append(entry.valueName());
+        }
+        return name.toString();
+    }
+
     @Nullable
     private static BlockState allocateCompatible(BlockModelType preferred,
                                                  List<PolymerBlockModel[]> modelLayers) {
         for (BlockModelType candidate : compatiblePools(preferred)) {
-            boolean redBedCarrier = isBedPool(candidate);
-            ModelKey key = new ModelKey(candidate, modelLayers, redBedCarrier);
+            ModelKey key = new ModelKey(candidate, modelLayers);
             BlockState cached = ALLOCATED.get(key);
             if (cached != null) {
                 return cached;
             }
 
-            BlockState allocated = allocate(candidate, modelLayers, redBedCarrier);
+            BlockState allocated = allocate(candidate, modelLayers);
             if (allocated != null) {
                 ALLOCATED.put(key, allocated);
                 return allocated;
@@ -304,8 +408,7 @@ public final class ClientBlockModelCarrierRegistry {
     );
 
     @Nullable
-    private static BlockState allocate(BlockModelType type, List<PolymerBlockModel[]> modelLayers,
-                                       boolean redBedCarrier) {
+    private static BlockState allocate(BlockModelType type, List<PolymerBlockModel[]> modelLayers) {
         try {
             // Always use multipart, even for one model. Polymer then preserves all
             // existing vanilla variants for the carrier block and excludes only
@@ -314,13 +417,7 @@ public final class ClientBlockModelCarrierRegistry {
             for (PolymerBlockModel[] models : modelLayers) {
                 multi.with(models);
             }
-
-            // Bed pools contain every vanilla bed color. Straw Bed must be sent
-            // as minecraft:red_bed, not whichever color happens to be first in
-            // Polymer's pool, so reserve the matching red-bed state explicitly.
-            return redBedCarrier
-                    ? PolymerBlockResourceUtils.requestBlock(type, state -> state.is(Blocks.BED.red()), multi)
-                    : PolymerBlockResourceUtils.requestBlock(type, multi);
+            return PolymerBlockResourceUtils.requestBlock(type, multi);
         } catch (Throwable exception) {
             FarmersDelightPolymerPatch.LOGGER.warn(
                     "Could not allocate a Polymer model carrier from pool {}", type, exception);
@@ -481,13 +578,9 @@ public final class ClientBlockModelCarrierRegistry {
                 && state.hasProperty(HorizontalDirectionalBlock.FACING);
     }
 
-    private static boolean isBedPool(BlockModelType type) {
-        return type.name().startsWith("BED_");
-    }
-
     private record PendingRegistration(net.minecraft.world.level.block.Block block, Identifier id, FactoryBlock adapter) {}
 
-    private record ModelKey(BlockModelType type, List<PolymerBlockModel[]> layers, boolean redBedCarrier) {
+    private record ModelKey(BlockModelType type, List<PolymerBlockModel[]> layers) {
         private ModelKey {
             List<PolymerBlockModel[]> copy = new ArrayList<>(layers.size());
             for (PolymerBlockModel[] layer : layers) {
@@ -498,8 +591,7 @@ public final class ClientBlockModelCarrierRegistry {
 
         @Override
         public boolean equals(Object other) {
-            if (!(other instanceof ModelKey key) || type != key.type
-                    || redBedCarrier != key.redBedCarrier || layers.size() != key.layers.size()) {
+            if (!(other instanceof ModelKey key) || type != key.type || layers.size() != key.layers.size()) {
                 return false;
             }
             for (int i = 0; i < layers.size(); i++) {
@@ -512,7 +604,7 @@ public final class ClientBlockModelCarrierRegistry {
 
         @Override
         public int hashCode() {
-            int result = 31 * type.hashCode() + Boolean.hashCode(redBedCarrier);
+            int result = type.hashCode();
             for (PolymerBlockModel[] layer : layers) {
                 result = 31 * result + Arrays.hashCode(layer);
             }
