@@ -40,6 +40,12 @@ public final class VanillaProxyFallbacks {
         if (sourceItem instanceof RottenTomatoItem) {
             return Items.SNOWBALL;
         }
+        // The tomato crop is registered with a BlockItem id named tomato_seeds.
+        // Keep the crop's block fallback as a flower, but show its item analogue
+        // as an actual seed to vanilla clients.
+        if (path.equals("tomato_seeds")) {
+            return Items.MELON_SEEDS;
+        }
         // Placeable content must remain a vanilla BlockItem even when its
         // source stack also carries food-related components (for example feasts).
         if (sourceItem instanceof BlockItem blockItem) {
