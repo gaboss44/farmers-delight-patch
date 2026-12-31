@@ -43,7 +43,7 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
             }
         }
 
-        return Blocks.RED_BED.defaultBlockState().withPropertiesOf(state);
+        return Blocks.BED.red().defaultBlockState().withPropertiesOf(state);
     }
 
     @Override
