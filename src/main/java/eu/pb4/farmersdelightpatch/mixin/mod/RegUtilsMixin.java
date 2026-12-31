@@ -92,7 +92,9 @@ public class RegUtilsMixin {
 
         var name = key.identifier().getPath();
 
-        if (name.equals("cooking_pot")) {
+        if (name.equals("straw_bed")) {
+            polymerBlock = StrawBedFactoryBlock.INSTANCE;
+        } else if (name.equals("cooking_pot")) {
             polymerBlock = CookingPotFactoryBlock.INSTANCE;
         } else if (name.equals("canvas_rug")) {
             polymerBlock = BaseFactoryBlock.BOTTOM_TRAPDOOR;
