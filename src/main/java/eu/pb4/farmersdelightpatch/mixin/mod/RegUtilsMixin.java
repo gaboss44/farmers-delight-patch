@@ -92,7 +92,9 @@ public class RegUtilsMixin {
 
         var name = key.identifier().getPath();
 
-        if (name.equals("straw_bed")) {
+        if (CakeFoodFactoryBlock.supports(name)) {
+            polymerBlock = CakeFoodFactoryBlock.create(block, key.identifier());
+        } else if (name.equals("straw_bed")) {
             polymerBlock = StrawBedFactoryBlock.INSTANCE;
         } else if (name.equals("cooking_pot")) {
             polymerBlock = CookingPotFactoryBlock.INSTANCE;
@@ -160,7 +162,11 @@ public class RegUtilsMixin {
         PolymerBlock.registerOverlay(block, polymerBlock);
         BlockWithElementHolder.registerOverlay(block, polymerBlock);
         BlockStateModelManager.addBlock(FarmersDelight.id(name), block);
-        ClientBlockModelCarrierRegistry.register(block, key.identifier(), polymerBlock);
+        if (polymerBlock instanceof CakeFoodFactoryBlock cakeFood) {
+            cakeFood.registerPackResources();
+        } else {
+            ClientBlockModelCarrierRegistry.register(block, key.identifier(), polymerBlock);
+        }
     }
 
     @Inject(method = "regEntity", at = @At("RETURN"))
