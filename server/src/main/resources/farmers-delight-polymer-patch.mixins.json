@@ -7,7 +7,7 @@
     "EntityMixin",
     "ServerPlayerEntityMixin",
     "ResourcePackStatusMixin",
-    "ResourcePackConfigurationStatusMixin",
+    "ServerGamePacketListenerVisualProfileMixin",
     "FarmerDelightVirtualElementVisibilityMixin",
     "ServerPlayerGameModeSwingGuardMixin",
     "ServerGamePacketListenerSwingGuardMixin",
