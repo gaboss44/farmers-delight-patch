@@ -319,7 +319,7 @@ public final class ClientBlockModelCarrierRegistry {
             // as minecraft:red_bed, not whichever color happens to be first in
             // Polymer's pool, so reserve the matching red-bed state explicitly.
             return redBedCarrier
-                    ? PolymerBlockResourceUtils.requestBlock(type, state -> state.is(Blocks.RED_BED), multi)
+                    ? PolymerBlockResourceUtils.requestBlock(type, state -> state.is(Blocks.BED.red()), multi)
                     : PolymerBlockResourceUtils.requestBlock(type, multi);
         } catch (Throwable exception) {
             FarmersDelightPolymerPatch.LOGGER.warn(
