@@ -152,12 +152,20 @@ public final class ClientBlockModelCarrierRegistry {
                 // trapdoor, or other Polymer carrier.
                 BlockState clientState = StrawBedFactoryBlock.packCarrierState(sourceState);
                 JsonArray model = serializeModels(modelLayers.getFirst());
-                String variant = generateStateName(clientState);
-                JsonArray previous = RED_BED_VARIANTS.putIfAbsent(variant, model);
-                if (previous != null && !previous.equals(model)) {
-                    FarmersDelightPolymerPatch.LOGGER.warn(
-                            "Conflicting Straw Bed models target red-bed state {}; keeping the first model",
-                            variant);
+
+                // A vanilla BlockItem predicts the default red-bed state with
+                // occupied=false. Add the same Straw Bed model for both occupied
+                // values so the predicted block and the server-corrected block
+                // render identically, including while another player sleeps.
+                for (boolean occupied : new boolean[]{false, true}) {
+                    BlockState modelState = clientState.setValue(BedBlock.OCCUPIED, occupied);
+                    String variant = generateStateName(modelState);
+                    JsonArray previous = RED_BED_VARIANTS.putIfAbsent(variant, model);
+                    if (previous != null && !previous.equals(model)) {
+                        FarmersDelightPolymerPatch.LOGGER.warn(
+                                "Conflicting Straw Bed models target red-bed state {}; keeping the first model",
+                                variant);
+                    }
                 }
                 byState.put(sourceState, clientState);
                 registered++;
