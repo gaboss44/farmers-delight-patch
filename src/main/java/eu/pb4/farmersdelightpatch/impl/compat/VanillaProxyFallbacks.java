@@ -39,6 +39,10 @@ public final class VanillaProxyFallbacks {
     private VanillaProxyFallbacks() {
     }
 
+    public static boolean isPlatedMeal(String path) {
+        return PLATED_MEALS.contains(path);
+    }
+
     public static Item item(ItemStack sourceStack, Item sourceItem) {
         String path = BuiltInRegistries.ITEM.getKey(sourceItem).getPath();
 
