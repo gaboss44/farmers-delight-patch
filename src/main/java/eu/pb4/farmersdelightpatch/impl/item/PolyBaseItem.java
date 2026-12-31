@@ -184,9 +184,9 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     public boolean isPolymerBlockInteraction(BlockState state, ServerPlayer player, InteractionHand hand,
                                              ItemStack stack, ServerLevel world, BlockHitResult hit,
                                              InteractionResult actionResult) {
+        String itemPath = BuiltInRegistries.ITEM.getKey(item).getPath();
         return item instanceof BlockItem || item instanceof RottenTomatoItem
-                || item instanceof net.minecraft.world.item.SignItem
-                || item instanceof net.minecraft.world.item.HangingSignItem;
+                || itemPath.endsWith("canvas_sign");
     }
 
     @Override
