@@ -89,11 +89,10 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
     @Override
     public @Nullable ElementHolder createElementHolder(ServerLevel world, BlockPos pos,
                                                         BlockState initialBlockState) {
-        BlockState sourceState = world.getBlockState(pos);
-        if (sourceState.getBlock() != initialBlockState.getBlock()) {
-            sourceState = initialBlockState;
-        }
-        return new LocalAssetsStrawBedModel(sourceState, pos);
+        // This callback can run from LevelChunk's constructor before the
+        // chunk is registered in the ServerLevel. Use the block state supplied
+        // by the chunk scan instead of looking the same position up in the world.
+        return new LocalAssetsStrawBedModel(initialBlockState, pos);
     }
 
     private static final class LocalAssetsStrawBedModel extends BlockStateModel {

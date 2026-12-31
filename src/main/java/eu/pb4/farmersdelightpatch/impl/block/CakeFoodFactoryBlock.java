@@ -125,12 +125,11 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
     @Override
     public @Nullable ElementHolder createElementHolder(ServerLevel world, BlockPos pos,
                                                         BlockState initialBlockState) {
-        // Read the authoritative source state instead of trusting a packet-side
-        // cake carrier. This is needed to resolve facing and serving variants.
-        BlockState sourceState = world.getBlockState(pos);
-        if (sourceState.getBlock() != sourceBlock) {
-            sourceState = initialBlockState;
-        }
+        // Polymer invokes this while LevelChunk is being constructed. The
+        // provided state comes directly from that chunk section; querying the
+        // ServerLevel here could recursively request the chunk before it is
+        // registered and stall chunk loading.
+        BlockState sourceState = initialBlockState;
 
         if (sourceState.getBlock() != sourceBlock) {
             FarmersDelightPolymerPatch.LOGGER.warn(
