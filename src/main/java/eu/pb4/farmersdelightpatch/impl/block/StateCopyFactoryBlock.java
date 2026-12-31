@@ -65,13 +65,9 @@ public record StateCopyFactoryBlock(Block clientBlock,
 
     @Override
     public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
-        if (!ClientVisualProfileProvider.hasNativeBlockCompatibility(state, context)
-                && ClientVisualProfileProvider.usesPolymerPack(context)
-                && ClientBlockModelCarrierRegistry.get(state) != null) {
-            // Use a vanilla sign as the particle state instead of the invisible /
-            // plant-like carrier reserved for the custom model.
-            return clientBlock.defaultBlockState().withPropertiesOf(state);
-        }
+        // In the pack profile the carrier's particle model is the original FD
+        // model, so mining particles keep the same texture as the visible sign.
+        // Without a pack, use the oak / dark-oak sign analogue.
         return getPolymerBlockState(state, context);
     }
 
