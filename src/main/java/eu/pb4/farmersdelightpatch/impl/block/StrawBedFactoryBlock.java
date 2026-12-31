@@ -2,7 +2,7 @@ package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
-import eu.pb4.farmersdelightpatch.impl.block.PolymerBreakEventCarrierGuard;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
@@ -18,18 +18,19 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 /**
- * Represents Farmer's Delight Straw Bed with an actual vanilla red-bed state.
+ * Maps Farmer's Delight Straw Bed to a real vanilla bed state.
  *
- * <p>The placed world state remains an unoccupied red bed for every non-native
- * client. This preserves the bed's own outline, collision, interaction family,
- * and 0.2F destroy strength. Pack clients receive a per-block visual model from
- * the original Farmer's Delight blockstate through a virtual item display.
- * No global red-bed blockstate variant is changed.</p>
+ * <p>For Polymer-pack clients, the normal Polymer bed-state pool supplies a
+ * reserved state whose generated blockstate variant points directly to the
+ * Farmer's Delight Straw Bed model. This keeps the actual client blockstate a
+ * bed, so outline, collision, client-predicted crack stages and destroy speed
+ * use the vanilla bed implementation (0.2F, matching Straw Bed).</p>
  *
- * <p>A Polymer-reserved bed state is used only for the ordinary vanilla block
- * destruction event. Its blockstate model supplies the Farmer's Delight
- * particle texture without altering real red beds or sending custom particle
- * or mining-progress packets.</p>
+ * <p>The reserved states are allocated by ClientBlockModelCarrierRegistry;
+ * this adapter never rewrites global red-bed variants. A local-assets
+ * companion client without the server pack uses a small visual display from
+ * its own Farmer's Delight model assets, while the physical carrier remains a
+ * vanilla red bed.</p>
  */
 public final class StrawBedFactoryBlock implements PolymerTexturedBlock, PolymerSafeBreakParticles {
     public static final StrawBedFactoryBlock INSTANCE = new StrawBedFactoryBlock();
@@ -41,6 +42,15 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
         if (ClientVisualProfileProvider.hasNativeBlockCompatibility(state, context)) {
             return state;
+        }
+
+        if (ClientVisualProfileProvider.usesPolymerPack(context)) {
+            BlockState modelCarrier = ClientBlockModelCarrierRegistry.get(state);
+            if (modelCarrier != null) {
+                // The reserved bed state has the source model directly in its
+                // resource-pack blockstate variant; no display entity is needed.
+                return modelCarrier;
+            }
         }
 
         return vanillaCarrierState(state);
@@ -55,23 +65,19 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
         if (ClientVisualProfileProvider.usesPolymerPack(context)) {
             BlockState particleCarrier = ClientBlockModelCarrierRegistry.get(state);
             if (particleCarrier != null) {
-                // Polymer's outer BlockExtBlockMapper normally remaps reserved
-                // carrier states to their fallback state. Preserve this one only
-                // for the native block-destruction event currently being written.
+                // Preserve the reserved model state through Polymer's final
+                // block mapper so the vanilla destruction event uses the
+                // Straw Bed particle sprite from the same model.
                 return PolymerBreakEventCarrierGuard.mark(particleCarrier);
             }
-            eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch.LOGGER.warn(
-                    "No reserved Straw Bed particle carrier was allocated for {}; using vanilla red-bed particles",
-                    state);
         }
 
         return vanillaCarrierState(state);
     }
 
     /**
-     * Builds the corresponding vanilla red-bed state while preserving
-     * orientation and head/foot part. The carrier remains unoccupied so vanilla
-     * clients can predict ordinary bed interaction normally.
+     * Corresponding unoccupied red-bed carrier for clients without either
+     * server-pack models or compatible local Farmer's Delight assets.
      */
     public static BlockState vanillaCarrierState(BlockState sourceState) {
         return Blocks.BED.red().defaultBlockState()
@@ -87,18 +93,20 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
         if (sourceState.getBlock() != initialBlockState.getBlock()) {
             sourceState = initialBlockState;
         }
-        return new PackOnlyStrawBedModel(sourceState, pos);
+        return new LocalAssetsStrawBedModel(sourceState, pos);
     }
 
-    private static final class PackOnlyStrawBedModel extends BlockStateModel {
-        private PackOnlyStrawBedModel(BlockState state, BlockPos pos) {
+    private static final class LocalAssetsStrawBedModel extends BlockStateModel {
+        private LocalAssetsStrawBedModel(BlockState state, BlockPos pos) {
             super(state, pos, 100.0f);
         }
 
         @Override
         public boolean startWatching(ServerGamePacketListenerImpl player) {
-            if (!ClientVisualProfileProvider.usesPolymerPack(player.getPlayer())
-                    || ClientVisualProfileProvider.hasNativeBlockCompatibility(player.getPlayer())) {
+            // Pack clients already receive the direct Polymer blockstate model.
+            // This display is only for an exact-version companion whose registry
+            // layout mismatches and therefore needs the local model bridge.
+            if (ClientVisualProfileProvider.getVisualProfile(player.getPlayer()) != VisualProfile.LOCAL_ASSETS) {
                 return false;
             }
             return super.startWatching(player);
@@ -106,8 +114,6 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
 
         @Override
         protected void setupElement(ItemDisplayElement element, int index, BlockPos pos) {
-            // Keep the original two-part straw-bed model aligned with the red-bed
-            // carrier while avoiding z-fighting at the carrier's visible surface.
             element.setScale(new Vector3f(1.01f));
             element.setViewRange(100.0f);
         }

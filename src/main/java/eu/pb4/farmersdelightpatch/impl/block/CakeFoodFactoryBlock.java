@@ -5,6 +5,7 @@ import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
@@ -165,8 +166,8 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
         public boolean startWatching(ServerGamePacketListenerImpl player) {
             // The cake state is the visible carrier for packless/vanilla users.
             // Only successfully loaded Polymer-pack clients get the FD model.
-            if (!ClientVisualProfileProvider.usesPolymerPack(player.getPlayer())
-                    || ClientVisualProfileProvider.hasNativeBlockCompatibility(player.getPlayer())) {
+            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player.getPlayer());
+            if (profile != VisualProfile.POLYMER_PACK && profile != VisualProfile.LOCAL_ASSETS) {
                 return false;
             }
             return super.startWatching(player);

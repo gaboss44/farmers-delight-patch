@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Prevents Polymer's ordinary reserved-state fallback mapping from replacing
  * a one-shot model carrier used exclusively for a vanilla destruction event.
  */
-@Mixin(targets = "eu.pb4.polymer.blocks.impl.BlockExtBlockMapper")
+@Mixin(targets = "eu.pb4.polymer.blocks.impl.BlockExtBlockMapper", remap = false)
 public abstract class PolymerBreakEventCarrierMapperMixin {
     @Inject(method = "toClientSideState", at = @At("HEAD"), cancellable = true)
     private void farmersdelightpatch$keepBreakEventCarrier(

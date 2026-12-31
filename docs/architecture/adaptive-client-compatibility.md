@@ -58,12 +58,16 @@ model:
   its packet state selects a Polymer-reserved state that carries the original
   meal model and particle texture. Ordinary vanilla cakes and candle cakes keep
   their original blockstate models and particle textures.
-- Straw Bed uses an unoccupied vanilla red-bed state as its world carrier. This
-  preserves bed outline, collision, interaction behavior and 0.2F destroy
-  strength. A pack-only per-block `BlockStateModel` display supplies the
-  Farmer's Delight model. A Polymer-reserved bed state supplies the ordinary
-  destruction event's pack particle model only; global `red_bed.json` variants
-  are not rewritten. Ordinary red beds retain their vanilla texture.
+- Straw Bed uses a Polymer-reserved vanilla bed state as its world carrier for
+  pack clients. The reserved state is selected from the normal bed pool with
+  matching facing/head-foot properties, so vanilla bed outline, collision,
+  interaction and 0.2F destroy strength remain in the blockstate. Its generated
+  blockstate variant points directly at the Farmer's Delight Straw Bed model;
+  vanilla crack stages therefore render over the real bed model without an
+  extra display entity. A local-assets companion without the pack uses a
+  per-block model display over an ordinary red-bed state. The normal red-bed
+  blockstate file is never rewritten, and ordinary red beds retain their
+  vanilla model/particle textures.
 
 In both cases the model display is visual only. Vanilla clients calculate
 breaking progress from the actual cake/bed carrier and current player/tool

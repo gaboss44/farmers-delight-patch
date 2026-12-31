@@ -124,12 +124,16 @@ and chocolate pie), verify:
 
 #### Straw Bed
 
-- A pack client sees the Farmer's Delight Straw Bed model; a packless client
-  sees an ordinary red bed.
-- Existing red beds retain their normal vanilla textures on pack clients.
+- A pack client receives a reserved vanilla bed state whose blockstate variant
+  renders the Farmer's Delight Straw Bed model; a packless client sees an
+  ordinary red bed.
+- Existing red beds retain their normal vanilla block and particle textures.
 - Both bed parts preserve facing, bed outline, collision and interaction.
-- Client-side breaking is predicted using the vanilla bed's destroy speed;
-  the pack break particles use the Straw Bed particle texture.
+- Client-side crack stages and destruction are predicted directly on the
+  reserved bed state with the vanilla bed's destroy speed; pack break particles
+  use the Straw Bed particle texture.
+- A LOCAL_ASSETS companion without the server pack uses its local model bridge
+  over a normal red-bed carrier.
 - No global red-bed blockstate variant is replaced and no custom mining-stage
   or particle synchronization is sent.
 
