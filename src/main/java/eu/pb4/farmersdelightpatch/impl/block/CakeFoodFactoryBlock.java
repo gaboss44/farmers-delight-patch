@@ -305,7 +305,7 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
 
     private static boolean matchesVariant(BlockState state, String selector) {
         if (selector.isEmpty()) {
-            return state.getValues().isEmpty();
+            return true;
         }
 
         for (String condition : selector.split(",")) {
@@ -328,25 +328,19 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
     }
 
     private static String stateName(BlockState state) {
-        List<Map.Entry<Property<?>, Comparable<?>>> entries =
-                new ArrayList<>(state.getValues().entrySet());
-        entries.sort(Comparator.comparing(entry -> entry.getKey().getName()));
+        var entries = new ArrayList<>(state.getValues().toList());
+        entries.sort(Comparator.comparing(entry -> entry.property().getName()));
 
         StringBuilder result = new StringBuilder();
-        for (Map.Entry<Property<?>, Comparable<?>> entry : entries) {
+        for (var entry : entries) {
             if (!result.isEmpty()) {
                 result.append(',');
             }
-            result.append(entry.getKey().getName())
+            result.append(entry.property().getName())
                     .append('=')
-                    .append(valueName(entry.getKey(), entry.getValue()));
+                    .append(entry.valueName());
         }
         return result.toString();
-    }
-
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static String valueName(Property property, Comparable value) {
-        return property.getName(value);
     }
 
     private static Identifier getParticleTexture(ResourcePackBuilder builder, BlockState state) {
