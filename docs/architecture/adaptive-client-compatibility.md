@@ -78,6 +78,16 @@ reserved bed state itself with the Straw Bed block model, so native bed crack
 stages render on the custom model. Neither path sends artificial mining
 progress or particle packets.
 
+## Baked vanilla block carriers
+
+See [baked-block-carriers.md](baked-block-carriers.md) for the adapter-family audit, hardness ranking and culling safeguards. In brief, static baked states are extracted from FactoryTools' BlockStateModelManager and mapped to states reserved through Polymer's public shared resource-pack API.
+
+The registry chooses carriers only within shape-compatible families. It never assigns a partial model to a full opaque carrier, because that would make neighboring faces disappear through normal block face culling. Destroy hardness, correct-tool requirements and four vanilla mining tags are compared once at startup and cached. Pack clients use normal predicted crack stages for matching carriers; only mismatches use FactoryTools' server-authoritative stage.
+
+For eligible simple block items, the client-facing vanilla BlockItem receives vanilla's DataComponents.BLOCK_STATE (BlockItemStateProperties) so its ordinary placement prediction selects the same reserved baked model. States with placement-context properties (orientation, neighbor connections, waterlogging, bed occupancy and similar values) are intentionally excluded; their existing vanilla analogue keeps control of placement and the authoritative server block update supplies the correct model afterward.
+
+The cooking pot remains a special textured-head carrier, Straw Bed uses the bed pool, and feast/pie blocks retain the physical vanilla cake state plus per-block visual display to preserve cake outline, collision and destroy speed. No global vanilla cake, bed or other blockstate files are rewritten.
+
 ## Registry synchronization
 
 The server patch marks every Farmer's Delight entry in a static built-in registry as server-only through Polymer's bundled Registry Sync Manipulator (RSM). The mixin runs at `MappedRegistry.register` and is restricted to registries that are the exact instances exposed by `BuiltInRegistries.REGISTRY`; dynamic world/data registries are deliberately excluded.

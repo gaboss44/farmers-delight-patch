@@ -34,15 +34,15 @@ Use a Farmer's Delight beetroot crate whose client representation is configured 
 - Verify the vanilla client keeps its ordinary local crack stages from the first tick; there must be no one-frame switch to a virtual failure-texture overlay.
 - Verify a matching-mod client with a compatible registry layout also uses local crack stages.
 - With WTHIT's breaking-progress option enabled, verify the percentage/progress bar advances while mining this block.
-- Repeat with a proxy whose computed destroy progress differs from the server block (for example, a barrier-like or slower vanilla carrier). The server-authoritative path must remain enabled and the client must not be allowed to break the block early.
-- Change the held tool, haste/mining-fatigue status, underwater state and whether the player is airborne. The automatic comparison must remain per-player/per-tick and never assume one global hardness match.
+- Repeat with a carrier whose destroy hardness or vanilla mining tags differ from the source state. The startup comparison must select the server-authoritative crack-stage path for that state.
+- Change the held tool, haste/mining-fatigue status, underwater state and whether the player is airborne. The cached comparison must not run per-player or per-tick; player-specific modifiers remain part of Minecraft's ordinary mining formula.
 
 ### 1. Profile transitions
 
 - Join with a client that declines the pack. The profile stays `VANILLA`.
 - Join with a client that accepts the pack. The profile remains `VANILLA` while download/reload is pending.
-- After `SUCCESSFULLY_LOADED`, the profile changes to `POLYMER_PACK` and the player view is refreshed.
-- After a successful load, trigger a resource-pack reload failure or discard. The profile returns to `VANILLA` and the player view is refreshed again.
+- When `SUCCESSFULLY_LOADED` is confirmed during CONFIGURATION, the player enters PLAY already resolved as `POLYMER_PACK`; the initial chunk view must not be reloaded.
+- After entering PLAY, trigger an exceptional resource-pack reload failure or discard. The profile returns to `VANILLA`; only this real post-PLAY profile transition may request one view refresh.
 - Disconnect while either profile is active, then reconnect. Old state must not leak to the new connection.
 
 ### 2. Mixed clients in one world
@@ -66,8 +66,9 @@ Inspect Farmer's Delight items in:
 
 For clients that successfully load the Polymer pack, verify that:
 - Block items such as tomato seeds, the stove, cutting board and skillet show their Farmer's Delight item models.
-- Their visible carrier is `minecraft:trial_key`, not a vanilla `BlockItem`; interacting with the world must be handled authoritatively by the server rather than predicted as an unrelated vanilla placement.
+- Eligible simple block items use the reserved vanilla carrier BlockItem plus vanilla minecraft:block_state properties so their baked model can be predicted. Directional, connected, waterlogged, bed, cooking-pot and feast/pie items retain their existing safe analogues because their placement depends on world context.
 - The item names resolve to Farmer's Delight translations supplied by the loaded pack.
+- For eligible static carriers, inspect the outgoing minecraft:block_state component and verify the client predicts the baked model before the authoritative block update.
 - Tomato crop and stove blocks use the generated Polymer models after the profile changes to `POLYMER_PACK`.
 
 For packless clients, verify that:
@@ -116,9 +117,7 @@ and chocolate pie), verify:
 - A packless client sees a vanilla cake whose bite count follows the source.
 - A normal vanilla cake retains its ordinary texture for both pack and packless
   clients.
-- Client-side crack progress and destruction timing are calculated from
-  the ordinary vanilla cake state. No virtual mining-stage overlay or custom
-  progress packet is used.
+- The physical 0.5F cake state remains the world carrier. Verify native crack progress and the feast/pie display together; if the particle-only baked carrier differs in hardness, ensure any server-stage behavior is coherent and does not produce doubled crack overlays.
 - Inspect whether the cake's native crack overlay remains visible over the
   per-block Farmer's Delight display. The display is not itself a blockstate;
   do not conceal a renderer limitation by adding server-driven crack stages.
@@ -131,7 +130,7 @@ and chocolate pie), verify:
   renders the Farmer's Delight Straw Bed model; a packless client sees an
   ordinary red bed.
 - Existing red beds retain their normal vanilla block and particle textures.
-- Both bed parts preserve facing, bed outline, collision and interaction.
+- Both bed parts preserve facing, bed outline, collision and interaction. The bed item must not carry fixed facing or occupancy properties that override normal placement.
 - Client-side crack stages and destruction are predicted directly on the
   reserved bed state with the vanilla bed's destroy speed; pack break particles
   use the Straw Bed particle texture.

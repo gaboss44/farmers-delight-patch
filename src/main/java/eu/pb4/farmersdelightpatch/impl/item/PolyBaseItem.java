@@ -40,8 +40,7 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     private static final Set<String> PLACEMENT_CONTEXT_PROPERTIES = Set.of(
             "facing", "horizontal_facing", "axis", "rotation", "half", "part", "shape", "hinge",
             "north", "south", "east", "west", "up", "down", "waterlogged", "occupied",
-            "open", "in_wall", "powered", "lit", "triggered", "extended", "distance",
-            "persistent", "age", "stage", "hanging", "face", "attachment", "tip", "thickness",
+            "open", "in_wall", "hanging", "face", "attachment", "tip", "thickness",
             "unstable", "berries", "eye", "conditional", "disarmed", "orientation"
     );
 

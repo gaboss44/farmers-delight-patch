@@ -3,7 +3,6 @@ package eu.pb4.farmersdelightpatch.impl.block;
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
-import net.minecraft.server.level.ServerPlayer;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,13 +10,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Uses Minecraft's ordinary client-predicted breaking for every non-native
- * representation. The mapped BlockState also supplies the correct vanilla
- * break particles: its pack model when present, or its ordinary analogue.
- *
- * <p>Do not use FactoryTools' custom breaking-stage entity here. It is a
- * second representation of the break animation and can race the client's
- * native block crack/removal prediction.</p>
+ * Uses Minecraft's ordinary client-predicted breaking when the selected
+ * vanilla carrier matches the source block's destroy hardness and vanilla
+ * mining tags. Only mismatched carriers use FactoryTools' server-authoritative
+ * crack stage. The mapped BlockState also supplies the vanilla break particles.
  */
 public interface PolymerSafeBreakParticles extends FactoryBlock {
     /**
