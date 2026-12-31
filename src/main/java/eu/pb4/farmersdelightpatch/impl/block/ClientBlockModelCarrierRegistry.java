@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
@@ -37,6 +38,8 @@ public final class ClientBlockModelCarrierRegistry {
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
+    private static final Set<BlockState> SERVER_MINING_REQUIRED =
+            Collections.newSetFromMap(new IdentityHashMap<>());
     private static final List<PendingRegistration> PENDING = new ArrayList<>();
     private static final Set<net.minecraft.world.level.block.Block> PENDING_BLOCKS =
             Collections.newSetFromMap(new IdentityHashMap<>());
@@ -128,6 +131,7 @@ public final class ClientBlockModelCarrierRegistry {
         int registered = 0;
         int missingModel = 0;
         int missingCarrier = 0;
+        int serverMiningRequired = 0;
 
         for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
             List<PolymerBlockModel[]> modelLayers = getModelLayers(sourceState);
@@ -144,12 +148,16 @@ public final class ClientBlockModelCarrierRegistry {
                 type = BlockModelType.FULL_BLOCK;
             }
 
-            BlockState clientState = allocateCompatible(type, modelLayers);
+            BlockState clientState = allocateCompatible(sourceState, type, modelLayers);
             if (clientState == null) {
                 missingCarrier++;
                 continue;
             }
             byState.put(sourceState, clientState);
+            if (requiresServerMining(sourceState, clientState)) {
+                SERVER_MINING_REQUIRED.add(sourceState);
+                serverMiningRequired++;
+            }
             registered++;
         }
 
@@ -165,7 +173,8 @@ public final class ClientBlockModelCarrierRegistry {
                     missingModel, missingCarrier);
         } else {
             FarmersDelightPolymerPatch.LOGGER.debug(
-                    "Allocated {} native vanilla block-model states for {}", registered, id);
+                    "Allocated {} native vanilla block-model states for {} ({} require server-authoritative mining)",
+                    registered, id, serverMiningRequired);
         }
     }
 
@@ -175,12 +184,37 @@ public final class ClientBlockModelCarrierRegistry {
         return byState == null ? null : byState.get(state);
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    /**
+     * True when the allocated client carrier cannot reproduce this source state's
+     * vanilla mining rate or tool-category behavior. The result is computed once
+     * during startup, never during block packet delivery or each mining tick.
+     */
+    public static boolean requiresServerMining(BlockState sourceState) {
+        return SERVER_MINING_REQUIRED.contains(sourceState);
+    }
 
+    private static boolean requiresServerMining(BlockState sourceState, BlockState carrierState) {
+        var world = PolymerCommonUtils.getFakeWorld();
+        var pos = net.minecraft.core.BlockPos.ZERO;
+
+        return Float.compare(sourceState.getDestroySpeed(world, pos),
+                        carrierState.getDestroySpeed(world, pos)) != 0
+                || sourceState.requiresCorrectToolForDrops() != carrierState.requiresCorrectToolForDrops()
+                || !sameMiningTags(sourceState, carrierState);
+    }
+
+    private static boolean sameMiningTags(BlockState first, BlockState second) {
+        return first.is(BlockTags.MINEABLE_WITH_AXE) == second.is(BlockTags.MINEABLE_WITH_AXE)
+                && first.is(BlockTags.MINEABLE_WITH_HOE) == second.is(BlockTags.MINEABLE_WITH_HOE)
+                && first.is(BlockTags.MINEABLE_WITH_PICKAXE) == second.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                && first.is(BlockTags.MINEABLE_WITH_SHOVEL) == second.is(BlockTags.MINEABLE_WITH_SHOVEL);
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
     @Nullable
-    private static BlockState allocateCompatible(BlockModelType preferred,
+    private static BlockState allocateCompatible(BlockState sourceState, BlockModelType preferred,
                                                  List<PolymerBlockModel[]> modelLayers) {
-        for (BlockModelType candidate : compatiblePools(preferred)) {
+        for (BlockModelType candidate : compatiblePools(preferred, sourceState)) {
             ModelKey key = new ModelKey(candidate, modelLayers);
             BlockState cached = ALLOCATED.get(key);
             if (cached != null) {
@@ -196,7 +230,7 @@ public final class ClientBlockModelCarrierRegistry {
         return null;
     }
 
-    private static List<BlockModelType> compatiblePools(BlockModelType preferred) {
+    private static List<BlockModelType> compatiblePools(BlockModelType preferred, BlockState sourceState) {
         if (preferred == BlockModelType.HEAD) {
             // Prefer the textured-head carrier; if another mod consumed part of
             // its small pool, keep the custom model by falling back to other
@@ -205,24 +239,108 @@ public final class ClientBlockModelCarrierRegistry {
             return orderedWithFirst(preferred, PARTIAL_DRY_POOLS);
         }
         if (preferred == BlockModelType.FULL_BLOCK) {
-            // These pools are reserved for genuinely full-cube source blocks.
-            // Partial source models must never consume opaque carriers, because
-            // the client then culls the neighbouring block faces as if the FD
-            // block filled the entire 16x16x16 cube.
-            return List.of(BlockModelType.FULL_BLOCK, BlockModelType.LEAVES,
+            // Partial source models must never consume opaque carriers: doing so
+            // makes adjacent opaque blocks cull faces as if the FD block were a
+            // full cube. Keep this candidate family restricted to full-cube pools.
+            return hardnessOrdered(sourceState, preferred, List.of(
+                    BlockModelType.FULL_BLOCK, BlockModelType.LEAVES,
                     BlockModelType.BIOME_COLORED_LEAVES, BlockModelType.SCULK_SENSOR,
                     BlockModelType.SCULK_SENSOR_ACTIVE,
                     BlockModelType.SCULK_SENSOR_WATERLOGGED,
-                    BlockModelType.SCULK_SENSOR_ACTIVE_WATERLOGGED);
+                    BlockModelType.SCULK_SENSOR_ACTIVE_WATERLOGGED));
         }
 
         if (preferred.name().endsWith("_WATERLOGGED")) {
-            return orderedWithFirst(preferred, WATERLOGGED_PARTIAL_POOLS);
+            return hardnessOrdered(sourceState, preferred, WATERLOGGED_PARTIAL_POOLS);
         }
         if (PARTIAL_DRY_POOLS.contains(preferred)) {
-            return orderedWithFirst(preferred, PARTIAL_DRY_POOLS);
+            return hardnessOrdered(sourceState, preferred, PARTIAL_DRY_POOLS);
         }
         return List.of(preferred);
+    }
+
+    /**
+     * Rank only within Polymer's existing geometric pool family. A partial FD
+     * block can therefore never fall back to a full opaque carrier. Among
+     * same-culling candidates, prefer an equal-or-harder vanilla destroy speed,
+     * then the smallest hardness difference.
+     */
+    private static List<BlockModelType> hardnessOrdered(BlockState sourceState, BlockModelType preferred,
+                                                        List<BlockModelType> pools) {
+        var world = PolymerCommonUtils.getFakeWorld();
+        var pos = net.minecraft.core.BlockPos.ZERO;
+        boolean sourceFullShape = Block.isShapeFullBlock(sourceState.getShape(world, pos));
+        boolean sourceEmptyCollision = sourceState.getCollisionShape(world, pos).isEmpty();
+        boolean sourceOccludes = sourceState.canOcclude();
+
+        List<BlockModelType> candidates = new ArrayList<>();
+        for (BlockModelType type : pools) {
+            BlockState representative = representativeState(type);
+            if (type != preferred && representative != null) {
+                boolean fullShape = Block.isShapeFullBlock(representative.getShape(world, pos));
+                boolean emptyCollision = representative.getCollisionShape(world, pos).isEmpty();
+                if (fullShape != sourceFullShape || emptyCollision != sourceEmptyCollision
+                        || representative.canOcclude() != sourceOccludes) {
+                    continue;
+                }
+            }
+            if (!candidates.contains(type)) {
+                candidates.add(type);
+            }
+        }
+
+        candidates.sort(Comparator
+                .comparingDouble((BlockModelType type) -> hardnessScore(sourceState, representativeState(type), world, pos))
+                .thenComparingInt(type -> type == preferred ? 0 : 1));
+        if (!candidates.contains(preferred)) {
+            candidates.addFirst(preferred);
+        }
+        return List.copyOf(candidates);
+    }
+
+    private static double hardnessScore(BlockState source, @Nullable BlockState representative,
+                                        net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos) {
+        if (representative == null) {
+            return Double.MAX_VALUE;
+        }
+        float sourceHardness = source.getDestroySpeed(world, pos);
+        float carrierHardness = representative.getDestroySpeed(world, pos);
+        double difference = Math.abs(carrierHardness - sourceHardness);
+        return carrierHardness < sourceHardness ? 1000.0 + difference : difference;
+    }
+
+    @Nullable
+    private static BlockState representativeState(BlockModelType type) {
+        String name = type.name();
+        if (type == BlockModelType.FULL_BLOCK) return Blocks.NOTE_BLOCK.defaultBlockState();
+        if (name.startsWith("LEAVES") || name.startsWith("BIOME_COLORED_LEAVES")) return Blocks.OAK_LEAVES.defaultBlockState();
+        if (type == BlockModelType.FARMLAND) return Blocks.FARMLAND.defaultBlockState();
+        if (type == BlockModelType.VINES) return Blocks.TWISTING_VINES.defaultBlockState();
+        if (type == BlockModelType.PLANT) return Blocks.OAK_SAPLING.defaultBlockState();
+        if (type == BlockModelType.BIOME_PLANT) return Blocks.SUGAR_CANE.defaultBlockState();
+        if (name.startsWith("PROPAGULE")) return Blocks.MANGROVE_PROPAGULE.defaultBlockState();
+        if (type == BlockModelType.KELP) return Blocks.KELP.defaultBlockState();
+        if (type == BlockModelType.CACTUS) return Blocks.CACTUS.defaultBlockState();
+        if (name.startsWith("TRIPWIRE")) return Blocks.TRIPWIRE.defaultBlockState();
+        if (type == BlockModelType.PRESSURE_PLATE_ACTIVE) return Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE.defaultBlockState();
+        if (type == BlockModelType.HEAD) return Blocks.PLAYER_HEAD.defaultBlockState();
+        if (type == BlockModelType.DAYLIGHT_DETECTOR) return Blocks.DAYLIGHT_DETECTOR.defaultBlockState();
+        if (name.startsWith("SCULK_SENSOR")) return Blocks.SCULK_SENSOR.defaultBlockState();
+        if (name.startsWith("SLAB_")) return Blocks.CUT_COPPER_SLAB.defaultBlockState();
+        if (name.startsWith("CAMPFIRE")) return Blocks.CAMPFIRE.defaultBlockState();
+        if (name.startsWith("TRAPDOOR_")) return Blocks.IRON_TRAPDOOR.defaultBlockState();
+        if (name.startsWith("LIGHTNING_ROD_")) return Blocks.LIGHTNING_ROD.defaultBlockState();
+        if (name.startsWith("CHAIN_")) return Blocks.CHAIN.defaultBlockState();
+        if (name.startsWith("LANTERN")) return Blocks.LANTERN.defaultBlockState();
+        if (name.startsWith("DOOR_")) return Blocks.IRON_DOOR.defaultBlockState();
+        if (name.startsWith("SHELF_")) return Blocks.OAK_SHELF.defaultBlockState();
+        if (name.startsWith("SCAFFOLDING_")) return Blocks.SCAFFOLDING.defaultBlockState();
+        if (name.startsWith("GATE_")) return Blocks.OAK_FENCE_GATE.defaultBlockState();
+        if (name.startsWith("BED_")) return Blocks.BED.red().defaultBlockState();
+        if (name.startsWith("BARS_")) return Blocks.COPPER_BARS.defaultBlockState();
+        if (name.startsWith("FIRE")) return Blocks.FIRE.defaultBlockState();
+        if (name.startsWith("STAIRS_")) return Blocks.CUT_COPPER_STAIRS.defaultBlockState();
+        return null;
     }
 
     private static List<BlockModelType> orderedWithFirst(BlockModelType first, List<BlockModelType> pools) {
