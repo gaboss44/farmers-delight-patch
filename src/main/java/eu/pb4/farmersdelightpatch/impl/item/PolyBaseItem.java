@@ -41,6 +41,7 @@ public record PolyBaseItem(Item item) implements PolymerItem {
             "facing", "horizontal_facing", "axis", "rotation", "half", "part", "shape", "hinge",
             "north", "south", "east", "west", "up", "down", "waterlogged", "occupied",
             "open", "in_wall", "hanging", "face", "attachment", "tip", "thickness",
+            "type", "distance", "persistent",
             "unstable", "berries", "eye", "conditional", "disarmed", "orientation"
     );
 
