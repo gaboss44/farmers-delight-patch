@@ -4,6 +4,7 @@ import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.utils.PolymerUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,11 @@ public final class ClientVisualProfileProvider {
     private static final ConcurrentMap<UUID, ResourcePackState> RESOURCE_PACK_STATES = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, ClientCapabilityReport> CLIENT_CAPABILITIES = new ConcurrentHashMap<>();
 
+    // Coalesce full chunk-view refreshes after profile changes. At most one player
+    // is refreshed per tick, and only after the initial login/chunk stream settles.
+    private static final ConcurrentMap<UUID, Integer> PENDING_LEVEL_REFRESHES = new ConcurrentHashMap<>();
+    private static final int LEVEL_REFRESH_DELAY_TICKS = 20;
+
     private ClientVisualProfileProvider() {
     }
 
@@ -33,6 +39,10 @@ public final class ClientVisualProfileProvider {
         // before the ServerPlayer/ServerPlayerConnection exists. The dedicated
         // configuration listener mixin records that response by profile UUID.
         // The UUID state is deliberately retained when the player enters play.
+        //
+        // The initial pack profile is already known before the first play-phase
+        // chunk stream. Do not reload the entire player view from JOIN: doing so
+        // duplicates the initial chunk work during concurrent logins.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayer player = handler.player;
             ResourcePackState packState = getResourcePackState(player);
@@ -44,11 +54,33 @@ public final class ClientVisualProfileProvider {
                     packState,
                     profile
             );
+        });
 
-            if (profile == VisualProfile.POLYMER_PACK) {
-                // Refresh once after configuration-phase negotiation so the
-                // first play-phase chunk stream uses the resource-pack models.
-                PolymerUtils.reloadLevel(player);
+        // Capability reports arrive in play after the initial chunk stream has
+        // started. Delay their required refresh, merge repeated requests, and
+        // stagger different players so simultaneous joins cannot enqueue several
+        // full tracking-view walks in the same tick.
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            UUID readyPlayerId = null;
+
+            for (var entry : PENDING_LEVEL_REFRESHES.entrySet()) {
+                int remaining = entry.getValue();
+                if (remaining <= 0) {
+                    readyPlayerId = entry.getKey();
+                    break;
+                }
+                PENDING_LEVEL_REFRESHES.replace(entry.getKey(), remaining, remaining - 1);
+            }
+
+            if (readyPlayerId != null && PENDING_LEVEL_REFRESHES.remove(readyPlayerId) != null) {
+                ServerPlayer player = server.getPlayerList().getPlayer(readyPlayerId);
+                if (player != null) {
+                    FarmersDelightPolymerPatch.LOGGER.info(
+                            "Refreshing chunk view for {} after client profile negotiation",
+                            player.getGameProfile().name()
+                    );
+                    PolymerUtils.reloadLevel(player);
+                }
             }
         });
 
@@ -56,7 +88,18 @@ public final class ClientVisualProfileProvider {
             UUID playerId = handler.player.getUUID();
             RESOURCE_PACK_STATES.remove(playerId);
             CLIENT_CAPABILITIES.remove(playerId);
+            PENDING_LEVEL_REFRESHES.remove(playerId);
         });
+    }
+
+    private static void scheduleLevelRefresh(ServerPlayer player) {
+        UUID playerId = player.getUUID();
+        if (PENDING_LEVEL_REFRESHES.putIfAbsent(playerId, LEVEL_REFRESH_DELAY_TICKS) == null) {
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Scheduled a deferred chunk-view refresh for {} after client profile negotiation",
+                    player.getGameProfile().name()
+            );
+        }
     }
 
     /**
@@ -118,7 +161,7 @@ public final class ClientVisualProfileProvider {
                     previousProfile,
                     selectedProfile
             );
-            PolymerUtils.reloadLevel(player);
+            scheduleLevelRefresh(player);
         }
     }
 
@@ -147,6 +190,12 @@ public final class ClientVisualProfileProvider {
             );
             return;
         }
+
+        long fingerprintStartNanos = System.nanoTime();
+        FarmersDelightPolymerPatch.LOGGER.info(
+                "Received client capability report from {}; calculating registry fingerprints",
+                player.getGameProfile().name()
+        );
 
         String serverFarmersDelightVersion = getLocalModVersion("farmersdelight");
         String serverPatchVersion = getLocalModVersion(FarmersDelightPolymerPatch.MOD_ID);
@@ -189,12 +238,14 @@ public final class ClientVisualProfileProvider {
         );
         CLIENT_CAPABILITIES.put(player.getUUID(), report);
 
+        long fingerprintElapsedMillis = (System.nanoTime() - fingerprintStartNanos) / 1_000_000L;
         VisualProfile selectedProfile = getVisualProfile(player);
         FarmersDelightPolymerPatch.LOGGER.info(
-                "Client capability report from {}: Farmer's Delight {}, patch {}, versions match: {}, blocks: {}, block entities: {}, items: {}, components: {}, entities: {}, particles: {}, profile: {}",
+                "Client capability report from {}: Farmer's Delight {}, patch {}, fingerprints {} ms, versions match: {}, blocks: {}, block entities: {}, items: {}, components: {}, entities: {}, particles: {}, profile: {}",
                 player.getGameProfile().name(),
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
+                fingerprintElapsedMillis,
                 versionsMatch,
                 blockRegistryMatches,
                 blockEntityTypeRegistryMatches,
@@ -206,9 +257,9 @@ public final class ClientVisualProfileProvider {
         );
 
         if (previousProfile != selectedProfile) {
-            PolymerUtils.reloadLevel(player);
-        } else if (report.hasAnyNativeRegistryCompatibility()) {
-            PolymerUtils.reloadLevel(player);
+            // Re-map only after a genuine profile transition. Repeated capability
+            // reports with an unchanged profile must not re-send every chunk.
+            scheduleLevelRefresh(player);
         }
     }
 
