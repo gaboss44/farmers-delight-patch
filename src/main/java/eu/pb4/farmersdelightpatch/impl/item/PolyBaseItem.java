@@ -10,6 +10,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,6 +61,34 @@ public record PolyBaseItem(Item item) implements PolymerItem {
 
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
         Identifier originalId = BuiltInRegistries.ITEM.getKey(item);
+
+        // Plated feast servings are displayed as Rabbit Stew for both vanilla
+        // profiles. Rebuild the food component so it explicitly keeps the
+        // source nutrition/saturation while never inheriting an always-edible
+        // flag from either the source or the vanilla carrier.
+        if ("farmersdelight".equals(originalId.getNamespace())
+                && VanillaProxyFallbacks.isPlatedMeal(originalId.getPath())) {
+            FoodProperties sourceFood = itemStack.get(DataComponents.FOOD);
+            if (sourceFood != null) {
+                float saturationModifier = sourceFood.nutrition() > 0
+                        ? sourceFood.saturation() / (sourceFood.nutrition() * 2.0f)
+                        : 0.0f;
+                out.set(DataComponents.FOOD, new FoodProperties.Builder()
+                        .nutrition(sourceFood.nutrition())
+                        .saturationModifier(saturationModifier)
+                        .build());
+            }
+        }
+
+        // Placeable meals are cake analogues, not edible inventory foods. Their
+        // server-side BlockItem still places the real Farmer's Delight block.
+        if (item instanceof BlockItem blockItem
+                && (blockItem.getBlock() instanceof vectorwing.farmersdelight.common.block.FeastBlock
+                || blockItem.getBlock() instanceof vectorwing.farmersdelight.common.block.PieBlock)) {
+            out.set(DataComponents.FOOD, null);
+            out.set(DataComponents.CONSUMABLE, null);
+        }
+
         if ("farmersdelight".equals(originalId.getNamespace())) {
             ServerPlayer player = eu.pb4.polymer.common.api.PolymerCommonUtils.getPlayer(context);
             VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
