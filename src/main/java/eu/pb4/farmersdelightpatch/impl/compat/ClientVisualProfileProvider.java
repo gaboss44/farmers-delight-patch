@@ -1,225 +1,210 @@
 package eu.pb4.farmersdelightpatch.impl.compat;
 
 import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
+import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.utils.PolymerUtils;
+import eu.pb4.polymer.networking.api.PolymerNetworking;
+import eu.pb4.polymer.networking.api.server.PolymerHandshakeHandler;
+import eu.pb4.polymer.networking.api.server.PolymerServerNetworking;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.FabricServerConfigurationPacketListenerImpl;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ConfigurationTask;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
+import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 import net.minecraft.server.network.ServerPlayerConnection;
 import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
-import net.fabricmc.loader.api.FabricLoader;
 
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 /**
- * Resolves visual delivery per player and tracks resource-pack acceptance
- * across both configuration and play phases.
+ * Negotiates optional client capabilities before PLAY and stores the result
+ * in Polymer's connection metadata. The play handler receives one immutable
+ * resolved session before the first world packets are sent.
  */
 public final class ClientVisualProfileProvider {
-    private static final ConcurrentMap<UUID, ResourcePackState> RESOURCE_PACK_STATES = new ConcurrentHashMap<>();
-    private static final ConcurrentMap<UUID, ClientCapabilityReport> CLIENT_CAPABILITIES = new ConcurrentHashMap<>();
+    private static final Identifier CAPABILITIES_METADATA = Identifier.fromNamespaceAndPath(
+            FarmersDelightPolymerPatch.MOD_ID, "client_capabilities"
+    );
 
-    // Coalesce full chunk-view refreshes after profile changes. At most one player
-    // is refreshed per tick, and only after the initial login/chunk stream settles.
-    private static final ConcurrentMap<UUID, Integer> PENDING_LEVEL_REFRESHES = new ConcurrentHashMap<>();
-    private static final int LEVEL_REFRESH_DELAY_TICKS = 20;
+    private static volatile ServerCapabilities serverCapabilities;
 
     private ClientVisualProfileProvider() {
     }
 
     public static void register() {
-        // AutoHost sends Polymer's main pack during the configuration phase,
-        // before the ServerPlayer/ServerPlayerConnection exists. The dedicated
-        // configuration listener mixin records that response by profile UUID.
-        // The UUID state is deliberately retained when the player enters play.
-        //
-        // The initial pack profile is already known before the first play-phase
-        // chunk stream. Do not reload the entire player view from JOIN: doing so
-        // duplicates the initial chunk work during concurrent logins.
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            ServerPlayer player = handler.player;
-            ResourcePackState packState = getResourcePackState(player);
-            VisualProfile profile = getVisualProfile(player);
-
-            FarmersDelightPolymerPatch.LOGGER.info(
-                    "Initial visual profile for {}: Polymer main pack state {}, selected profile {}",
-                    player.getGameProfile().name(),
-                    packState,
-                    profile
-            );
-        });
-
-        // Capability reports arrive in play after the initial chunk stream has
-        // started. Delay their required refresh, merge repeated requests, and
-        // stagger different players so simultaneous joins cannot enqueue several
-        // full tracking-view walks in the same tick.
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            UUID readyPlayerId = null;
-
-            for (var entry : PENDING_LEVEL_REFRESHES.entrySet()) {
-                int remaining = entry.getValue();
-                if (remaining <= 0) {
-                    readyPlayerId = entry.getKey();
-                    break;
-                }
-                PENDING_LEVEL_REFRESHES.replace(entry.getKey(), remaining, remaining - 1);
-            }
-
-            if (readyPlayerId != null && PENDING_LEVEL_REFRESHES.remove(readyPlayerId) != null) {
-                ServerPlayer player = server.getPlayerList().getPlayer(readyPlayerId);
-                if (player != null) {
-                    FarmersDelightPolymerPatch.LOGGER.info(
-                            "Refreshing chunk view for {} after client profile negotiation",
-                            player.getGameProfile().name()
-                    );
-                    PolymerUtils.reloadLevel(player);
-                }
-            }
-        });
-
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            UUID playerId = handler.player.getUUID();
-            RESOURCE_PACK_STATES.remove(playerId);
-            CLIENT_CAPABILITIES.remove(playerId);
-            PENDING_LEVEL_REFRESHES.remove(playerId);
-        });
-    }
-
-    private static void scheduleLevelRefresh(ServerPlayer player) {
-        UUID playerId = player.getUUID();
-        if (PENDING_LEVEL_REFRESHES.putIfAbsent(playerId, LEVEL_REFRESH_DELAY_TICKS) == null) {
-            FarmersDelightPolymerPatch.LOGGER.info(
-                    "Scheduled a deferred chunk-view refresh for {} after client profile negotiation",
-                    player.getGameProfile().name()
-            );
-        }
-    }
-
-    /**
-     * Records a main-pack response while the player is still in configuration.
-     * This phase has a GameProfile but no ServerPlayer, so the response must be
-     * stored by UUID and consumed later by getVisualProfile(ServerPlayer).
-     */
-    public static void onConfigurationResourcePackResponse(UUID playerId,
-                                                           ServerboundResourcePackPacket packet) {
-        if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())) {
-            return;
-        }
-
-        ResourcePackState next = toResourcePackState(packet.action());
-        ResourcePackState previous = RESOURCE_PACK_STATES.put(playerId, next);
-        if (previous != next) {
-            FarmersDelightPolymerPatch.LOGGER.info(
-                    "Polymer main resource-pack response during configuration for {}: {} (state {})",
-                    playerId,
-                    packet.action(),
-                    next
-            );
-        }
-    }
-
-    /**
-     * Records main-pack responses received after a ServerPlayer exists (for
-     * example, when an administrator re-sends the pack during play).
-     */
-    public static void onResourcePackResponse(ServerCommonPacketListenerImpl listener,
-                                              ServerboundResourcePackPacket packet) {
-        if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())) {
-            return;
-        }
-
-        if (!(listener instanceof ServerPlayerConnection playerConnection)) {
-            return;
-        }
-
-        ServerPlayer player = playerConnection.getPlayer();
-        VisualProfile previousProfile = getVisualProfile(player);
-        ResourcePackState next = toResourcePackState(packet.action());
-        ResourcePackState previousState = RESOURCE_PACK_STATES.put(player.getUUID(), next);
-
-        if (previousState != next) {
-            FarmersDelightPolymerPatch.LOGGER.info(
-                    "Polymer main resource-pack response from {}: {} (state {})",
-                    player.getGameProfile().name(),
-                    packet.action(),
-                    next
-            );
-        }
-
-        VisualProfile selectedProfile = getVisualProfile(player);
-        if (previousProfile != selectedProfile) {
-            FarmersDelightPolymerPatch.LOGGER.info(
-                    "Visual profile changed for {} after resource-pack response: {} -> {}",
-                    player.getGameProfile().name(),
-                    previousProfile,
-                    selectedProfile
-            );
-            scheduleLevelRefresh(player);
-        }
-    }
-
-    private static ResourcePackState toResourcePackState(ServerboundResourcePackPacket.Action action) {
-        return switch (action) {
-            case ACCEPTED -> ResourcePackState.ACCEPTED;
-            case DOWNLOADED -> ResourcePackState.DOWNLOADED;
-            case SUCCESSFULLY_LOADED -> ResourcePackState.LOADED;
-            case DECLINED -> ResourcePackState.DECLINED;
-            case FAILED_DOWNLOAD, INVALID_URL, FAILED_RELOAD, DISCARDED -> ResourcePackState.FAILED;
-        };
-    }
-
-    /**
-     * Stores the optional client's claimed versions and independent registry
-     * fingerprints. A registry mismatch disables only the corresponding raw
-     * representation; it does not discard the client's local mod assets.
-     */
-    public static void onClientCapabilities(ServerPlayer player, ClientCapabilitiesPayload payload) {
-        if (payload.protocolVersion() != ClientCapabilitiesPayload.PROTOCOL_VERSION) {
-            FarmersDelightPolymerPatch.LOGGER.warn(
-                    "Ignoring incompatible client capability protocol {} from {} (expected {})",
-                    payload.protocolVersion(),
-                    player.getGameProfile().name(),
-                    ClientCapabilitiesPayload.PROTOCOL_VERSION
-            );
-            return;
-        }
-
-        long fingerprintStartNanos = System.nanoTime();
-        FarmersDelightPolymerPatch.LOGGER.info(
-                "Received client capability report from {}; calculating registry fingerprints",
-                player.getGameProfile().name()
+        // CONFIGURATION payloads are deliberately independent from Polymer's own
+        // handshake. This companion remains Polymer-free on the client.
+        PayloadTypeRegistry.clientboundConfiguration().register(
+                ClientCapabilitiesRequestPayload.TYPE, ClientCapabilitiesRequestPayload.CODEC
+        );
+        PayloadTypeRegistry.serverboundConfiguration().register(
+                ClientCapabilitiesPayload.TYPE, ClientCapabilitiesPayload.CODEC
+        );
+        ServerConfigurationNetworking.registerGlobalReceiver(
+                ClientCapabilitiesPayload.TYPE, ClientVisualProfileProvider::onClientCapabilities
         );
 
-        String serverFarmersDelightVersion = getLocalModVersion("farmersdelight");
-        String serverPatchVersion = getLocalModVersion(FarmersDelightPolymerPatch.MOD_ID);
+        ServerConfigurationConnectionEvents.CONFIGURE.register(
+                ClientVisualProfileProvider::addCapabilityTask
+        );
 
-        boolean versionsMatch = !serverFarmersDelightVersion.equals("unknown")
-                && !serverPatchVersion.equals("unknown")
-                && serverFarmersDelightVersion.equals(payload.farmersDelightVersion())
-                && serverPatchVersion.equals(payload.patchVersion());
+        // Registry layouts are calculated once after all built-in registrations
+        // have completed, not once per incoming player.
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            long start = System.nanoTime();
+            serverCapabilities = createServerCapabilities();
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Prepared Farmer's Delight client capability fingerprints in {} ms",
+                    TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)
+            );
+        });
 
-        boolean blockRegistryMatches = RegistryLayoutFingerprint.calculateBlocks()
-                .equals(payload.blockRegistryFingerprint());
-        boolean blockEntityTypeRegistryMatches = RegistryLayoutFingerprint.calculateBlockEntityTypes()
-                .equals(payload.blockEntityTypeRegistryFingerprint());
-        boolean itemRegistryMatches = RegistryLayoutFingerprint.calculateItems()
-                .equals(payload.itemRegistryFingerprint());
-        boolean dataComponentRegistryMatches = RegistryLayoutFingerprint.calculateDataComponents()
-                .equals(payload.dataComponentRegistryFingerprint());
-        boolean entityTypeRegistryMatches = RegistryLayoutFingerprint.calculateEntityTypes()
-                .equals(payload.entityTypeRegistryFingerprint());
-        boolean particleRegistryMatches = RegistryLayoutFingerprint.calculateParticles()
-                .equals(payload.particleRegistryFingerprint());
+        // INIT runs as the connection enters PLAY, before its normal join/world
+        // stream. Both capabilities and AutoHost's final pack status are now
+        // available on the same Connection object.
+        ServerPlayConnectionEvents.INIT.register((handler, server) -> {
+            ServerPlayer player = handler.player;
+            ClientCapabilityReport report = readCapabilityReport(handler);
+            boolean packLoaded = PolymerResourcePackUtils.hasMainPack(handler);
+            VisualProfile selected = resolveProfile(report, packLoaded);
+            ((VisualProfileConnection) handler).farmersDelightPatch$setVisualProfileSession(
+                    new VisualProfileSession(report, selected, packLoaded)
+            );
 
-        VisualProfile previousProfile = getVisualProfile(player);
-        ClientCapabilityReport report = new ClientCapabilityReport(
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Visual compatibility ready for {}: main pack {}, profile {}",
+                    player.getGameProfile().name(),
+                    packLoaded ? "loaded" : "unavailable",
+                    selected
+            );
+        });
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            // Translation overrides are still a PLAY payload, but their target
+            // profile is already resolved and no negotiation packet is needed.
+            TranslationConfig.sendClientOverrides(handler.player);
+        });
+    }
+
+    private static void addCapabilityTask(ServerConfigurationPacketListenerImpl listener,
+                                          net.minecraft.server.MinecraftServer server) {
+        // Never send a custom payload to an unmodified client. Both directions
+        // must be advertised before adding a task that waits for the response.
+        if (!ServerConfigurationNetworking.canSend(listener, ClientCapabilitiesRequestPayload.TYPE)
+                || !ServerConfigurationNetworking.getReceived(listener).contains(ClientCapabilitiesPayload.TYPE.id())) {
+            return;
+        }
+
+        ((FabricServerConfigurationPacketListenerImpl) listener).addTask(new CapabilityNegotiationTask());
+    }
+
+    private static void onClientCapabilities(ClientCapabilitiesPayload payload,
+                                             ServerConfigurationNetworking.Context context) {
+        ServerConfigurationPacketListenerImpl listener = context.packetListener();
+        context.server().execute(() -> {
+            if (!listener.isAcceptingMessages()) {
+                return;
+            }
+
+            ClientCapabilityReport report = validate(payload);
+            CompoundTag stored = report == null ? new CompoundTag() : toTag(report);
+
+            // Polymer owns the Connection metadata map and carries it across the
+            // configuration -> play listener transition. No UUID map, extra
+            // connection mixin, or post-join synchronization packet is required.
+            PolymerHandshakeHandler.of(context.server(), listener)
+                    .setMetadataValue(CAPABILITIES_METADATA, stored);
+
+            try {
+                ((FabricServerConfigurationPacketListenerImpl) listener)
+                        .completeTask(CapabilityNegotiationTask.TYPE);
+            } catch (IllegalStateException exception) {
+                // A duplicate/late report must not interrupt the connection.
+                FarmersDelightPolymerPatch.LOGGER.debug(
+                        "Ignoring duplicate Farmer's Delight capability response during configuration"
+                );
+            }
+        });
+    }
+
+    private static final class CapabilityNegotiationTask implements ConfigurationTask {
+        private static final Type TYPE = new Type(
+                FarmersDelightPolymerPatch.MOD_ID + ":client_capabilities"
+        );
+
+        @Override
+        public void start(Consumer<Packet<?>> sender) {
+            sender.accept(ServerConfigurationNetworking.createClientboundPacket(
+                    new ClientCapabilitiesRequestPayload()
+            ));
+        }
+
+        @Override
+        public Type type() {
+            return TYPE;
+        }
+    }
+
+    private static ServerCapabilities getServerCapabilities() {
+        ServerCapabilities cached = serverCapabilities;
+        if (cached != null) {
+            return cached;
+        }
+
+        synchronized (ClientVisualProfileProvider.class) {
+            cached = serverCapabilities;
+            if (cached == null) {
+                cached = createServerCapabilities();
+                serverCapabilities = cached;
+            }
+            return cached;
+        }
+    }
+
+    private static ServerCapabilities createServerCapabilities() {
+        return new ServerCapabilities(
+                getLocalModVersion("farmersdelight"),
+                getLocalModVersion(FarmersDelightPolymerPatch.MOD_ID),
+                RegistryLayoutFingerprint.calculateBlocks(),
+                RegistryLayoutFingerprint.calculateBlockEntityTypes(),
+                RegistryLayoutFingerprint.calculateItems(),
+                RegistryLayoutFingerprint.calculateDataComponents(),
+                RegistryLayoutFingerprint.calculateEntityTypes(),
+                RegistryLayoutFingerprint.calculateParticles()
+        );
+    }
+
+    private static ClientCapabilityReport validate(ClientCapabilitiesPayload payload) {
+        if (payload.protocolVersion() != ClientCapabilitiesPayload.PROTOCOL_VERSION) {
+            FarmersDelightPolymerPatch.LOGGER.warn(
+                    "Ignoring incompatible client capability protocol {} (expected {})",
+                    payload.protocolVersion(),
+                    ClientCapabilitiesPayload.PROTOCOL_VERSION
+            );
+            return null;
+        }
+
+        ServerCapabilities server = getServerCapabilities();
+        boolean versionsMatch = !"unknown".equals(server.farmersDelightVersion())
+                && !"unknown".equals(server.patchVersion())
+                && server.farmersDelightVersion().equals(payload.farmersDelightVersion())
+                && server.patchVersion().equals(payload.patchVersion());
+
+        return new ClientCapabilityReport(
                 payload.farmersDelightVersion(),
                 payload.patchVersion(),
                 payload.blockRegistryFingerprint(),
@@ -229,42 +214,137 @@ public final class ClientVisualProfileProvider {
                 payload.entityTypeRegistryFingerprint(),
                 payload.particleRegistryFingerprint(),
                 versionsMatch,
-                blockRegistryMatches,
-                blockEntityTypeRegistryMatches,
-                itemRegistryMatches,
-                dataComponentRegistryMatches,
-                entityTypeRegistryMatches,
-                particleRegistryMatches
+                server.blockRegistryFingerprint().equals(payload.blockRegistryFingerprint()),
+                server.blockEntityTypeRegistryFingerprint().equals(payload.blockEntityTypeRegistryFingerprint()),
+                server.itemRegistryFingerprint().equals(payload.itemRegistryFingerprint()),
+                server.dataComponentRegistryFingerprint().equals(payload.dataComponentRegistryFingerprint()),
+                server.entityTypeRegistryFingerprint().equals(payload.entityTypeRegistryFingerprint()),
+                server.particleRegistryFingerprint().equals(payload.particleRegistryFingerprint())
         );
-        CLIENT_CAPABILITIES.put(player.getUUID(), report);
+    }
 
-        long fingerprintElapsedMillis = (System.nanoTime() - fingerprintStartNanos) / 1_000_000L;
-        VisualProfile selectedProfile = getVisualProfile(player);
-        FarmersDelightPolymerPatch.LOGGER.info(
-                "Client capability report from {}: Farmer's Delight {}, patch {}, fingerprints {} ms, versions match: {}, blocks: {}, block entities: {}, items: {}, components: {}, entities: {}, particles: {}, profile: {}",
-                player.getGameProfile().name(),
-                payload.farmersDelightVersion(),
-                payload.patchVersion(),
-                fingerprintElapsedMillis,
-                versionsMatch,
-                blockRegistryMatches,
-                blockEntityTypeRegistryMatches,
-                itemRegistryMatches,
-                dataComponentRegistryMatches,
-                entityTypeRegistryMatches,
-                particleRegistryMatches,
-                selectedProfile
+    private static CompoundTag toTag(ClientCapabilityReport report) {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("valid", true);
+        tag.putString("fd_version", report.farmersDelightVersion());
+        tag.putString("patch_version", report.patchVersion());
+        tag.putString("blocks_fingerprint", report.blockRegistryFingerprint());
+        tag.putString("block_entities_fingerprint", report.blockEntityTypeRegistryFingerprint());
+        tag.putString("items_fingerprint", report.itemRegistryFingerprint());
+        tag.putString("components_fingerprint", report.dataComponentRegistryFingerprint());
+        tag.putString("entities_fingerprint", report.entityTypeRegistryFingerprint());
+        tag.putString("particles_fingerprint", report.particleRegistryFingerprint());
+        tag.putBoolean("versions_match", report.versionsMatchServer());
+        tag.putBoolean("blocks_match", report.blockRegistryMatchesServer());
+        tag.putBoolean("block_entities_match", report.blockEntityTypeRegistryMatchesServer());
+        tag.putBoolean("items_match", report.itemRegistryMatchesServer());
+        tag.putBoolean("components_match", report.dataComponentRegistryMatchesServer());
+        tag.putBoolean("entities_match", report.entityTypeRegistryMatchesServer());
+        tag.putBoolean("particles_match", report.particleRegistryMatchesServer());
+        return tag;
+    }
+
+    private static ClientCapabilityReport fromTag(CompoundTag tag) {
+        if (tag == null || !tag.getBoolean("valid")) {
+            return null;
+        }
+
+        return new ClientCapabilityReport(
+                tag.getString("fd_version"),
+                tag.getString("patch_version"),
+                tag.getString("blocks_fingerprint"),
+                tag.getString("block_entities_fingerprint"),
+                tag.getString("items_fingerprint"),
+                tag.getString("components_fingerprint"),
+                tag.getString("entities_fingerprint"),
+                tag.getString("particles_fingerprint"),
+                tag.getBoolean("versions_match"),
+                tag.getBoolean("blocks_match"),
+                tag.getBoolean("block_entities_match"),
+                tag.getBoolean("items_match"),
+                tag.getBoolean("components_match"),
+                tag.getBoolean("entities_match"),
+                tag.getBoolean("particles_match")
+        );
+    }
+
+    private static ClientCapabilityReport readCapabilityReport(ServerCommonPacketListenerImpl listener) {
+        return fromTag(PolymerServerNetworking.getMetadata(
+                listener, CAPABILITIES_METADATA, CompoundTag.TYPE
+        ));
+    }
+
+    private static VisualProfile resolveProfile(ClientCapabilityReport report, boolean packLoaded) {
+        if (report != null && report.versionsMatchServer() && report.registryLayoutMatchesServer()) {
+            return VisualProfile.NATIVE;
+        }
+        if (packLoaded) {
+            return VisualProfile.POLYMER_PACK;
+        }
+        if (report != null && report.versionsMatchServer()) {
+            return VisualProfile.LOCAL_ASSETS;
+        }
+        return VisualProfile.VANILLA;
+    }
+
+    private static VisualProfileSession getSession(ServerPlayer player) {
+        if (player.connection instanceof VisualProfileConnection holder) {
+            VisualProfileSession session = holder.farmersDelightPatch$getVisualProfileSession();
+            if (session != null) {
+                return session;
+            }
+        }
+
+        ClientCapabilityReport report = readCapabilityReport(player.connection);
+        boolean packLoaded = PolymerResourcePackUtils.hasMainPack(player.connection);
+        return new VisualProfileSession(report, resolveProfile(report, packLoaded), packLoaded);
+    }
+
+    /**
+     * A resource pack sent after joining is the exceptional case that can still
+     * change a selected profile. Wait for a terminal response and refresh only
+     * when the effective representation actually changes.
+     */
+    public static void onResourcePackResponse(ServerCommonPacketListenerImpl listener,
+                                              ServerboundResourcePackPacket packet) {
+        if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())
+                || !(listener instanceof ServerPlayerConnection playerConnection)
+                || !(listener instanceof VisualProfileConnection holder)) {
+            return;
+        }
+
+        boolean packLoaded;
+        switch (packet.action()) {
+            case ACCEPTED, DOWNLOADED -> {
+                return;
+            }
+            case SUCCESSFULLY_LOADED -> packLoaded = true;
+            case DECLINED, FAILED_DOWNLOAD, INVALID_URL, FAILED_RELOAD, DISCARDED -> packLoaded = false;
+            default -> {
+                return;
+            }
+        }
+
+        ServerPlayer player = playerConnection.getPlayer();
+        VisualProfileSession previous = getSession(player);
+        VisualProfile selected = resolveProfile(previous.capabilities(), packLoaded);
+        holder.farmersDelightPatch$setVisualProfileSession(
+                new VisualProfileSession(previous.capabilities(), selected, packLoaded)
         );
 
-        if (previousProfile != selectedProfile) {
-            // Re-map only after a genuine profile transition. Repeated capability
-            // reports with an unchanged profile must not re-send every chunk.
-            scheduleLevelRefresh(player);
+        if (previous.profile() != selected) {
+            FarmersDelightPolymerPatch.LOGGER.info(
+                    "Visual profile changed for {} after an in-game resource-pack response: {} -> {}",
+                    player.getGameProfile().name(),
+                    previous.profile(),
+                    selected
+            );
+            PolymerUtils.reloadLevel(player);
         }
     }
 
     public static ClientCapabilityReport getClientCapabilityReport(ServerPlayer player) {
-        return CLIENT_CAPABILITIES.get(player.getUUID());
+        return getSession(player).capabilities();
     }
 
     public static boolean hasMatchingNativeClientCandidate(ServerPlayer player) {
@@ -288,8 +368,8 @@ public final class ClientVisualProfileProvider {
     }
 
     /**
-     * Native block-entity passthrough requires matching block, block-entity type,
-     * item and vanilla data-component layouts. Inventory stacks are part of BE packets.
+     * Native block-entity passthrough also requires matching block-entity type,
+     * item and data-component layouts because inventories are sent in BE packets.
      */
     public static boolean hasNativeBlockEntityCompatibility(ServerPlayer player) {
         ClientCapabilityReport report = getClientCapabilityReport(player);
@@ -304,7 +384,6 @@ public final class ClientVisualProfileProvider {
         return player != null && hasNativeBlockEntityCompatibility(player);
     }
 
-    /** Selects the native compatibility gate appropriate for this state. */
     public static boolean hasNativeBlockCompatibility(BlockState state, ServerPlayer player) {
         return state.hasBlockEntity()
                 ? hasNativeBlockEntityCompatibility(player)
@@ -350,32 +429,12 @@ public final class ClientVisualProfileProvider {
         return player != null && hasNativeParticleCompatibility(player);
     }
 
-    private static String getLocalModVersion(String modId) {
-        return FabricLoader.getInstance().getModContainer(modId)
-                .map(container -> container.getMetadata().getVersion().getFriendlyString())
-                .orElse("unknown");
-    }
-
     public static ResourcePackState getResourcePackState(ServerPlayer player) {
-        return RESOURCE_PACK_STATES.getOrDefault(player.getUUID(), ResourcePackState.NOT_REQUESTED);
+        return getSession(player).polymerPackLoaded() ? ResourcePackState.LOADED : ResourcePackState.NOT_REQUESTED;
     }
 
     public static VisualProfile getVisualProfile(ServerPlayer player) {
-        if (hasMatchingNativeClientCandidate(player)) {
-            return VisualProfile.NATIVE;
-        }
-
-        // An accepted Polymer pack carries the custom vanilla-blockstate model
-        // variants. Prefer that native rendering path over virtual local-asset
-        // models when the companion's registry layout is not fully compatible.
-        if (getResourcePackState(player) == ResourcePackState.LOADED) {
-            return VisualProfile.POLYMER_PACK;
-        }
-
-        if (hasMatchingLocalAssetsClientCandidate(player)) {
-            return VisualProfile.LOCAL_ASSETS;
-        }
-        return VisualProfile.VANILLA;
+        return getSession(player).profile();
     }
 
     public static VisualProfile getVisualProfile(PacketContext context) {
@@ -384,7 +443,7 @@ public final class ClientVisualProfileProvider {
     }
 
     public static boolean usesPolymerPack(ServerPlayer player) {
-        return getResourcePackState(player) == ResourcePackState.LOADED;
+        return getSession(player).polymerPackLoaded();
     }
 
     public static boolean usesPolymerPack(PacketContext context) {
@@ -392,8 +451,22 @@ public final class ClientVisualProfileProvider {
         return player != null && usesPolymerPack(player);
     }
 
-    private static VisualProfile toVisualProfile(ResourcePackState state) {
-        return state == ResourcePackState.LOADED ? VisualProfile.POLYMER_PACK : VisualProfile.VANILLA;
+    private static String getLocalModVersion(String modId) {
+        return FabricLoader.getInstance().getModContainer(modId)
+                .map(container -> container.getMetadata().getVersion().getFriendlyString())
+                .orElse("unknown");
+    }
+
+    private record ServerCapabilities(
+            String farmersDelightVersion,
+            String patchVersion,
+            String blockRegistryFingerprint,
+            String blockEntityTypeRegistryFingerprint,
+            String itemRegistryFingerprint,
+            String dataComponentRegistryFingerprint,
+            String entityTypeRegistryFingerprint,
+            String particleRegistryFingerprint
+    ) {
     }
 
     public record ClientCapabilityReport(
