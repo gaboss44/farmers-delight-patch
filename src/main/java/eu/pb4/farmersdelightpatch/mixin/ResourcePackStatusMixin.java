@@ -9,15 +9,18 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Captures the exact response action for Polymer's main resource pack.
+ * Handles the exceptional case where a resource pack is changed after PLAY.
  *
- * Polymer's public resource-pack state callback exposes only a boolean and
- * treats ACCEPTED, DOWNLOADED, and SUCCESSFULLY_LOADED as the same state.
+ * Initial resource-pack negotiation is completed by Polymer AutoHost during
+ * CONFIGURATION and is read directly from Polymer's Connection state.
  */
 @Mixin(ServerCommonPacketListenerImpl.class)
 public abstract class ResourcePackStatusMixin {
     @Inject(method = "handleResourcePackResponse", at = @At("TAIL"))
-    private void farmersdelightpatch$trackResourcePackStatus(ServerboundResourcePackPacket packet, CallbackInfo ci) {
+    private void farmersdelightpatch$trackInGameResourcePackStatus(
+            ServerboundResourcePackPacket packet,
+            CallbackInfo ci
+    ) {
         ClientVisualProfileProvider.onResourcePackResponse(
                 (ServerCommonPacketListenerImpl) (Object) this,
                 packet
