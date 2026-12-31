@@ -46,8 +46,17 @@ public record PolyBaseItem(Item item) implements PolymerItem {
             return null;
         }
 
+        Identifier originalId = BuiltInRegistries.ITEM.getKey(item);
+        // Straw Bed deliberately uses the vanilla red-bed item model. Its placed
+        // block has a separate Polymer blockstate carrier for the Farmer's Delight
+        // model, so the held/inventory item must not inherit the FD model here.
+        if ("farmersdelight".equals(originalId.getNamespace())
+                && "straw_bed".equals(originalId.getPath())) {
+            return null;
+        }
+
         Identifier originalModel = stack.get(DataComponents.ITEM_MODEL);
-        return originalModel != null ? originalModel : BuiltInRegistries.ITEM.getKey(item);
+        return originalModel != null ? originalModel : originalId;
     }
 
     @Override
