@@ -6,7 +6,9 @@ import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
@@ -43,7 +45,30 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
             }
         }
 
-        return Blocks.BED.red().defaultBlockState().withPropertiesOf(state);
+        return vanillaCarrierState(state);
+    }
+
+    /**
+     * Builds the corresponding vanilla red-bed state without changing the
+     * orientation, head/foot part, or occupied flag.
+     */
+    public static BlockState vanillaCarrierState(BlockState sourceState) {
+        BlockState carrier = Blocks.BED.red().defaultBlockState()
+                .setValue(HorizontalDirectionalBlock.FACING,
+                        sourceState.getValue(HorizontalDirectionalBlock.FACING))
+                .setValue(BedBlock.PART, sourceState.getValue(BedBlock.PART));
+        if (sourceState.hasProperty(BedBlock.OCCUPIED)) {
+            carrier = carrier.setValue(BedBlock.OCCUPIED, sourceState.getValue(BedBlock.OCCUPIED));
+        }
+        return carrier;
+    }
+
+    /**
+     * Carrier used by the pack profile. It is intentionally an actual red bed
+     * state, so vanilla outline, collision and placement prediction remain bed-like.
+     */
+    public static BlockState packCarrierState(BlockState sourceState) {
+        return vanillaCarrierState(sourceState);
     }
 
     @Override
