@@ -4,7 +4,6 @@ import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.utils.PolymerUtils;
-import eu.pb4.polymer.networking.api.PolymerNetworking;
 import eu.pb4.polymer.networking.api.server.PolymerHandshakeHandler;
 import eu.pb4.polymer.networking.api.server.PolymerServerNetworking;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
@@ -245,26 +244,26 @@ public final class ClientVisualProfileProvider {
     }
 
     private static ClientCapabilityReport fromTag(CompoundTag tag) {
-        if (tag == null || !tag.getBoolean("valid")) {
+        if (tag == null || !tag.getBoolean("valid", false)) {
             return null;
         }
 
         return new ClientCapabilityReport(
-                tag.getString("fd_version"),
-                tag.getString("patch_version"),
-                tag.getString("blocks_fingerprint"),
-                tag.getString("block_entities_fingerprint"),
-                tag.getString("items_fingerprint"),
-                tag.getString("components_fingerprint"),
-                tag.getString("entities_fingerprint"),
-                tag.getString("particles_fingerprint"),
-                tag.getBoolean("versions_match"),
-                tag.getBoolean("blocks_match"),
-                tag.getBoolean("block_entities_match"),
-                tag.getBoolean("items_match"),
-                tag.getBoolean("components_match"),
-                tag.getBoolean("entities_match"),
-                tag.getBoolean("particles_match")
+                tag.getString("fd_version", ""),
+                tag.getString("patch_version", ""),
+                tag.getString("blocks_fingerprint", ""),
+                tag.getString("block_entities_fingerprint", ""),
+                tag.getString("items_fingerprint", ""),
+                tag.getString("components_fingerprint", ""),
+                tag.getString("entities_fingerprint", ""),
+                tag.getString("particles_fingerprint", ""),
+                tag.getBoolean("versions_match", false),
+                tag.getBoolean("blocks_match", false),
+                tag.getBoolean("block_entities_match", false),
+                tag.getBoolean("items_match", false),
+                tag.getBoolean("components_match", false),
+                tag.getBoolean("entities_match", false),
+                tag.getBoolean("particles_match", false)
         );
     }
 
