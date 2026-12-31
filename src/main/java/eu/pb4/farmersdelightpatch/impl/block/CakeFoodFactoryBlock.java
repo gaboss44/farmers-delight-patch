@@ -37,7 +37,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -144,6 +143,9 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
         // The carrier's model is wrapped with this meal's particle sprite in
         // the pack. It is used only for the break-event particle state; the
         // placed block itself remains a vanilla cake.
+        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(context)) {
+            return state;
+        }
         return ClientVisualProfileProvider.usesPolymerPack(context)
                 ? particleCarrierState
                 : getPolymerBlockState(state, context);
@@ -163,7 +165,8 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
         public boolean startWatching(ServerGamePacketListenerImpl player) {
             // Vanilla/Bedrock clients keep the cake blockstate only. Do not send
             // item-display model elements to clients without the Polymer pack.
-            if (!ClientVisualProfileProvider.usesPolymerPack(player.getPlayer())) {
+            if (!ClientVisualProfileProvider.usesPolymerPack(player.getPlayer())
+                    || ClientVisualProfileProvider.hasNativeBlockCompatibility(player.getPlayer())) {
                 return false;
             }
             return super.startWatching(player);
