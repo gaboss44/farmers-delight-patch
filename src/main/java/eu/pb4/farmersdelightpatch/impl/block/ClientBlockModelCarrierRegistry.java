@@ -1,8 +1,5 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager.ModelData;
@@ -28,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.CountDownLatch;
 
@@ -41,13 +37,11 @@ public final class ClientBlockModelCarrierRegistry {
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
-    private static final Map<String, JsonArray> RED_BED_VARIANTS = new TreeMap<>();
     private static final List<PendingRegistration> PENDING = new ArrayList<>();
     private static final Set<net.minecraft.world.level.block.Block> PENDING_BLOCKS =
             Collections.newSetFromMap(new IdentityHashMap<>());
     private static boolean startupListenerRegistered;
     private static boolean registryComponentsBound;
-    private static boolean redBedPackPatcherRegistered;
     private static final CountDownLatch REGISTRY_READY = new CountDownLatch(1);
 
     private ClientBlockModelCarrierRegistry() {
@@ -62,10 +56,6 @@ public final class ClientBlockModelCarrierRegistry {
                                               FactoryBlock adapter) {
         if (STATES.containsKey(block) || PENDING_BLOCKS.contains(block)) {
             return;
-        }
-
-        if (adapter instanceof StrawBedFactoryBlock) {
-            registerRedBedPackPatcher();
         }
 
         PendingRegistration registration = new PendingRegistration(block, id, adapter);
@@ -146,33 +136,6 @@ public final class ClientBlockModelCarrierRegistry {
                 continue;
             }
 
-            if (adapter instanceof StrawBedFactoryBlock) {
-                // The local client predicts BlockItem placement as the default red-bed
-                // state (occupied=false). We therefore attach the Straw Bed block model
-                // directly to red_bed states instead of allocating an arbitrary bed,
-                // trapdoor, or other Polymer carrier.
-                BlockState clientState = StrawBedFactoryBlock.packCarrierState(sourceState);
-                JsonArray model = serializeModels(modelLayers.getFirst());
-
-                // A vanilla BlockItem predicts the default red-bed state with
-                // occupied=false. Add the same Straw Bed model for both occupied
-                // values so the predicted block and the server-corrected block
-                // render identically, including while another player sleeps.
-                for (boolean occupied : new boolean[]{false, true}) {
-                    BlockState modelState = clientState.setValue(BedBlock.OCCUPIED, occupied);
-                    String variant = generateStateName(modelState);
-                    JsonArray previous = RED_BED_VARIANTS.putIfAbsent(variant, model);
-                    if (previous != null && !previous.equals(model)) {
-                        FarmersDelightPolymerPatch.LOGGER.warn(
-                                "Conflicting Straw Bed models target red-bed state {}; keeping the first model",
-                                variant);
-                    }
-                }
-                byState.put(sourceState, clientState);
-                registered++;
-                continue;
-            }
-
             BlockModelType type = preferredType(adapter, sourceState);
             if (type == null) {
                 type = preferredType;
@@ -212,121 +175,7 @@ public final class ClientBlockModelCarrierRegistry {
         return byState == null ? null : byState.get(state);
     }
 
-    private static void registerRedBedPackPatcher() {
-        if (redBedPackPatcherRegistered) {
-            return;
-        }
-        redBedPackPatcherRegistered = true;
-
-        PolymerResourcePackUtils.RESOURCE_PACK_CREATION_EVENT.register(builder ->
-                builder.addPreFinishTask(ClientBlockModelCarrierRegistry::patchRedBedBlockstate));
-    }
-
-    private static void patchRedBedBlockstate(
-            eu.pb4.polymer.resourcepack.api.ResourcePackBuilder builder) {
-        if (RED_BED_VARIANTS.isEmpty()) {
-            return;
-        }
-
-        Identifier redBedId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(Blocks.BED.red());
-        String path = "assets/" + redBedId.getNamespace()
-                + "/blockstates/" + redBedId.getPath() + ".json";
-        try {
-            byte[] original = builder.getDataOrSource(path);
-            if (original == null) {
-                FarmersDelightPolymerPatch.LOGGER.error(
-                        "Could not find vanilla red-bed blockstate resource {}; Straw Bed models cannot be merged",
-                        path);
-                return;
-            }
-
-            JsonObject blockstate = JsonParser.parseString(
-                    new String(original, StandardCharsets.UTF_8)).getAsJsonObject();
-            JsonObject vanillaVariants = blockstate.has("variants")
-                    ? blockstate.getAsJsonObject("variants")
-                    : new JsonObject();
-
-            // Expand the original vanilla selectors into complete state keys just
-            // like Polymer's blockstate merger does. This avoids overlapping
-            // partial selectors when the Straw Bed-specific occupied variants are
-            // added for the client-side placement prediction.
-            JsonObject mergedVariants = new JsonObject();
-            for (BlockState state : Blocks.BED.red().getStateDefinition().getPossibleStates()) {
-                String stateName = generateStateName(state);
-                JsonArray customModel = RED_BED_VARIANTS.get(stateName);
-                if (customModel != null) {
-                    mergedVariants.add(stateName, customModel.deepCopy());
-                    continue;
-                }
-
-                for (var vanillaVariant : vanillaVariants.entrySet()) {
-                    if (matchesVariant(state, vanillaVariant.getKey())) {
-                        mergedVariants.add(stateName, vanillaVariant.getValue().deepCopy());
-                        break;
-                    }
-                }
-            }
-
-            blockstate.add("variants", mergedVariants);
-            builder.addData(path, blockstate.toString().getBytes(StandardCharsets.UTF_8));
-
-            FarmersDelightPolymerPatch.LOGGER.info(
-                    "Added {} Straw Bed model variants to vanilla red-bed blockstates",
-                    RED_BED_VARIANTS.size());
-        } catch (Throwable exception) {
-            FarmersDelightPolymerPatch.LOGGER.error(
-                    "Failed to merge Straw Bed models into vanilla red-bed blockstates", exception);
-        }
-    }
-
-    private static boolean matchesVariant(BlockState state, String selector) {
-        for (String condition : selector.split(",")) {
-            String[] pair = condition.split("=", 2);
-            if (pair.length != 2) {
-                return false;
-            }
-
-            Property<?> property = state.getBlock().getStateDefinition().getProperty(pair[0]);
-            if (property == null || !pair[1].equals(propertyValueName(state, property))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     @SuppressWarnings({"rawtypes", "unchecked"})
-    private static String propertyValueName(BlockState state, Property property) {
-        return property.getName(state.getValue(property));
-    }
-
-    private static JsonArray serializeModels(PolymerBlockModel[] models) {
-        JsonArray array = new JsonArray();
-        for (PolymerBlockModel model : models) {
-            JsonObject value = new JsonObject();
-            value.addProperty("model", model.model().toString());
-            value.addProperty("x", model.x());
-            value.addProperty("y", model.y());
-            value.addProperty("uvlock", model.uvLock());
-            value.addProperty("weight", model.weight());
-            array.add(value);
-        }
-        return array;
-    }
-
-    private static String generateStateName(BlockState state) {
-        var entries = new ArrayList<>(state.getValues().toList());
-        entries.sort(Comparator.comparing(entry -> entry.property().getName()));
-        StringBuilder name = new StringBuilder();
-        for (var entry : entries) {
-            if (!name.isEmpty()) {
-                name.append(',');
-            }
-            name.append(entry.property().getName())
-                    .append('=')
-                    .append(entry.valueName());
-        }
-        return name.toString();
-    }
 
     @Nullable
     private static BlockState allocateCompatible(BlockModelType preferred,

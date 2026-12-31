@@ -105,6 +105,34 @@ With a vanilla client that has successfully loaded the Polymer pack, hold the at
 
 With a vanilla client that has no Farmer's Delight or companion mods and declines the Polymer pack, break each representative Farmer's Delight block, including fence/pane and waterlogged variants. The breaking particles must use the same vanilla-safe block representation as the visible block; no missing-texture or missing-item-model particles should appear. Repeat with a successfully loaded Polymer pack and a compatible companion client to verify their profile-specific block appearance is retained.
 
+#### Cake-style food blocks
+
+For each supported feast/pie block (including roast chicken, stuffed pumpkin,
+honey-glazed ham, shepherd's pie, gleaming salad, rice-roll medley, cheesecake
+and chocolate pie), verify:
+
+- A pack client sees the corresponding Farmer's Delight block model and the
+  model follows facing and servings/bites changes.
+- A packless client sees a vanilla cake whose bite count follows the source.
+- A normal vanilla cake retains its ordinary texture for both pack and packless
+  clients.
+- Client-side crack stages and destruction timing are the ordinary vanilla
+  cake behavior. No virtual mining-stage overlay or custom progress packet is
+  used.
+- The vanilla destruction event produces particles using the meal texture for
+  pack clients, and ordinary cake particles for packless clients.
+
+#### Straw Bed
+
+- A pack client sees the Farmer's Delight Straw Bed model; a packless client
+  sees an ordinary red bed.
+- Existing red beds retain their normal vanilla textures on pack clients.
+- Both bed parts preserve facing, bed outline, collision and interaction.
+- Client-side breaking is predicted using the vanilla bed's destroy speed;
+  the pack break particles use the Straw Bed particle texture.
+- No global red-bed blockstate variant is replaced and no custom mining-stage
+  or particle synchronization is sent.
+
 ### 5. Sounds
 
 Test stove, skillet, cutting board, cooking pot, cabinet, fence gate, food, and rotten tomato sounds. Packless clients should receive the mapped vanilla sound events; pack clients should retain Farmer's Delight sound events.

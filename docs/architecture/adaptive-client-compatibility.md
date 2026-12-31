@@ -44,6 +44,30 @@ The exact meaning and lifecycle of Polymer's resource-pack status must be verifi
 
 Avoid scattering profile checks through every registration mixin. Keep registration declarations descriptive and route packet-time decisions through a small set of audited adapters wherever the APIs allow it.
 
+## Cake-food and Straw Bed visual overlays
+
+Some vanilla states are a deliberate physical carrier rather than the final pack
+model:
+
+- Farmer's Delight feast and pie blocks are represented by the corresponding
+  `minecraft:cake` bite state. Their destroy strength is 0.5F, matching the
+  source blocks. A pack-only per-block `BlockStateModel` display renders the
+  original Farmer's Delight blockstate model and its serving/facing variants.
+  The server does not create a fake BlockEntity, custom crack-stage entity, or
+  manual particle stream. The regular vanilla destruction event is retained;
+  its packet state selects a cake-family carrier with the matching particle
+  texture. Ordinary vanilla cakes keep their original model.
+- Straw Bed uses an unoccupied vanilla red-bed state as its world carrier. This
+  preserves bed outline, collision, interaction behavior and 0.2F destroy
+  strength. A pack-only per-block `BlockStateModel` display supplies the
+  Farmer's Delight model. A Polymer-reserved bed state supplies the ordinary
+  destruction event's pack particle model only; global `red_bed.json` variants
+  are not rewritten. Ordinary red beds retain their vanilla texture.
+
+In both cases the model display is visual only. Vanilla clients calculate
+breaking progress from the actual cake/bed carrier and current player/tool
+state; no server-synchronized mining progress is introduced.
+
 ## Registry synchronization
 
 The server patch marks every Farmer's Delight entry in a static built-in registry as server-only through Polymer's bundled Registry Sync Manipulator (RSM). The mixin runs at `MappedRegistry.register` and is restricted to registries that are the exact instances exposed by `BuiltInRegistries.REGISTRY`; dynamic world/data registries are deliberately excluded.

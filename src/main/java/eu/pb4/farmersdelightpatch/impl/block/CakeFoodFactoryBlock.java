@@ -153,7 +153,34 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
 
     @Override
     public @Nullable ElementHolder createElementHolder(ServerLevel world, BlockPos pos, BlockState initialBlockState) {
-        return new PackOnlyBlockStateModel(initialBlockState, pos);
+        BlockState sourceState = world.getBlockState(pos);
+        if (sourceState.getBlock() != sourceBlock) {
+            sourceState = initialBlockState;
+        }
+
+        if (sourceState.getBlock() != sourceBlock) {
+            FarmersDelightPolymerPatch.LOGGER.warn(
+                    "Could not resolve the source block state for food model {} at {}; received {}",
+                    sourceId, pos, sourceState);
+            return null;
+        }
+
+        if (BlockStateModelManager.get(sourceState).isEmpty()) {
+            BlockState defaultState = sourceBlock.defaultBlockState();
+            if (!BlockStateModelManager.get(defaultState).isEmpty()) {
+                FarmersDelightPolymerPatch.LOGGER.warn(
+                        "No blockstate model variant was parsed for {} at {}; using its default model as a visual fallback",
+                        sourceId, sourceState);
+                sourceState = defaultState;
+            } else {
+                FarmersDelightPolymerPatch.LOGGER.error(
+                        "No Farmer's Delight blockstate model was parsed for {}. The Polymer-pack client would otherwise see only the vanilla cake carrier.",
+                        sourceId);
+                return null;
+            }
+        }
+
+        return new PackOnlyBlockStateModel(sourceState, pos);
     }
 
     private static final class PackOnlyBlockStateModel extends BlockStateModel {
