@@ -42,6 +42,13 @@ public final class VanillaProxyFallbacks {
         // Placeable content must remain a vanilla BlockItem even when its
         // source stack also carries food-related components (for example feasts).
         if (sourceItem instanceof BlockItem blockItem) {
+            // Food that is placed as a block should look like a placeable food
+            // analogue, never like an ordinary edible item.
+            if (sourceStack.has(DataComponents.FOOD)
+                    || blockItem.getBlock() instanceof FeastBlock
+                    || blockItem.getBlock() instanceof PieBlock) {
+                return Items.CAKE;
+            }
             Item analog = block(blockItem.getBlock()).asItem();
             if (analog != Items.AIR) {
                 return analog;
@@ -64,6 +71,9 @@ public final class VanillaProxyFallbacks {
         }
         if (path.equals("rope")) {
             return Blocks.VINE.asItem();
+        }
+        if (path.equals("tomato_seeds")) {
+            return Items.MELON_SEEDS;
         }
         if (path.endsWith("_seeds")) {
             return Items.WHEAT_SEEDS;
@@ -113,7 +123,7 @@ public final class VanillaProxyFallbacks {
             return Blocks.BRICKS;
         }
         if (path.equals("cooking_pot")) {
-            return Blocks.SMOKER;
+            return Blocks.PLAYER_HEAD;
         }
         if (source instanceof FeastBlock || source instanceof PieBlock) {
             return Blocks.CAKE;
@@ -182,9 +192,13 @@ public final class VanillaProxyFallbacks {
             }
             return Blocks.TALL_GRASS;
         }
-        if (path.equals("tomatoes") || path.equals("budding_tomatoes")
-                || path.equals("tomatoes_on_rope") || path.equals("cabbages")
-                || path.equals("onions")) {
+        if (path.equals("tomatoes") || path.equals("budding_tomatoes")) {
+            return Blocks.POPPY;
+        }
+        if (path.equals("tomatoes_on_rope")) {
+            return Blocks.VINE;
+        }
+        if (path.equals("cabbages") || path.equals("onions")) {
             return Blocks.WHEAT;
         }
         if (path.equals("straw_bed")) {
@@ -199,16 +213,16 @@ public final class VanillaProxyFallbacks {
             return Blocks.OAK_TRAPDOOR;
         }
         if (path.endsWith("wall_hanging_canvas_sign")) {
-            return Blocks.SPRUCE_WALL_HANGING_SIGN;
+            return Blocks.OAK_WALL_HANGING_SIGN;
         }
         if (path.endsWith("hanging_canvas_sign")) {
-            return Blocks.SPRUCE_HANGING_SIGN;
+            return Blocks.OAK_HANGING_SIGN;
         }
         if (path.endsWith("canvas_wall_sign")) {
-            return Blocks.SPRUCE_WALL_SIGN;
+            return Blocks.OAK_WALL_SIGN;
         }
         if (path.endsWith("canvas_sign")) {
-            return Blocks.SPRUCE_SIGN;
+            return Blocks.OAK_SIGN;
         }
         return Blocks.OAK_PLANKS;
     }

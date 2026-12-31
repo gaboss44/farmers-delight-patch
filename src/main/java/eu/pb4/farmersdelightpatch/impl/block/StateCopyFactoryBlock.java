@@ -21,10 +21,10 @@ import java.util.function.BiFunction;
 public record StateCopyFactoryBlock(Block clientBlock,
                                     BiFunction<BlockState, BlockPos, BlockModel> modelFunction)
         implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
-    public static final StateCopyFactoryBlock SIGN = new StateCopyFactoryBlock(Blocks.BIRCH_SIGN, BlockStateModel::longRange);
-    public static final StateCopyFactoryBlock WALL_SIGN = new StateCopyFactoryBlock(Blocks.BIRCH_WALL_SIGN, BlockStateModel::longRange);
-    public static final StateCopyFactoryBlock HANGING_SIGN = new StateCopyFactoryBlock(Blocks.BIRCH_HANGING_SIGN, BlockStateModel::longRange);
-    public static final StateCopyFactoryBlock HANGING_WALL_SIGN = new StateCopyFactoryBlock(Blocks.BIRCH_WALL_HANGING_SIGN, BlockStateModel::longRange);
+    public static final StateCopyFactoryBlock SIGN = new StateCopyFactoryBlock(Blocks.OAK_SIGN, BlockStateModel::longRange);
+    public static final StateCopyFactoryBlock WALL_SIGN = new StateCopyFactoryBlock(Blocks.OAK_WALL_SIGN, BlockStateModel::longRange);
+    public static final StateCopyFactoryBlock HANGING_SIGN = new StateCopyFactoryBlock(Blocks.OAK_HANGING_SIGN, BlockStateModel::longRange);
+    public static final StateCopyFactoryBlock HANGING_WALL_SIGN = new StateCopyFactoryBlock(Blocks.OAK_WALL_HANGING_SIGN, BlockStateModel::longRange);
     public static final StateCopyFactoryBlock SIGN_DARK = new StateCopyFactoryBlock(Blocks.DARK_OAK_SIGN, BlockStateModel::longRange);
     public static final StateCopyFactoryBlock WALL_SIGN_DARK = new StateCopyFactoryBlock(Blocks.DARK_OAK_WALL_SIGN, BlockStateModel::longRange);
     public static final StateCopyFactoryBlock HANGING_SIGN_DARK = new StateCopyFactoryBlock(Blocks.DARK_OAK_HANGING_SIGN, BlockStateModel::longRange);

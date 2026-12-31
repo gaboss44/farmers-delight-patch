@@ -92,7 +92,9 @@ public class RegUtilsMixin {
 
         var name = key.identifier().getPath();
 
-        if (name.equals("canvas_rug")) {
+        if (name.equals("cooking_pot")) {
+            polymerBlock = CookingPotFactoryBlock.INSTANCE;
+        } else if (name.equals("canvas_rug")) {
             polymerBlock = BaseFactoryBlock.BOTTOM_TRAPDOOR;
         } else if (name.equals("wild_tomatoes")) {
             polymerBlock = BaseFactoryBlock.SAPLING.withVanillaState(Blocks.AZURE_BLUET.defaultBlockState());

@@ -194,6 +194,13 @@ public final class ClientBlockModelCarrierRegistry {
     }
 
     private static List<BlockModelType> compatiblePools(BlockModelType preferred) {
+        if (preferred == BlockModelType.HEAD) {
+            // Prefer the textured-head carrier; if another mod consumed part of
+            // its small pool, keep the custom model by falling back to other
+            // non-opaque partial carriers. The adapter sends a skull packet only
+            // when the selected state is actually a player head.
+            return orderedWithFirst(preferred, PARTIAL_DRY_POOLS);
+        }
         if (preferred == BlockModelType.FULL_BLOCK) {
             // These pools are reserved for genuinely full-cube source blocks.
             // Partial source models must never consume opaque carriers, because
@@ -381,6 +388,12 @@ public final class ClientBlockModelCarrierRegistry {
     }
 
     private static BlockModelType preferredType(FactoryBlock adapter, BlockState sourceState) {
+        if (adapter instanceof CookingPotFactoryBlock) {
+            // HEAD provides the same vanilla skull block-state family used by
+            // PolymerTexturedHeadBlock. Its fake skull block entity supplies an
+            // empty skin, so only the resource-pack model is rendered.
+            return BlockModelType.HEAD;
+        }
         if (adapter instanceof BaseFactoryBlock base) {
             BlockState host = base.clientState();
             if (host.is(Blocks.BARRIER)) {
