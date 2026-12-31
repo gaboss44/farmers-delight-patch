@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.Property;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.joml.Vector3f;
@@ -241,12 +242,32 @@ public final class ClientBlockModelCarrierRegistry {
 
             JsonObject blockstate = JsonParser.parseString(
                     new String(original, StandardCharsets.UTF_8)).getAsJsonObject();
-            JsonObject variants = blockstate.has("variants")
+            JsonObject vanillaVariants = blockstate.has("variants")
                     ? blockstate.getAsJsonObject("variants")
                     : new JsonObject();
 
-            RED_BED_VARIANTS.forEach((state, model) -> variants.add(state, model.deepCopy()));
-            blockstate.add("variants", variants);
+            // Expand the original vanilla selectors into complete state keys just
+            // like Polymer's blockstate merger does. This avoids overlapping
+            // partial selectors when the Straw Bed-specific occupied variants are
+            // added for the client-side placement prediction.
+            JsonObject mergedVariants = new JsonObject();
+            for (BlockState state : Blocks.BED.red().getStateDefinition().getPossibleStates()) {
+                String stateName = generateStateName(state);
+                JsonArray customModel = RED_BED_VARIANTS.get(stateName);
+                if (customModel != null) {
+                    mergedVariants.add(stateName, customModel.deepCopy());
+                    continue;
+                }
+
+                for (var vanillaVariant : vanillaVariants.entrySet()) {
+                    if (matchesVariant(state, vanillaVariant.getKey())) {
+                        mergedVariants.add(stateName, vanillaVariant.getValue().deepCopy());
+                        break;
+                    }
+                }
+            }
+
+            blockstate.add("variants", mergedVariants);
             builder.addData(path, blockstate.toString().getBytes(StandardCharsets.UTF_8));
 
             FarmersDelightPolymerPatch.LOGGER.info(
@@ -256,6 +277,26 @@ public final class ClientBlockModelCarrierRegistry {
             FarmersDelightPolymerPatch.LOGGER.error(
                     "Failed to merge Straw Bed models into vanilla red-bed blockstates", exception);
         }
+    }
+
+    private static boolean matchesVariant(BlockState state, String selector) {
+        for (String condition : selector.split(",")) {
+            String[] pair = condition.split("=", 2);
+            if (pair.length != 2) {
+                return false;
+            }
+
+            Property<?> property = state.getBlock().getStateDefinition().getProperty(pair[0]);
+            if (property == null || !pair[1].equals(propertyValueName(state, property))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static String propertyValueName(BlockState state, Property property) {
+        return property.getName(state.getValue(property));
     }
 
     private static JsonArray serializeModels(PolymerBlockModel[] models) {
