@@ -1,5 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.item;
 
+import eu.pb4.farmersdelightpatch.impl.block.ClientBlockModelCarrierRegistry;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
@@ -20,6 +21,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
+import java.util.Set;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import vectorwing.farmersdelight.common.item.RottenTomatoItem;
@@ -27,12 +31,57 @@ import vectorwing.farmersdelight.common.item.RottenTomatoItem;
 public record PolyBaseItem(Item item) implements PolymerItem {
     private static final String PROXY_MARKER = "farmersdelight:proxy_item";
 
+    /*
+     * Fixed block-state properties are safe only for carriers whose placement
+     * algorithm does not calculate orientation, connections, occupancy, or
+     * fluid state from the world. Those dynamic carriers keep their existing
+     * fallback item and receive the baked state from the authoritative server.
+     */
+    private static final Set<String> PLACEMENT_CONTEXT_PROPERTIES = Set.of(
+            "facing", "horizontal_facing", "axis", "rotation", "half", "part", "shape", "hinge",
+            "north", "south", "east", "west", "up", "down", "waterlogged", "occupied",
+            "open", "in_wall", "powered", "lit", "triggered", "extended", "distance",
+            "persistent", "age", "stage", "hanging", "face", "attachment", "tip", "thickness",
+            "unstable", "berries", "eye", "conditional", "disarmed", "orientation"
+    );
+
     @Override
     public Item getPolymerItem(ItemStack itemStack, PacketContext context) {
         if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
             return item;
         }
+
+        BlockState carrier = predictiveCarrier(context);
+        if (carrier != null && carrier.getBlock().asItem() instanceof BlockItem carrierItem) {
+            return carrierItem;
+        }
         return VanillaProxyFallbacks.item(itemStack, item);
+    }
+
+    private BlockState predictiveCarrier(PacketContext context) {
+        if (ClientVisualProfileProvider.getVisualProfile(context) != VisualProfile.POLYMER_PACK
+                || !(item instanceof BlockItem sourceItem)
+                || sourceItem.getBlock() instanceof vectorwing.farmersdelight.common.block.FeastBlock
+                || sourceItem.getBlock() instanceof vectorwing.farmersdelight.common.block.PieBlock) {
+            return null;
+        }
+
+        BlockState carrier = ClientBlockModelCarrierRegistry.get(sourceItem.getBlock().defaultBlockState());
+        if (carrier == null || !(carrier.getBlock().asItem() instanceof BlockItem)
+                || carrier.getProperties().stream()
+                .anyMatch(property -> PLACEMENT_CONTEXT_PROPERTIES.contains(property.getName()))) {
+            return null;
+        }
+        return carrier;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static BlockItemStateProperties itemPlacementProperties(BlockState state) {
+        BlockItemStateProperties properties = BlockItemStateProperties.EMPTY;
+        for (Property property : state.getProperties()) {
+            properties = properties.with(property, state);
+        }
+        return properties;
     }
 
     /**
@@ -61,6 +110,18 @@ public record PolyBaseItem(Item item) implements PolymerItem {
 
         ItemStack out = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
         Identifier originalId = BuiltInRegistries.ITEM.getKey(item);
+
+        // Use vanilla's BLOCK_STATE component for local placement prediction.
+        // It selects the already-reserved baked carrier model without adding a
+        // packet, a client mixin, or another resource-pack/model synchronization.
+        BlockState predictiveCarrier = predictiveCarrier(context);
+        if (predictiveCarrier != null && out.getItem() instanceof BlockItem carrierItem
+                && carrierItem.getBlock() == predictiveCarrier.getBlock()) {
+            BlockItemStateProperties placementProperties = itemPlacementProperties(predictiveCarrier);
+            if (!placementProperties.isEmpty()) {
+                out.set(DataComponents.BLOCK_STATE, placementProperties);
+            }
+        }
 
         // Plated feast servings are displayed as Rabbit Stew for both vanilla
         // profiles. Rebuild the food component so it explicitly keeps the

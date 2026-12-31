@@ -51,8 +51,7 @@ public final class CookingPotFactoryBlock implements PolymerSafeBreakParticles, 
     }
 
     private boolean usesModelCarrier(BlockState state, ServerPlayer player) {
-        return !ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player)
-                && ClientVisualProfileProvider.usesPolymerPack(player)
+        return ClientVisualProfileProvider.getVisualProfile(player) == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK
                 && ClientBlockModelCarrierRegistry.get(state) != null;
     }
 
@@ -67,14 +66,14 @@ public final class CookingPotFactoryBlock implements PolymerSafeBreakParticles, 
 
     @Override
     public boolean handleMiningOnServer(ItemStack tool, BlockState state, BlockPos pos, ServerPlayer player) {
-        // The player-head carrier has different hardness from the cooking pot.
-        // Use the server's original hardness and FactoryTools' mining overlay.
-        return usesModelCarrier(state, player);
+        return usesModelCarrier(state, player)
+                && PolymerSafeBreakParticles.requiresServerMining(state, player);
     }
 
     @Override
     public boolean showCustomMiningStageMarker(BlockState state, BlockPos pos, ServerPlayer player) {
-        return usesModelCarrier(state, player);
+        return usesModelCarrier(state, player)
+                && PolymerSafeBreakParticles.requiresServerMining(state, player);
     }
 
     @Override

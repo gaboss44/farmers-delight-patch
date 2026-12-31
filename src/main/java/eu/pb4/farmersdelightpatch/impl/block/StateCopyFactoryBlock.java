@@ -45,22 +45,20 @@ public record StateCopyFactoryBlock(Block clientBlock,
     }
 
     private boolean usesModelCarrier(BlockState state, ServerPlayer player) {
-        return !ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player)
-                && ClientVisualProfileProvider.usesPolymerPack(player)
+        return ClientVisualProfileProvider.getVisualProfile(player) == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK
                 && ClientBlockModelCarrierRegistry.get(state) != null;
     }
 
     @Override
     public boolean handleMiningOnServer(ItemStack tool, BlockState state, BlockPos pos, ServerPlayer player) {
-        // The PLANT pool is deliberately non-solid. Letting the vanilla client
-        // predict mining would make these signs disappear almost immediately.
-        // Keep the server's real sign hardness and send its staged break overlay.
-        return usesModelCarrier(state, player);
+        return usesModelCarrier(state, player)
+                && PolymerSafeBreakParticles.requiresServerMining(state, player);
     }
 
     @Override
     public boolean showCustomMiningStageMarker(BlockState state, BlockPos pos, ServerPlayer player) {
-        return usesModelCarrier(state, player);
+        return usesModelCarrier(state, player)
+                && PolymerSafeBreakParticles.requiresServerMining(state, player);
     }
 
     @Override
