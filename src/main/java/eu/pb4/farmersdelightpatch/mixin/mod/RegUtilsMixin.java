@@ -228,10 +228,10 @@ public class RegUtilsMixin {
             // the physical block state to a spruce sign, so unmodded clients can
             // use native sign rendering/editing rather than an unknown modded BE.
             if (name.equals("canvas_sign")) {
-                return BlockEntityType.SIGN;
+                return BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(Identifier.fromNamespaceAndPath("minecraft", "sign"));
             }
             if (name.equals("hanging_canvas_sign")) {
-                return BlockEntityType.HANGING_SIGN;
+                return BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(Identifier.fromNamespaceAndPath("minecraft", "hanging_sign"));
             }
             return null;
         });
