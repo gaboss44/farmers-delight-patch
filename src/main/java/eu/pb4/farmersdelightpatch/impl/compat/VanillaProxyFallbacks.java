@@ -22,6 +22,11 @@ import java.util.List;
  * Farmer's Delight installation. These mappings are code policy, not config.
  */
 public final class VanillaProxyFallbacks {
+    private static final java.util.Set<String> PLATED_MEALS = java.util.Set.of(
+            "roast_chicken", "stuffed_pumpkin", "honey_glazed_ham",
+            "shepherds_pie", "gleaming_salad"
+    );
+
     private static final List<Item> FOOD_CANDIDATES = List.of(
             Items.APPLE, Items.CARROT, Items.BAKED_POTATO, Items.BREAD, Items.COOKIE,
             Items.COOKED_CHICKEN, Items.COOKED_COD, Items.COOKED_MUTTON,
@@ -42,6 +47,13 @@ public final class VanillaProxyFallbacks {
         }
         if (path.equals("straw_bed")) {
             return Blocks.BED.red().asItem();
+        }
+        // These are the separate, bowl-served portions of the feast blocks.
+        // Rabbit Stew is the closest vanilla plate analogue and natively returns
+        // a bowl after consumption. The source food/consumable components are
+        // retained by PolyBaseItem when the stack is serialized.
+        if (PLATED_MEALS.contains(path)) {
+            return Items.RABBIT_STEW;
         }
         // The tomato crop is registered with a BlockItem id named tomato_seeds.
         // Keep the crop's block fallback as a flower, but show its item analogue
