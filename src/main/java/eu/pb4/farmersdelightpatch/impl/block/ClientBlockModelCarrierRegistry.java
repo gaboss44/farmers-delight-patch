@@ -13,7 +13,13 @@ import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -119,12 +125,13 @@ public final class ClientBlockModelCarrierRegistry {
         Map<BlockState, BlockState> byState = new IdentityHashMap<>();
         BlockModelType preferredType = preferredType(adapter, block.defaultBlockState());
         int registered = 0;
-        int missing = 0;
+        int missingModel = 0;
+        int missingCarrier = 0;
 
         for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
             List<PolymerBlockModel[]> modelLayers = getModelLayers(sourceState);
             if (modelLayers.isEmpty()) {
-                missing++;
+                missingModel++;
                 continue;
             }
 
@@ -138,7 +145,7 @@ public final class ClientBlockModelCarrierRegistry {
 
             BlockState clientState = allocateCompatible(type, modelLayers);
             if (clientState == null) {
-                missing++;
+                missingCarrier++;
                 continue;
             }
             byState.put(sourceState, clientState);
@@ -150,10 +157,11 @@ public final class ClientBlockModelCarrierRegistry {
             FarmersDelightPolymerPatch.LOGGER.warn(
                     "No native Polymer block-model states could be allocated for {}; clients will use their configured vanilla fallback",
                     id);
-        } else if (missing > 0) {
+        } else if (missingModel > 0 || missingCarrier > 0) {
             FarmersDelightPolymerPatch.LOGGER.warn(
-                    "Allocated {}/{} native block-model states for {}; {} states have no carrier and will use their configured vanilla fallback",
-                    registered, block.getStateDefinition().getPossibleStates().size(), id, missing);
+                    "Allocated {}/{} native block-model states for {}; {} states had no source model and {} could not obtain a compatible carrier",
+                    registered, block.getStateDefinition().getPossibleStates().size(), id,
+                    missingModel, missingCarrier);
         } else {
             FarmersDelightPolymerPatch.LOGGER.debug(
                     "Allocated {} native vanilla block-model states for {}", registered, id);
@@ -187,29 +195,105 @@ public final class ClientBlockModelCarrierRegistry {
 
     private static List<BlockModelType> compatiblePools(BlockModelType preferred) {
         if (preferred == BlockModelType.FULL_BLOCK) {
-            // All these vanilla carriers have full-cube collision. The exact
-            // source model still comes from the resource-pack blockstate entry.
+            // These pools are reserved for genuinely full-cube source blocks.
+            // Partial source models must never consume opaque carriers, because
+            // the client then culls the neighbouring block faces as if the FD
+            // block filled the entire 16x16x16 cube.
             return List.of(BlockModelType.FULL_BLOCK, BlockModelType.LEAVES,
                     BlockModelType.BIOME_COLORED_LEAVES, BlockModelType.SCULK_SENSOR,
                     BlockModelType.SCULK_SENSOR_ACTIVE,
                     BlockModelType.SCULK_SENSOR_WATERLOGGED,
                     BlockModelType.SCULK_SENSOR_ACTIVE_WATERLOGGED);
         }
-        if (preferred == BlockModelType.PLANT) {
-            return List.of(BlockModelType.PLANT, BlockModelType.BIOME_PLANT,
-                    BlockModelType.PROPAGULE, BlockModelType.PROPAGULE_WATERLOGGED,
-                    BlockModelType.VINES, BlockModelType.KELP);
+
+        if (preferred.name().endsWith("_WATERLOGGED")) {
+            return orderedWithFirst(preferred, WATERLOGGED_PARTIAL_POOLS);
         }
-        if (preferred == BlockModelType.KELP) {
-            return List.of(BlockModelType.KELP, BlockModelType.PLANT,
-                    BlockModelType.BIOME_PLANT, BlockModelType.VINES);
-        }
-        if (preferred == BlockModelType.VINES) {
-            return List.of(BlockModelType.VINES, BlockModelType.BIOME_PLANT,
-                    BlockModelType.PLANT, BlockModelType.KELP);
+        if (PARTIAL_DRY_POOLS.contains(preferred)) {
+            return orderedWithFirst(preferred, PARTIAL_DRY_POOLS);
         }
         return List.of(preferred);
     }
+
+    private static List<BlockModelType> orderedWithFirst(BlockModelType first, List<BlockModelType> pools) {
+        if (pools.getFirst() == first) {
+            return pools;
+        }
+        List<BlockModelType> ordered = new ArrayList<>(pools.size());
+        ordered.add(first);
+        for (BlockModelType type : pools) {
+            if (type != first) {
+                ordered.add(type);
+            }
+        }
+        return List.copyOf(ordered);
+    }
+
+    /**
+     * All these host-state families are non-full and do not occlude a full
+     * neighbour face like a solid cube. They provide substantially more capacity
+     * for the many distinct feast, plant, sign and workstation models.
+     */
+    private static final List<BlockModelType> PARTIAL_DRY_POOLS = List.of(
+            BlockModelType.CAMPFIRE,
+            BlockModelType.TRAPDOOR_BOTTOM, BlockModelType.TRAPDOOR_TOP,
+            BlockModelType.TRAPDOOR_NORTH, BlockModelType.TRAPDOOR_EAST,
+            BlockModelType.TRAPDOOR_SOUTH, BlockModelType.TRAPDOOR_WEST,
+            BlockModelType.SLAB_BOTTOM, BlockModelType.SLAB_TOP,
+            BlockModelType.PLANT, BlockModelType.BIOME_PLANT,
+            BlockModelType.PROPAGULE, BlockModelType.VINES, BlockModelType.KELP,
+            BlockModelType.TRIPWIRE, BlockModelType.TRIPWIRE_FLAT,
+            BlockModelType.SHELF_NORTH, BlockModelType.SHELF_EAST,
+            BlockModelType.SHELF_SOUTH, BlockModelType.SHELF_WEST,
+            BlockModelType.SCAFFOLDING_TOP, BlockModelType.SCAFFOLDING_BOTTOM,
+            BlockModelType.BARS_CENTER, BlockModelType.BARS_NORTH,
+            BlockModelType.BARS_SOUTH, BlockModelType.BARS_EAST,
+            BlockModelType.BARS_WEST, BlockModelType.BARS_NORTH_SOUTH,
+            BlockModelType.BARS_NORTH_WEST, BlockModelType.BARS_SOUTH_WEST,
+            BlockModelType.BARS_NORTH_SOUTH_WEST, BlockModelType.BARS_NORTH_EAST,
+            BlockModelType.BARS_EAST_SOUTH, BlockModelType.BARS_NORTH_EAST_SOUTH,
+            BlockModelType.BARS_EAST_WEST, BlockModelType.BARS_NORTH_EAST_WEST,
+            BlockModelType.BARS_EAST_SOUTH_WEST, BlockModelType.BARS_NORTH_EAST_SOUTH_WEST,
+            BlockModelType.DOOR_NORTH, BlockModelType.DOOR_EAST,
+            BlockModelType.DOOR_SOUTH, BlockModelType.DOOR_WEST,
+            BlockModelType.LANTERN, BlockModelType.LANTERN_HANGING,
+            BlockModelType.CHAIN_X, BlockModelType.CHAIN_Y, BlockModelType.CHAIN_Z,
+            BlockModelType.LIGHTNING_ROD_X, BlockModelType.LIGHTNING_ROD_Y,
+            BlockModelType.LIGHTNING_ROD_Z,
+            BlockModelType.GATE_NORTH_SOUTH, BlockModelType.GATE_NORTH_SOUTH_OPEN,
+            BlockModelType.GATE_NORTH_SOUTH_INWALL, BlockModelType.GATE_NORTH_SOUTH_INWALL_OPEN,
+            BlockModelType.GATE_EAST_WEST, BlockModelType.GATE_EAST_WEST_OPEN,
+            BlockModelType.GATE_EAST_WEST_INWALL, BlockModelType.GATE_EAST_WEST_INWALL_OPEN,
+            BlockModelType.STAIRS_NORTH_BOTTOM_STRAIGHT, BlockModelType.STAIRS_NORTH_TOP_STRAIGHT,
+            BlockModelType.STAIRS_EAST_BOTTOM_STRAIGHT, BlockModelType.STAIRS_EAST_TOP_STRAIGHT,
+            BlockModelType.STAIRS_SOUTH_BOTTOM_STRAIGHT, BlockModelType.STAIRS_SOUTH_TOP_STRAIGHT,
+            BlockModelType.STAIRS_WEST_BOTTOM_STRAIGHT, BlockModelType.STAIRS_WEST_TOP_STRAIGHT
+    );
+
+    private static final List<BlockModelType> WATERLOGGED_PARTIAL_POOLS = List.of(
+            BlockModelType.CAMPFIRE_WATERLOGGED,
+            BlockModelType.TRAPDOOR_BOTTOM_WATERLOGGED, BlockModelType.TRAPDOOR_TOP_WATERLOGGED,
+            BlockModelType.TRAPDOOR_NORTH_WATERLOGGED, BlockModelType.TRAPDOOR_EAST_WATERLOGGED,
+            BlockModelType.TRAPDOOR_SOUTH_WATERLOGGED, BlockModelType.TRAPDOOR_WEST_WATERLOGGED,
+            BlockModelType.SLAB_BOTTOM_WATERLOGGED, BlockModelType.SLAB_TOP_WATERLOGGED,
+            BlockModelType.SHELF_NORTH_WATERLOGGED, BlockModelType.SHELF_EAST_WATERLOGGED,
+            BlockModelType.SHELF_SOUTH_WATERLOGGED, BlockModelType.SHELF_WEST_WATERLOGGED,
+            BlockModelType.SCAFFOLDING_TOP_WATERLOGGED, BlockModelType.SCAFFOLDING_BOTTOM_WATERLOGGED,
+            BlockModelType.BARS_CENTER_WATERLOGGED, BlockModelType.BARS_NORTH_WATERLOGGED,
+            BlockModelType.BARS_SOUTH_WATERLOGGED, BlockModelType.BARS_EAST_WATERLOGGED,
+            BlockModelType.BARS_WEST_WATERLOGGED, BlockModelType.BARS_NORTH_SOUTH_WATERLOGGED,
+            BlockModelType.BARS_NORTH_WEST_WATERLOGGED, BlockModelType.BARS_SOUTH_WEST_WATERLOGGED,
+            BlockModelType.BARS_NORTH_SOUTH_WEST_WATERLOGGED, BlockModelType.BARS_NORTH_EAST_WATERLOGGED,
+            BlockModelType.BARS_EAST_SOUTH_WATERLOGGED, BlockModelType.BARS_NORTH_EAST_SOUTH_WATERLOGGED,
+            BlockModelType.BARS_EAST_WEST_WATERLOGGED, BlockModelType.BARS_NORTH_EAST_WEST_WATERLOGGED,
+            BlockModelType.BARS_EAST_SOUTH_WEST_WATERLOGGED, BlockModelType.BARS_NORTH_EAST_SOUTH_WEST_WATERLOGGED,
+            BlockModelType.LANTERN_WATERLOGGED, BlockModelType.LANTERN_HANGING_WATERLOGGED,
+            BlockModelType.CHAIN_X_WATERLOGGED, BlockModelType.CHAIN_Y_WATERLOGGED,
+            BlockModelType.CHAIN_Z_WATERLOGGED,
+            BlockModelType.LIGHTNING_ROD_X_WATERLOGGED, BlockModelType.LIGHTNING_ROD_Y_WATERLOGGED,
+            BlockModelType.LIGHTNING_ROD_Z_WATERLOGGED,
+            BlockModelType.PROPAGULE_WATERLOGGED
+    );
 
     @Nullable
     private static BlockState allocate(BlockModelType type, List<PolymerBlockModel[]> modelLayers) {
@@ -298,29 +382,71 @@ public final class ClientBlockModelCarrierRegistry {
 
     private static BlockModelType preferredType(FactoryBlock adapter, BlockState sourceState) {
         if (adapter instanceof BaseFactoryBlock base) {
-            return PolymerModelStatePool.typeOf(base.clientState(), BlockModelType.FULL_BLOCK);
+            BlockState host = base.clientState();
+            if (host.is(Blocks.BARRIER)) {
+                return shapeCompatibleType(sourceState);
+            }
+            return PolymerModelStatePool.typeOf(host, BlockModelType.FULL_BLOCK);
         }
         if (adapter instanceof WaterloggableFactoryBlock waterloggable) {
-            BlockState host = sourceState.hasProperty(BlockStateProperties.WATERLOGGED)
-                    && sourceState.getValue(BlockStateProperties.WATERLOGGED)
+            boolean isWaterlogged = sourceState.hasProperty(BlockStateProperties.WATERLOGGED)
+                    && sourceState.getValue(BlockStateProperties.WATERLOGGED);
+            BlockState host = isWaterlogged
                     ? waterloggable.waterloggedClientState()
                     : waterloggable.clientState();
+            if (host.is(Blocks.BARRIER)) {
+                return shapeCompatibleType(sourceState);
+            }
             return PolymerModelStatePool.typeOf(host, BlockModelType.FULL_BLOCK);
         }
         if (adapter instanceof MapPolymerBlock mapped) {
-            return PolymerModelStatePool.typeOf(mapped.map().get(sourceState), BlockModelType.FULL_BLOCK);
+            BlockState host = mapped.map().get(sourceState);
+            if (host == null || host.is(Blocks.BARRIER)) {
+                return shapeCompatibleType(sourceState);
+            }
+            return PolymerModelStatePool.typeOf(host, BlockModelType.FULL_BLOCK);
         }
         if (adapter instanceof PolymerFenceGateBlock gate) {
             BlockState host = sourceState.getValue(net.minecraft.world.level.block.FenceGateBlock.OPEN)
-                    ? gate.open().get(sourceState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING))
-                    : gate.closed().get(sourceState.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING));
+                    ? gate.open().get(sourceState.getValue(HorizontalDirectionalBlock.FACING))
+                    : gate.closed().get(sourceState.getValue(HorizontalDirectionalBlock.FACING));
             return PolymerModelStatePool.typeOf(host, BlockModelType.FULL_BLOCK);
         }
         if (adapter instanceof StateCopyFactoryBlock) {
             // Signs have no collision; the plant pool is the closest vanilla carrier.
             return BlockModelType.PLANT;
         }
-        return BlockModelType.FULL_BLOCK;
+        return shapeCompatibleType(sourceState);
+    }
+
+    /**
+     * Picks a carrier family based on the server block's actual form, rather than
+     * trusting the generic BARRIER proxy. This keeps hollow/partial FD models out
+     * of opaque FULL_BLOCK states, while straw beds retain the matching bed
+     * orientation and head/foot collision profile.
+     */
+    private static BlockModelType shapeCompatibleType(BlockState sourceState) {
+        if (sourceState.getBlock() instanceof BedBlock
+                && sourceState.hasProperty(BedBlock.PART)
+                && sourceState.hasProperty(HorizontalDirectionalBlock.FACING)) {
+            return BlockModelType.getBed(
+                    sourceState.getValue(HorizontalDirectionalBlock.FACING),
+                    sourceState.getValue(BedBlock.PART));
+        }
+
+        var world = PolymerCommonUtils.getFakeWorld();
+        var pos = net.minecraft.core.BlockPos.ZERO;
+        var outline = sourceState.getShape(world, pos);
+        if (Block.isShapeFullBlock(outline)) {
+            return BlockModelType.FULL_BLOCK;
+        }
+        if (sourceState.getCollisionShape(world, pos).isEmpty()) {
+            return BlockModelType.PLANT;
+        }
+
+        boolean waterlogged = sourceState.hasProperty(BlockStateProperties.WATERLOGGED)
+                && sourceState.getValue(BlockStateProperties.WATERLOGGED);
+        return waterlogged ? BlockModelType.CAMPFIRE_WATERLOGGED : BlockModelType.CAMPFIRE;
     }
 
     private record PendingRegistration(net.minecraft.world.level.block.Block block, Identifier id, FactoryBlock adapter) {}

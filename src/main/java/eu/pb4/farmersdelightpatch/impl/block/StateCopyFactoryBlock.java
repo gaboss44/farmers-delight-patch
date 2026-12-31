@@ -9,6 +9,8 @@ import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,8 +44,34 @@ public record StateCopyFactoryBlock(Block clientBlock,
         return clientBlock.defaultBlockState().withPropertiesOf(state);
     }
 
+    private boolean usesModelCarrier(BlockState state, ServerPlayer player) {
+        return !ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player)
+                && ClientVisualProfileProvider.usesPolymerPack(player)
+                && ClientBlockModelCarrierRegistry.get(state) != null;
+    }
+
+    @Override
+    public boolean handleMiningOnServer(ItemStack tool, BlockState state, BlockPos pos, ServerPlayer player) {
+        // The PLANT pool is deliberately non-solid. Letting the vanilla client
+        // predict mining would make these signs disappear almost immediately.
+        // Keep the server's real sign hardness and send its staged break overlay.
+        return usesModelCarrier(state, player);
+    }
+
+    @Override
+    public boolean showCustomMiningStageMarker(BlockState state, BlockPos pos, ServerPlayer player) {
+        return usesModelCarrier(state, player);
+    }
+
     @Override
     public BlockState getPolymerBreakEventBlockState(BlockState state, PacketContext context) {
+        if (!ClientVisualProfileProvider.hasNativeBlockCompatibility(state, context)
+                && ClientVisualProfileProvider.usesPolymerPack(context)
+                && ClientBlockModelCarrierRegistry.get(state) != null) {
+            // Use a vanilla sign as the particle state instead of the invisible /
+            // plant-like carrier reserved for the custom model.
+            return clientBlock.defaultBlockState().withPropertiesOf(state);
+        }
         return getPolymerBlockState(state, context);
     }
 
