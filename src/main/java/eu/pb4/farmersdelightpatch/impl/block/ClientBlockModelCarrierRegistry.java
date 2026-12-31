@@ -232,11 +232,10 @@ public final class ClientBlockModelCarrierRegistry {
 
     private static List<BlockModelType> compatiblePools(BlockModelType preferred, BlockState sourceState) {
         if (preferred == BlockModelType.HEAD) {
-            // Prefer the textured-head carrier; if another mod consumed part of
-            // its small pool, keep the custom model by falling back to other
-            // non-opaque partial carriers. The adapter sends a skull packet only
-            // when the selected state is actually a player head.
-            return orderedWithFirst(preferred, PARTIAL_DRY_POOLS);
+            // Cooking Pot intentionally uses a skull-shaped carrier for Polymer's
+            // textured-head hook. Keep that adapter-specific outline, but still
+            // require every candidate to preserve the source's no-occlusion flag.
+            return hardnessOrdered(sourceState, preferred, PARTIAL_DRY_POOLS, true);
         }
         if (preferred == BlockModelType.FULL_BLOCK) {
             // Partial source models must never consume opaque carriers: doing so
@@ -247,16 +246,16 @@ public final class ClientBlockModelCarrierRegistry {
                     BlockModelType.BIOME_COLORED_LEAVES, BlockModelType.SCULK_SENSOR,
                     BlockModelType.SCULK_SENSOR_ACTIVE,
                     BlockModelType.SCULK_SENSOR_WATERLOGGED,
-                    BlockModelType.SCULK_SENSOR_ACTIVE_WATERLOGGED));
+                    BlockModelType.SCULK_SENSOR_ACTIVE_WATERLOGGED), false);
         }
 
         if (preferred.name().endsWith("_WATERLOGGED")) {
-            return hardnessOrdered(sourceState, preferred, WATERLOGGED_PARTIAL_POOLS);
+            return hardnessOrdered(sourceState, preferred, WATERLOGGED_PARTIAL_POOLS, false);
         }
         if (PARTIAL_DRY_POOLS.contains(preferred)) {
-            return hardnessOrdered(sourceState, preferred, PARTIAL_DRY_POOLS);
+            return hardnessOrdered(sourceState, preferred, PARTIAL_DRY_POOLS, false);
         }
-        return List.of(preferred);
+        return hardnessOrdered(sourceState, preferred, List.of(preferred), false);
     }
 
     /**
@@ -266,7 +265,7 @@ public final class ClientBlockModelCarrierRegistry {
      * then the smallest hardness difference.
      */
     private static List<BlockModelType> hardnessOrdered(BlockState sourceState, BlockModelType preferred,
-                                                        List<BlockModelType> pools) {
+                                                        List<BlockModelType> pools, boolean allowSpecialOutline) {
         var world = PolymerCommonUtils.getFakeWorld();
         var pos = net.minecraft.core.BlockPos.ZERO;
         boolean sourceFullShape = Block.isShapeFullBlock(sourceState.getShape(world, pos));
@@ -276,40 +275,52 @@ public final class ClientBlockModelCarrierRegistry {
         List<BlockModelType> candidates = new ArrayList<>();
         for (BlockModelType type : pools) {
             BlockState representative = representativeState(type);
-            if (type != preferred && representative != null) {
+            // Unknown pool geometry cannot be proven safe. Do not guess and risk
+            // changing neighboring face culling or client collision behavior.
+            if (representative == null || representative.canOcclude() != sourceOccludes) {
+                continue;
+            }
+
+            // Only the dedicated HEAD path is allowed to have a different
+            // outline/collision family: Polymer's cooking-pot adapter explicitly
+            // models it as a player head. Its occlusion flag must still match.
+            if (!allowSpecialOutline) {
                 boolean fullShape = Block.isShapeFullBlock(representative.getShape(world, pos));
                 boolean emptyCollision = representative.getCollisionShape(world, pos).isEmpty();
-                if (fullShape != sourceFullShape || emptyCollision != sourceEmptyCollision
-                        || representative.canOcclude() != sourceOccludes) {
+                if (fullShape != sourceFullShape || emptyCollision != sourceEmptyCollision) {
                     continue;
                 }
             }
+
             if (!candidates.contains(type)) {
                 candidates.add(type);
             }
         }
 
+        // Never reinsert the preferred pool after validation. That would bypass
+        // the no-occlusion/shape checks when another mod or Polymer makes it
+        // incompatible. An empty result safely falls back to the adapter analogue.
         candidates.sort(Comparator
-                .comparingDouble((BlockModelType type) -> hardnessScore(sourceState, representativeState(type), world, pos))
+                .comparingInt((BlockModelType type) ->
+                        hardnessIsSofter(sourceState, representativeState(type), world, pos) ? 1 : 0)
+                .thenComparingDouble(type ->
+                        hardnessDifference(sourceState, representativeState(type), world, pos))
                 .thenComparingInt(type -> type == preferred ? 0 : 1));
-        if (!candidates.contains(preferred)) {
-            candidates.addFirst(preferred);
-        }
         return List.copyOf(candidates);
     }
 
-    private static double hardnessScore(BlockState source, @Nullable BlockState representative,
-                                        net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos) {
-        if (representative == null) {
-            return Double.MAX_VALUE;
-        }
-        float sourceHardness = source.getDestroySpeed(world, pos);
-        float carrierHardness = representative.getDestroySpeed(world, pos);
-        double difference = Math.abs(carrierHardness - sourceHardness);
-        return carrierHardness < sourceHardness ? 1000.0 + difference : difference;
+    private static boolean hardnessIsSofter(BlockState source, @Nullable BlockState representative,
+                                              net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos) {
+        return representative != null
+                && representative.getDestroySpeed(world, pos) < source.getDestroySpeed(world, pos);
     }
 
-    @Nullable
+    private static double hardnessDifference(BlockState source, @Nullable BlockState representative,
+                                             net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos) {
+        return representative == null ? Double.MAX_VALUE
+                : Math.abs(representative.getDestroySpeed(world, pos) - source.getDestroySpeed(world, pos));
+    }
+
     private static BlockState representativeState(BlockModelType type) {
         String name = type.name();
         if (type == BlockModelType.FULL_BLOCK) return Blocks.NOTE_BLOCK.defaultBlockState();
