@@ -55,8 +55,9 @@ model:
   original Farmer's Delight blockstate model and its serving/facing variants.
   The server does not create a fake BlockEntity, custom crack-stage entity, or
   manual particle stream. The regular vanilla destruction event is retained;
-  its packet state selects a cake-family carrier with the matching particle
-  texture. Ordinary vanilla cakes keep their original model.
+  its packet state selects a Polymer-reserved state that carries the original
+  meal model and particle texture. Ordinary vanilla cakes and candle cakes keep
+  their original blockstate models and particle textures.
 - Straw Bed uses an unoccupied vanilla red-bed state as its world carrier. This
   preserves bed outline, collision, interaction behavior and 0.2F destroy
   strength. A pack-only per-block `BlockStateModel` display supplies the

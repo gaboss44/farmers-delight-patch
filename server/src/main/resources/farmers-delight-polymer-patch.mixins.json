@@ -28,7 +28,9 @@
     "mod.SkilletBlockEntityMixin",
     "mod.SkilletBlockMixin",
     "mod.StoveBlockEntityMixin",
-    "PlayerAdvancementsTranslationMixin"
+    "PlayerAdvancementsTranslationMixin",
+    "PolymerBreakEventCarrierMapperMixin",
+    "PolymerBreakEventCarrierCleanupMixin"
   ],
   "injectors": {
     "defaultRequire": 1

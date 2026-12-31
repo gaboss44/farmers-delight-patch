@@ -162,11 +162,11 @@ public class RegUtilsMixin {
         PolymerBlock.registerOverlay(block, polymerBlock);
         BlockWithElementHolder.registerOverlay(block, polymerBlock);
         BlockStateModelManager.addBlock(FarmersDelight.id(name), block);
-        if (polymerBlock instanceof CakeFoodFactoryBlock cakeFood) {
-            cakeFood.registerPackResources();
-        } else {
-            ClientBlockModelCarrierRegistry.register(block, key.identifier(), polymerBlock);
-        }
+        // Every FD block model gets a reserved vanilla-state carrier. For
+        // cake meals and Straw Bed these carriers are used only by the vanilla
+        // destruction event; their world state remains cake/red bed so mining
+        // prediction, outline and collision stay vanilla-native.
+        ClientBlockModelCarrierRegistry.register(block, key.identifier(), polymerBlock);
     }
 
     @Inject(method = "regEntity", at = @At("RETURN"))

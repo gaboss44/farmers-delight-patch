@@ -2,6 +2,7 @@ package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.block.PolymerBreakEventCarrierGuard;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
@@ -54,8 +55,14 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
         if (ClientVisualProfileProvider.usesPolymerPack(context)) {
             BlockState particleCarrier = ClientBlockModelCarrierRegistry.get(state);
             if (particleCarrier != null) {
-                return particleCarrier;
+                // Polymer's outer BlockExtBlockMapper normally remaps reserved
+                // carrier states to their fallback state. Preserve this one only
+                // for the native block-destruction event currently being written.
+                return PolymerBreakEventCarrierGuard.mark(particleCarrier);
             }
+            eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch.LOGGER.warn(
+                    "No reserved Straw Bed particle carrier was allocated for {}; using vanilla red-bed particles",
+                    state);
         }
 
         return vanillaCarrierState(state);
