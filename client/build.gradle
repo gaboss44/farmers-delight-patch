@@ -40,7 +40,7 @@ dependencies {
 
     // Direct project dependencies are compile-only. Protocol classes are copied
     // into this companion JAR below; no server implementation code is included.
-    compileOnly project(path: ':server', configuration: 'namedElements')
+    compileOnly project(':server')
     compileOnly project(':protocol')
 }
 
