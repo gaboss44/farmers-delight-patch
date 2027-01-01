@@ -4,6 +4,7 @@ import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager;
 import eu.pb4.factorytools.api.block.model.generic.BlockStateModelManager.ModelData;
 import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.MultiPolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
