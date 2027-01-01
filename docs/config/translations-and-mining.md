@@ -8,14 +8,13 @@ No existe configuración por perfil para cambiar la representación de objetos, 
 
 ## Representación de contenido
 
-El parche elige el transporte por compatibilidad real de registros, no por una lista visual configurable.
+El parche elige el transporte por compatibilidad real de registros, no por una lista visual configurable. Un cliente con versiones exactas pero fingerprints parciales y sin pack se mantiene en `VANILLA`; las comprobaciones por categoría aún pueden permitir passthrough nativo cuando la estructura concreta coincide.
 
 | Cliente | Ítems | Bloques | Entidades y partículas |
 |---|---|---|---|
 | `NATIVE`: versiones y seis fingerprints coinciden | Ítems y componentes nativos | Estados y block entities nativos | Entidad y partículas nativas |
 | `POLYMER_PACK`: pack confirmado como cargado en CONFIGURATION | Portadores vanilla con modelos FD | Estados vanilla con modelos baked FD | Proyectil vanilla con modelo FD y sprites FD |
-| `LOCAL_ASSETS`: versiones exactas, registros parciales, sin pack | Portadores vanilla con modelos locales FD | Estados vanilla y puentes visuales locales | Proyectil vanilla con recursos locales FD |
-| `VANILLA`: sin versión compatible ni pack cargado | Portadores vanilla sin modelo FD | Estados vanilla sin modelo FD | Proyectil y partículas vanilla |
+| `VANILLA`: sin perfil nativo completo ni pack cargado | Portadores vanilla sin modelo FD | Estados vanilla sin modelo FD | Proyectil y partículas vanilla |
 
 La compatibilidad se comprueba independientemente para bloques, block entities, ítems/componentes, entidades y partículas. Una incompatibilidad en una categoría no invalida automáticamente las demás. Las versiones de Farmer's Delight y del companion también deben coincidir para habilitar el passthrough nativo.
 

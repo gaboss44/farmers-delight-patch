@@ -43,7 +43,7 @@ public final class CanvasSignModel extends BlockModel {
     @Override
     public boolean startWatching(ServerGamePacketListenerImpl player) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player.getPlayer());
-        if (profile != VisualProfile.POLYMER_PACK && profile != VisualProfile.LOCAL_ASSETS) {
+        if (profile != VisualProfile.POLYMER_PACK) {
             return false;
         }
         return super.startWatching(player);

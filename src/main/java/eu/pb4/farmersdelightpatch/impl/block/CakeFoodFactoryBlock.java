@@ -150,7 +150,7 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
             // The cake state is the visible carrier for packless/vanilla users.
             // Only successfully loaded Polymer-pack clients get the FD model.
             VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player.getPlayer());
-            if (profile != VisualProfile.POLYMER_PACK && profile != VisualProfile.LOCAL_ASSETS) {
+            if (profile != VisualProfile.POLYMER_PACK) {
                 return false;
             }
             return super.startWatching(player);

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Virtual model fallback for FD states that could not obtain a baked Polymer
- * carrier, or for LOCAL_ASSETS clients that use the vanilla physical carrier.
+ * carrier for a client with the successfully loaded Polymer resource pack.
  *
  * <p>When a pack client already has a baked BlockState carrier, that state
  * renders the FD model directly and this display is suppressed. Vanilla clients
@@ -35,7 +35,7 @@ public final class PackFallbackBlockStateModel extends BlockStateModel {
     @Override
     public boolean startWatching(ServerGamePacketListenerImpl player) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player.getPlayer());
-        if (profile != VisualProfile.POLYMER_PACK && profile != VisualProfile.LOCAL_ASSETS) {
+        if (profile != VisualProfile.POLYMER_PACK) {
             return false;
         }
 

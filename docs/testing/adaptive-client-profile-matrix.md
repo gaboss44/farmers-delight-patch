@@ -22,7 +22,7 @@ Use a fresh test world or a copy. Do not use a production world for first packet
 | B | Vanilla 26.4.1 | Accepted/downloading, but not successfully loaded by the end of CONFIGURATION | `VANILLA` |
 | C | Vanilla 26.4.1 | Successfully loaded before CONFIGURATION finishes | `POLYMER_PACK` |
 | D | Exact Farmer's Delight + companion versions; all six fingerprints match | Declined / absent | `NATIVE` |
-| E | Exact Farmer's Delight + companion versions; one or more fingerprints differ | Declined / absent | `LOCAL_ASSETS` |
+| E | Exact Farmer's Delight + companion versions; one or more fingerprints differ | Declined / absent | `VANILLA` (category-specific passthrough only where fingerprints match) |
 | F | Companion report is partial/incompatible, but Polymer pack successfully loaded | Successfully loaded | `POLYMER_PACK` |
 
 A pack user must not enter `POLYMER_PACK` based only on `ACCEPTED` or `DOWNLOADED`. The server freezes the decision once, after all CONFIGURATION tasks complete.
@@ -45,7 +45,7 @@ Use a Farmer's Delight beetroot crate whose client representation is configured 
 - Join with a client that accepts the pack. It must not be resolved as `POLYMER_PACK` while download/reload is pending.
 - When `SUCCESSFULLY_LOADED` is confirmed before CONFIGURATION completes, the player enters PLAY already resolved as `POLYMER_PACK`; its first chunk packets must use the selected carrier/model representation.
 - Join with exact companion versions and all six matching fingerprints, with the pack declined. The player enters PLAY as `NATIVE`.
-- Join with exact companion versions but a deliberately mismatched registry fingerprint and the pack declined. The player enters PLAY as `LOCAL_ASSETS`; registry-dependent packets remain on their vanilla-safe carriers.
+- Join with exact companion versions but a deliberately mismatched registry fingerprint and the pack declined. The player enters PLAY as `VANILLA`; category-specific passthrough remains limited to packet types whose required fingerprints match.
 - After entering PLAY, trigger a later resource-pack discard/failure. Verify that it does not renegotiate the profile, send a second companion handshake, or request a profile-driven view refresh. The connection keeps its frozen session; a reconnect performs a new resolution.
 - Disconnect and reconnect. The new connection must receive a fresh CONFIGURATION resolution and must not inherit the prior connection's session.
 
@@ -138,8 +138,8 @@ and chocolate pie), verify:
 - Client-side crack stages and destruction are predicted directly on the
   reserved bed state with the vanilla bed's destroy speed; pack break particles
   use the Straw Bed particle texture.
-- A LOCAL_ASSETS companion without the server pack uses its local model bridge
-  over a normal red-bed carrier.
+- A partial-registry companion without the server pack remains on the vanilla-safe
+  fallback and receives no Polymer-generated model bridges.
 - No global red-bed blockstate variant is replaced and no custom mining-stage
   or particle synchronization is sent.
 
@@ -169,7 +169,7 @@ For packless clients:
 - Tooltips contain readable names and container text.
 - Closing the UI returns/cleans up the original Farmer's Delight menu correctly.
 
-For `POLYMER_PACK` clients, the existing custom SGUI layout should remain unchanged. `LOCAL_ASSETS` clients keep vanilla-safe container content and use locally installed models where available.
+For `POLYMER_PACK` clients, the existing custom SGUI layout should remain unchanged. clients without a successfully loaded pack keep vanilla-safe container content without Farmer's Delight model references.
 
 ## Native block and block-entity compatibility
 

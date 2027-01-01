@@ -12,10 +12,9 @@ The gameplay implementation remains server-authoritative. A connection receives 
 | --- | --- | --- |
 | `NATIVE` | Exact Farmer's Delight and companion versions, and all six registry fingerprints match (blocks, block entities, items, data components, entities, particles) | Original Farmer's Delight types and native client renderers |
 | `POLYMER_PACK` | Polymer confirms that its main resource pack loaded successfully; takes precedence over a partial companion report | Vanilla-safe carriers with server-pack Farmer's Delight models and particle sprites |
-| `LOCAL_ASSETS` | Exact Farmer's Delight and companion versions, no successfully loaded server pack, but one or more registry fingerprints do not match | Vanilla-safe carriers with the companion's locally installed Farmer's Delight item/block/particle assets and visual bridges |
 | `VANILLA` | No exact companion version match and no successfully loaded server pack | Vanilla-safe carriers without Farmer's Delight model references |
 
-The resolver checks the complete native profile first, then the successfully loaded Polymer pack, then the exact-version local-assets profile, and finally VANILLA. A client with a partial registry match never receives the full NATIVE profile. Packet adapters can still use category-specific passthrough only when the registries required by that particular packet match.
+The resolver checks the complete native profile first, then the successfully loaded Polymer pack, and finally VANILLA. An exact-version companion with partial registry mismatches and no successfully loaded pack remains VANILLA; category-specific passthrough is still allowed only when the exact registries needed by that packet match. A client with a partial registry match never receives the full NATIVE profile. Packet adapters can still use category-specific passthrough only when the registries required by that particular packet match.
 
 ## Compatibility principles
 
@@ -71,7 +70,7 @@ model:
   blockstate file is never rewritten, and ordinary red beds retain their
   vanilla model/particle textures.
 
-For feast/pie blocks, the display is visual only and is shown only to POLYMER_PACK and LOCAL_ASSETS clients: the client calculates
+For feast/pie blocks, the display is visual only and is shown only to POLYMER_PACK clients: the client calculates
 crack stages and destruction from the real vanilla cake state and the current
 player/tool state. Vanilla's crack overlay is still associated with that cake
 carrier; this implementation does not synthesize a second crack overlay for

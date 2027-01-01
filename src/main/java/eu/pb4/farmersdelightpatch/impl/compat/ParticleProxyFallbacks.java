@@ -13,7 +13,7 @@ import net.minecraft.world.item.Items;
 
 /**
  * Native particles remain untouched. Legacy clients receive an explicit vanilla
- * effect, or an FD item-model particle when the Polymer pack or local FD assets are available.
+ * effect, or an FD item-model particle when the Polymer pack is available.
  */
 public final class ParticleProxyFallbacks {
     private ParticleProxyFallbacks() {
@@ -26,8 +26,7 @@ public final class ParticleProxyFallbacks {
 
         ClientVisualProfileProvider.VisualProfile profile =
                 ClientVisualProfileProvider.getVisualProfile(context);
-        if (profile != ClientVisualProfileProvider.VisualProfile.POLYMER_PACK
-                && profile != ClientVisualProfileProvider.VisualProfile.LOCAL_ASSETS) {
+        if (profile != ClientVisualProfileProvider.VisualProfile.POLYMER_PACK) {
             return vanillaFallback(particlePath);
         }
 

@@ -332,9 +332,6 @@ public final class ClientVisualProfileProvider {
         if (packLoaded) {
             return VisualProfile.POLYMER_PACK;
         }
-        if (report != null && report.versionsMatchServer()) {
-            return VisualProfile.LOCAL_ASSETS;
-        }
         return VisualProfile.VANILLA;
     }
 
@@ -565,7 +562,6 @@ public final class ClientVisualProfileProvider {
     public enum VisualProfile {
         VANILLA,
         POLYMER_PACK,
-        LOCAL_ASSETS,
         NATIVE
     }
 }

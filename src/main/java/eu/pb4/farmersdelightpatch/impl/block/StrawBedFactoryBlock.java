@@ -92,7 +92,7 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
         // This callback can run from LevelChunk's constructor before the
         // chunk is registered in the ServerLevel. Use the block state supplied
         // by the chunk scan instead of looking the same position up in the world.
-        return new LocalAssetsStrawBedModel(initialBlockState, pos);
+        return new FallbackStrawBedModel(initialBlockState, pos);
     }
 
     private static final class LocalAssetsStrawBedModel extends BlockStateModel {
@@ -102,18 +102,12 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
 
         @Override
         public boolean startWatching(ServerGamePacketListenerImpl player) {
-            // Pack clients already receive the direct Polymer blockstate model.
-            // This display is only for an exact-version companion whose registry
-            // layout mismatches and therefore needs the local model bridge.
+            // Use the visual display only if the pack profile could not obtain
+            // a baked bed state for this block.
             VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player.getPlayer());
-            if (profile == VisualProfile.LOCAL_ASSETS) {
-                return super.startWatching(player);
-            }
-            if (profile == VisualProfile.POLYMER_PACK
-                    && ClientBlockModelCarrierRegistry.get(blockState()) == null) {
-                return super.startWatching(player);
-            }
-            return false;
+            return profile == VisualProfile.POLYMER_PACK
+                    && ClientBlockModelCarrierRegistry.get(blockState()) == null
+                    && super.startWatching(player);
         }
 
         @Override

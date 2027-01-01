@@ -39,9 +39,6 @@ public final class ProfiledBlockStateModelElement extends ItemDisplayElement {
 
     private boolean shouldShow(ServerPlayer player) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player);
-        if (profile == VisualProfile.LOCAL_ASSETS) {
-            return true;
-        }
         return profile == VisualProfile.POLYMER_PACK
                 && !ClientBlockModelCarrierRegistry.hasCompleteBakedMapping(sourceBlock);
     }

@@ -2,7 +2,6 @@ package eu.pb4.farmersdelightpatch.impl.item;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.farmersdelightpatch.impl.block.ClientBlockModelCarrierRegistry;
-import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.item.PolymerItem;
@@ -37,9 +36,7 @@ public record PolySkilletItem() implements PolymerItem {
     }
 
     private boolean usesVisualAssets(PacketContext context) {
-        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
-        return (profile == VisualProfile.POLYMER_PACK || profile == VisualProfile.LOCAL_ASSETS)
-                && !ClientVisualProfileProvider.hasNativeItemCompatibility(ModItems.SKILLET.get(), context);
+        return usesPolymerPack(context);
     }
 
     @Override
