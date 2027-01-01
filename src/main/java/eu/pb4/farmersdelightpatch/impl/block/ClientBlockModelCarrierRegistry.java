@@ -37,6 +37,8 @@ import java.util.concurrent.CountDownLatch;
  * virtual entity is required for the static block model.
  */
 public final class ClientBlockModelCarrierRegistry {
+    private static final float MAX_ACCEPTED_HARDNESS_INCREASE = 0.5f;
+
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
@@ -218,8 +220,20 @@ public final class ClientBlockModelCarrierRegistry {
         var world = PolymerCommonUtils.getFakeWorld();
         var pos = net.minecraft.core.BlockPos.ZERO;
 
-        return Float.compare(sourceState.getDestroySpeed(world, pos),
-                        carrierState.getDestroySpeed(world, pos)) != 0
+        float sourceHardness = sourceState.getDestroySpeed(world, pos);
+        float carrierHardness = carrierState.getDestroySpeed(world, pos);
+
+        // A carrier up to 0.5 hardness units harder is an acceptable vanilla
+        // approximation. A softer carrier would break too early; a much harder
+        // carrier would make it noticeably slower. Either difference uses the
+        // authoritative server stage, as do mismatched tool requirements/tags.
+        boolean unbreakableMismatch = (sourceHardness < 0) != (carrierHardness < 0);
+        boolean fasterThanSource = sourceHardness >= 0 && carrierHardness >= 0
+                && carrierHardness < sourceHardness;
+        boolean muchSlowerThanSource = sourceHardness >= 0 && carrierHardness >= 0
+                && carrierHardness > sourceHardness + MAX_ACCEPTED_HARDNESS_INCREASE;
+
+        return unbreakableMismatch || fasterThanSource || muchSlowerThanSource
                 || sourceState.requiresCorrectToolForDrops() != carrierState.requiresCorrectToolForDrops()
                 || !sameMiningTags(sourceState, carrierState);
     }
@@ -321,12 +335,17 @@ public final class ClientBlockModelCarrierRegistry {
             }
         }
 
-        // Never reinsert the preferred pool after validation. That would bypass
-        // the no-occlusion/shape checks when another mod or Polymer makes it
-        // incompatible. An empty result safely falls back to the adapter analogue.
+        // Prefer equal hardness or a slightly harder carrier (up to +0.5).
+        // A softer carrier is the last resort because it would visually break
+        // sooner; a much harder carrier is also ranked behind a close match.
+        // Any carrier outside the accepted interval is handled by the server's
+        // cached authoritative mining stage.
         candidates.sort(Comparator
-                .comparingInt((BlockModelType type) ->
-                        hardnessIsSofter(sourceState, representativeState(type), world, pos) ? 1 : 0)
+                .comparingInt((BlockModelType type) -> {
+                    BlockState representative = representativeState(type);
+                    if (hardnessIsSofter(sourceState, representative, world, pos)) return 2;
+                    return hardnessIsMuchHarder(sourceState, representative, world, pos) ? 1 : 0;
+                })
                 .thenComparingDouble(type ->
                         hardnessDifference(sourceState, representativeState(type), world, pos))
                 .thenComparingInt(type -> type == preferred ? 0 : 1));
@@ -337,6 +356,12 @@ public final class ClientBlockModelCarrierRegistry {
                                               net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos) {
         return representative != null
                 && representative.getDestroySpeed(world, pos) < source.getDestroySpeed(world, pos);
+    }
+
+    private static boolean hardnessIsMuchHarder(BlockState source, @Nullable BlockState representative,
+                                                   net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos) {
+        return representative != null
+                && representative.getDestroySpeed(world, pos) > source.getDestroySpeed(world, pos) + MAX_ACCEPTED_HARDNESS_INCREASE;
     }
 
     private static double hardnessDifference(BlockState source, @Nullable BlockState representative,
