@@ -100,7 +100,8 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     @Override
     public Identifier getPolymerItemModel(ItemStack stack, PacketContext context,
                                           HolderLookup.Provider lookup) {
-        if (!ClientVisualProfileProvider.usesPolymerPack(context)
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        if ((profile != VisualProfile.POLYMER_PACK && profile != VisualProfile.LOCAL_ASSETS)
                 || ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
             return null;
         }

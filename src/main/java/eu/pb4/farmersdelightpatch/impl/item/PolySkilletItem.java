@@ -35,6 +35,12 @@ public record PolySkilletItem() implements PolymerItem {
                 && !ClientVisualProfileProvider.hasNativeItemCompatibility(context);
     }
 
+    private boolean usesVisualAssets(PacketContext context) {
+        VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
+        return (profile == VisualProfile.POLYMER_PACK || profile == VisualProfile.LOCAL_ASSETS)
+                && !ClientVisualProfileProvider.hasNativeItemCompatibility(context);
+    }
+
     @Override
     public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack, PacketContext context,
                                            HolderLookup.Provider lookup) {
@@ -49,7 +55,7 @@ public record PolySkilletItem() implements PolymerItem {
         int max = stack.getUseDuration(player);
         out.set(DataComponents.MAX_DAMAGE, max);
         out.set(DataComponents.DAMAGE, Math.max(0, max - player.getTicksUsingItem()));
-        if (usesPolymerPack(context)) {
+        if (usesVisualAssets(context)) {
             out.set(DataComponents.CUSTOM_MODEL_DATA,
                     new CustomModelData(List.of(), BooleanList.of(true), List.of(), List.of()));
         }
@@ -78,7 +84,7 @@ public record PolySkilletItem() implements PolymerItem {
     @Override
     public Identifier getPolymerItemModel(ItemStack stack, PacketContext context,
                                           HolderLookup.Provider lookup) {
-        return usesPolymerPack(context) ? ID : null;
+        return usesVisualAssets(context) ? ID : null;
     }
 
     @Override
