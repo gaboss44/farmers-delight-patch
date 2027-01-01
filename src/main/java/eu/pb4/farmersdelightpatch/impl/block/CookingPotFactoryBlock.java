@@ -50,16 +50,23 @@ public final class CookingPotFactoryBlock implements PolymerSafeBreakParticles, 
         return fallback;
     }
 
-    private boolean usesModelCarrier(BlockState state, ServerPlayer player) {
-        return ClientVisualProfileProvider.getVisualProfile(player) == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK
-                && ClientBlockModelCarrierRegistry.get(state) != null;
+    private boolean shouldSendTexturedHead(BlockState state, ServerPlayer player) {
+        ClientVisualProfileProvider.VisualProfile profile =
+                ClientVisualProfileProvider.getVisualProfile(player);
+        if (profile == ClientVisualProfileProvider.VisualProfile.LOCAL_ASSETS) {
+            // The physical fallback is PLAYER_HEAD for this profile; attach the
+            // texture even though no server resource pack was accepted.
+            return true;
+        }
+
+        BlockState carrier = ClientBlockModelCarrierRegistry.get(state);
+        return profile == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK
+                && carrier != null && carrier.is(Blocks.PLAYER_HEAD);
     }
 
     @Override
     public void onPolymerBlockSend(BlockState blockState, BlockPos.MutableBlockPos pos, ServerPlayer player) {
-        BlockState carrier = ClientBlockModelCarrierRegistry.get(blockState);
-        if (usesModelCarrier(blockState, player) && carrier != null
-                && carrier.is(Blocks.PLAYER_HEAD)) {
+        if (shouldSendTexturedHead(blockState, player)) {
             PolymerTexturedHeadBlock.super.onPolymerBlockSend(blockState, pos, player);
         }
     }
