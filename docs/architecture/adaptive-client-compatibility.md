@@ -2,47 +2,49 @@
 
 ## Goal
 
-Allow a Fabric server running Farmer's Delight: Refabricated and this Polymer patch to serve players with different client capabilities in the same world:
+Serve vanilla, resource-pack, and Fabric clients in one Farmer's Delight: Refabricated world without sending registry IDs, components, models, or entity types that a client cannot decode.
 
-1. **Native-assets client** — has the exact Farmer's Delight and client-companion versions and reports them through the optional handshake. It renders item and block models from its locally installed Farmer's Delight assets, using vanilla-safe Polymer packet representations.
-2. **Polymer-pack client** — has no compatible companion report but successfully loads the server resource pack.
-3. **Vanilla fallback client** — has neither a compatible companion report nor a successfully loaded server pack; it receives the configured vanilla representations.
+The gameplay implementation remains server-authoritative. A connection receives one immutable visual profile before entering PLAY; that profile only controls the representation sent to that player.
 
-The gameplay implementation remains server-authoritative. Client profiles select only the representation sent to each player.
+## Supported profiles
+
+| Profile | Evidence at the end of CONFIGURATION | Representation |
+| --- | --- | --- |
+| `NATIVE` | Exact Farmer's Delight and companion versions, and all six registry fingerprints match (blocks, block entities, items, data components, entities, particles) | Original Farmer's Delight types and native client renderers |
+| `POLYMER_PACK` | Polymer confirms that its main resource pack loaded successfully; takes precedence over a partial companion report | Vanilla-safe carriers with server-pack Farmer's Delight models and particle sprites |
+| `LOCAL_ASSETS` | Exact Farmer's Delight and companion versions, no successfully loaded server pack, but one or more registry fingerprints do not match | Vanilla-safe carriers with the companion's locally installed Farmer's Delight item/block/particle assets and visual bridges |
+| `VANILLA` | No exact companion version match and no successfully loaded server pack | Vanilla-safe carriers without Farmer's Delight model references |
+
+The resolver checks the complete native profile first, then the successfully loaded Polymer pack, then the exact-version local-assets profile, and finally VANILLA. A client with a partial registry match never receives the full NATIVE profile. Packet adapters can still use category-specific passthrough only when the registries required by that particular packet match.
 
 ## Compatibility principles
 
-- Unknown capability state must fail closed to the vanilla-safe representation.
-- Never infer that a client has Farmer's Delight merely because it connects successfully.
-- Do not treat resource-pack acceptance or download as proof that assets were applied. Prefer the strongest available loaded/success status, and handle later pack removal/failure.
-- Do not send modded registry entries, components, translation keys, or model references to clients that cannot decode/render them.
-- Preserve item identity and server-side behavior; visual fallback must not silently turn a functional Farmer's Delight item into a different gameplay item.
-- Keep the existing default Polymer behavior intact until a profile has been positively established.
-- The optional companion client component should be small and report only the capabilities this patch needs, not a full mod list.
+- Unknown capability state fails closed to the vanilla-safe representation.
+- The optional client companion is Polymer-free and reports only the protocol version, exact mod versions, and six registry-layout fingerprints.
+- Resource-pack acceptance or download is not treated as successful application. The resolver uses Polymer's loaded/success state after its configuration tasks complete.
+- Item identity, food/consume components, use remainders, block placement, and server-side behavior remain authoritative.
+- Vanilla clients never receive Farmer's Delight registry IDs or custom item-model components.
+- A proxy stack receives an FD identity marker in `minecraft:custom_data`, preventing client-side merging with genuine vanilla stacks that happen to use the same carrier.
+- Static baked blocks use Polymer's shared reserved vanilla-state model carriers when every modeled state in a block has coverage. Partial allocation falls back for the whole block instead of mixing baked states with virtual displays.
 
-## Proposed profile model
+## Protocol and profile lifecycle
 
-A per-player profile is resolved from explicit capability information and resource-pack state:
+1. The client companion registers two configuration payloads and computes its capability report once after client initialization. It does not depend on Polymer.
+2. During CONFIGURATION, the server schedules an optional capability task only when the client supports both payload directions. A vanilla client does not wait for a companion response.
+3. Polymer AutoHost and the other configuration tasks complete. The server reads the final Polymer main-pack status in `ServerConfigurationPacketListenerImpl.handleConfigurationFinished`, resolves the profile, and stores the immutable result in Polymer's connection metadata.
+4. When the connection transitions to PLAY, the resolved session is copied to the play listener. Item/block/entity/particle adapters read that session; they do not query capability payloads or resolve the profile again.
+5. A pack status change after PLAY does not renegotiate or change the connection's profile. A reconnect creates a new connection and performs a new CONFIGURATION resolution.
 
-| Profile | Evidence | Representation |
-| --- | --- | --- |
-| NATIVE | Versioned companion payload reports exact Farmer's Delight and companion versions | Local Farmer's Delight item models and generated block-model bridges; vanilla carrier items and vanilla-safe block states; visual config ignored |
-| POLYMER_PACK | No compatible companion report; Polymer pack status confirms successful load | Existing Polymer overlays and generated server-pack assets, including `polymer_pack` config |
-| VANILLA | No compatible companion report and no confirmed usable pack | Configured vanilla-safe replacements |
+There is no resource-pack-response mixin that recalculates the profile during PLAY, no post-PLAY companion handshake, and no view refresh triggered by profile changes. This is intentional: the visual profile is a login-time connection property.
 
-The active resolver prioritizes an exact companion version match, then a successfully loaded Polymer pack, then the configured vanilla profile. An incompatible or absent companion does not block the pack profile. A declined/failed pack falls back to vanilla unless the exact companion report has already selected NATIVE.
+## Current code boundaries
 
-The exact meaning and lifecycle of Polymer's resource-pack status must be verified against the pinned Polymer version before implementation. In particular, ACCEPTED or DOWNLOADED is not equivalent to a successfully applied pack.
-
-## Proposed code boundaries
-
-- ClientVisualProfile: immutable profile/capability value for one player.
-- ClientVisualProfileProvider: owns per-player state, updates, timeouts, and cleanup on disconnect.
-- ClientCapabilityPayload: versioned optional companion handshake payload.
-- VisualResolver: central decision point for item, block, entity, and UI representations.
-- Focused fallback providers: item names/models/components, block states and virtual elements, entity types/data, sounds/particles, and UI.
-
-Avoid scattering profile checks through every registration mixin. Keep registration declarations descriptive and route packet-time decisions through a small set of audited adapters wherever the APIs allow it.
+- `ClientCompatInitializer`: registers the Polymer-free companion protocol and sends its cached report during CONFIGURATION.
+- `ClientVisualProfileProvider`: owns the configuration task, connection metadata, immutable profile resolution, and category-specific compatibility predicates.
+- `ServerConfigurationProfileMixin`: freezes the profile after configuration tasks have completed and before the connection enters PLAY.
+- `PolyBaseItem` / `PolySkilletItem`: translate item stacks to matching vanilla carriers, preserve FOOD/CONSUMABLE/USE_REMAINDER, and add identity markers.
+- `VanillaProxyFallbacks`, `VanillaSoundFallbacks`, and `ParticleProxyFallbacks`: explicit carrier tables; unknown FD registry entries fail validation rather than silently receiving unrelated defaults.
+- Block adapters and `ClientBlockModelCarrierRegistry`: select baked vanilla blockstate carriers, state-safe property projection, or profile-gated model displays for content that cannot be represented by a baked state alone.
 
 ## Cake-food and Straw Bed visual overlays
 
@@ -51,7 +53,7 @@ model:
 
 - Farmer's Delight feast and pie blocks are represented by the corresponding
   `minecraft:cake` bite state. Their destroy strength is 0.5F, matching the
-  source blocks. A pack-only per-block `BlockStateModel` display renders the
+  source blocks. A profile-gated per-block `BlockStateModel` display renders the
   original Farmer's Delight blockstate model and its serving/facing variants.
   The server does not create a fake BlockEntity, custom crack-stage entity, or
   manual particle stream. The regular vanilla destruction event is retained;
@@ -69,7 +71,7 @@ model:
   blockstate file is never rewritten, and ordinary red beds retain their
   vanilla model/particle textures.
 
-For feast/pie blocks, the display is visual only: the client calculates
+For feast/pie blocks, the display is visual only and is shown only to POLYMER_PACK and LOCAL_ASSETS clients: the client calculates
 crack stages and destruction from the real vanilla cake state and the current
 player/tool state. Vanilla's crack overlay is still associated with that cake
 carrier; this implementation does not synthesize a second crack overlay for
@@ -84,7 +86,7 @@ See [baked-block-carriers.md](baked-block-carriers.md) for the adapter-family au
 
 The registry chooses carriers only within shape-compatible families. It never assigns a partial model to a full opaque carrier, because that would make neighboring faces disappear through normal block face culling. Destroy hardness, correct-tool requirements and four vanilla mining tags are compared once at startup and cached. Pack clients use normal predicted crack stages for matching carriers; only mismatches use FactoryTools' server-authoritative stage.
 
-For eligible simple block items, the client-facing vanilla BlockItem receives vanilla's DataComponents.BLOCK_STATE (BlockItemStateProperties) so its ordinary placement prediction selects the same reserved baked model. States with placement-context properties (orientation, neighbor connections, waterlogging, bed occupancy and similar values) are intentionally excluded; their existing vanilla analogue keeps control of placement and the authoritative server block update supplies the correct model afterward.
+For eligible simple block items with a complete baked carrier mapping, the client-facing vanilla BlockItem receives vanilla's DataComponents.BLOCK_STATE (BlockItemStateProperties) so its ordinary placement prediction selects the same reserved baked model. States with placement-context properties (orientation, neighbor connections, waterlogging, bed occupancy and similar values) are intentionally excluded; their existing vanilla analogue keeps control of placement and the authoritative server block update supplies the correct model afterward.
 
 The cooking pot remains a special textured-head carrier, Straw Bed uses the bed pool, and feast/pie blocks retain the physical vanilla cake state plus per-block visual display to preserve cake outline, collision and destroy speed. No global vanilla cake, bed or other blockstate files are rewritten.
 
@@ -94,48 +96,11 @@ The server patch marks every Farmer's Delight entry in a static built-in registr
 
 This closes gaps left by visual overlays: entries such as menu types, recipe serializers/types, triggers, loot serializers, placement modifiers, and other static registry entries are also excluded from Fabric's registry-sync map. Polymer RSM moves marked entries behind ordinary entries before registry freeze, while Fabric's client remapper assigns local-only entries to the tail when they are absent from the server map. A vanilla client therefore receives no unknown `farmersdelight:*` entries during initial registry synchronization.
 
-The native-assets profile still requires matching Farmer's Delight and companion versions plus the registry-layout fingerprint checks before raw modded packets can be considered safe. This registry-sync filter does not make dynamic data registries or arbitrary modded payloads safe for vanilla clients.
+The NATIVE profile still requires matching Farmer's Delight and companion versions plus all six registry-layout fingerprint checks before raw modded packets can be considered safe. This registry-sync filter does not make dynamic data registries or arbitrary modded payloads safe for vanilla clients.
 
-## Implementation milestones
+## Validation status
 
-### 0. Baseline and API audit
-- Build the untouched upstream fork against its pinned Minecraft 26.4.1 / Java 25 toolchain.
-- Trace Polymer object registration, registry synchronization, item packet conversion, block updates, virtual entity visibility, and resource-pack status callbacks.
-- Record which callbacks have player/packet context and which are global.
-- Establish a reproducible three-client test setup.
-
-### 1. Capability protocol and profile lifecycle
-- Add a versioned optional client capability payload.
-- Validate the exact negotiated protocol version and reported mod versions.
-- Track the reported versions per player and select the native-assets profile when the exact versions match.
-- Track pending/confirmed/unsupported states per player.
-- Reset to safe fallback on timeout, disconnect, malformed payload, or pack failure.
-- Add diagnostics that explain why a profile was selected without exposing sensitive client data.
-
-### 2. Item fallbacks
-- Audit every Farmer's Delight item representation and component sent to vanilla clients.
-- Ensure fallback items use vanilla-known item IDs, components, models, and literal/translatable names that vanilla clients can resolve.
-- Preserve server-side item identity and behavior through server-side stack handling.
-- Test inventory, held item, dropped item, equipment, recipes, and containers.
-
-### 3. Block and virtual representation
-- Audit all block overlays and block-entity data.
-- Replace invisible or misleading fallback states (for example, barrier-based visuals) where a reasonable vanilla state exists.
-- Ensure virtual display elements are shown to Polymer-pack and native-assets profiles; native-assets block-model bridges ship in the client companion.
-- Verify placement, breaking, interaction, collision, block updates, chunk reload, and player movement.
-
-### 4. Entities, effects, and interfaces
-- Audit entity type substitutions, metadata, equipment, sounds, and particles.
-- Provide a functional vanilla inventory/interface path for cooking interactions when custom visuals are unavailable.
-- Ensure optional Polydex integration does not leak unavailable client assets or translations.
-
-### 5. Integration and regression tests
-Run all profiles simultaneously against the same server and world:
-- Vanilla 26.4.1 client, no mods, no server pack.
-- Vanilla 26.4.1 client, no mods, Polymer pack enabled and successfully loaded.
-- Fabric 26.4.1 client with compatible Farmer's Delight and the optional companion component.
-
-For every relevant item/block/entity/UI, verify both visual correctness and gameplay behavior. Include pack decline, delayed response, pack removal, reconnect, and client without the companion component.
+CI has verified that the server and client artifacts compile with the pinned Java 25 toolchain. That verifies source/API integration only. The mixed-client rendering and gameplay matrix in `docs/testing/adaptive-client-profile-matrix.md` remains a manual integration requirement; successful compilation must not be reported as proof of in-game rendering, mining, or interaction behavior.
 
 ## Non-goals for the first iteration
 

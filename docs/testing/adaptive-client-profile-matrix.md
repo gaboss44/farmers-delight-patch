@@ -8,7 +8,7 @@ Use a dedicated Fabric 26.4.1 server with:
 
 - Fabric Loader 0.20.1
 - Fabric API 0.170.0+26.4.1
-- Farmer's Delight: Refabricated 26.4-3.6.32
+- Farmer's Delight: Refabricated 26.4-3.6.33
 - Polymer modules 0.19.1+26.4.1
 - This patch, built from `feat/adaptive-client-profiles`
 
@@ -19,11 +19,13 @@ Use a fresh test world or a copy. Do not use a production world for first packet
 | Client | Mods | Server pack | Expected profile |
 | --- | --- | --- | --- |
 | A | Vanilla 26.4.1 | Declined / absent | `VANILLA` |
-| B | Vanilla 26.4.1 | Accepted, downloading, or not yet successfully loaded | `VANILLA` |
-| C | Vanilla 26.4.1 | Successfully loaded | `POLYMER_PACK` |
-| D | Fabric + same Farmer's Delight and patch versions | Optional pack | `NATIVE` for compatible block/item categories; native BE rendering additionally requires matching BE-type, item and data-component fingerprints |
+| B | Vanilla 26.4.1 | Accepted/downloading, but not successfully loaded by the end of CONFIGURATION | `VANILLA` |
+| C | Vanilla 26.4.1 | Successfully loaded before CONFIGURATION finishes | `POLYMER_PACK` |
+| D | Exact Farmer's Delight + companion versions; all six fingerprints match | Declined / absent | `NATIVE` |
+| E | Exact Farmer's Delight + companion versions; one or more fingerprints differ | Declined / absent | `LOCAL_ASSETS` |
+| F | Companion report is partial/incompatible, but Polymer pack successfully loaded | Successfully loaded | `POLYMER_PACK` |
 
-A pack user must not enter `POLYMER_PACK` based only on `ACCEPTED` or `DOWNLOADED`.
+A pack user must not enter `POLYMER_PACK` based only on `ACCEPTED` or `DOWNLOADED`. The server freezes the decision once, after all CONFIGURATION tasks complete.
 
 ## Required checks
 
@@ -37,13 +39,15 @@ Use a Farmer's Delight beetroot crate whose client representation is configured 
 - Repeat with a carrier whose destroy hardness or vanilla mining tags differ from the source state. The startup comparison must select the server-authoritative crack-stage path for that state.
 - Change the held tool, haste/mining-fatigue status, underwater state and whether the player is airborne. The cached comparison must not run per-player or per-tick; player-specific modifiers remain part of Minecraft's ordinary mining formula.
 
-### 1. Profile transitions
+### 1. Profile resolution and freeze
 
-- Join with a client that declines the pack. The profile stays `VANILLA`.
-- Join with a client that accepts the pack. The profile remains `VANILLA` while download/reload is pending.
-- When `SUCCESSFULLY_LOADED` is confirmed during CONFIGURATION, the player enters PLAY already resolved as `POLYMER_PACK`; the initial chunk view must not be reloaded.
-- After entering PLAY, trigger an exceptional resource-pack reload failure or discard. The profile returns to `VANILLA`; only this real post-PLAY profile transition may request one view refresh.
-- Disconnect while either profile is active, then reconnect. Old state must not leak to the new connection.
+- Join with a client that declines the pack and has no exact-version companion report. Its first PLAY packets must already use `VANILLA`.
+- Join with a client that accepts the pack. It must not be resolved as `POLYMER_PACK` while download/reload is pending.
+- When `SUCCESSFULLY_LOADED` is confirmed before CONFIGURATION completes, the player enters PLAY already resolved as `POLYMER_PACK`; its first chunk packets must use the selected carrier/model representation.
+- Join with exact companion versions and all six matching fingerprints, with the pack declined. The player enters PLAY as `NATIVE`.
+- Join with exact companion versions but a deliberately mismatched registry fingerprint and the pack declined. The player enters PLAY as `LOCAL_ASSETS`; registry-dependent packets remain on their vanilla-safe carriers.
+- After entering PLAY, trigger a later resource-pack discard/failure. Verify that it does not renegotiate the profile, send a second companion handshake, or request a profile-driven view refresh. The connection keeps its frozen session; a reconnect performs a new resolution.
+- Disconnect and reconnect. The new connection must receive a fresh CONFIGURATION resolution and must not inherit the prior connection's session.
 
 ### 2. Mixed clients in one world
 
@@ -69,7 +73,7 @@ For clients that successfully load the Polymer pack, verify that:
 - Eligible simple block items use the reserved vanilla carrier BlockItem plus vanilla minecraft:block_state properties so their baked model can be predicted. Directional, connected, waterlogged, bed, cooking-pot and feast/pie items retain their existing safe analogues because their placement depends on world context.
 - The item names resolve to Farmer's Delight translations supplied by the loaded pack.
 - For eligible static carriers, inspect the outgoing minecraft:block_state component and verify the client predicts the baked model before the authoritative block update.
-- Tomato crop and stove blocks use the generated Polymer models after the profile changes to `POLYMER_PACK`.
+- Tomato crop and stove blocks use the generated Polymer models from the first chunk packets of a `POLYMER_PACK` connection.
 
 For packless clients, verify that:
 - Every displayed item uses a vanilla item ID.
@@ -153,7 +157,7 @@ For every available CanvasSign background color, test standing, wall, hanging an
 
 ### 5. Sounds
 
-Test stove, skillet, cutting board, cooking pot, cabinet, fence gate, food, and rotten tomato sounds. Packless clients should receive the mapped vanilla sound events; pack clients should retain Farmer's Delight sound events.
+Test stove, skillet, cutting board, cooking pot, cabinet, fence gate, food, and rotten tomato sounds. Verify the selected adapter's vanilla-safe sound event for non-native viewers and the original event for compatible native clients; do not infer sound-registry compatibility from the item/block fingerprint.
 
 ### 6. Cooking pot interface
 
@@ -169,7 +173,7 @@ For pack clients, the existing custom SGUI layout should remain unchanged.
 
 ## Native block and block-entity compatibility
 
-The companion reports exact mod versions and four independent registry fingerprints. Ordinary native block-state passthrough requires a matching Farmer's Delight block registry. Native block-entity passthrough additionally requires matching Farmer's Delight block-entity type IDs and matching item/data-component IDs, because the client renderer reads inventory items from the block-entity update payload. The server returns the original BE type only to a client that passes this stronger check; Polymer continues to suppress the payload for every other viewer.
+The companion reports exact mod versions and six independent registry fingerprints: blocks, block entities, items, data components, entities and particles. Ordinary native block-state passthrough requires a matching Farmer's Delight block registry. Native block-entity passthrough additionally requires matching Farmer's Delight block-entity type IDs and matching item/data-component IDs, because the client renderer reads inventory items from the block-entity update payload. The server returns the original BE type only to a client that passes this stronger check; Polymer continues to suppress the payload for every other viewer.
 
 With the exact-version companion client, test stove, cutting board and skillet:
 - WTHIT must identify the real Farmer's Delight block, not a campfire or trapdoor proxy.
