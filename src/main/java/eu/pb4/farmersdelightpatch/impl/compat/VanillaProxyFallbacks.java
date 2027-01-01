@@ -185,8 +185,10 @@ public final class VanillaProxyFallbacks {
         if (path.equals("tatami")) return Blocks.WOOL.white();
 
         if (path.equals("organic_compost")) return Blocks.COMPOSTER;
-        if (path.equals("rich_soil_farmland")) return Blocks.FARMLAND;
-        if (path.equals("rich_soil")) return Blocks.DIRT;
+        // Vanilla farmland has no BlockItem. Use dirt for both the placed
+        // carrier and inventory representation so the item/block identity rule
+        // remains valid; the server still owns the real FD farmland state.
+        if (path.equals("rich_soil_farmland") || path.equals("rich_soil")) return Blocks.DIRT;
 
         if (path.equals("rice_bale") || path.equals("straw_bale")) return Blocks.HAY_BLOCK;
         if (path.equals("rice_bag")) return Blocks.WOOL.white();
