@@ -1,4 +1,4 @@
-package eu.pb4.farmersdelightpatch.impl.compat;
+package eu.pb4.farmersdelightpatch.client.compat;
 
 import java.util.Map;
 

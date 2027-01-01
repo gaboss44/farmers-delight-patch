@@ -1,6 +1,6 @@
 package eu.pb4.farmersdelightpatch.mixin;
 
-import eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationStore;
+import eu.pb4.farmersdelightpatch.client.compat.ClientTranslationStore;
 import net.minecraft.client.resources.language.ClientLanguage;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
