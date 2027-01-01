@@ -107,6 +107,12 @@ public final class ClientVisualProfileProvider {
      */
     public static void resolveDuringConfiguration(ServerConfigurationPacketListenerImpl listener,
                                                    net.minecraft.server.MinecraftServer server) {
+        // Freeze this connection's choice on the first completed configuration phase.
+        // Later configuration cycles reuse the original result; PLAY never renegotiates.
+        if (PolymerServerNetworking.getMetadata(listener, PROFILE_METADATA, CompoundTag.TYPE) != null) {
+            return;
+        }
+
         ClientCapabilityReport report = readCapabilityReport(listener);
         boolean packLoaded = PolymerResourcePackUtils.hasMainPack(listener);
         VisualProfile selected = resolveProfile(report, packLoaded);

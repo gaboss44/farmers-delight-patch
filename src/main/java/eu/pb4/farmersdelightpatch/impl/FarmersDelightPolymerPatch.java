@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientTranslationsPayload;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfigCommand;
@@ -39,6 +40,10 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
         });
 
         ClientVisualProfileProvider.register();
+
+        // Refuse to start with unreviewed, generic fallback mappings.
+        ServerLifecycleEvents.SERVER_STARTED.register(server ->
+                VanillaProxyFallbacks.validateRegisteredContent());
 
         // Translation overrides remain PLAY data, but capability discovery and
         // profile selection are completed before the connection enters PLAY.
