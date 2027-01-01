@@ -28,7 +28,7 @@ sourceSets {
             setSrcDirs(['../src/main/java'])
         }
         resources {
-            setSrcDirs(['../src/main/resources'])
+            setSrcDirs(['../src/main/resources', 'src/main/resources'])
         }
     }
 }
@@ -92,7 +92,6 @@ dependencies {
 }
 
 processResources {
-    from('src/main/resources')
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') {
         expand 'version': project.version
