@@ -106,7 +106,7 @@ CI has verified that the server and client artifacts compile with the pinned Jav
 
 - Supporting multiple Minecraft versions in one build.
 - Replacing Farmer's Delight's gameplay logic.
-- Sending raw modded registry IDs or modded data components to the native-assets client profile.
+- Sending raw modded registry IDs or modded data components to a client that has not passed the relevant category-specific registry checks.
 - Adding a general-purpose client mod-list negotiation framework beyond the capabilities required by this patch.
 
 ## Version baseline

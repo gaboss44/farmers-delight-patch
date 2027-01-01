@@ -12,9 +12,10 @@ El parche elige el transporte por compatibilidad real de registros, no por una l
 
 | Cliente | Ítems | Bloques | Entidades y partículas |
 |---|---|---|---|
-| Farmer's Delight compatible | Ítems nativos | Estados de bloque y block entities nativos | Tipos nativos |
-| Sin compatibilidad nativa, sin pack | Ítems vanilla análogos | Estados vanilla análogos | Proyectil/partículas vanilla |
-| Sin compatibilidad nativa, con pack | Los mismos ítems vanilla con modelos FD | Estados vanilla con modelos FD | Proyectil vanilla con modelo de ítem FD y sprites del pack |
+| `NATIVE`: versiones y seis fingerprints coinciden | Ítems y componentes nativos | Estados y block entities nativos | Entidad y partículas nativas |
+| `POLYMER_PACK`: pack confirmado como cargado en CONFIGURATION | Portadores vanilla con modelos FD | Estados vanilla con modelos baked FD | Proyectil vanilla con modelo FD y sprites FD |
+| `LOCAL_ASSETS`: versiones exactas, registros parciales, sin pack | Portadores vanilla con modelos locales FD | Estados vanilla y puentes visuales locales | Proyectil vanilla con recursos locales FD |
+| `VANILLA`: sin versión compatible ni pack cargado | Portadores vanilla sin modelo FD | Estados vanilla sin modelo FD | Proyectil y partículas vanilla |
 
 La compatibilidad se comprueba independientemente para bloques, block entities, ítems/componentes, entidades y partículas. Una incompatibilidad en una categoría no invalida automáticamente las demás. Las versiones de Farmer's Delight y del companion también deben coincidir para habilitar el passthrough nativo.
 
@@ -42,7 +43,7 @@ Las entidades virtuales de FactoryTools se reservan para decoración que no form
 
 ### Entidades y partículas
 
-El registro de entidades y el de partículas también se comprueban por separado. Los proyectiles de tomate podrido se presentan a clientes no nativos como proyectiles vanilla; con el pack, el stack del proyectil conserva el modelo del tomate. Las partículas registradas por Farmer's Delight usan equivalentes de partículas vanilla sin pack y sprites del pack cuando corresponde.
+El registro de entidades y el de partículas también se comprueban por separado. Los proyectiles de tomate podrido se presentan a clientes no nativos como proyectiles vanilla; con el pack, el stack del proyectil conserva el modelo del tomate. Las partículas registradas por Farmer's Delight usan equivalentes de partículas vanilla sin pack y sprites del pack o recursos locales cuando corresponde.
 
 ## Configuración de traducciones
 

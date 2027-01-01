@@ -169,7 +169,7 @@ For packless clients:
 - Tooltips contain readable names and container text.
 - Closing the UI returns/cleans up the original Farmer's Delight menu correctly.
 
-For pack clients, the existing custom SGUI layout should remain unchanged.
+For `POLYMER_PACK` clients, the existing custom SGUI layout should remain unchanged. `LOCAL_ASSETS` clients keep vanilla-safe container content and use locally installed models where available.
 
 ## Native block and block-entity compatibility
 
