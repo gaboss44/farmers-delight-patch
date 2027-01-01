@@ -12,37 +12,30 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 
 /**
- * Native particles remain untouched. Legacy clients receive a vanilla particle,
- * or an item particle using the Farmer's Delight sprite as an item model when
- * the Polymer resource pack is loaded.
+ * Native particles remain untouched. Legacy clients receive an explicit vanilla
+ * effect, or an FD item-model particle when the Polymer pack is loaded.
  */
 public final class ParticleProxyFallbacks {
     private ParticleProxyFallbacks() {
     }
 
     public static ParticleOptions get(String particlePath, PacketContext context) {
-        if (ClientVisualProfileProvider.hasNativeParticleCompatibility(context)) {
+        if (ClientVisualProfileProvider.hasNativeParticleCompatibility(context)
+                || !ClientVisualProfileProvider.usesPolymerPack(context)) {
             return vanillaFallback(particlePath);
         }
 
-        if (!ClientVisualProfileProvider.usesPolymerPack(context)) {
-            return vanillaFallback(particlePath);
-        }
-
-        String texture = switch (particlePath) {
-            case "star" -> "star";
-            case "steam" -> "steam_0";
-            case "sparkle" -> "sparkle_0";
-            default -> null;
-        };
-        if (texture == null) {
-            return vanillaFallback(particlePath);
+        switch (particlePath) {
+            case "star", "steam", "sparkle" -> { }
+            default -> throw new IllegalStateException(
+                    "Missing Polymer particle model for Farmer's Delight particle " + particlePath);
         }
 
         ItemStack carrier = new ItemStack(Items.PAPER);
         carrier.set(DataComponents.ITEM_MODEL,
                 Identifier.fromNamespaceAndPath(FarmersDelightPolymerPatch.MOD_ID, "particle/" + particlePath));
-        return new ItemParticleOption(ParticleTypes.ITEM, new ItemStackTemplate(carrier.typeHolder(), carrier.getCount(), carrier.getComponentsPatch()));
+        return new ItemParticleOption(ParticleTypes.ITEM,
+                new ItemStackTemplate(carrier.typeHolder(), carrier.getCount(), carrier.getComponentsPatch()));
     }
 
     public static ParticleOptions vanillaFallback(String particlePath) {
@@ -50,7 +43,8 @@ public final class ParticleProxyFallbacks {
             case "star" -> ParticleTypes.FIREWORK;
             case "steam" -> ParticleTypes.CLOUD;
             case "sparkle" -> ParticleTypes.HAPPY_VILLAGER;
-            default -> ParticleTypes.POOF;
+            default -> throw new IllegalStateException(
+                    "Missing vanilla particle carrier for Farmer's Delight particle " + particlePath);
         };
     }
 }
