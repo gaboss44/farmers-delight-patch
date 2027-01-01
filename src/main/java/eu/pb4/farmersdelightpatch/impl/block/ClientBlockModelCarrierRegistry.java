@@ -39,8 +39,7 @@ public final class ClientBlockModelCarrierRegistry {
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
-    private static final Set<BlockState> SERVER_MINING_REQUIRED =
-            Collections.newSetFromMap(new IdentityHashMap<>());
+    private static final Map<MiningPair, Boolean> MINING_MISMATCH_CACHE = new HashMap<>();
     private static final List<PendingRegistration> PENDING = new ArrayList<>();
     private static final Set<net.minecraft.world.level.block.Block> PENDING_BLOCKS =
             Collections.newSetFromMap(new IdentityHashMap<>());
@@ -65,6 +64,9 @@ public final class ClientBlockModelCarrierRegistry {
         // CanvasSign uses real vanilla sign states plus a separate texture
         // layer. It must not consume PLANT/VINES/TRIPWIRE model carriers.
         if (block instanceof CanvasSign) {
+            for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
+                cacheMiningMismatch(sourceState, VanillaProxyFallbacks.state(sourceState));
+            }
             STATES.put(block, Map.of());
             return;
         }
@@ -142,6 +144,10 @@ public final class ClientBlockModelCarrierRegistry {
         int serverMiningRequired = 0;
 
         for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
+            // The packless/LOCAL_ASSETS path uses this physical carrier. Cache
+            // any mining mismatch at startup instead of recalculating it per tick.
+            cacheMiningMismatch(sourceState, VanillaProxyFallbacks.state(sourceState));
+
             List<PolymerBlockModel[]> modelLayers = getModelLayers(sourceState);
             if (modelLayers.isEmpty()) {
                 missingModel++;
@@ -162,8 +168,7 @@ public final class ClientBlockModelCarrierRegistry {
                 continue;
             }
             byState.put(sourceState, clientState);
-            if (requiresServerMining(sourceState, clientState)) {
-                SERVER_MINING_REQUIRED.add(sourceState);
+            if (cacheMiningMismatch(sourceState, clientState)) {
                 serverMiningRequired++;
             }
             registered++;
@@ -193,15 +198,22 @@ public final class ClientBlockModelCarrierRegistry {
     }
 
     /**
-     * True when the allocated client carrier cannot reproduce this source state's
-     * vanilla mining rate or tool-category behavior. The result is computed once
-     * during startup, never during block packet delivery or each mining tick.
+     * Returns whether the exact state sent to this player changes the source
+     * block's mining rate or vanilla tool-category behavior. Common baked and
+     * packless pairs are precomputed during registration; special adapters such
+     * as cake may add one immutable pair on first use.
      */
-    public static boolean requiresServerMining(BlockState sourceState) {
-        return SERVER_MINING_REQUIRED.contains(sourceState);
+    public static boolean requiresServerMining(BlockState sourceState, BlockState carrierState) {
+        return MINING_MISMATCH_CACHE.computeIfAbsent(
+                new MiningPair(sourceState, carrierState),
+                ignored -> hasMiningBehaviorMismatch(sourceState, carrierState));
     }
 
-    private static boolean requiresServerMining(BlockState sourceState, BlockState carrierState) {
+    private static boolean cacheMiningMismatch(BlockState sourceState, BlockState carrierState) {
+        return requiresServerMining(sourceState, carrierState);
+    }
+
+    private static boolean hasMiningBehaviorMismatch(BlockState sourceState, BlockState carrierState) {
         var world = PolymerCommonUtils.getFakeWorld();
         var pos = net.minecraft.core.BlockPos.ZERO;
 
@@ -209,6 +221,9 @@ public final class ClientBlockModelCarrierRegistry {
                         carrierState.getDestroySpeed(world, pos)) != 0
                 || sourceState.requiresCorrectToolForDrops() != carrierState.requiresCorrectToolForDrops()
                 || !sameMiningTags(sourceState, carrierState);
+    }
+
+    private record MiningPair(BlockState source, BlockState carrier) {
     }
 
     private static boolean sameMiningTags(BlockState first, BlockState second) {

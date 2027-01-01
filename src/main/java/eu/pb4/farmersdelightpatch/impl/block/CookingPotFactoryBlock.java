@@ -66,14 +66,14 @@ public final class CookingPotFactoryBlock implements PolymerSafeBreakParticles, 
 
     @Override
     public boolean handleMiningOnServer(ItemStack tool, BlockState state, BlockPos pos, ServerPlayer player) {
-        return usesModelCarrier(state, player)
-                && PolymerSafeBreakParticles.requiresServerMining(state, player);
+        return PolymerSafeBreakParticles.requiresServerMining(
+                state, getPolymerBlockState(state, player.connection.getPacketContext()), player);
     }
 
     @Override
     public boolean showCustomMiningStageMarker(BlockState state, BlockPos pos, ServerPlayer player) {
-        return usesModelCarrier(state, player)
-                && PolymerSafeBreakParticles.requiresServerMining(state, player);
+        return PolymerSafeBreakParticles.requiresServerMining(
+                state, getPolymerBlockState(state, player.connection.getPacketContext()), player);
     }
 
     @Override

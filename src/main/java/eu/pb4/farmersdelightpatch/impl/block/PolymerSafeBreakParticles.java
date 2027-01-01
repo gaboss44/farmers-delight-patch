@@ -2,7 +2,6 @@ package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
-import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,9 +20,16 @@ public interface PolymerSafeBreakParticles extends FactoryBlock {
      * carrier has different hardness or vanilla mining tags from the FD state.
      * Exact matches retain ordinary client-predicted breaking.
      */
-    static boolean requiresServerMining(BlockState state, ServerPlayer player) {
-        return ClientVisualProfileProvider.getVisualProfile(player) == VisualProfile.POLYMER_PACK
-                && ClientBlockModelCarrierRegistry.requiresServerMining(state);
+    static boolean requiresServerMining(BlockState state, BlockState mappedState, ServerPlayer player) {
+        if (ClientVisualProfileProvider.hasNativeBlockCompatibility(state, player)) {
+            return false;
+        }
+        return ClientBlockModelCarrierRegistry.requiresServerMining(state, mappedState);
+    }
+
+    default boolean requiresServerMining(BlockState state, ServerPlayer player) {
+        return requiresServerMining(state,
+                getPolymerBlockState(state, player.connection.getPacketContext()), player);
     }
 
     @Override
