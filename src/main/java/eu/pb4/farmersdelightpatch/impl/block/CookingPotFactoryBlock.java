@@ -60,8 +60,10 @@ public final class CookingPotFactoryBlock implements PolymerSafeBreakParticles, 
         }
 
         BlockState carrier = ClientBlockModelCarrierRegistry.get(state);
+        // If the model pool could not reserve a complete baked carrier, the
+        // PolymerBlock fallback is also PLAYER_HEAD and still needs its texture.
         return profile == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK
-                && carrier != null && carrier.is(Blocks.PLAYER_HEAD);
+                && (carrier == null || carrier.is(Blocks.PLAYER_HEAD));
     }
 
     @Override
