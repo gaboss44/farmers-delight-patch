@@ -149,8 +149,9 @@ public class RegUtilsMixin {
         }
 
         // The vanilla fallback and the item analogue share one fixed mapping.
-        // Prefer real interactive vanilla blocks (smoker/barrel/gate/sign) where
-        // a close counterpart exists; pack clients use the model carrier instead.
+        // Choose a real vanilla block with compatible interaction/shape semantics
+        // where possible (barrels, trapdoors, gates, signs, crops, cake, bed);
+        // pack clients use the baked model carrier when that pool is safe.
         if (polymerBlock instanceof BaseFactoryBlock base) {
             polymerBlock = base.withVanillaState(VanillaProxyFallbacks.state(block.defaultBlockState()));
         } else if (polymerBlock instanceof WaterloggableFactoryBlock waterloggable) {
