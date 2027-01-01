@@ -380,8 +380,7 @@ public final class ClientVisualProfileProvider {
         ClientCapabilityReport report = getClientCapabilityReport(player);
         return report != null
                 && report.versionsMatchServer()
-                && report.registryLayoutMatchesServer()
-                && report.blockEntityTypeRegistryMatchesServer();
+                && report.blockEntityPacketLayoutMatchesServer();
     }
 
     public static boolean hasNativeBlockEntityCompatibility(PacketContext context) {
@@ -491,8 +490,27 @@ public final class ClientVisualProfileProvider {
             boolean entityTypeRegistryMatchesServer,
             boolean particleRegistryMatchesServer
     ) {
+        /**
+         * NATIVE is a whole-client profile: every registry whose IDs or payload
+         * layouts can carry Farmer's Delight content must match the server.
+         */
         public boolean registryLayoutMatchesServer() {
             return blockRegistryMatchesServer
+                    && blockEntityTypeRegistryMatchesServer
+                    && itemRegistryMatchesServer
+                    && dataComponentRegistryMatchesServer
+                    && entityTypeRegistryMatchesServer
+                    && particleRegistryMatchesServer;
+        }
+
+        /**
+         * Block entity payloads can contain block states and item stacks, so
+         * their passthrough requires only the registries actually embedded in
+         * those packets, not unrelated entity/particle registries.
+         */
+        public boolean blockEntityPacketLayoutMatchesServer() {
+            return blockRegistryMatchesServer
+                    && blockEntityTypeRegistryMatchesServer
                     && itemRegistryMatchesServer
                     && dataComponentRegistryMatchesServer;
         }
