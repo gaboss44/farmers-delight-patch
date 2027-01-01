@@ -23,6 +23,7 @@ import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.CustomData;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
+import vectorwing.farmersdelight.common.registry.ModItems;
 
 import java.util.List;
 
@@ -32,19 +33,19 @@ public record PolySkilletItem() implements PolymerItem {
 
     private boolean usesPolymerPack(PacketContext context) {
         return ClientVisualProfileProvider.usesPolymerPack(context)
-                && !ClientVisualProfileProvider.hasNativeItemCompatibility(context);
+                && !ClientVisualProfileProvider.hasNativeItemCompatibility(ModItems.SKILLET.get(), context);
     }
 
     private boolean usesVisualAssets(PacketContext context) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         return (profile == VisualProfile.POLYMER_PACK || profile == VisualProfile.LOCAL_ASSETS)
-                && !ClientVisualProfileProvider.hasNativeItemCompatibility(context);
+                && !ClientVisualProfileProvider.hasNativeItemCompatibility(ModItems.SKILLET.get(), context);
     }
 
     @Override
     public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack, PacketContext context,
                                            HolderLookup.Provider lookup) {
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(ModItems.SKILLET.get(), context)
                 || !(PolymerCommonUtils.getPlayer(context) instanceof ServerPlayer player)
                 || !stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
             return;
@@ -63,7 +64,7 @@ public record PolySkilletItem() implements PolymerItem {
 
     @Override
     public Item getPolymerItem(ItemStack itemStack, PacketContext context) {
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(ModItems.SKILLET.get(), context)) {
             return itemStack.getItem();
         }
 
@@ -90,7 +91,7 @@ public record PolySkilletItem() implements PolymerItem {
     @Override
     public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType,
                                          PacketContext context, HolderLookup.Provider lookup) {
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(ModItems.SKILLET.get(), context)) {
             return itemStack;
         }
 

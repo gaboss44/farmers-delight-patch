@@ -46,7 +46,7 @@ public record PolyBaseItem(Item item) implements PolymerItem {
 
     @Override
     public Item getPolymerItem(ItemStack itemStack, PacketContext context) {
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(item, context)) {
             return item;
         }
 
@@ -102,7 +102,7 @@ public record PolyBaseItem(Item item) implements PolymerItem {
                                           HolderLookup.Provider lookup) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(context);
         if ((profile != VisualProfile.POLYMER_PACK && profile != VisualProfile.LOCAL_ASSETS)
-                || ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
+                || ClientVisualProfileProvider.hasNativeItemCompatibility(item, context)) {
             return null;
         }
 
@@ -114,7 +114,7 @@ public record PolyBaseItem(Item item) implements PolymerItem {
     @Override
     public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context,
                                          HolderLookup.Provider lookup) {
-        if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
+        if (ClientVisualProfileProvider.hasNativeItemCompatibility(item, context)) {
             return itemStack;
         }
 

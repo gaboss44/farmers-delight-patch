@@ -17,6 +17,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import vectorwing.farmersdelight.common.item.RottenTomatoItem;
 import net.minecraft.server.network.ConfigurationTask;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
@@ -409,6 +412,34 @@ public final class ClientVisualProfileProvider {
     public static boolean hasNativeItemCompatibility(PacketContext context) {
         ServerPlayer player = PolymerCommonUtils.getPlayer(context);
         return player != null && hasNativeItemCompatibility(player);
+    }
+
+    /**
+     * Registry compatibility for an item includes the registries its behavior
+     * references. BlockItems point at a concrete block ID; rotten tomatoes spawn
+     * a custom entity. Do not passthrough either item merely because the item
+     * registry itself happens to match.
+     */
+    public static boolean hasNativeItemCompatibility(Item item, ServerPlayer player) {
+        ClientCapabilityReport report = getClientCapabilityReport(player);
+        if (report == null || !report.versionsMatchServer()
+                || !report.itemRegistryMatchesServer()
+                || !report.dataComponentRegistryMatchesServer()) {
+            return false;
+        }
+
+        if (item instanceof BlockItem && !report.blockRegistryMatchesServer()) {
+            return false;
+        }
+        if (item instanceof RottenTomatoItem && !report.entityTypeRegistryMatchesServer()) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean hasNativeItemCompatibility(Item item, PacketContext context) {
+        ServerPlayer player = PolymerCommonUtils.getPlayer(context);
+        return player != null && hasNativeItemCompatibility(item, player);
     }
 
     public static boolean hasNativeEntityCompatibility(ServerPlayer player) {
