@@ -32,6 +32,11 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
+    // Same original Refabricated API used by the server; no Polymer or server implementation classes.
+    implementation("maven.modrinth:farmers-delight-refabricated:${project.fd_maven_version}") {
+        exclude(group: 'net.fabricmc')
+    }
+
     // The companion compiles against the original FD API exposed by :server,
     // and against the shared protocol module. Neither dependency is bundled here.
     compileOnly project(path: ':server', configuration: 'namedElements')
