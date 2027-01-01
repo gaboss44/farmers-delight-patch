@@ -183,7 +183,7 @@ tasks.register('mergedJar', Jar) {
 
     dependsOn(
             tasks.named('generateMergedModMetadata'),
-            tasks.named('remapJar')
+            tasks.matching { it.name == 'remapJar' }
     )
 
     from({ zipTree(configurations.farmersDelightBundle.singleFile) }) {
@@ -197,7 +197,13 @@ tasks.register('mergedJar', Jar) {
     from(mergedMetadataFile)
 
     into('META-INF/jars') {
-        from(tasks.named('remapJar').flatMap { it.archiveFile }) {
+        from({
+            def remapTask = tasks.findByName('remapJar')
+            if (remapTask == null) {
+                throw new GradleException("No remapJar task found. Loom remap tasks: ${tasks.names.findAll { it.toLowerCase().contains('remap') }.sort()}")
+            }
+            remapTask.archiveFile.get().asFile
+        }) {
             rename { "farmers-delight-server-enhanced-${project.mod_version}.jar" }
         }
     }
@@ -207,4 +213,14 @@ tasks.register('mergedJar', Jar) {
 
 tasks.named('build') {
     dependsOn(tasks.named('mergedJar'))
+}
+
+
+tasks.register('diagnoseLoomTasks') {
+    group = 'verification'
+    description = 'Lists the remapping tasks registered by Fabric Loom.'
+    doLast {
+        println("FABRIC_LOOM_REMAP_TASKS=" + tasks.names.findAll { it.toLowerCase().contains('remap') }.sort())
+        println("FABRIC_LOOM_TASKS=" + tasks.names.findAll { it.toLowerCase().contains('loom') || it.toLowerCase().contains('jar') }.sort())
+    }
 }
