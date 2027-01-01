@@ -95,7 +95,7 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
         return new FallbackStrawBedModel(initialBlockState, pos);
     }
 
-    private static final class LocalAssetsStrawBedModel extends BlockStateModel {
+    private static final class FallbackStrawBedModel extends BlockStateModel {
         private LocalAssetsStrawBedModel(BlockState state, BlockPos pos) {
             super(state, pos, 100.0f);
         }

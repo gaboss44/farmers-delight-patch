@@ -110,7 +110,7 @@ public final class TranslationConfig {
 
     public static void sendClientOverrides(ServerPlayer player) {
         VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player);
-        if (profile != VisualProfile.NATIVE && profile != VisualProfile.LOCAL_ASSETS) {
+        if (profile != VisualProfile.NATIVE) {
             return;
         }
         if (!ServerPlayNetworking.canSend(player, ClientTranslationsPayload.TYPE)) {
@@ -291,7 +291,6 @@ public final class TranslationConfig {
             case VANILLA -> targets.contains(Target.VANILLA);
             case POLYMER_PACK -> targets.contains(Target.POLYMER_PACK);
             case NATIVE -> targets.contains(Target.NATIVE);
-            case LOCAL_ASSETS -> targets.contains(Target.LOCAL_ASSETS) || targets.contains(Target.NATIVE);
         };
     }
 
@@ -570,7 +569,7 @@ public final class TranslationConfig {
         }
 
         Set<Target> targets = location.startsWith("entities.") || location.startsWith("particles.")
-                ? EnumSet.of(Target.POLYMER_PACK, Target.NATIVE, Target.LOCAL_ASSETS)
+                ? EnumSet.of(Target.POLYMER_PACK, Target.NATIVE)
                 : EnumSet.allOf(Target.class);
         if (object.has("send_to")) {
             JsonElement element = object.get("send_to");
@@ -594,7 +593,6 @@ public final class TranslationConfig {
                     case "vanilla" -> Target.VANILLA;
                     case "polymer_pack" -> Target.POLYMER_PACK;
                     case "native" -> Target.NATIVE;
-                    case "local_assets" -> Target.LOCAL_ASSETS;
                     default -> throw new IllegalArgumentException("Unknown translation send_to target: " + targetName);
                 });
             }
@@ -633,7 +631,7 @@ public final class TranslationConfig {
     }
 
     private enum Target {
-        VANILLA, POLYMER_PACK, NATIVE, LOCAL_ASSETS
+        VANILLA, POLYMER_PACK, NATIVE
     }
 
     private record TextEntry(String key, String defaultValue, Map<String, String> locales, Set<Target> targets) {
