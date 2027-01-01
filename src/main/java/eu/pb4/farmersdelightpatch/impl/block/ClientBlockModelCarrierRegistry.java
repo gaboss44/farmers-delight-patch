@@ -149,7 +149,7 @@ public final class ClientBlockModelCarrierRegistry {
         int serverMiningRequired = 0;
 
         for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
-            // The packless/LOCAL_ASSETS path uses this physical carrier. Cache
+            // The no-pack vanilla fallback uses this physical carrier. Cache
             // any mining mismatch at startup instead of recalculating it per tick.
             cacheMiningMismatch(sourceState, VanillaProxyFallbacks.state(sourceState));
 
