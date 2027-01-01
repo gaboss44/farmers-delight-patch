@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.polymer.blocks.api.BlockModelType;
@@ -21,7 +20,7 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
         implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
     public static final BaseFactoryBlock BARRIER = new BaseFactoryBlock(
             Blocks.BARRIER.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(),
-            false, BlockStateModel::longRange);
+            false, PackFallbackBlockStateModel::longRange);
     public static final BaseFactoryBlock TOP_TRAPDOOR = new BaseFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP),
             Blocks.OAK_TRAPDOOR.defaultBlockState(), false, BlockStateModel::longRange);
@@ -30,7 +29,7 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
             Blocks.OAK_TRAPDOOR.defaultBlockState(), false, BlockStateModel::longRange);
     public static final BaseFactoryBlock VINE = new BaseFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.VINES),
-            Blocks.VINE.defaultBlockState(), false, BlockStateModel::midRange);
+            Blocks.VINE.defaultBlockState(), false, PackFallbackBlockStateModel::midRange);
     public static final BaseFactoryBlock SAPLING = new BaseFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.PLANT),
             Blocks.OAK_SAPLING.defaultBlockState(), false, BlockStateModel::midRange);

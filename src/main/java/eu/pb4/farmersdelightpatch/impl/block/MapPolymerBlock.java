@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.polymer.blocks.api.BlockModelType;
@@ -35,7 +34,7 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map,
                     state.getValue(CrossCollisionBlock.NORTH), state.getValue(CrossCollisionBlock.SOUTH),
                     state.getValue(CrossCollisionBlock.WEST), state.getValue(CrossCollisionBlock.EAST))));
         }
-        return new MapPolymerBlock(map, BlockStateModel::longRange);
+        return new MapPolymerBlock(map, PackFallbackBlockStateModel::longRange);
     }
 
     public static MapPolymerBlock ofFenceLike(Block block) {

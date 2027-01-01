@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.polymer.blocks.api.BlockModelType;
@@ -32,7 +31,7 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
             Blocks.BARRIER.defaultBlockState(),
             Blocks.BARRIER.defaultBlockState().setValue(BarrierBlock.WATERLOGGED, true),
             Blocks.COBBLESTONE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(),
-            false, BlockStateModel::midRange);
+            false, PackFallbackBlockStateModel::midRange);
     public static final WaterloggableFactoryBlock TOP_TRAPDOOR = new WaterloggableFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP),
             PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP_WATERLOGGED),

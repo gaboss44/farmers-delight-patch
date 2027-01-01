@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.polymer.blocks.api.BlockModelType;
@@ -39,7 +38,7 @@ public record PolymerFenceGateBlock(EnumMap<Direction, BlockState> closed, EnumM
                     map.put(dir, PolymerModelStatePool.requestEmpty(
                             BlockModelType.getGate(dir.getClockWise().getAxis(), false, true)));
                 }
-            }), false, BlockStateModel::longRange);
+            }), false, PackFallbackBlockStateModel::longRange);
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {

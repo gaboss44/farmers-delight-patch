@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
 import eu.pb4.factorytools.api.block.FactoryBlock;
-import eu.pb4.factorytools.api.block.model.generic.BlockStateModel;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
@@ -21,7 +20,7 @@ import java.util.function.BiFunction;
 public record StateCopyFactoryBlock(Block clientBlock,
                                     BiFunction<BlockState, BlockPos, BlockModel> modelFunction)
         implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
-    public static final StateCopyFactoryBlock SIGN = new StateCopyFactoryBlock(Blocks.OAK_SIGN, BlockStateModel::longRange);
+    public static final StateCopyFactoryBlock SIGN = new StateCopyFactoryBlock(Blocks.OAK_SIGN, PackFallbackBlockStateModel::longRange);
     public static final StateCopyFactoryBlock WALL_SIGN = new StateCopyFactoryBlock(Blocks.OAK_WALL_SIGN, BlockStateModel::longRange);
     public static final StateCopyFactoryBlock HANGING_SIGN = new StateCopyFactoryBlock(Blocks.OAK_HANGING_SIGN, BlockStateModel::longRange);
     public static final StateCopyFactoryBlock HANGING_WALL_SIGN = new StateCopyFactoryBlock(Blocks.OAK_WALL_HANGING_SIGN, BlockStateModel::longRange);
