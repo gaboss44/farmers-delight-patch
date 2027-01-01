@@ -183,7 +183,7 @@ public final class ClientBlockModelCarrierRegistry {
         // Switch per block, not per state. Otherwise a block that exhausted
         // its carrier pool halfway through its state definition could mix baked
         // states with virtual display fallbacks and duplicate/miss its model.
-        if (registered > 0 && missingCarrier == 0) {
+        if (registered > 0 && missingCarrier == 0 && missingModel == 0) {
             COMPLETE_BAKED_BLOCKS.add(block);
         } else {
             COMPLETE_BAKED_BLOCKS.remove(block);
