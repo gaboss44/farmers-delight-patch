@@ -1,52 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.model;
 
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
-import eu.pb4.farmersdelightpatch.impl.model.ProfiledBlockStateModelLayer;
-import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
-import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
-import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;
-import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec2;
-import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
-import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
-import vectorwing.farmersdelight.common.registry.ModSounds;
-
-public class StoveModel extends BlockModel {
-    final float X_OFFSET = 0.3F;
-    final float Y_OFFSET = 0.2F;
-    final Vec2[] OFFSETS = {
-            new Vec2(X_OFFSET, Y_OFFSET), new Vec2(0.0F, Y_OFFSET), new Vec2(-X_OFFSET, Y_OFFSET),
-            new Vec2(X_OFFSET, -Y_OFFSET), new Vec2(0.0F, -Y_OFFSET), new Vec2(-X_OFFSET, -Y_OFFSET),
-    };
-
-    private final ItemDisplayElement[] item = new ItemDisplayElement[6];
-    private final RandomSource rand = RandomSource.create();
-    private final ProfiledBlockStateModelLayer baseModel = new ProfiledBlockStateModelLayer();
-
-    public StoveModel(BlockState state, BlockPos pos) {
-        for (int i = 0; i < item.length; i++) {
-            var element = this.item[i] = ItemDisplayElementUtil.createSimple();
-            element.setOffset(new Vec3(0, 8.5f / 16, 0));
-            var offset = OFFSETS[i];
-            element.setTranslation(new Vector3f(-offset.x, offset.y, 0));
-            element.setScale(new Vector3f(0.375F));
-            element.setPitch(-90);
-            this.addElement(element);
-        }
-package eu.pb4.farmersdelightpatch.impl.model;
-
-import eu.pb4.factorytools.api.virtualentity.BlockModel;
-import eu.pb4.farmersdelightpatch.impl.model.ProfiledBlockStateModelLayer;
 import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;

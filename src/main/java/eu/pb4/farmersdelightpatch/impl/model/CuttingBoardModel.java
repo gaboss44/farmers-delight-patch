@@ -1,43 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.model;
 
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
-import eu.pb4.farmersdelightpatch.impl.model.ProfiledBlockStateModelLayer;
-import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
-import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
-import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;
-import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
-import net.minecraft.core.BlockPos;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TridentItem;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
-import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
-
-public class CuttingBoardModel extends BlockModel {
-    private final ItemDisplayElement[] item = new ItemDisplayElement[5];
-    private final ProfiledBlockStateModelLayer baseModel = new ProfiledBlockStateModelLayer();
-    private boolean carved = false;
-
-    public CuttingBoardModel(BlockState state, BlockPos pos) {
-        var random = RandomSource.create(187);
-        for (int i = 0; i < item.length; i++) {
-            var element = this.item[i] = ItemDisplayElementUtil.createSimple();
-            element.setScale(new Vector3f(0.6f));
-            float xOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
-            float zOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
-            element.setOffset(new Vec3(xOffset, -6.5f / 16 + 0.036 * (i + 1), zOffset));
-            element.setPitch(-90);
-            this.addElement(element);
-        }
-package eu.pb4.farmersdelightpatch.impl.model;
-
-import eu.pb4.factorytools.api.virtualentity.BlockModel;
-import eu.pb4.farmersdelightpatch.impl.model.ProfiledBlockStateModelLayer;
 import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;
