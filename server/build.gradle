@@ -2,6 +2,8 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.+'
 }
 
+evaluationDependsOn(':protocol')
+
 version = project.mod_version
 group = project.maven_group
 
@@ -58,7 +60,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    // Expose only Farmer's Delight's public API to dependent modules such as :client.
+    // Compile and run against the unchanged upstream Farmer's Delight API.
     implementation("maven.modrinth:farmers-delight-refabricated:${project.fd_maven_version}") {
         exclude(group: 'net.fabricmc')
     }
