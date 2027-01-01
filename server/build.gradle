@@ -82,7 +82,7 @@ dependencies {
         transitive = false
     }
 
-    // Protocol is a separate Fabric mod nested by the outer distribution JAR.
+    // Protocol is an internal shared-code module embedded in the server and client artifacts.
     implementation project(':protocol')
 
     // Libraries used by the server integration are nested in this server-only mod.

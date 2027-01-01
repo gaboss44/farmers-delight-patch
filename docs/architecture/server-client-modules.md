@@ -12,7 +12,7 @@ The `:server:mergedJar` task takes the upstream Refabricated JAR and preserves i
 
 - `farmers-delight-server-enhanced`, with environment `server`, containing the Polymer integration, shared protocol classes and server-only libraries.
 
-The outer artifact remains the mod with ID `farmersdelight`, so it replaces the upstream FD JAR instead of being installed beside it. The Polymer dependency belongs only to the nested server mod; clients can load the same outer distribution without Polymer. The regular `:server:remapJar` is only an internal nested artifact and is not the distributable JAR.
+The outer artifact remains the mod with ID `farmersdelight`, so it replaces the upstream FD JAR instead of being installed beside it. The Polymer dependency belongs only to the nested server mod; clients can load the same outer distribution without Polymer. The regular `:server:jar` output is the internal nested artifact and is not the distributable JAR.
 
 The server enhancement is additive: it uses FD's existing public API, registrations and classes, and layers behavior through its own initializer and server mixins. It does not modify the original FD API or bundle a second copy of FD inside the nested server mod.
 
