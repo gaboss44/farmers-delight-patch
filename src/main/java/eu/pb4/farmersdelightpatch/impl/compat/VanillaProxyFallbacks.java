@@ -220,14 +220,16 @@ public final class VanillaProxyFallbacks {
     }
 
     public static BlockState state(BlockState sourceState) {
-        Block analog = block(sourceState.getBlock());
-        BlockState target = analog.defaultBlockState();
+        return copyCompatibleProperties(sourceState, block(sourceState.getBlock()).defaultBlockState());
+    }
 
-        // Copy only properties that have the same name and a compatible value.
-        // FD blocks frequently expose extra state properties (plant age, custom
-        // servings, attachments) that do not exist on their vanilla analogue.
-        // Blind withPropertiesOf() would throw during packet mapping when a
-        // same-named property has a different enum/value domain.
+    /**
+     * Copies only same-named properties with values accepted by the target
+     * property domain. The target's intentional defaults (such as waterlogged
+     * fallback state) remain intact for every property that cannot be copied.
+     */
+    public static BlockState copyCompatibleProperties(BlockState sourceState, BlockState targetState) {
+        BlockState target = targetState;
         for (var sourceProperty : sourceState.getProperties()) {
             var targetProperty = target.getProperties().stream()
                     .filter(property -> property.getName().equals(sourceProperty.getName()))

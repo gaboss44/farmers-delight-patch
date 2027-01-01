@@ -1,5 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
+
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
@@ -63,7 +65,7 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
             }
         }
         BlockState fallback = waterlogged ? waterloggedVanillaState : vanillaState;
-        return fallback.withPropertiesOf(state);
+        return VanillaProxyFallbacks.copyCompatibleProperties(state, fallback);
     }
 
     @Override

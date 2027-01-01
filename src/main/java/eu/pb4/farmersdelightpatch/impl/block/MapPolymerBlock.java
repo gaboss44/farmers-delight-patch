@@ -1,5 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
+
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
@@ -72,7 +74,7 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map,
                 return modelState;
             }
         }
-        return Blocks.OAK_FENCE.defaultBlockState().withPropertiesOf(state);
+        return VanillaProxyFallbacks.copyCompatibleProperties(state, Blocks.OAK_FENCE.defaultBlockState());
     }
 
     @Override

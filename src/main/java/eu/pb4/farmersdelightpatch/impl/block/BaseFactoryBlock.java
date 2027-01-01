@@ -1,5 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.block;
 
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
+
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
@@ -54,7 +56,7 @@ public record BaseFactoryBlock(BlockState clientState, BlockState vanillaState, 
                 return modelState;
             }
         }
-        return vanillaState.withPropertiesOf(state);
+        return VanillaProxyFallbacks.copyCompatibleProperties(state, vanillaState);
     }
 
     @Override
