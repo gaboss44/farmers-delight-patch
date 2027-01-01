@@ -2,6 +2,9 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.+'
 }
 
+// The companion consumes the server's published FD API and merged distribution task.
+evaluationDependsOn(':server')
+
 version = project.mod_version
 group = project.maven_group
 
