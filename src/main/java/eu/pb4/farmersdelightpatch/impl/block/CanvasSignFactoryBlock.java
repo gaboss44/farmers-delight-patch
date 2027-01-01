@@ -3,6 +3,7 @@ package eu.pb4.farmersdelightpatch.impl.block;
 import eu.pb4.factorytools.api.block.FactoryBlock;
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.compat.VanillaProxyFallbacks;
 import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
@@ -37,7 +38,7 @@ public record CanvasSignFactoryBlock(Block clientBlock,
         if (ClientVisualProfileProvider.hasNativeBlockCompatibility(state, context)) {
             return state;
         }
-        return clientBlock.defaultBlockState().withPropertiesOf(state);
+        return VanillaProxyFallbacks.copyCompatibleProperties(state, clientBlock.defaultBlockState());
     }
 
     @Override
