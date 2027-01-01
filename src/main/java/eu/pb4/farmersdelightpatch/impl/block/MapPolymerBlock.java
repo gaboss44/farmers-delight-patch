@@ -58,7 +58,7 @@ public record MapPolymerBlock(Map<BlockState, BlockState> map,
             }
             map.put(state, PolymerModelStatePool.requestEmpty(type));
         }
-        return new MapPolymerBlock(map, BlockStateModel::longRange);
+        return new MapPolymerBlock(map, PackFallbackBlockStateModel::longRange);
     }
 
     @Override

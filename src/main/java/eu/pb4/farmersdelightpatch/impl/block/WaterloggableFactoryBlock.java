@@ -35,20 +35,20 @@ public record WaterloggableFactoryBlock(BlockState clientState, BlockState water
     public static final WaterloggableFactoryBlock TOP_TRAPDOOR = new WaterloggableFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP),
             PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_TOP_WATERLOGGED),
-            VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR, false, BlockStateModel::midRange);
+            VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR, false, PackFallbackBlockStateModel::midRange);
     public static final WaterloggableFactoryBlock BOTTOM_TRAPDOOR = new WaterloggableFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM),
             PolymerModelStatePool.requestEmpty(BlockModelType.TRAPDOOR_BOTTOM_WATERLOGGED),
-            VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR, false, BlockStateModel::midRange);
+            VANILLA_TRAPDOOR, VANILLA_WATERLOGGED_TRAPDOOR, false, PackFallbackBlockStateModel::midRange);
     public static final WaterloggableFactoryBlock PLANT = new WaterloggableFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.PLANT),
             PolymerModelStatePool.requestEmpty(BlockModelType.KELP),
-            Blocks.FERN.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(), false, BlockStateModel::midRange);
+            Blocks.FERN.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(), false, PackFallbackBlockStateModel::midRange);
     public static final WaterloggableFactoryBlock CAMPFIRE = new WaterloggableFactoryBlock(
             PolymerModelStatePool.requestEmpty(BlockModelType.CAMPFIRE),
             PolymerModelStatePool.requestEmpty(BlockModelType.CAMPFIRE_WATERLOGGED),
             Blocks.CAMPFIRE.defaultBlockState(), Blocks.CAMPFIRE.defaultBlockState(),
-            false, BlockStateModel::midRange);
+            false, PackFallbackBlockStateModel::midRange);
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
