@@ -50,14 +50,19 @@ public record PolyBaseItem(Item item) implements PolymerItem {
             return item;
         }
 
-        BlockState carrier = predictiveCarrier(context);
-        if (carrier != null && carrier.getBlock().asItem() instanceof BlockItem carrierItem) {
+        // In the pack profile, use the exact vanilla item type whose block
+        // state is sent for this FD block. This is independent of whether the
+        // carrier has placement-context properties (trapdoors, gates, beds,
+        // fences); those properties only determine whether BLOCK_STATE can be
+        // used for client-side prediction.
+        BlockState modelCarrier = modelCarrier(context);
+        if (modelCarrier != null && modelCarrier.getBlock().asItem() instanceof BlockItem carrierItem) {
             return carrierItem;
         }
         return VanillaProxyFallbacks.item(itemStack, item);
     }
 
-    private BlockState predictiveCarrier(PacketContext context) {
+    private BlockState modelCarrier(PacketContext context) {
         if (ClientVisualProfileProvider.getVisualProfile(context) != VisualProfile.POLYMER_PACK
                 || !(item instanceof BlockItem sourceItem)
                 || sourceItem.getBlock() instanceof vectorwing.farmersdelight.common.block.FeastBlock
@@ -66,7 +71,11 @@ public record PolyBaseItem(Item item) implements PolymerItem {
             return null;
         }
 
-        BlockState carrier = ClientBlockModelCarrierRegistry.get(sourceItem.getBlock().defaultBlockState());
+        return ClientBlockModelCarrierRegistry.get(sourceItem.getBlock().defaultBlockState());
+    }
+
+    private BlockState predictiveCarrier(PacketContext context) {
+        BlockState carrier = modelCarrier(context);
         if (carrier == null || !(carrier.getBlock().asItem() instanceof BlockItem)
                 || carrier.getProperties().stream()
                 .anyMatch(property -> PLACEMENT_CONTEXT_PROPERTIES.contains(property.getName()))) {
