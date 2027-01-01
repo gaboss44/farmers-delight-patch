@@ -162,7 +162,7 @@ public final class VanillaProxyFallbacks {
         }
 
         if (path.equals("stove")) return Blocks.BRICKS;
-        if (path.equals("cooking_pot")) return Blocks.CAULDRON;
+        if (path.equals("cooking_pot")) return Blocks.PLAYER_HEAD;
         if (path.equals("skillet") || path.equals("cutting_board")) return Blocks.OAK_TRAPDOOR;
 
         if (path.equals("wooden_basket") || path.equals("bamboo_basket") || path.endsWith("_cabinet")) {

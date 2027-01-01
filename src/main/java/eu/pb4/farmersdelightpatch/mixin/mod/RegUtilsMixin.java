@@ -92,7 +92,9 @@ public class RegUtilsMixin {
 
         var name = key.identifier().getPath();
 
-        if (CakeFoodFactoryBlock.supports(name)) {
+        if (block instanceof FeastBlock || block instanceof PieBlock) {
+            // All feasts and all pies (including apple/pumpkin pie variants) use
+            // the vanilla cake carrier with synchronized bites/servings.
             polymerBlock = CakeFoodFactoryBlock.create(block, key.identifier());
         } else if (name.equals("straw_bed")) {
             polymerBlock = StrawBedFactoryBlock.INSTANCE;
@@ -132,10 +134,8 @@ public class RegUtilsMixin {
             } else if (name.endsWith("canvas_sign")) {
                 polymerBlock = CanvasSignFactoryBlock.SIGN;
             } else {
-                polymerBlock = BaseFactoryBlock.SAPLING;
+                throw new IllegalStateException("Unclassified Farmer's Delight CanvasSign block " + key.identifier());
             }
-        } else if (block instanceof FeastBlock || block instanceof PieBlock) {
-            polymerBlock = WaterloggableFactoryBlock.CAMPFIRE;
         } else if (block instanceof SafetyNetBlock) {
             polymerBlock = WaterloggableFactoryBlock.TOP_TRAPDOOR;
         } else if (block instanceof WildRiceBlock) {

@@ -23,7 +23,6 @@ import org.joml.Vector3f;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 import vectorwing.farmersdelight.common.block.PieBlock;
 
-import java.util.Set;
 
 /**
  * Client representation for Farmer's Delight feast and pie blocks.
@@ -41,17 +40,6 @@ import java.util.Set;
  * or candle-cake model/particle resource is rewritten.</p>
  */
 public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTexturedBlock, PolymerSafeBreakParticles {
-    private static final Set<String> SUPPORTED = Set.of(
-            "roast_chicken_block",
-            "stuffed_pumpkin_block",
-            "honey_glazed_ham_block",
-            "shepherds_pie_block",
-            "gleaming_salad_block",
-            "rice_roll_medley_block",
-            "sweet_berry_cheesecake",
-            "chocolate_pie"
-    );
-
     private final Block sourceBlock;
     private final Identifier sourceId;
 
@@ -60,13 +48,9 @@ public final class CakeFoodFactoryBlock implements FactoryBlock, PolymerTextured
         this.sourceId = sourceId;
     }
 
-    public static boolean supports(String path) {
-        return SUPPORTED.contains(path);
-    }
-
     public static CakeFoodFactoryBlock create(Block sourceBlock, Identifier sourceId) {
-        if (!supports(sourceId.getPath())) {
-            throw new IllegalArgumentException("Unsupported Farmer's Delight cake-style block " + sourceId);
+        if (!(sourceBlock instanceof FeastBlock) && !(sourceBlock instanceof PieBlock)) {
+            throw new IllegalArgumentException("CakeFoodFactoryBlock only supports feast/pie blocks: " + sourceId);
         }
         return new CakeFoodFactoryBlock(sourceBlock, sourceId);
     }
