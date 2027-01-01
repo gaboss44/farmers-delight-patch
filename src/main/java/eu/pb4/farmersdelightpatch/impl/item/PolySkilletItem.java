@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.item;
 
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider;
+import eu.pb4.farmersdelightpatch.impl.block.ClientBlockModelCarrierRegistry;
 import eu.pb4.farmersdelightpatch.impl.compat.ClientVisualProfileProvider.VisualProfile;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
@@ -12,13 +13,16 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.CustomData;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
+import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 import java.util.List;
 
@@ -56,6 +60,18 @@ public record PolySkilletItem() implements PolymerItem {
         if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
             return itemStack.getItem();
         }
+
+        if (usesPolymerPack(context)) {
+            BlockState carrier = ClientBlockModelCarrierRegistry.get(
+                    ModBlocks.SKILLET.get().defaultBlockState());
+            if (carrier != null && carrier.getBlock().asItem() instanceof BlockItem carrierItem) {
+                // Match the exact reserved trapdoor block used by the placed
+                // skillet, not merely another trapdoor from the packless path.
+                return carrierItem;
+            }
+        }
+
+        // Without the pack, SkilletBlock's adapter sends an oak trapdoor.
         return Blocks.OAK_TRAPDOOR.asItem();
     }
 
