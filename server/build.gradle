@@ -1,6 +1,5 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.+'
-    id 'java-library'
 }
 
 evaluationDependsOn(':protocol')
@@ -16,6 +15,10 @@ configurations {
     farmersDelightBundle {
         canBeConsumed = false
         canBeResolved = true
+    }
+    clientApiElements {
+        canBeConsumed = true
+        canBeResolved = false
     }
 }
 
@@ -105,6 +108,21 @@ java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
+
+tasks.register('prepareClientApiJar', Jar) {
+    group = 'build'
+    description = 'Exports only the original Farmer\'s Delight API to the client companion compile classpath.'
+    archiveFileName = 'farmers-delight-original-api.jar'
+    destinationDirectory = layout.buildDirectory.dir('client-api')
+    from({ zipTree(configurations.farmersDelightBundle.singleFile) }) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.RSA'
+        exclude 'META-INF/*.DSA'
+    }
+}
+
+configurations.clientApiElements.outgoing.artifact(tasks.named('prepareClientApiJar'))
 
 jar {
     dependsOn(project(':protocol').tasks.named('classes'))

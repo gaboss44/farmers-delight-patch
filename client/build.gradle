@@ -24,7 +24,6 @@ sourceSets {
 }
 
 repositories {
-    maven { url 'https://api.modrinth.com/maven/' }
     mavenCentral()
 }
 
@@ -33,14 +32,9 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    // Same original Refabricated API used by the server; no Polymer or server implementation classes.
-    implementation("maven.modrinth:farmers-delight-refabricated:${project.fd_maven_version}") {
-        exclude(group: 'net.fabricmc')
-    }
-
-    // Direct project dependencies are compile-only. Protocol classes are copied
-    // into this companion JAR below; no server implementation code is included.
-    compileOnly project(':server')
+    // :server exposes a compile-only variant containing only the upstream FD API.
+    // This excludes its Polymer integration and all server implementation dependencies.
+    compileOnly project(path: ':server', configuration: 'clientApiElements')
     compileOnly project(':protocol')
 }
 
