@@ -237,6 +237,18 @@ public final class VanillaProxyFallbacks {
             if (id != null && id.getNamespace().equals("farmersdelight")) {
                 Item carrier = item(entry.getDefaultInstance(), entry);
                 requireMinecraftCarrier(id, BuiltInRegistries.ITEM.getKey(carrier));
+
+                // Every placeable Farmer's Delight item must be the item form
+                // of the exact vanilla block sent when that item is placed.
+                if (entry instanceof BlockItem blockItem) {
+                    Item placedBlockCarrier = block(blockItem.getBlock()).asItem();
+                    if (placedBlockCarrier != carrier) {
+                        throw new IllegalStateException("Farmer's Delight BlockItem " + id
+                                + " maps to " + BuiltInRegistries.ITEM.getKey(carrier)
+                                + " but its placed block maps to "
+                                + BuiltInRegistries.ITEM.getKey(placedBlockCarrier));
+                    }
+                }
                 itemCount++;
             }
         }
