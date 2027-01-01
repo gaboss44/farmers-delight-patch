@@ -207,9 +207,12 @@ public final class VanillaProxyFallbacks {
 
         // Crops and their growable/trellised forms. These match the BlockItem
         // carriers used by cabbage seeds, onion and tomato seeds.
-        if (path.equals("cabbages") || path.equals("onions") || path.equals("rice_panicles")) {
-            return Blocks.WHEAT;
-        }
+        // These three FD crops are BlockItems. Vanilla wheat is a crop
+        // block whose harvest item is wheat/seeds, not a placeable wheat-crop
+        // BlockItem, so using Blocks.WHEAT would violate item/block parity.
+        if (path.equals("cabbages")) return Blocks.POPPY;
+        if (path.equals("onions")) return Blocks.DANDELION;
+        if (path.equals("rice_panicles")) return Blocks.BLUE_ORCHID;
         if (path.equals("budding_tomatoes") || path.equals("tomatoes")) return Blocks.POPPY;
         if (path.equals("tomatoes_on_rope")) return Blocks.VINE;
         if (path.equals("rice")) return Blocks.KELP;
