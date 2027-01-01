@@ -74,8 +74,14 @@ public final class VanillaProxyFallbacks {
             return Blocks.OAK_TRAPDOOR.asItem();
         }
 
+        if (path.endsWith("wall_hanging_canvas_sign")) {
+            return Blocks.SPRUCE_WALL_HANGING_SIGN.asItem();
+        }
         if (path.endsWith("hanging_canvas_sign")) {
             return Blocks.SPRUCE_HANGING_SIGN.asItem();
+        }
+        if (path.endsWith("canvas_wall_sign")) {
+            return Blocks.SPRUCE_WALL_SIGN.asItem();
         }
         if (path.endsWith("canvas_sign")) {
             return Blocks.SPRUCE_SIGN.asItem();
