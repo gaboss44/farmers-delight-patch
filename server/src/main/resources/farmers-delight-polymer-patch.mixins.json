@@ -6,7 +6,7 @@
     "FarmersDelightRegistrySyncMixin",
     "EntityMixin",
     "ServerPlayerEntityMixin",
-    "ResourcePackStatusMixin",
+    "ServerConfigurationProfileMixin",
     "ServerGamePacketListenerVisualProfileMixin",
     "FarmerDelightVirtualElementVisibilityMixin",
     "ServerPlayerGameModeSwingGuardMixin",

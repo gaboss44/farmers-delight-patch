@@ -3,7 +3,6 @@ package eu.pb4.farmersdelightpatch.impl.compat;
 import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
 import eu.pb4.farmersdelightpatch.impl.config.TranslationConfig;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
-import eu.pb4.polymer.core.api.utils.PolymerUtils;
 import eu.pb4.polymer.networking.api.server.PolymerHandshakeHandler;
 import eu.pb4.polymer.networking.api.server.PolymerServerNetworking;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
@@ -16,13 +15,11 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ConfigurationTask;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
-import net.minecraft.server.network.ServerPlayerConnection;
 import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
@@ -37,6 +34,10 @@ import java.util.function.Consumer;
 public final class ClientVisualProfileProvider {
     private static final Identifier CAPABILITIES_METADATA = Identifier.fromNamespaceAndPath(
             FarmersDelightPolymerPatch.MOD_ID, "client_capabilities"
+    );
+
+    private static final Identifier PROFILE_METADATA = Identifier.fromNamespaceAndPath(
+            FarmersDelightPolymerPatch.MOD_ID, "resolved_visual_profile"
     );
 
     private static volatile ServerCapabilities serverCapabilities;
@@ -77,18 +78,16 @@ public final class ClientVisualProfileProvider {
         // available on the same Connection object.
         ServerPlayConnectionEvents.INIT.register((handler, server) -> {
             ServerPlayer player = handler.player;
-            ClientCapabilityReport report = readCapabilityReport(handler);
-            boolean packLoaded = PolymerResourcePackUtils.hasMainPack(handler);
-            VisualProfile selected = resolveProfile(report, packLoaded);
-            ((VisualProfileConnection) handler).farmersDelightPatch$setVisualProfileSession(
-                    new VisualProfileSession(report, selected, packLoaded)
-            );
+            // CONFIGURATION has already frozen this decision on the Connection.
+            // PLAY only copies the immutable result into the play listener.
+            VisualProfileSession session = readResolvedSession(handler);
+            ((VisualProfileConnection) handler).farmersDelightPatch$setVisualProfileSession(session);
 
             FarmersDelightPolymerPatch.LOGGER.info(
                     "Visual compatibility ready for {}: main pack {}, profile {}",
                     player.getGameProfile().name(),
-                    packLoaded ? "loaded" : "unavailable",
-                    selected
+                    session.polymerPackLoaded() ? "loaded" : "unavailable",
+                    session.profile()
             );
         });
 
@@ -97,6 +96,31 @@ public final class ClientVisualProfileProvider {
             // profile is already resolved and no negotiation packet is needed.
             TranslationConfig.sendClientOverrides(handler.player);
         });
+    }
+
+    /**
+     * Resolves the final profile while the connection is still in CONFIGURATION.
+     * This runs from handleConfigurationFinished, after every configuration task
+     * (including Polymer AutoHost's resource-pack task) has reached a terminal state.
+     * The decision is stored on Polymer's Connection metadata so it survives the
+     * configuration-to-play listener transition without a UUID cache or PLAY handshake.
+     */
+    public static void resolveDuringConfiguration(ServerConfigurationPacketListenerImpl listener,
+                                                   net.minecraft.server.MinecraftServer server) {
+        ClientCapabilityReport report = readCapabilityReport(listener);
+        boolean packLoaded = PolymerResourcePackUtils.hasMainPack(listener);
+        VisualProfile selected = resolveProfile(report, packLoaded);
+
+        CompoundTag resolved = new CompoundTag();
+        resolved.putString("profile", selected.name());
+        resolved.putBoolean("pack_loaded", packLoaded);
+        PolymerHandshakeHandler.of(server, listener).setMetadataValue(PROFILE_METADATA, resolved);
+
+        FarmersDelightPolymerPatch.LOGGER.info(
+                "Resolved Farmer's Delight visual profile during CONFIGURATION: pack {}, profile {}",
+                packLoaded ? "loaded" : "unavailable",
+                selected
+        );
     }
 
     private static void addCapabilityTask(ServerConfigurationPacketListenerImpl listener,
@@ -273,6 +297,25 @@ public final class ClientVisualProfileProvider {
         ));
     }
 
+    private static VisualProfileSession readResolvedSession(ServerCommonPacketListenerImpl listener) {
+        ClientCapabilityReport report = readCapabilityReport(listener);
+        CompoundTag resolved = PolymerServerNetworking.getMetadata(
+                listener, PROFILE_METADATA, CompoundTag.TYPE
+        );
+        if (resolved == null) {
+            // Fail closed if a connection reaches PLAY without the config finalizer.
+            return new VisualProfileSession(report, VisualProfile.VANILLA, false);
+        }
+
+        VisualProfile profile;
+        try {
+            profile = VisualProfile.valueOf(resolved.getStringOr("profile", VisualProfile.VANILLA.name()));
+        } catch (IllegalArgumentException exception) {
+            profile = VisualProfile.VANILLA;
+        }
+        return new VisualProfileSession(report, profile, resolved.getBooleanOr("pack_loaded", false));
+    }
+
     private static VisualProfile resolveProfile(ClientCapabilityReport report, boolean packLoaded) {
         if (report != null && report.versionsMatchServer() && report.registryLayoutMatchesServer()) {
             return VisualProfile.NATIVE;
@@ -294,52 +337,9 @@ public final class ClientVisualProfileProvider {
             }
         }
 
-        ClientCapabilityReport report = readCapabilityReport(player.connection);
-        boolean packLoaded = PolymerResourcePackUtils.hasMainPack(player.connection);
-        return new VisualProfileSession(report, resolveProfile(report, packLoaded), packLoaded);
-    }
-
-    /**
-     * A resource pack sent after joining is the exceptional case that can still
-     * change a selected profile. Wait for a terminal response and refresh only
-     * when the effective representation actually changes.
-     */
-    public static void onResourcePackResponse(ServerCommonPacketListenerImpl listener,
-                                              ServerboundResourcePackPacket packet) {
-        if (!PolymerResourcePackUtils.getMainUuid().equals(packet.id())
-                || !(listener instanceof ServerPlayerConnection playerConnection)
-                || !(listener instanceof VisualProfileConnection holder)) {
-            return;
-        }
-
-        boolean packLoaded;
-        switch (packet.action()) {
-            case ACCEPTED, DOWNLOADED -> {
-                return;
-            }
-            case SUCCESSFULLY_LOADED -> packLoaded = true;
-            case DECLINED, FAILED_DOWNLOAD, INVALID_URL, FAILED_RELOAD, DISCARDED -> packLoaded = false;
-            default -> {
-                return;
-            }
-        }
-
-        ServerPlayer player = playerConnection.getPlayer();
-        VisualProfileSession previous = getSession(player);
-        VisualProfile selected = resolveProfile(previous.capabilities(), packLoaded);
-        holder.farmersDelightPatch$setVisualProfileSession(
-                new VisualProfileSession(previous.capabilities(), selected, packLoaded)
-        );
-
-        if (previous.profile() != selected) {
-            FarmersDelightPolymerPatch.LOGGER.info(
-                    "Visual profile changed for {} after an in-game resource-pack response: {} -> {}",
-                    player.getGameProfile().name(),
-                    previous.profile(),
-                    selected
-            );
-            PolymerUtils.reloadLevel(player);
-        }
+        // Never infer or re-resolve a profile during PLAY. A missing frozen
+        // session is a safe VANILLA connection, not a reason to renegotiate.
+        return readResolvedSession(player.connection);
     }
 
     public static ClientCapabilityReport getClientCapabilityReport(ServerPlayer player) {
