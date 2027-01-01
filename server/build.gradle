@@ -69,7 +69,7 @@ dependencies {
     }
 
     // Protocol is a separate Fabric mod nested by the outer distribution JAR.
-    modImplementation project(path: ':protocol', configuration: 'namedElements')
+    implementation project(path: ':protocol', configuration: 'namedElements')
 
     // Libraries used by the server integration are nested in this server-only mod.
     implementation include('eu.pb4:factorytools:0.13.0+26.4')
