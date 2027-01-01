@@ -191,7 +191,8 @@ public final class VanillaProxyFallbacks {
         if (path.equals("red_mushroom_colony")) return Blocks.RED_MUSHROOM;
 
         if (path.equals("wild_rice")) return Blocks.SEAGRASS;
-        if (path.equals("wild_cabbages") || path.equals("wild_onions") || path.equals("wild_tomatoes")
+        if (path.equals("wild_tomatoes")) return Blocks.AZURE_BLUET;
+        if (path.equals("wild_cabbages") || path.equals("wild_onions")
                 || path.equals("wild_carrots") || path.equals("wild_potatoes") || path.equals("wild_beetroots")) {
             return Blocks.TALL_GRASS;
         }

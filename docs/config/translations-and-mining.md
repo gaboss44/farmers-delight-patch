@@ -22,8 +22,8 @@ La compatibilidad se comprueba independientemente para bloques, block entities, 
 
 Los ítems no nativos se serializan como portadores vanilla:
 
-- Un alimento utiliza el alimento vanilla más parecido en nutrición y saturación. Se conservan los componentes de comida y consumo del stack original.
-- Un objeto colocable utiliza el `BlockItem` del bloque análogo.
+- Un alimento no colocable utiliza un alimento vanilla próximo en nutrición/saturación. Polymer conserva `FOOD`, `CONSUMABLE` y `USE_REMAINDER`, por lo que se mantienen el bloqueo por hambre completa, los efectos de consumo y el recipiente devuelto. Los `BlockItem` se resuelven antes que la comida: por ejemplo, la cebolla sigue siendo el ítem del cultivo y no se convierte en un estofado.
+- Un objeto colocable utiliza el `BlockItem` del mismo bloque vanilla que se envía al colocarlo. La inicialización valida esta igualdad para todos los `BlockItem` de FD y falla de forma explícita si algún registro futuro no tiene una equivalencia revisada.
 - Herramientas como cuchillos y sartén usan un portador de herramienta vanilla; líquidos y materiales usan equivalentes vanilla sencillos.
 - Cada stack análogo lleva `farmersdelight:proxy_item` dentro de `minecraft:custom_data`. Esto distingue el stack representado del stack vanilla real y evita que el cliente los apile visualmente como si fueran el mismo objeto.
 - Con el pack, el mismo portador vanilla recibe el modelo de Farmer's Delight. Sin el pack, conserva el modelo vanilla del portador.
@@ -32,11 +32,11 @@ Los nombres visibles siguen pudiendo modificarse mediante las reglas de traducci
 
 ### Bloques y minería
 
-Los clientes sin compatibilidad nativa reciben bloques vanilla análogos escogidos en código. Se priorizan propiedades importantes como la forma, la colisión, la interacción o la posibilidad de abrir un contenedor. Por ejemplo, los gabinetes y cestas se representan como barriles, los fogones/ollas como ahumadores, las puertas de valla como puertas de valla y los carteles como carteles vanilla.
+Los clientes sin compatibilidad nativa reciben bloques vanilla análogos escogidos en código. Se priorizan propiedades importantes como la forma, la colisión, la interacción o la posibilidad de abrir un contenedor. Por ejemplo, los gabinetes y cestas se representan como barriles; el fogón como ladrillos; la olla de cocción como una cabeza de jugador; la sartén y la tabla de cortar como trampillas; las puertas de valla y los carteles conservan sus familias vanilla correspondientes. Los cultivos usan equivalentes como trigo, amapola, algas, enredaderas o plantas bajas según su tipo.
 
-Cuando el pack está cargado, Polymer reserva estados vanilla y genera variantes de blockstate que apuntan directamente a los modelos de Farmer's Delight. El cliente ve un bloque real, no una entidad que imita su geometría. Esto permite que el motor vanilla haga la predicción normal de colocación, rotura, desaparición y partículas; el servidor valida la acción y envía correcciones de estado si la predicción no coincide.
+Cuando el pack está cargado, Polymer reserva estados vanilla y genera variantes de blockstate que apuntan directamente a los modelos baked de Farmer's Delight. El cliente ve un bloque real, no una entidad que imita su geometría. La asignación se limita a familias de forma/culling compatibles y se priorizan durezas vanilla iguales o superiores; cuando el portador reservado no coincide en dureza o etiquetas de herramienta, se usa el progreso de rotura autoritativo del servidor.
 
-El estado usado para el evento de rotura es el mismo que representa el bloque, para que las partículas de minado procedan de su textura/modelo. La minería de clientes no nativos usa predicción local; no se añaden marcadores de grietas mediante entidades virtuales.
+El estado usado para el evento de rotura conserva el mismo modelo baked que representa el bloque, para que las partículas procedan de su textura. Los marcadores de grietas personalizados solo aparecen cuando el carrier necesita minería autoritativa; no se añaden entidades virtuales para estados que pueden romperse correctamente con la predicción vanilla.
 
 Las entidades virtuales de FactoryTools se reservan para decoración que no forma parte de la geometría del bloque, como los alimentos visibles encima de la tabla de cortar, la sartén o la estufa. Los clientes con block entities nativos usan sus propios renderizadores, para evitar una segunda representación de los contenidos.
 
