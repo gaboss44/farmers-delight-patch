@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.+'
 }
 
-// The companion consumes the server's published FD API and merged distribution task.
+// The companion compiles against the original FD API and uses the server project as a compile-only boundary.
 evaluationDependsOn(':server')
 
 version = project.mod_version
@@ -24,6 +24,7 @@ sourceSets {
 }
 
 repositories {
+    maven { url 'https://api.modrinth.com/maven/' }
     mavenCentral()
 }
 
@@ -37,8 +38,8 @@ dependencies {
         exclude(group: 'net.fabricmc')
     }
 
-    // The companion compiles against the original FD API exposed by :server,
-    // and against the shared protocol module. Neither dependency is bundled here.
+    // Direct project dependencies are compile-only. Protocol classes are copied
+    // into this companion JAR below; no server implementation code is included.
     compileOnly project(path: ':server', configuration: 'namedElements')
     compileOnly project(':protocol')
 }
