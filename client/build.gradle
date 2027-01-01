@@ -31,8 +31,8 @@ dependencies {
 
     // The companion compiles against the original FD API exposed by :server,
     // and against the shared protocol module. Neither dependency is bundled here.
-    modCompileOnly project(path: ':server', configuration: 'namedElements')
-    modCompileOnly project(path: ':protocol', configuration: 'namedElements')
+    compileOnly project(path: ':server', configuration: 'namedElements')
+    compileOnly project(path: ':protocol', configuration: 'namedElements')
 }
 
 // Generate local item-model bridges from the exact merged FD artifact distributed
