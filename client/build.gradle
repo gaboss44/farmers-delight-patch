@@ -40,7 +40,7 @@ dependencies {
     // The companion compiles against the original FD API exposed by :server,
     // and against the shared protocol module. Neither dependency is bundled here.
     compileOnly project(path: ':server', configuration: 'namedElements')
-    compileOnly project(path: ':protocol', configuration: 'namedElements')
+    compileOnly project(':protocol')
 }
 
 // Generate local item-model bridges from the exact merged FD artifact distributed
@@ -167,6 +167,8 @@ java {
 }
 
 jar {
+    dependsOn(project(':protocol').tasks.named('classes'))
+    from(project(':protocol').sourceSets.main.output)
     from('../LICENSE') {
         rename { "${it}_${project.base.archivesName.get()}" }
     }

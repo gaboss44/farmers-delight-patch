@@ -6,20 +6,20 @@ This project produces one replacement JAR for Farmer's Delight Refabricated, plu
 
 | Module / artifact | Role | Runtime |
 |---|---|---|
-| `:protocol` | Shared configuration/play payloads and registry fingerprints | Nested in the main distribution; available on client and server |
+| `:protocol` | Shared configuration/play payloads and registry fingerprints | Internal library module; its classes are embedded in both server and client artifacts |
 | `:server` | Polymer compatibility layer, adaptive profiles, fallback representations and server mixins | Nested as `farmers-delight-server-enhanced`; loaded only on servers |
 | `:client` | Optional capability reporter and local model bridges | Separate client companion; no Polymer dependency |
 
-The main artifact is `server/build/libs/farmers-delight-enhanced-26.4-3.6.33+refabricated.jar`. It is the mod with ID `farmersdelight` and contains the original FD Refabricated classes, assets, data, original mixins and class tweaker unchanged, together with nested protocol and server-enhancement mods.
+The main artifact is `server/build/libs/farmers-delight-enhanced-26.4-3.6.33+refabricated.jar`. It is the mod with ID `farmersdelight` and contains the original FD Refabricated classes, assets, data, original mixins and class tweaker unchanged, together with one nested server-enhancement mod. The server enhancement contains the shared protocol classes.
 
 The nested server enhancement includes FactoryTools, SGUI and MixinSquared. Polymer remains an external server dependency because it is a shared platform used by other mods; the client side does not load or require it. No separate `farmers-delight-polymer-patch.jar` is required.
 
 ## API boundary
 
 - The server enhancement builds on FD's existing registrations and public API. It adds its behavior through a separate server-only mod and mixins; it does not modify or replace FD API classes.
-- The client project has direct compile-time project dependencies on `:protocol` and `:server`, with the FD API exposed through `:server`. It does not import server implementation or Polymer classes. A verification task enforces this boundary.
-- The protocol module owns the shared payload definitions and fingerprints. Its versioned payload schema is independent of the companion artifact version.
-- The client companion does not package `:server` or `:protocol`: both are supplied by the enhanced FD distribution. The local model-bridge generator reads the exact merged distribution JAR.
+- The client project has direct compile-time project dependencies on `:protocol` and `:server`, and compiles against the same original FD Refabricated API coordinate. It does not import server implementation or Polymer classes. A verification task enforces this boundary.
+- The protocol module owns the shared payload definitions and fingerprints. Its classes are embedded into the server enhancement and client companion, so no separate protocol mod must be installed. Its versioned payload schema is independent of the companion artifact version.
+- The client companion packages the `:protocol` classes but not the `:server` implementation. The local model-bridge generator reads the exact merged distribution JAR.
 
 ## Adaptive client compatibility
 
@@ -59,7 +59,7 @@ The server module's regular `:server:remapJar` output is an internal nested mod 
 ## Installation
 
 - Dedicated server: install the enhanced distribution JAR (it replaces the original FD jar), Fabric API and Polymer with its required modules. Do not install the original FD jar or an old standalone Polymer Patch jar alongside it.
-- Modded client: install the same enhanced distribution JAR, Fabric API and the optional client companion. Polymer is not required on clients.
+- Modded client: install Farmer's Delight Refabricated (the original client JAR or the enhanced distribution JAR), Fabric API and the optional client companion. The companion embeds the protocol classes; Polymer is not required on clients.
 - Vanilla client: no FD or companion mod is required.
 
 The companion's registry handshake is category-specific. Original block states require matching block IDs; blocks with block entities additionally require matching block-entity types, item and data-component IDs. Original item stacks, entities and particles each require their own compatible registries. An incompatible category stays on its safe analogue path; unverified registry IDs are never sent.

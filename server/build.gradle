@@ -69,7 +69,7 @@ dependencies {
     }
 
     // Protocol is a separate Fabric mod nested by the outer distribution JAR.
-    implementation project(path: ':protocol', configuration: 'namedElements')
+    implementation project(':protocol')
 
     // Libraries used by the server integration are nested in this server-only mod.
     implementation include('eu.pb4:factorytools:0.13.0+26.4')
@@ -104,6 +104,8 @@ java {
 }
 
 jar {
+    dependsOn(project(':protocol').tasks.named('classes'))
+    from(project(':protocol').sourceSets.main.output)
     from('../LICENSE') {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
@@ -113,7 +115,7 @@ def mergedMetadataFile = layout.buildDirectory.file('generated/merged-distributi
 
 tasks.register('generateMergedModMetadata') {
     group = 'build'
-    description = 'Adds the protocol and server enhancement nested mods to upstream FD metadata.'
+    description = 'Adds the server enhancement nested mod to upstream FD metadata.'
     inputs.files(configurations.farmersDelightBundle)
     outputs.file(mergedMetadataFile)
 
@@ -128,7 +130,6 @@ tasks.register('generateMergedModMetadata') {
 
             def metadata = new groovy.json.JsonSlurper().parse(zip.getInputStream(entry))
             def nestedJars = (metadata.jars ?: []) as List
-            nestedJars.add([file: "META-INF/jars/farmers-delight-protocol-${project.mod_version}.jar"])
             nestedJars.add([file: "META-INF/jars/farmers-delight-server-enhanced-${project.mod_version}.jar"])
             metadata.jars = nestedJars
 
@@ -146,7 +147,7 @@ tasks.register('generateMergedModMetadata') {
 
 tasks.register('mergedJar', Jar) {
     group = 'build'
-    description = 'Packages original FD plus nested protocol and server-only Polymer integration mods.'
+    description = 'Packages original FD plus the server-only Polymer integration and its shared protocol classes.'
     archiveBaseName = 'farmers-delight-enhanced'
     archiveVersion = project.fd_mod_version
     archiveClassifier = ''
@@ -154,8 +155,7 @@ tasks.register('mergedJar', Jar) {
 
     dependsOn(
             tasks.named('generateMergedModMetadata'),
-            tasks.named('remapJar'),
-            project(':protocol').tasks.named('remapJar')
+            tasks.named('remapJar')
     )
 
     from({ zipTree(configurations.farmersDelightBundle.singleFile) }) {
@@ -171,9 +171,6 @@ tasks.register('mergedJar', Jar) {
     into('META-INF/jars') {
         from(tasks.named('remapJar').flatMap { it.archiveFile }) {
             rename { "farmers-delight-server-enhanced-${project.mod_version}.jar" }
-        }
-        from(project(':protocol').tasks.named('remapJar').flatMap { it.archiveFile }) {
-            rename { "farmers-delight-protocol-${project.mod_version}.jar" }
         }
     }
 

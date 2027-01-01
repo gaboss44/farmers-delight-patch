@@ -18,7 +18,6 @@
   "depends": {
     "fabricloader": ">=0.20.1",
     "farmersdelight": "*",
-    "farmers-delight-protocol": "*",
     "minecraft": ">=26.4-",
     "java": ">=25",
     "fabric-api": "*"
