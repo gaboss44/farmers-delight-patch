@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.model;
 
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
-import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
@@ -34,7 +33,7 @@ public class StoveModel extends BlockModel {
 
     public StoveModel(BlockState state, BlockPos pos) {
         for (int i = 0; i < item.length; i++) {
-            var element = this.item[i] = ItemDisplayElementUtil.createSimple();
+            var element = this.item[i] = new ProfiledWorkstationItemDisplayElement();
             element.setOffset(new Vec3(0, 8.5f / 16, 0));
             var offset = OFFSETS[i];
             element.setTranslation(new Vector3f(-offset.x, offset.y, 0));

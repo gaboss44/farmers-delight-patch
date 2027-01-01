@@ -1,7 +1,6 @@
 package eu.pb4.farmersdelightpatch.impl.model;
 
 import eu.pb4.factorytools.api.virtualentity.BlockModel;
-import eu.pb4.factorytools.api.virtualentity.ItemDisplayElementUtil;
 import eu.pb4.polymer.virtualentity.api.attachment.BlockAwareAttachment;
 import eu.pb4.polymer.virtualentity.api.attachment.HolderAttachment;
 import eu.pb4.polymer.virtualentity.api.elements.ItemDisplayElement;
@@ -25,7 +24,7 @@ public class CuttingBoardModel extends BlockModel {
     public CuttingBoardModel(BlockState state, BlockPos pos) {
         var random = RandomSource.create(187);
         for (int i = 0; i < item.length; i++) {
-            var element = this.item[i] = ItemDisplayElementUtil.createSimple();
+            var element = this.item[i] = new ProfiledWorkstationItemDisplayElement();
             element.setScale(new Vector3f(0.6f));
             float xOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
             float zOffset = (random.nextFloat() * 2.0F - 1.0F) * 0.15F * 0.5F;
