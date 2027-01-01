@@ -8,6 +8,7 @@ import eu.pb4.farmersdelightpatch.impl.config.TranslationConfigCommand;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
+import eu.pb4.polymer.core.api.item.PolymerItemUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.resourcepack.extras.api.ResourcePackExtras;
 import eu.pb4.polymer.resourcepack.extras.api.format.item.ItemAsset;
@@ -18,6 +19,7 @@ import eu.pb4.polymer.resourcepack.extras.api.format.item.special.SpecialModel;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -40,6 +42,10 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
         });
 
         ClientVisualProfileProvider.register();
+
+        // Polymer already copies FOOD and CONSUMABLE. Add the use-remainder
+        // component as well so bowl/bottle containers survive vanilla proxying.
+        PolymerItemUtils.addCopiedComponent(DataComponents.USE_REMAINDER);
 
         // Refuse to start with unreviewed, generic fallback mappings.
         ServerLifecycleEvents.SERVER_STARTED.register(server ->
