@@ -212,7 +212,35 @@ public final class VanillaProxyFallbacks {
 
     public static BlockState state(BlockState sourceState) {
         Block analog = block(sourceState.getBlock());
-        return analog.defaultBlockState().withPropertiesOf(sourceState);
+        BlockState target = analog.defaultBlockState();
+
+        // Copy only properties that have the same name and a compatible value.
+        // FD blocks frequently expose extra state properties (plant age, custom
+        // servings, attachments) that do not exist on their vanilla analogue.
+        // Blind withPropertiesOf() would throw during packet mapping when a
+        // same-named property has a different enum/value domain.
+        for (var sourceProperty : sourceState.getProperties()) {
+            var targetProperty = target.getProperties().stream()
+                    .filter(property -> property.getName().equals(sourceProperty.getName()))
+                    .findFirst()
+                    .orElse(null);
+            if (targetProperty == null) {
+                continue;
+            }
+            target = copyCompatibleProperty(sourceState, target, sourceProperty, targetProperty);
+        }
+        return target;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static BlockState copyCompatibleProperty(BlockState source, BlockState target,
+                                                     net.minecraft.world.level.block.state.properties.Property sourceProperty,
+                                                     net.minecraft.world.level.block.state.properties.Property targetProperty) {
+        Comparable value = (Comparable) source.getValue(sourceProperty);
+        if (targetProperty.getPossibleValues().contains(value)) {
+            return target.setValue(targetProperty, value);
+        }
+        return target;
     }
 
     /**
