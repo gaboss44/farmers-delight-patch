@@ -4,6 +4,14 @@ plugins {
 
 evaluationDependsOn(':protocol')
 
+loom {
+    mods {
+        'farmers-delight-server-enhanced' {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
 version = project.mod_version
 group = project.maven_group
 
