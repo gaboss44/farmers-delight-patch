@@ -3,17 +3,15 @@ plugins {
 }
 
 tasks.named('build') {
-    dependsOn(':server:build', ':client:build')
+    dependsOn(':protocol:build', ':server:build', ':client:build')
 }
 
 tasks.named('clean') {
-    dependsOn(':server:clean', ':client:clean')
+    dependsOn(':protocol:clean', ':server:clean', ':client:clean')
 }
 
-// Keep the root build as a simple aggregator; the server and client have independent Loom classpaths.
-// Keep the legacy release command useful while publishing only the server artifact.
-tasks.register('publish') {
-    group = 'publishing'
-    description = 'Publishes the server-side Polymer mod.'
-    dependsOn(':server:publish')
+tasks.register('packageEnhancedFd') {
+    group = 'build'
+    description = 'Builds the merged Farmer\'s Delight distribution and optional client companion.'
+    dependsOn(':server:mergedJar', ':client:build')
 }

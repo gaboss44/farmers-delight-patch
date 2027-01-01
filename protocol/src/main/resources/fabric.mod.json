@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "farmers-delight-protocol",
+  "version": "${version}",
+  "name": "Farmer's Delight Protocol",
+  "description": "Shared configuration and play payload definitions for the enhanced Farmer's Delight distribution.",
+  "authors": [
+    "GalaxyCraft contributors"
+  ],
+  "license": "LGPLv3",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.4-",
+    "java": ">=25"
+  }
+}

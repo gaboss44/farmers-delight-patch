@@ -210,7 +210,6 @@ public final class ClientVisualProfileProvider {
     private static ServerCapabilities createServerCapabilities() {
         return new ServerCapabilities(
                 getLocalModVersion("farmersdelight"),
-                getLocalModVersion(FarmersDelightPolymerPatch.MOD_ID),
                 RegistryLayoutFingerprint.calculateBlocks(),
                 RegistryLayoutFingerprint.calculateBlockEntityTypes(),
                 RegistryLayoutFingerprint.calculateItems(),
@@ -232,13 +231,10 @@ public final class ClientVisualProfileProvider {
 
         ServerCapabilities server = getServerCapabilities();
         boolean versionsMatch = !"unknown".equals(server.farmersDelightVersion())
-                && !"unknown".equals(server.patchVersion())
-                && server.farmersDelightVersion().equals(payload.farmersDelightVersion())
-                && server.patchVersion().equals(payload.patchVersion());
+                && server.farmersDelightVersion().equals(payload.farmersDelightVersion());
 
         return new ClientCapabilityReport(
                 payload.farmersDelightVersion(),
-                payload.patchVersion(),
                 payload.blockRegistryFingerprint(),
                 payload.blockEntityTypeRegistryFingerprint(),
                 payload.itemRegistryFingerprint(),
@@ -259,7 +255,6 @@ public final class ClientVisualProfileProvider {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("valid", true);
         tag.putString("fd_version", report.farmersDelightVersion());
-        tag.putString("patch_version", report.patchVersion());
         tag.putString("blocks_fingerprint", report.blockRegistryFingerprint());
         tag.putString("block_entities_fingerprint", report.blockEntityTypeRegistryFingerprint());
         tag.putString("items_fingerprint", report.itemRegistryFingerprint());
@@ -283,7 +278,6 @@ public final class ClientVisualProfileProvider {
 
         return new ClientCapabilityReport(
                 tag.getStringOr("fd_version", ""),
-                tag.getStringOr("patch_version", ""),
                 tag.getStringOr("blocks_fingerprint", ""),
                 tag.getStringOr("block_entities_fingerprint", ""),
                 tag.getStringOr("items_fingerprint", ""),
@@ -491,7 +485,6 @@ public final class ClientVisualProfileProvider {
 
     private record ServerCapabilities(
             String farmersDelightVersion,
-            String patchVersion,
             String blockRegistryFingerprint,
             String blockEntityTypeRegistryFingerprint,
             String itemRegistryFingerprint,
@@ -503,7 +496,6 @@ public final class ClientVisualProfileProvider {
 
     public record ClientCapabilityReport(
             String farmersDelightVersion,
-            String patchVersion,
             String blockRegistryFingerprint,
             String blockEntityTypeRegistryFingerprint,
             String itemRegistryFingerprint,

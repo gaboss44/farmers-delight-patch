@@ -52,13 +52,11 @@ public final class ClientCompatInitializer implements ClientModInitializer {
 
     private static ClientCapabilitiesPayload createLocalCapabilities() {
         String farmersDelightVersion = getModVersion("farmersdelight");
-        String patchVersion = getModVersion(CLIENT_MOD_ID);
 
         try {
             return new ClientCapabilitiesPayload(
                     ClientCapabilitiesPayload.PROTOCOL_VERSION,
                     farmersDelightVersion,
-                    patchVersion,
                     RegistryLayoutFingerprint.calculateBlocks(),
                     RegistryLayoutFingerprint.calculateItems(),
                     RegistryLayoutFingerprint.calculateDataComponents(),
@@ -73,7 +71,6 @@ public final class ClientCompatInitializer implements ClientModInitializer {
             return new ClientCapabilitiesPayload(
                     ClientCapabilitiesPayload.PROTOCOL_VERSION,
                     farmersDelightVersion,
-                    patchVersion,
                     "", "", "", "", "", ""
             );
         }

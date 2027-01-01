@@ -28,8 +28,8 @@ import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public class FarmersDelightPolymerPatch implements ModInitializer {
-    public static final String MOD_ID = "farmers-delight-polymer-patch";
-    public static final Logger LOGGER = LoggerFactory.getLogger("farmers-delight-polymer-patch");
+    public static final String MOD_ID = "farmers-delight-server-enhanced";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     @Override
     public void onInitialize() {
@@ -59,7 +59,7 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
         );
 
         PolymerResourcePackUtils.addModAssets("farmersdelight");
-        PolymerResourcePackUtils.addModAssets(MOD_ID);
+        PolymerResourcePackUtils.addModAssets("farmers-delight-patch");
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmersdelight", "block"));
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmersdelight", "item"));
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmers-delight-patch", "sgui"), (id, b) -> {

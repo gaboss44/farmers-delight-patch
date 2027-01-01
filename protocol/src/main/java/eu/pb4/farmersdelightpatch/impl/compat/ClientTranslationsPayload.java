@@ -11,7 +11,7 @@ import java.util.Map;
 /** Localized translation dictionary sent only to clients with the companion mod. */
 public record ClientTranslationsPayload(Map<String, String> translations) implements CustomPacketPayload {
     public static final Type<ClientTranslationsPayload> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath("farmers-delight-polymer-patch", "translations")
+            Identifier.fromNamespaceAndPath("farmersdelight", "translations")
     );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientTranslationsPayload> CODEC = StreamCodec.of(

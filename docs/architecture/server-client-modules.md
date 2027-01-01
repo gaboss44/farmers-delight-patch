@@ -1,24 +1,36 @@
-# Server/client module boundary
+# Protocol, server and client module boundary
 
-The build is split into two Loom subprojects:
+The Gradle build has three Loom modules:
 
-- `:server` produces `farmers-delight-polymer-patch`. It compiles the existing Polymer implementation, packages generated resource-pack assets, and installs its mixins only in a server environment.
-- `:client` produces `farmers-delight-patch-client`. It compiles only the client capability entrypoint and protocol/fingerprint classes. Its dependencies are Fabric Loader, Fabric API, Minecraft and Farmer's Delight; Polymer is intentionally absent.
+- `:protocol` owns the shared configuration/play payloads and registry fingerprints. It builds a small Fabric mod that is nested once in the enhanced FD distribution and is available to both logical sides.
+- `:server` builds the Polymer integration as the server-only nested mod `farmers-delight-server-enhanced`. It compiles against the original FD API and the protocol module. FactoryTools, SGUI and MixinSquared are nested inside this server-only mod.
+- `:client` builds the optional `farmers-delight-patch-client` companion. It has direct compile-time project dependencies on `:protocol` and `:server`, but the source boundary permits only protocol types, Fabric/Minecraft APIs and the original FD API. Polymer and server implementation imports are rejected by the verification tasks.
 
-The existing Polymer implementation remains under `src/main/java` and its resource-pack assets under `src/main/resources` during this extraction step. The `server` project explicitly consumes those source roots. Shared protocol classes live under `common/src/main/java`; the server compiles them alongside its implementation, while the client compiles only those shared classes plus `client/src/main/java`. Fabric descriptors and mixin metadata are owned by their respective subprojects.
+## Single distributable JAR
+
+The `:server:mergedJar` task takes the upstream Refabricated JAR and preserves its original classes, resources, data, mixin configuration, class tweaker and public API. It adds two nested mods to the original `farmersdelight` metadata:
+
+- `farmers-delight-protocol`, with environment `*`, used by the optional companion on clients and by the server.
+- `farmers-delight-server-enhanced`, with environment `server`, containing the Polymer integration and its server-only dependencies.
+
+The outer artifact remains the mod with ID `farmersdelight`, so it replaces the upstream FD JAR instead of being installed beside it. The Polymer dependency belongs only to the nested server mod; clients can load the same distribution without Polymer. The regular `:server:remapJar` is only an internal nested artifact and is not the distributable JAR.
+
+The server enhancement is additive: it uses FD's existing public API, registrations and classes, and layers behavior through its own initializer and server mixins. It does not modify the original FD API or bundle a second copy of FD inside the nested server mod.
+
+## Client compile boundary
+
+The client project depends directly on the protocol and server Gradle projects. The server project exposes the original FD dependency as API; server implementation dependencies remain internal. The companion does not package either project because the enhanced FD distribution already provides both runtime mods. It also generates its local item-model bridge assets from the exact merged distribution artifact.
+
+The `:client:verifyClientApiBoundary` task rejects imports from the server implementation package and Polymer. The `:client:verifyNoPolymerDependency` task rejects Polymer from compile/runtime configurations.
 
 ## Capability protocol
 
-Both artifacts register the same Fabric custom payload identifier using `PayloadTypeRegistry.serverboundPlay()` (the Minecraft 26.4 API name; 1.21.x used `playC2S()`). The client sends only when the connected server advertises that channel (`ClientPlayNetworking.canSend`). The payload includes a protocol version, Farmer's Delight version, client companion version and a strict built-in registry fingerprint.
+The server and companion register the same configuration payload identifiers from `:protocol`. The report contains the protocol schema version, Farmer's Delight version and independent fingerprints for blocks, block entities, items, data components, entities and particles. It no longer compares the companion's release version with the server mod version: schema compatibility is governed by the protocol version.
 
-The server validates the protocol and exact Farmer's Delight/companion versions before selecting a profile. A version match selects the native-assets profile even when the full registry fingerprint differs: this profile uses vanilla carrier items, vanilla-safe block states, and local item-model assets rather than sending modded registry IDs. The registry fingerprint remains diagnostic; raw modded registry passthrough stays disabled. Without a compatible report, a successfully loaded Polymer pack selects `POLYMER_PACK`; otherwise the player receives the configured `VANILLA` profile.
+The client responds during CONFIGURATION. The server validates the payload and freezes the selected profile after the configuration tasks, including Polymer AutoHost's resource-pack task, reach a terminal state. The resolved session is carried into PLAY; no profile renegotiation occurs during PLAY.
+
+A client with matching FD version and registry fingerprints receives native FD content. A non-native client with the pack loaded receives the `POLYMER_PACK` profile; otherwise it receives `VANILLA`. Registry categories are checked independently for packet passthrough, while the full native profile requires all relevant registries to match.
 
 ## Why the client does not need Polymer
 
-Polymer is responsible for server-side representation and resource-pack machinery. The client companion reports client capability information over Fabric's standard networking API and bundles generated item-model bridge JSON for Farmer's Delight block models. Those bridges let vanilla `ItemDisplay` entities render the locally installed block models for compatible clients without a server resource pack. Its Gradle verification task rejects Polymer artifacts in compile/runtime configurations, and its source set remains limited to the protocol/client classes; Polymer is still not a client dependency.
-
-## Farmer's Delight cooking-pot menu crash
-
-The previous `RegUtilsMixin` intercepted `RegUtils.regMenu` at `HEAD` and cancelled the original method, returning the newly created `MenuType` without registering it in `BuiltInRegistries.MENU`. Farmer's Delight later passed that unregistered object to `MenuScreens.register`, which failed while resolving its registry key with `Unregistered menu type`.
-
-The interception has been removed. Farmer's Delight's original `regMenu` implementation now registers the `cooking_pot` menu normally. Do not reintroduce a Polymer workaround that suppresses menu registration: menu types must remain registered for server/client menu opening and packet serialization.
+Polymer handles server-side representation and resource-pack machinery. The companion only reports client capability information over Fabric's standard networking API and bundles generated item-model bridge JSON for FD block models. The client module compiles against the server project only to obtain the original FD API surface; it does not import server implementation classes or Polymer.

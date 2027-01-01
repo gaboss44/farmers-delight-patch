@@ -6,20 +6,13 @@ version = project.mod_version
 group = project.maven_group
 
 base {
-    archivesName = 'farmers-delight-patch-client'
+    archivesName = 'farmers-delight-client-companion'
 }
 
 sourceSets {
     main {
         java {
-            setSrcDirs(['src/main/java', '../common/src/main/java'])
-            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientCompatInitializer.java'
-            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientCapabilitiesPayload.java'
-            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientCapabilitiesRequestPayload.java'
-            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientTranslationsPayload.java'
-            include 'eu/pb4/farmersdelightpatch/impl/compat/ClientTranslationStore.java'
-            include 'eu/pb4/farmersdelightpatch/mixin/ClientLanguageMixin.java'
-            include 'eu/pb4/farmersdelightpatch/impl/compat/RegistryLayoutFingerprint.java'
+            setSrcDirs(['src/main/java'])
         }
         resources {
             setSrcDirs(['src/main/resources'])
@@ -28,7 +21,6 @@ sourceSets {
 }
 
 repositories {
-    maven { url 'https://api.modrinth.com/maven/' }
     mavenCentral()
 }
 
@@ -37,30 +29,28 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    implementation('maven.modrinth:farmers-delight-refabricated:26.4-3.6.33') {
-        exclude(group: 'net.fabricmc')
-    }
+    // The companion compiles against the original FD API exposed by :server,
+    // and against the shared protocol module. Neither dependency is bundled here.
+    modCompileOnly project(path: ':server', configuration: 'namedElements')
+    modCompileOnly project(path: ':protocol', configuration: 'namedElements')
 }
 
-// The server patch uses Polymer's ResourcePackExtras bridge for block models:
- // farmersdelight:-/block/<model> -> assets/farmersdelight/items/-/block/<model>.json.
- // Ship the same tiny vanilla item-model wrappers in the optional companion so
- // ItemDisplay entities can render Farmer's Delight block models from the local mod
- // assets without requiring the server resource pack or Polymer on the client.
+// Generate local item-model bridges from the exact merged FD artifact distributed
+// by :server, not from a second independently resolved copy of the upstream mod.
+def mergedServerDistribution = project(':server').tasks.named('mergedJar')
 tasks.register('generateNativeModelBridges') {
     group = 'build'
-    description = 'Generates local item-model bridges for Farmer\'s Delight block models.'
+    description = 'Generates local item-model bridges from the merged Farmer\'s Delight distribution.'
+    dependsOn(mergedServerDistribution)
+    inputs.file(mergedServerDistribution.flatMap { it.archiveFile })
+
     def outputDir = layout.buildDirectory.dir('generated/nativeModelBridges')
     outputs.dir(outputDir)
-    inputs.files(configurations.runtimeClasspath)
 
     doLast {
-        def fdArtifact = configurations.runtimeClasspath.resolvedConfiguration.resolvedArtifacts.find {
-            it.moduleVersion.id.name.toLowerCase().contains('farmers-delight-refabricated')
-        }?.file
-
-        if (fdArtifact == null || !fdArtifact.isFile()) {
-            throw new GradleException('Could not locate the Farmer\'s Delight Refabricated client dependency to generate native model bridges.')
+        def fdArtifact = mergedServerDistribution.get().archiveFile.get().asFile
+        if (!fdArtifact.isFile()) {
+            throw new GradleException("Could not locate the merged Farmer's Delight distribution: ${fdArtifact}")
         }
 
         def destination = outputDir.get().asFile
@@ -98,7 +88,7 @@ tasks.register('generateNativeModelBridges') {
         }
 
         if (bridgeCount == 0) {
-            throw new GradleException('No Farmer\'s Delight block models were found; native model bridges were not generated.')
+            throw new GradleException('No Farmer\'s Delight block models were found in the merged distribution.')
         }
 
         logger.lifecycle("Generated ${bridgeCount} local Farmer's Delight block-model bridges.")
@@ -110,11 +100,28 @@ tasks.named('processResources') {
     from(layout.buildDirectory.dir('generated/nativeModelBridges'))
 }
 
-// This module must stay Polymer-free. Compilation itself catches accidental
-// references; this check also guards future runtime dependencies.
+// This module may depend on the protocol and original FD API, but never on
+// server implementation classes or Polymer.
+tasks.register('verifyClientApiBoundary') {
+    group = 'verification'
+    description = 'Rejects imports from the server implementation or Polymer.'
+    doLast {
+        def violations = fileTree('src/main/java').matching { include '**/*.java' }.files.findAll { source ->
+            source.readLines().any { line ->
+                line.trim().startsWith('import ')
+                        && (line.contains('eu.pb4.farmersdelightpatch.impl.')
+                        || line.contains('eu.pb4.polymer.'))
+            }
+        }
+        if (!violations.isEmpty()) {
+            throw new GradleException("Client sources must use only the protocol and original FD API: ${violations}")
+        }
+    }
+}
+
 tasks.register('verifyNoPolymerDependency') {
     group = 'verification'
-    description = 'Fails if the client artifact acquires a Polymer dependency.'
+    description = 'Fails if Polymer enters the client compile or runtime dependency graph.'
     doLast {
         def polymerArtifacts = configurations
                 .findAll { it.canBeResolved && (it.name.toLowerCase().contains('compileclasspath') || it.name.toLowerCase().contains('runtimeclasspath')) }
@@ -131,7 +138,7 @@ tasks.register('verifyNoPolymerDependency') {
 }
 
 tasks.named('check') {
-    dependsOn(tasks.named('verifyNoPolymerDependency'))
+    dependsOn(tasks.named('verifyClientApiBoundary'), tasks.named('verifyNoPolymerDependency'))
 }
 
 processResources {

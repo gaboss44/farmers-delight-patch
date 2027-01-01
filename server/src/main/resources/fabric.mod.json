@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "farmers-delight-polymer-patch",
+  "id": "farmers-delight-server-enhanced",
   "version": "${version}",
-  "name": "Polymer Patch for Farmer's Delight (Server)",
-  "description": "Server-side Polymer compatibility layer for Farmer's Delight: Refabricated.",
+  "name": "Farmer's Delight Server Enhancements",
+  "description": "Server-only Polymer compatibility and adaptive client representation layer for Farmer's Delight Refabricated.",
   "authors": [
     "Patbox",
     "GalaxyCraft contributors"
@@ -20,13 +20,14 @@
   },
   "mixins": [
     {
-      "config": "farmers-delight-polymer-patch.mixins.json",
+      "config": "farmers-delight-server-enhanced.mixins.json",
       "environment": "server"
     }
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "farmersdelight": "*",
+    "farmers-delight-protocol": "*",
     "minecraft": ">=26.4-",
     "java": ">=25",
     "fabric-api": "*",

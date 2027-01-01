@@ -1,25 +1,28 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.+'
-    id 'maven-publish'
-    id 'com.modrinth.minotaur' version '2.+'
 }
 
 version = project.mod_version
 group = project.maven_group
 
 base {
-    archivesName = project.archives_base_name
+    archivesName = 'farmers-delight-server-enhanced'
+}
+
+configurations {
+    farmersDelightBundle {
+        canBeConsumed = false
+        canBeResolved = true
+    }
 }
 
 sourceSets {
     main {
         java {
-            setSrcDirs(['../src/main/java', '../common/src/main/java'])
+            setSrcDirs(['../src/main/java'])
         }
         resources {
             setSrcDirs(['../src/main/resources'])
-            exclude 'fabric.mod.json'
-            exclude 'farmers-delight-polymer-patch.mixins.json'
         }
     }
 }
@@ -55,10 +58,20 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    implementation("maven.modrinth:farmers-delight-refabricated:26.4-3.6.33") {
+    // Expose only Farmer's Delight's public API to dependent modules such as :client.
+    modApi("maven.modrinth:farmers-delight-refabricated:${project.fd_maven_version}") {
         exclude(group: 'net.fabricmc')
     }
 
+    // A second, non-transitive view is used only to build the merged distribution JAR.
+    farmersDelightBundle("maven.modrinth:farmers-delight-refabricated:${project.fd_maven_version}") {
+        transitive = false
+    }
+
+    // Protocol is a separate Fabric mod nested by the outer distribution JAR.
+    modImplementation project(path: ':protocol', configuration: 'namedElements')
+
+    // Libraries used by the server integration are nested in this server-only mod.
     implementation include('eu.pb4:factorytools:0.13.0+26.4')
     implementation include('eu.pb4:sgui:2.3.0+26.4')
     implementation 'eu.pb4:polymer-core:0.19.1+26.4.1'
@@ -96,32 +109,77 @@ jar {
     }
 }
 
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
+def mergedMetadataFile = layout.buildDirectory.file('generated/merged-distribution/fabric.mod.json')
+
+tasks.register('generateMergedModMetadata') {
+    group = 'build'
+    description = 'Adds the protocol and server enhancement nested mods to upstream FD metadata.'
+    inputs.files(configurations.farmersDelightBundle)
+    outputs.file(mergedMetadataFile)
+
+    doLast {
+        def upstreamJar = configurations.farmersDelightBundle.singleFile
+        def zip = new java.util.zip.ZipFile(upstreamJar)
+        try {
+            def entry = zip.getEntry('fabric.mod.json')
+            if (entry == null) {
+                throw new GradleException("The upstream Farmer's Delight artifact has no fabric.mod.json: ${upstreamJar}")
+            }
+
+            def metadata = new groovy.json.JsonSlurper().parse(zip.getInputStream(entry))
+            def nestedJars = (metadata.jars ?: []) as List
+            nestedJars.add([file: "META-INF/jars/farmers-delight-protocol-${project.mod_version}.jar"])
+            nestedJars.add([file: "META-INF/jars/farmers-delight-server-enhanced-${project.mod_version}.jar"])
+            metadata.jars = nestedJars
+
+            def destination = mergedMetadataFile.get().asFile
+            destination.parentFile.mkdirs()
+            destination.setText(
+                    groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(metadata)) + System.lineSeparator(),
+                    'UTF-8'
+            )
+        } finally {
+            zip.close()
         }
     }
 }
 
-if (System.getenv('MODRINTH')) {
-    modrinth {
-        token = System.getenv('MODRINTH')
-        projectId = 'TE3NCFiY'
-        versionNumber = "${version}"
-        versionType = 'release'
-        uploadFile = jar
-        gameVersions = [((String) project.minecraft_version)]
-        changelog = System.getenv('CHANGELOG')
-        loaders = ['fabric']
+tasks.register('mergedJar', Jar) {
+    group = 'build'
+    description = 'Packages original FD plus nested protocol and server-only Polymer integration mods.'
+    archiveBaseName = 'farmers-delight-enhanced'
+    archiveVersion = project.fd_mod_version
+    archiveClassifier = ''
+    destinationDirectory = layout.buildDirectory.dir('libs')
 
-        dependencies {
-            required.project 'farmers-delight-refabricated'
-            required.project 'polymer'
+    dependsOn(
+            tasks.named('generateMergedModMetadata'),
+            tasks.named('remapJar'),
+            project(':protocol').tasks.named('remapJar')
+    )
+
+    from({ zipTree(configurations.farmersDelightBundle.singleFile) }) {
+        exclude 'fabric.mod.json'
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.RSA'
+        exclude 'META-INF/*.DSA'
+    }
+
+    from(mergedMetadataFile)
+
+    into('META-INF/jars') {
+        from(tasks.named('remapJar').flatMap { it.archiveFile }) {
+            rename { "farmers-delight-server-enhanced-${project.mod_version}.jar" }
+        }
+        from(project(':protocol').tasks.named('remapJar').flatMap { it.archiveFile }) {
+            rename { "farmers-delight-protocol-${project.mod_version}.jar" }
         }
     }
 
-    jar {
-        finalizedBy tasks.modrinth
-    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.named('build') {
+    dependsOn(tasks.named('mergedJar'))
 }
