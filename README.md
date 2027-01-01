@@ -54,7 +54,7 @@ Build the optional companion with:
 .\gradlew.bat :client:build
 ```
 
-The server module's regular `:server:remapJar` output is an internal nested mod and must not be installed separately. Install the `:server:mergedJar` output instead.
+The server module's regular `:server:jar` output is the internal nested mod and must not be installed separately. Install the `:server:mergedJar` output instead.
 
 ## Installation
 
