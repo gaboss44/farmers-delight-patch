@@ -105,10 +105,15 @@ public final class StrawBedFactoryBlock implements PolymerTexturedBlock, Polymer
             // Pack clients already receive the direct Polymer blockstate model.
             // This display is only for an exact-version companion whose registry
             // layout mismatches and therefore needs the local model bridge.
-            if (ClientVisualProfileProvider.getVisualProfile(player.getPlayer()) != VisualProfile.LOCAL_ASSETS) {
-                return false;
+            VisualProfile profile = ClientVisualProfileProvider.getVisualProfile(player.getPlayer());
+            if (profile == VisualProfile.LOCAL_ASSETS) {
+                return super.startWatching(player);
             }
-            return super.startWatching(player);
+            if (profile == VisualProfile.POLYMER_PACK
+                    && ClientBlockModelCarrierRegistry.get(blockState()) == null) {
+                return super.startWatching(player);
+            }
+            return false;
         }
 
         @Override

@@ -40,7 +40,7 @@ public final class PackFallbackBlockStateModel extends BlockStateModel {
         }
 
         if (profile == VisualProfile.POLYMER_PACK
-                && ClientBlockModelCarrierRegistry.get(blockState()) != null) {
+                && ClientBlockModelCarrierRegistry.hasCompleteBakedMapping(blockState().getBlock())) {
             // The client-visible carrier already contains the baked FD model.
             return false;
         }

@@ -41,6 +41,8 @@ public final class ClientBlockModelCarrierRegistry {
 
     private static final Map<net.minecraft.world.level.block.Block, Map<BlockState, BlockState>> STATES =
             new IdentityHashMap<>();
+    private static final Set<net.minecraft.world.level.block.Block> COMPLETE_BAKED_BLOCKS =
+            Collections.newSetFromMap(new IdentityHashMap<>());
     private static final Map<ModelKey, BlockState> ALLOCATED = new HashMap<>();
     private static final Map<MiningPair, Boolean> MINING_MISMATCH_CACHE = new HashMap<>();
     private static final List<PendingRegistration> PENDING = new ArrayList<>();
@@ -178,6 +180,14 @@ public final class ClientBlockModelCarrierRegistry {
         }
 
         STATES.put(block, Map.copyOf(byState));
+        // Switch per block, not per state. Otherwise a block that exhausted
+        // its carrier pool halfway through its state definition could mix baked
+        // states with virtual display fallbacks and duplicate/miss its model.
+        if (registered > 0 && missingCarrier == 0) {
+            COMPLETE_BAKED_BLOCKS.add(block);
+        } else {
+            COMPLETE_BAKED_BLOCKS.remove(block);
+        }
         if (registered == 0) {
             FarmersDelightPolymerPatch.LOGGER.warn(
                     "No native Polymer block-model states could be allocated for {}; clients will use their configured vanilla fallback",
@@ -196,8 +206,16 @@ public final class ClientBlockModelCarrierRegistry {
 
     @Nullable
     public static BlockState get(BlockState state) {
-        Map<BlockState, BlockState> byState = STATES.get(state.getBlock());
+        net.minecraft.world.level.block.Block block = state.getBlock();
+        if (!COMPLETE_BAKED_BLOCKS.contains(block)) {
+            return null;
+        }
+        Map<BlockState, BlockState> byState = STATES.get(block);
         return byState == null ? null : byState.get(state);
+    }
+
+    public static boolean hasCompleteBakedMapping(net.minecraft.world.level.block.Block block) {
+        return COMPLETE_BAKED_BLOCKS.contains(block);
     }
 
     /**
