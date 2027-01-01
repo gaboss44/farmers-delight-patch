@@ -55,7 +55,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    implementation("maven.modrinth:farmers-delight-refabricated:26.4-3.6.32") {
+    implementation("maven.modrinth:farmers-delight-refabricated:26.4-3.6.33") {
         exclude(group: 'net.fabricmc')
     }
 

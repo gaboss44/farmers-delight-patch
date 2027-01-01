@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.CustomData;
@@ -40,8 +40,8 @@ public record PolySkilletItem() implements PolymerItem {
             return;
         }
 
-        // The iron-sword analogue exposes the skillet's cooking progress using
-        // the familiar durability bar even without the resource pack.
+        // The same trapdoor carrier used by the placed skillet block exposes
+        // the cooking progress through vanilla's durability bar.
         int max = stack.getUseDuration(player);
         out.set(DataComponents.MAX_DAMAGE, max);
         out.set(DataComponents.DAMAGE, Math.max(0, max - player.getTicksUsingItem()));
@@ -56,7 +56,7 @@ public record PolySkilletItem() implements PolymerItem {
         if (ClientVisualProfileProvider.hasNativeItemCompatibility(context)) {
             return itemStack.getItem();
         }
-        return Items.IRON_SWORD;
+        return Blocks.OAK_TRAPDOOR.asItem();
     }
 
     @Override

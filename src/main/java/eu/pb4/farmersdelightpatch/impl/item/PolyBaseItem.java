@@ -11,7 +11,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -124,23 +123,9 @@ public record PolyBaseItem(Item item) implements PolymerItem {
             }
         }
 
-        // Plated feast servings are displayed as Rabbit Stew for both vanilla
-        // profiles. Rebuild the food component so it explicitly keeps the
-        // source nutrition/saturation while never inheriting an always-edible
-        // flag from either the source or the vanilla carrier.
-        if ("farmersdelight".equals(originalId.getNamespace())
-                && VanillaProxyFallbacks.isPlatedMeal(originalId.getPath())) {
-            FoodProperties sourceFood = itemStack.get(DataComponents.FOOD);
-            if (sourceFood != null) {
-                float saturationModifier = sourceFood.nutrition() > 0
-                        ? sourceFood.saturation() / (sourceFood.nutrition() * 2.0f)
-                        : 0.0f;
-                out.set(DataComponents.FOOD, new FoodProperties.Builder()
-                        .nutrition(sourceFood.nutrition())
-                        .saturationModifier(saturationModifier)
-                        .build());
-            }
-        }
+        // Polymer copied FOOD and CONSUMABLE verbatim from the authoritative
+        // server stack. Do not rebuild FOOD here: doing so would discard native
+        // consume effects or alter the rule that full players cannot eat it.
 
         // Placeable meals are cake analogues, not edible inventory foods. Their
         // server-side BlockItem still places the real Farmer's Delight block.
