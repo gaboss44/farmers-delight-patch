@@ -44,21 +44,14 @@ public record StateCopyFactoryBlock(Block clientBlock,
         return clientBlock.defaultBlockState().withPropertiesOf(state);
     }
 
-    private boolean usesModelCarrier(BlockState state, ServerPlayer player) {
-        return ClientVisualProfileProvider.getVisualProfile(player) == ClientVisualProfileProvider.VisualProfile.POLYMER_PACK
-                && ClientBlockModelCarrierRegistry.get(state) != null;
-    }
-
     @Override
     public boolean handleMiningOnServer(ItemStack tool, BlockState state, BlockPos pos, ServerPlayer player) {
-        return usesModelCarrier(state, player)
-                && PolymerSafeBreakParticles.requiresServerMining(state, player);
+        return requiresServerMining(state, player);
     }
 
     @Override
     public boolean showCustomMiningStageMarker(BlockState state, BlockPos pos, ServerPlayer player) {
-        return usesModelCarrier(state, player)
-                && PolymerSafeBreakParticles.requiresServerMining(state, player);
+        return requiresServerMining(state, player);
     }
 
     @Override
