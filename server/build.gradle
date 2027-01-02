@@ -18,10 +18,8 @@ dependencies {
         exclude(group: 'net.fabricmc')
     }
 
-    // Compile against the shared protocol using Loom's unmapped project output.
-    implementation project(path: ':protocol', configuration: 'namedElements')
-    // Ship the protocol as a nested Fabric mod; users do not need a separate protocol jar.
-    include project(':protocol')
+    // Compile against and embed the shared protocol as a nested Fabric mod.
+    include(implementation(project(':protocol')))
 
     // Server-side dependencies retained from the original single-module project.
     implementation include('eu.pb4:factorytools:0.13.0+26.4')
