@@ -87,7 +87,7 @@ public class CookingPotUi extends SimpleGui {
                     ? Component.translatable(mealStack.getItem().getDescriptionId()).withStyle(mealStack.getRarity().color())
                     : Component.literal("Meal").withStyle(mealStack.getRarity().color()));
             ItemStack containerStack = this.wrapped.blockEntity.getContainer();
-            String container = !containerStack.isEmpty() ? containerStack.getItem().getName().getString() : "";
+            String container = !containerStack.isEmpty() ? containerStack.getItem().getName(containerStack).getString() : "";
             if (this.useResourcePackTextures) {
                 b.addLoreLine(TextUtils.getTranslation("container.cooking_pot.served_on", container).withStyle(ChatFormatting.GRAY));
             } else {
