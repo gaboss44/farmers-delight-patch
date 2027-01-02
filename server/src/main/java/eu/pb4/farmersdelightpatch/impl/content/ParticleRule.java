@@ -12,13 +12,19 @@ import net.minecraft.core.registries.BuiltInRegistries;
 public final class ParticleRule extends ResourceRule<SimpleParticleType> implements PolymerParticleType<SimpleParticleType> {
     private final ParticleOptions fallback;
 
-    private ParticleRule(SimpleParticleType type, ParticleOptions fallback) {
-        super(type, BuiltInRegistries.PARTICLE_TYPE.getKey(type), ResourceCategory.PARTICLE);
+    private ParticleRule(SimpleParticleType type, ParticleOptions fallback, String minimumNativeVersion) {
+        super(type, BuiltInRegistries.PARTICLE_TYPE.getKey(type), ResourceCategory.PARTICLE, minimumNativeVersion);
         this.fallback = fallback;
     }
 
     public static ParticleRule register(SimpleParticleType type, ParticleOptions fallback) {
-        ParticleRule rule = new ParticleRule(type, fallback);
+        return register(type, fallback, ResourceRule.DEFAULT_NATIVE_VERSION);
+    }
+
+    public static ParticleRule register(
+            SimpleParticleType type, ParticleOptions fallback, String minimumNativeVersion
+    ) {
+        ParticleRule rule = new ParticleRule(type, fallback, minimumNativeVersion);
         PolymerParticleType.setOverlay(type, rule);
         AdaptiveContentRegistry.register(rule);
         return rule;

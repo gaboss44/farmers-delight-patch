@@ -10,13 +10,17 @@ import net.minecraft.sounds.SoundEvent;
 public final class SoundRule extends ResourceRule<SoundEvent> implements PolymerSyncedObject<SoundEvent> {
     private final SoundEvent vanillaFallback;
 
-    private SoundRule(SoundEvent sound, SoundEvent fallback) {
-        super(sound, BuiltInRegistries.SOUND_EVENT.getKey(sound), ResourceCategory.SOUND);
+    private SoundRule(SoundEvent sound, SoundEvent fallback, String minimumNativeVersion) {
+        super(sound, BuiltInRegistries.SOUND_EVENT.getKey(sound), ResourceCategory.SOUND, minimumNativeVersion);
         this.vanillaFallback = fallback;
     }
 
     public static SoundRule register(SoundEvent sound, SoundEvent fallback) {
-        SoundRule rule = new SoundRule(sound, fallback);
+        return register(sound, fallback, ResourceRule.DEFAULT_NATIVE_VERSION);
+    }
+
+    public static SoundRule register(SoundEvent sound, SoundEvent fallback, String minimumNativeVersion) {
+        SoundRule rule = new SoundRule(sound, fallback, minimumNativeVersion);
         PolymerSyncedObject.setSyncedObject(BuiltInRegistries.SOUND_EVENT, sound, rule);
         AdaptiveContentRegistry.register(rule);
         return rule;

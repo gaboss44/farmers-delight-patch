@@ -8,12 +8,18 @@ import net.minecraft.world.level.block.Block;
 public final class CookingPotBlockRule extends BlockRule {
     public enum InventoryView { NATIVE_MENU, PACK_GUI, VANILLA_GUI }
 
-    private CookingPotBlockRule(Block block, FactoryBlock fallback) {
-        super(block, fallback);
+    private CookingPotBlockRule(Block block, FactoryBlock fallback, String minimumNativeVersion) {
+        super(block, fallback, minimumNativeVersion);
     }
 
     public static CookingPotBlockRule register(Block block) {
-        CookingPotBlockRule rule = new CookingPotBlockRule(block, requireFallback(block));
+        return register(block, ResourceRule.DEFAULT_NATIVE_VERSION);
+    }
+
+    public static CookingPotBlockRule register(Block block, String minimumNativeVersion) {
+        CookingPotBlockRule rule = new CookingPotBlockRule(
+                block, requireFallback(block), minimumNativeVersion
+        );
         rule.install();
         return rule;
     }
