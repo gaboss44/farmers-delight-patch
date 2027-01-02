@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.profile;
 
 import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
+import eu.pb4.farmersdelightpatch.mixin.ServerCommonPacketListenerAccessor;
 import eu.pb4.farmersdelightpatch.protocol.FarmersDelightPatchProtocol.ClientCapabilitiesQueryPayload;
 import eu.pb4.farmersdelightpatch.protocol.FarmersDelightPatchProtocol.ClientCapabilitiesResponsePayload;
 import net.fabricmc.fabric.api.networking.v1.FabricServerConfigurationPacketListenerImpl;
