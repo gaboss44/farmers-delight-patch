@@ -66,16 +66,6 @@ public final class ClientBlockModelCarrierRegistry {
             return;
         }
 
-        // CanvasSign uses real vanilla sign states plus a separate texture
-        // layer. It must not consume PLANT/VINES/TRIPWIRE model carriers.
-        if (block instanceof CanvasSign) {
-            for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
-                cacheMiningMismatch(sourceState, VanillaProxyFallbacks.state(sourceState));
-            }
-            STATES.put(block, Map.of());
-            return;
-        }
-
         PendingRegistration registration = new PendingRegistration(block, id, adapter);
         if (registryComponentsBound) {
             registerNow(registration);
@@ -140,6 +130,18 @@ public final class ClientBlockModelCarrierRegistry {
         net.minecraft.world.level.block.Block block = registration.block();
         Identifier id = registration.id();
         FactoryBlock adapter = registration.adapter();
+
+        // CanvasSign uses real vanilla sign states plus a separate texture
+        // layer. It must not consume PLANT/VINES/TRIPWIRE model carriers.
+        // Resolve its mining fallback only after registry bootstrap, when tags
+        // are bound; doing this in register() runs during ModBlocks class init.
+        if (block instanceof CanvasSign) {
+            for (BlockState sourceState : block.getStateDefinition().getPossibleStates()) {
+                cacheMiningMismatch(sourceState, VanillaProxyFallbacks.state(sourceState));
+            }
+            STATES.put(block, Map.of());
+            return;
+        }
 
         Map<BlockState, BlockState> byState = new IdentityHashMap<>();
         BlockModelType preferredType = preferredType(adapter, block.defaultBlockState());
