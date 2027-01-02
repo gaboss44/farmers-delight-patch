@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl;
 
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
+import eu.pb4.farmersdelightpatch.impl.profile.ClientProfileNegotiation;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
@@ -22,8 +23,11 @@ import vectorwing.farmersdelight.common.registry.ModEffects;
 public class FarmersDelightPolymerPatch implements ModInitializer {
     public static final String MOD_ID = "farmers-delight-polymer-patch";
     public static final Logger LOGGER = LoggerFactory.getLogger("farmers-delight-polymer-patch");
+
     @Override
     public void onInitialize() {
+        ClientProfileNegotiation.initialize();
+
         PolymerResourcePackUtils.addModAssets("farmersdelight");
         PolymerResourcePackUtils.addModAssets(MOD_ID);
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmersdelight", "block"));
