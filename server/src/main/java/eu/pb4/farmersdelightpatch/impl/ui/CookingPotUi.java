@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMealSlot;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
@@ -18,11 +19,15 @@ import vectorwing.farmersdelight.common.utility.TextUtils;
 
 public class CookingPotUi extends SimpleGui {
     private final CookingPotMenu wrapped;
+    private final boolean useResourcePackTextures;
 
-    public CookingPotUi(ServerPlayer player, CookingPotMenu wrapped) {
+    public CookingPotUi(ServerPlayer player, CookingPotMenu wrapped, boolean useResourcePackTextures) {
         super(MenuType.GENERIC_9x3, player, false);
         this.wrapped = wrapped;
-        this.setTitle(GuiTextures.COOKING_POT.apply(this.wrapped.blockEntity.getDisplayName()));
+        this.useResourcePackTextures = useResourcePackTextures;
+        this.setTitle(useResourcePackTextures
+                ? GuiTextures.COOKING_POT.apply(this.wrapped.blockEntity.getDisplayName())
+                : this.wrapped.blockEntity.getDisplayName());
         int slot = 0;
 
         for (int row = 0; row < 2; ++row) {
@@ -31,12 +36,17 @@ public class CookingPotUi extends SimpleGui {
             }
         }
 
-        this.setSlot(6, new CookingPotMealDisplay(this.wrapped, (CookingPotMealSlot) wrapped.slots.get(slot++)));
+        this.setSlot(6, new CookingPotMealDisplay(this.wrapped, (CookingPotMealSlot) wrapped.slots.get(slot++), useResourcePackTextures));
         this.setSlot(5 + 9 * 2, wrapped.slots.get(slot++));
         this.setSlot(7 + 9 * 2, wrapped.slots.get(slot++));
         this.updateState();
 
-        this.setSlot(2 * 9, PolydexCompat.getButton(ModRecipeTypes.COOKING.get()));
+        if (useResourcePackTextures) {
+            this.setSlot(2 * 9, PolydexCompat.getButton(ModRecipeTypes.COOKING.get()));
+        } else {
+            this.setSlot(2 * 9, GuiElementBuilder.from(Items.BOOK.getDefaultInstance())
+                    .setName(Component.literal("Recipes")).build());
+        }
 
         this.open();
     }
@@ -54,21 +64,35 @@ public class CookingPotUi extends SimpleGui {
     }
 
     private void updateState() {
-        this.setSlot(4, GuiTextures.PROGRESS_COOKING_POT.getCeil(this.wrapped.getCookProgressionScaled() / 24f));
-        this.setSlot(2 + 9 * 2, (this.wrapped.isHeated() ? GuiTextures.HEATED.get() : GuiTextures.EMPTY_BUILDER.get())
-                .setName(TextUtils.getTranslation("container.cooking_pot." + (this.wrapped.isHeated() ? "heated" : "not_heated"))));
-
+        if (this.useResourcePackTextures) {
+            this.setSlot(4, GuiTextures.PROGRESS_COOKING_POT.getCeil(this.wrapped.getCookProgressionScaled() / 24f));
+            this.setSlot(2 + 9 * 2, (this.wrapped.isHeated() ? GuiTextures.HEATED.get() : GuiTextures.EMPTY_BUILDER.get())
+                    .setName(TextUtils.getTranslation("container.cooking_pot." + (this.wrapped.isHeated() ? "heated" : "not_heated"))));
+        } else {
+            int progress = Math.max(0, Math.min(100, Math.round(this.wrapped.getCookProgressionScaled() / 24f * 100)));
+            this.setSlot(4, GuiElementBuilder.from(Items.CLOCK.getDefaultInstance())
+                    .setName(Component.literal("Cooking: " + progress + "%")).build());
+            this.setSlot(2 + 9 * 2, GuiElementBuilder.from(
+                            (this.wrapped.isHeated() ? Items.CAMPFIRE : Items.FURNACE).getDefaultInstance())
+                    .setName(Component.literal(this.wrapped.isHeated() ? "Heated" : "Not heated")).build());
+        }
     }
 
-    private record CookingPotMealDisplay(CookingPotMenu wrapped, CookingPotMealSlot slot) implements GuiElement {
+    private record CookingPotMealDisplay(CookingPotMenu wrapped, CookingPotMealSlot slot, boolean useResourcePackTextures) implements GuiElement {
         @Override
         public ItemStack getItemStack() {
             var mealStack = slot.getItem();
             var b = GuiElementBuilder.from(slot.getItem());
-            b.setName(Component.translatable(mealStack.getItem().getDescriptionId()).withStyle(mealStack.getRarity().color()));
+            b.setName(this.useResourcePackTextures
+                    ? Component.translatable(mealStack.getItem().getDescriptionId()).withStyle(mealStack.getRarity().color())
+                    : Component.literal("Meal").withStyle(mealStack.getRarity().color()));
             ItemStack containerStack = this.wrapped.blockEntity.getContainer();
-            String container = !containerStack.isEmpty() ? Component.translatable(containerStack.getItem().getDescriptionId()).getString() : "";
-            b.addLoreLine(TextUtils.getTranslation("container.cooking_pot.served_on", container).withStyle(ChatFormatting.GRAY));
+            String container = !containerStack.isEmpty() ? containerStack.getItem().getName().getString() : "";
+            if (this.useResourcePackTextures) {
+                b.addLoreLine(TextUtils.getTranslation("container.cooking_pot.served_on", container).withStyle(ChatFormatting.GRAY));
+            } else {
+                b.addLoreLine(Component.literal("Served on: " + container).withStyle(ChatFormatting.GRAY));
+            }
             b.hideDefaultTooltip();
             b.setMaxCount(99);
 

@@ -12,7 +12,6 @@ import eu.pb4.farmersdelightpatch.impl.model.StoveModel;
 import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.block.PolymerBlock;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
-import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import eu.pb4.polymer.core.api.item.PolymerCreativeModeTabUtils;
 import eu.pb4.polymer.core.api.other.PolymerComponent;
@@ -29,8 +28,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -123,11 +120,6 @@ public class RegUtilsMixin {
         BlockWithElementHolder.registerOverlay(block, polymerBlock);
         BlockStateModelManager.addBlock(FarmersDelight.id(name), block);
 
-    }
-
-    @Inject(method = "regEntity", at = @At("RETURN"))
-    private static void onEntityTypeRegistered(ResourceKey<EntityType<?>> key, Supplier<?> supplier, CallbackInfoReturnable<Supplier<EntityType<?>>> cir) {
-        PolymerEntityUtils.registerOverlay(cir.getReturnValue().get(), (e) -> (context) -> EntityTypes.SNOWBALL);
     }
 
     @Inject(method = "regEffect", at = @At("RETURN"))

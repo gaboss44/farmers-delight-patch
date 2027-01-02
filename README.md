@@ -68,3 +68,13 @@ Use Java 25 and Gradle 9.8:
 Artifacts are generated under each module's `build/libs/` directory. The server artifact retains the original mod id `farmers-delight-polymer-patch`.
 
 Farmer's Delight: Refabricated remains an external dependency. Polymer and the existing server-side integrations remain scoped to the `server` module.
+
+## Adaptive typed content rules
+
+The server module exposes direct, strongly typed static fields for Farmer's Delight blocks, items, entities, particles, and sounds. Each entry extends a common ResourceRule type, while the resource-specific rule types own their rendering and sending decisions. AdaptiveContentRegistry is only an identifier index for generic bridges that do not have a direct typed field.
+
+BlockRule selects the original state for compatible native clients, the existing Polymer proxy for other clients, and gates FactoryTools virtual model elements so only clients that loaded the resource pack see those models. ItemRule sends the real ItemStack to native clients, the Polymer item and its custom model to pack clients, and a vanilla placeholder item when no pack is loaded. Entity, particle, and sound rules select their Polymer replacements per recipient.
+
+CookingPotBlockRule is an example of a resource-specific rule: it exposes a menu view decision. Native clients use the original Farmer's Delight menu, pack clients use the custom SGUI with resource-pack textures, and no-pack clients use a text-and-vanilla-item GUI.
+
+The companion and shared protocol modules declare Fabric entrypoints. The server initializes configuration negotiation before profile resolution, then builds the typed rule index after Farmer's Delight has registered its Polymer fallback overlays. Polymer's existing PacketContext callbacks are used as generic per-recipient sending bridges rather than adding one mixin for each packet family.
