@@ -4,7 +4,9 @@
   "version": "${version}",
   "name": "Farmer's Delight Patch Protocol",
   "description": "Shared networking protocol definitions for the Farmer's Delight Patch client and server modules.",
-  "authors": ["gaboss44"],
+  "authors": [
+    "gaboss44"
+  ],
   "license": "LGPLv3",
   "environment": "*",
   "depends": {
@@ -13,5 +15,10 @@
     "minecraft": ">=26.1-",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "entrypoints": {
+    "main": [
+      "eu.pb4.farmersdelightpatch.protocol.FarmersDelightPatchProtocol"
+    ]
   }
 }

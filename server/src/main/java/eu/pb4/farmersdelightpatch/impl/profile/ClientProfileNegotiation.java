@@ -1,6 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl.profile;
 
 import eu.pb4.farmersdelightpatch.impl.FarmersDelightPolymerPatch;
+import eu.pb4.farmersdelightpatch.impl.content.AdaptiveContentRegistry;
 import eu.pb4.farmersdelightpatch.mixin.ServerCommonPacketListenerAccessor;
 import eu.pb4.farmersdelightpatch.protocol.FarmersDelightPatchProtocol.ClientCapabilitiesQueryPayload;
 import eu.pb4.farmersdelightpatch.protocol.FarmersDelightPatchProtocol.ClientCapabilitiesResponsePayload;
@@ -18,6 +19,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.configuration.ServerboundFinishConfigurationPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ConfigurationTask;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
@@ -226,6 +228,14 @@ public final class ClientProfileNegotiation {
         return Optional.ofNullable(RESOLUTIONS.get(connection));
     }
 
+    public static Optional<ClientProfileResolution> getResolution(ServerPlayer player) {
+        return getResolution(connectionOf(player));
+    }
+
+    private static Connection connectionOf(ServerPlayer player) {
+        return ((ServerCommonPacketListenerAccessor) player.connection).farmersdelightpatch$getConnection();
+    }
+
     /**
      * Returns the selected representation strategy for one resource. Unknown resources
      * conservatively use the already-resolved PACK or VANILLA fallback.
@@ -236,7 +246,7 @@ public final class ClientProfileNegotiation {
             Identifier resourceId
     ) {
         return getResolution(connection)
-                .map(resolution -> resolution.profileFor(category, resourceId))
+                .map(resolution -> AdaptiveContentRegistry.profileFor(category, resourceId, resolution))
                 .orElse(ClientContentProfile.VANILLA);
     }
 

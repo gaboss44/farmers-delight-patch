@@ -1,5 +1,7 @@
 package eu.pb4.farmersdelightpatch.impl;
 
+import eu.pb4.farmersdelightpatch.impl.content.AdaptiveContentRegistry;
+import eu.pb4.farmersdelightpatch.impl.profile.ClientProfileNegotiation;
 import eu.pb4.farmersdelightpatch.impl.polydex.PolydexCompat;
 import eu.pb4.farmersdelightpatch.impl.res.*;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
@@ -24,8 +26,11 @@ public class FarmersDelightPolymerPatch implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("farmers-delight-polymer-patch");
     @Override
     public void onInitialize() {
+        ClientProfileNegotiation.initialize();
         PolymerResourcePackUtils.addModAssets("farmersdelight");
         PolymerResourcePackUtils.addModAssets(MOD_ID);
+
+        AdaptiveContentRegistry.initialize();
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmersdelight", "block"));
         ResourcePackExtras.forDefault().addBridgedModelsFolder(Identifier.fromNamespaceAndPath("farmers-delight-patch", "sgui"), (id, b) -> {
             return new ItemAsset(new BasicItemModel(id), new ItemAsset.Properties(true, true));

@@ -4,7 +4,9 @@
   "version": "${version}",
   "name": "Farmer's Delight Patch Client",
   "description": "Client companion for native Farmer's Delight content and adaptive server profiles.",
-  "authors": ["gaboss44"],
+  "authors": [
+    "gaboss44"
+  ],
   "license": "LGPLv3",
   "environment": "client",
   "depends": {
@@ -14,5 +16,10 @@
     "minecraft": ">=26.1-",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "entrypoints": {
+    "client": [
+      "eu.pb4.farmersdelightpatch.client.FarmersDelightPatchClient"
+    ]
   }
 }
