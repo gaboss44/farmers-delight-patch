@@ -106,8 +106,7 @@ public final class ClientProfileNegotiation {
             MinecraftServer server
     ) {
         Connection connection = connectionOf(listener);
-        NegotiationState state = new NegotiationState();
-        SESSIONS.put(connection, state);
+        NegotiationState state = SESSIONS.computeIfAbsent(connection, ignored -> new NegotiationState());
         RESOLUTIONS.remove(connection);
 
         boolean clientCanReceiveQuery = ServerConfigurationNetworking.canSend(
@@ -325,12 +324,19 @@ public final class ClientProfileNegotiation {
      * Ordered catalogue: category -> namespace -> resource identifier -> minimum
      * numeric FD version. Every FD registry entry is included automatically.
      *
-     * <p>Initial minimums are conservatively set to the installed server version.
-     * The builder exposes per-resource overrides for historical introduction versions
-     * once those values are verified.</p>
+     * <p>Current 26.4 registry entries use the 3.6.30 baseline. The builder exposes
+     * per-resource minimum overrides for future resources or changes that require a
+     * newer native client.</p>
      */
     public static final class ResourceCompatibilityCatalog {
         public static final String FARMERS_DELIGHT_NAMESPACE = "farmersdelight";
+        /**
+         * First published 26.4 registry baseline. Releases 3.6.31 and 3.6.32
+         * contain fixes/translations but no additional registered FD resources.
+         * Add per-resource overrides when a future release introduces or changes
+         * a resource in a way that requires a newer native client.
+         */
+        public static final String RESOURCE_BASELINE_VERSION = "26.4-3.6.30";
 
         private final Map<ResourceCategory, Map<String, Map<Identifier, Long>>> resources;
 
@@ -361,13 +367,29 @@ public final class ClientProfileNegotiation {
         }
 
         public static ResourceCompatibilityCatalog create(FarmersDelightVersion serverVersion) {
-            Builder builder = new Builder(serverVersion)
+            FarmersDelightVersion resourceBaseline = FarmersDelightVersion.parse(RESOURCE_BASELINE_VERSION)
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Invalid Farmer's Delight resource baseline: " + RESOURCE_BASELINE_VERSION
+                    ));
+            if (!serverVersion.isAtLeast(resourceBaseline)) {
+                throw new IllegalStateException(
+                        "Server Farmer's Delight version " + serverVersion.reportedValue()
+                                + " is older than the compatibility catalogue baseline "
+                                + RESOURCE_BASELINE_VERSION
+                );
+            }
+
+            return builder(resourceBaseline)
                     .register(ResourceCategory.BLOCK, BuiltInRegistries.BLOCK)
                     .register(ResourceCategory.ENTITY, BuiltInRegistries.ENTITY_TYPE)
                     .register(ResourceCategory.ITEM, BuiltInRegistries.ITEM)
                     .register(ResourceCategory.PARTICLE, BuiltInRegistries.PARTICLE_TYPE)
-                    .register(ResourceCategory.SOUND, BuiltInRegistries.SOUND_EVENT);
-            return builder.build();
+                    .register(ResourceCategory.SOUND, BuiltInRegistries.SOUND_EVENT)
+                    .build();
+        }
+
+        public static Builder builder(FarmersDelightVersion defaultMinimumVersion) {
+            return new Builder(defaultMinimumVersion);
         }
 
         public Map<ResourceCategory, Map<String, Map<Identifier, Long>>> resources() {
