@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "farmers-delight-patch-protocol",
+  "version": "${version}",
+  "name": "Farmer's Delight Patch Protocol",
+  "description": "Shared networking protocol definitions for the Farmer's Delight Patch client and server modules.",
+  "authors": ["gaboss44"],
+  "license": "LGPLv3",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.16.4",
+    "farmersdelight": "*",
+    "minecraft": ">=26.1-",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

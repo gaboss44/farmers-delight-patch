@@ -9,7 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/cache@v4
         with:
@@ -22,14 +21,14 @@ jobs:
             gradle-
       - uses: actions/checkout@v4
       - name: Set up JDK
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v4
         with:
+          distribution: temurin
           java-version: 25
-
-      - name: Grant execute permission for gradlew
+      - name: Grant execute permission for Gradle wrapper
         run: chmod +x gradlew
-      - name: Build and publish with Gradle
-        run: ./gradlew build publish
+      - name: Build all modules and publish the server artifact
+        run: ./gradlew build :server:publish
         env:
           MODRINTH: ${{ secrets.MODRINTH }}
           CHANGELOG: ${{ github.event.release.body }}

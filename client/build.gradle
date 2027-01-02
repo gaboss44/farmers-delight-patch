@@ -1,0 +1,47 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+    id 'java-library'
+}
+
+base {
+    archivesName = 'farmers-delight-patch-client'
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:' + project.minecraft_version
+    modImplementation 'net.fabricmc:fabric-loader:' + project.loader_version
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:' + project.fabric_api_version
+
+    modImplementation('maven.modrinth:farmers-delight-refabricated:' + project.farmers_delight_version) {
+        exclude(group: 'net.fabricmc')
+    }
+
+    // Compile against the shared protocol using Loom's unmapped project output.
+    implementation project(path: ':protocol', configuration: 'namedElements')
+    // Ship the protocol as a nested Fabric mod; users do not need a separate protocol jar.
+    include project(':protocol')
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE')) {
+        rename { artifactName -> artifactName + '_' + project.base.archivesName.get() }
+    }
+}

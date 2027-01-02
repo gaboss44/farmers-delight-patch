@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "farmers-delight-patch-client",
+  "version": "${version}",
+  "name": "Farmer's Delight Patch Client",
+  "description": "Client companion for native Farmer's Delight content and adaptive server profiles.",
+  "authors": ["gaboss44"],
+  "license": "LGPLv3",
+  "environment": "client",
+  "depends": {
+    "fabricloader": ">=0.16.4",
+    "farmersdelight": "*",
+    "farmers-delight-patch-protocol": "*",
+    "minecraft": ">=26.1-",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,98 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+    id 'java-library'
+    id 'maven-publish'
+    id 'com.modrinth.minotaur'
+}
+
+base {
+    archivesName = project.archives_base_name
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:' + project.minecraft_version
+    modImplementation 'net.fabricmc:fabric-loader:' + project.loader_version
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:' + project.fabric_api_version
+
+    modImplementation('maven.modrinth:farmers-delight-refabricated:' + project.farmers_delight_version) {
+        exclude(group: 'net.fabricmc')
+    }
+
+    // Compile against the shared protocol using Loom's unmapped project output.
+    implementation project(path: ':protocol', configuration: 'namedElements')
+    // Ship the protocol as a nested Fabric mod; users do not need a separate protocol jar.
+    include project(':protocol')
+
+    // Server-side dependencies retained from the original single-module project.
+    implementation include('eu.pb4:factorytools:0.13.0+26.4')
+    implementation include('eu.pb4:sgui:2.3.0+26.4')
+    implementation 'eu.pb4:polymer-core:0.19.1+26.4.1'
+    implementation 'eu.pb4:polymer-blocks:0.19.1+26.4.1'
+    implementation 'eu.pb4:polymer-resource-pack:0.19.1+26.4.1'
+    implementation 'eu.pb4:polymer-resource-pack-extras:0.19.1+26.4.1'
+    implementation 'eu.pb4:polymer-autohost:0.19.1+26.4.1'
+    implementation 'eu.pb4:polymer-virtual-entity:0.19.1+26.4.1'
+
+    compileOnly 'maven.modrinth:polydex:1.9.2+26.1-rc-3'
+
+    include(implementation(annotationProcessor(
+        'com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.3'
+    )))
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE')) {
+        rename { artifactName -> artifactName + '_' + project.base.archivesName.get() }
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        // Add a Maven publication target here when one is configured.
+    }
+}
+
+if (System.getenv('MODRINTH')) {
+    modrinth {
+        token = System.getenv('MODRINTH')
+        projectId = 'TE3NCFiY'
+        versionNumber = project.version.toString()
+        versionType = 'release'
+        uploadFile = remapJar
+        gameVersions = [(String) project.minecraft_version]
+        changelog = System.getenv('CHANGELOG')
+        loaders = ['fabric']
+
+        dependencies {
+            required.project 'farmers-delight-refabricated'
+            required.project 'polymer'
+        }
+    }
+
+    tasks.named('jar') {
+        finalizedBy tasks.named('modrinth')
+    }
+}
