@@ -18,6 +18,7 @@ import net.minecraft.network.protocol.configuration.ServerboundFinishConfigurati
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ConfigurationTask;
+import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.slf4j.Logger;
@@ -80,10 +81,10 @@ public final class ClientProfileNegotiation {
         );
         ServerConfigurationConnectionEvents.CONFIGURE.register(ClientProfileNegotiation::beginConfiguration);
         ServerConfigurationConnectionEvents.DISCONNECT.register((listener, server) ->
-                SESSIONS.remove(listener.getConnection())
+                SESSIONS.remove(connectionOf(listener))
         );
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) ->
-                RESOLUTIONS.remove(listener.getConnection())
+                RESOLUTIONS.remove(connectionOf(listener))
         );
 
         LOGGER.info(
@@ -95,11 +96,15 @@ public final class ClientProfileNegotiation {
         );
     }
 
+    private static Connection connectionOf(ServerCommonPacketListenerImpl listener) {
+        return ((ServerCommonPacketListenerAccessor) listener).farmersdelightpatch$getConnection();
+    }
+
     private static void beginConfiguration(
             ServerConfigurationPacketListenerImpl listener,
             MinecraftServer server
     ) {
-        Connection connection = listener.getConnection();
+        Connection connection = connectionOf(listener);
         NegotiationState state = new NegotiationState();
         SESSIONS.put(connection, state);
         RESOLUTIONS.remove(connection);
@@ -127,7 +132,7 @@ public final class ClientProfileNegotiation {
             ServerConfigurationNetworking.Context context
     ) {
         ServerConfigurationPacketListenerImpl listener = context.packetListener();
-        NegotiationState state = SESSIONS.get(listener.getConnection());
+        NegotiationState state = SESSIONS.get(connectionOf(listener));
 
         if (state == null || !state.acceptResponse(payload.farmersDelightVersion())) {
             LOGGER.debug("Ignoring unexpected or late Farmer's Delight capabilities response");
@@ -154,7 +159,7 @@ public final class ClientProfileNegotiation {
      * The result is stored before the connection is allowed to transition into PLAY.
      */
     public static void resolveBeforePlay(ServerConfigurationPacketListenerImpl listener) {
-        Connection connection = listener.getConnection();
+        Connection connection = connectionOf(listener);
         NegotiationState state = SESSIONS.remove(connection);
 
         boolean packLoaded = state != null && state.hasLoadedResourcePack();
@@ -211,7 +216,7 @@ public final class ClientProfileNegotiation {
             ServerboundResourcePackPacket packet
     ) {
         NegotiationState state = SESSIONS.computeIfAbsent(
-                listener.getConnection(),
+                connectionOf(listener),
                 ignored -> new NegotiationState()
         );
         state.recordResourcePackResponse(packet.id(), packet.action());

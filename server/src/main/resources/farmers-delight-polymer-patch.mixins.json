@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "EntityMixin",
+    "ServerCommonPacketListenerAccessor",
+    "ServerCommonPacketListenerMixin",
     "ServerConfigurationPacketListenerMixin",
     "ServerPlayerEntityMixin",
     "mod.CanvasSignBlockMixin",

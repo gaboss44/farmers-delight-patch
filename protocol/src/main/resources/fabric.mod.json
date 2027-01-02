@@ -3,15 +3,10 @@
   "id": "farmers-delight-patch-protocol",
   "version": "${version}",
   "name": "Farmer's Delight Patch Protocol",
-  "description": "Shared configuration-stage networking protocol for the Farmer's Delight Patch modules.",
+  "description": "Shared networking protocol definitions for the Farmer's Delight Patch client and server modules.",
   "authors": ["gaboss44"],
   "license": "LGPLv3",
   "environment": "*",
-  "entrypoints": {
-    "main": [
-      "eu.pb4.farmersdelightpatch.protocol.FarmersDelightPatchProtocol"
-    ]
-  },
   "depends": {
     "fabricloader": ">=0.16.4",
     "farmersdelight": "*",

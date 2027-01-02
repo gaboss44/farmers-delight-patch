@@ -3,7 +3,7 @@
   "id": "farmers-delight-polymer-patch",
   "version": "${version}",
   "name": "Polymer Patch for Farmers Delight",
-  "description": "Server-side Polymer patch for Farmer's Delight: Refabricated, with configuration-stage adaptive client-profile resolution.",
+  "description": "Server-side Polymer patch for Farmer's Delight: Refabricated, with adaptive client-profile support.",
   "authors": [
     "Patbox"
   ],
