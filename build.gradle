@@ -7,6 +7,9 @@ group = project.maven_group
 version = project.mod_version
 
 allprojects {
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+
     repositories {
         mavenCentral()
         maven { url = 'https://api.modrinth.com/maven/' }
